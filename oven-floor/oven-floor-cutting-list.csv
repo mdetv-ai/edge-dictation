@@ -1,0 +1,76 @@
+Mark,Item,Cut length / size (mm),Qty,Where / notes,Stock to order
+A1,125 x 125 H-beam,12000,2,"Side beams (existing, no cut)",have
+A2,125 PFC (125 x 65),12000,4,Bearers under rail lines,4 x 12 m
+A3,C100-19 purlin (C10019),4350,27,P1-P27,27 cut to length
+A4,40 x 40 x 3 SHS,95,88,Web blocks,2 x 6.5 m
+A5a,150 x 10 flat,6000,2,"Wall flat bar, sides (door end)",6 x 6 m
+A5b,150 x 10 flat,5214,2,"Wall flat bar, sides (rear end)",
+A5c,150 x 10 flat,3600,2,"Wall flat bar, front and rear",
+A6a,75 x 50 x 3 RHS,8000,4,"Hot rail support, door end",6 x 8 m
+A6b,75 x 50 x 3 RHS,2888,4,"Hot rail support, rear end (butt joint over a block)",
+A6c,75 x 50 x 3 RHS,574,4,"Cold rail support, apron",
+A7,75 x 75 x 5 SHS,146,8,Apron stools,1 x 1.5 m
+A8,75 x 6 flat,150,8,Stool base plates,1 x 1.5 m
+A9a,100 x 10 flat,6000,4,"Hot rail base plate, door end",8 x 6 m
+A9b,100 x 10 flat,4888,4,"Hot rail base plate, rear end",
+A9c,100 x 10 flat,697,4,Cold rail base plate,
+A10a,50 x 50 x 6 angle,6000,2,"Hot V rail, door end",4 x 6 m
+A10b,50 x 50 x 6 angle,4888,2,"Hot V rail, rear end",
+A10c,50 x 50 x 6 angle,697,2,Cold V rail,
+A11a,50 x 25 flat,6000,2,"Hot flat rail, door end",4 x 6 m
+A11b,50 x 25 flat,4888,2,"Hot flat rail, rear end",
+A11c,50 x 25 flat,697,2,Cold flat rail,
+A12,"3 mm plate, 236 x 236 blank",236,160,"Cups (80) and saddles (80), laser cut and folded",160 blanks
+A13,40 x 40 x 3 angle,100,160,Saddle guide lugs,3 x 6 m
+A14,75 x 75 x 8 angle,100,4,Rail end stops,1 x 0.5 m
+A15,100 x 100 x 5 SHS,165,2,Door post bases (HOLD: confirm with RDM),1 x 0.5 m
+S1,2.0 mm galv sheet,1200 x 4350,10,"Bottom tray strips, laid across, 40 side laps",
+S2,3.0 mm galv sheet,735 girth x 3000 (655 flat + 80 upstand),6,Outer floor pans,
+S3,3.0 mm galv sheet,735 girth x 2296,2,"Outer floor pans, rear end",
+S4,3.0 mm galv sheet,915 x 3000,6,Middle floor pans,
+S5,3.0 mm galv sheet,915 x 2296,2,"Middle floor pans, rear end",
+S6,3.0 mm galv sheet,315 x 3000,3,Centre floor pans,
+S7,3.0 mm galv sheet,315 x 2296,1,"Centre floor pan, rear end",
+S8,1.2 mm galv flashing,330 + 30 return x 3000,11,"Edge flashing, all four sides",
+N1,"Rockwool slab 100 mm, 140 kg/m3 or denser",,96 m2,"Two layers over about 47 m2, joints staggered",
+N2,"Insulating firebrick 230 x 114 x 64, grade 26",,410,"Wall strip: 3 courses x 29.8 m, plus 5% spare",
+N3,Rail block 150 x 150 x 144,,80 (+4 spare),"Calcium silicate or glass-mica board. At least 5 MPa crushing strength at 200 C, rated 250 C+",
+F1,"M12 x 40 bolt, grade 8.8 galv, nut, 2 washers",,200,"Purlin to beams and bearers (162), stools (16), door post bases (8). 14 mm holes",
+F2,"M12 x 160 chemical anchor stud, nut, washer + resin",,42,"Beams and bearers to slab, 7 per member",
+F3,"12g-14 x 20 hex self-drilling screw, class 4",,1000,"Tray to purlins at 300 c/c, tray laps, cups, web blocks, flashing",
+F4,"M10 x 30 bolt, grade 8.8 galv, nut, 2 washers",,70,Flat bar to purlin top flange,
+F5,M10 threaded rod x 260 + 2 nuts,,30,Wall hold-down studs through the strip at 1000 c/c,
+F6,M10 x 35 bolt + M10 steel rivnut + 4 mm spacer washer,,100,Rail base plate to RHS at 500 c/c,
+F7,"M10 x 70 bolt, nut, washers",,4,"Pins the RHS to the saddle at P5, one per rail",
+F8,"M10 x 30 bolt, nut, washers",,8,Rail end stops,
+F9,"Steel shim packs 75 x 75 (1, 2, 5 mm) + non-shrink grout",,as needed,Under beams and bearers at anchors,
+F10,"High-temp silicone, 260 C+",,8 tubes,"Pan upstands, flashing",
+
+Purlin,x from door line,from beam end,note
+P1,-675,25,"apron, stools on top"
+P2,-175,525,"apron, stools on top"
+P3,-82.5,617.5,"under front strip, back-to-back pair"
+P4,-31.5,668.5,"under front strip, back-to-back pair"
+P5,110,810,rail blocks on top
+P6,672,1372,rail blocks on top
+P7,1234,1934,rail blocks on top
+P8,1796,2496,rail blocks on top
+P9,2358,3058,rail blocks on top
+P10,2921,3621,rail blocks on top
+P11,3483,4183,rail blocks on top
+P12,4045,4745,rail blocks on top
+P13,4607,5307,rail blocks on top
+P14,5169,5869,rail blocks on top
+P15,5731,6431,rail blocks on top
+P16,6293,6993,rail blocks on top
+P17,6855,7555,rail blocks on top
+P18,7417,8117,rail blocks on top
+P19,7979,8679,rail blocks on top
+P20,8542,9242,rail blocks on top
+P21,9104,9804,rail blocks on top
+P22,9666,10366,rail blocks on top
+P23,10228,10928,rail blocks on top
+P24,10790,11490,rail blocks on top
+P25,11017.5,11717.5,"under rear strip, back-to-back pair"
+P26,11068.5,11768.5,"under rear strip, back-to-back pair"
+P27,11274,11974,under rear outer insulation
