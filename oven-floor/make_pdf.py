@@ -4,7 +4,7 @@ from plans import render
 here = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(here, "plans.json")))
 D = P["drawings"]
-DATE, REV = "10 Dec 2026", "A"
+DATE = "10 Dec 2026"
 
 def dwg(key, label=None):
     d = D[key]
@@ -17,31 +17,26 @@ def table(head, rows, cls=""):
     b = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
     return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
 
-pur = P["purlins"]
-half = (len(pur) + 1) // 2
-pur_tbl = '<div class="cols">' + table(["Purlin", "x from door line", "From beam end", "What sits on it"], pur[:half], "small") + \
-          table(["Purlin", "x from door line", "From beam end", "What sits on it"], pur[half:], "small") + '</div>'
-cut_rows = [(m, s, l, q, w, st) for m, s, l, q, w, st in P["cut"]]
+REV = "B"
+setting = table(["Purlin", "Web at y", "Flange points", "Section", "Length", "x range", "Role"], P["setting"], "small")
 notes = "<ol class='notes'>" + "".join(f"<li>{html.escape(n)}</li>" for n in P["notes"]) + "</ol>"
-levels = table(["Level above datum", "mm"], [("Top of beams and bearers", 125), ("Top of purlins", 225), ("Top of tray", 227),
-               ("Top of rail RHS and rockwool", 427), ("Floor (top of pans)", 430), ("Top of flat rail", 466), ("Top of V rail", 476)], "small")
-index = table(["Sheet", "Contents"], [("01", "Notes, levels, sheet list"), ("02", "Frame plan and purlin setting-out"), ("03", "Tray, wall strip and rail supports"),
-              ("04", "Floor pans and rails"), ("05", "Section A-A and wall base detail"), ("06", "Rail details and fabricated parts"), ("07", "Door threshold"),
-              ("08", "Cutting list: steel"), ("09", "Sheet, insulation, fixings")], "small")
-order = table(["Stock to order", "Qty"], [("125 PFC x 12 m", 4), ("C100-19 purlin cut 4350", 27), ("40 x 40 x 3 SHS x 6.5 m", 2), ("150 x 10 flat x 6 m", 6),
-              ("75 x 50 x 3 RHS x 8 m", 6), ("100 x 10 flat x 6 m", 8), ("50 x 50 x 6 angle x 6 m", 4), ("50 x 25 flat x 6 m", 4), ("40 x 40 x 3 angle x 6 m", 3),
-              ("3 mm blanks 236 x 236, laser cut", 160), ("2.0 galv 1200 x 4350, cut from coil", 10), ("3.0 galv 1500 x 3000", 8), ("3.0 galv 1200 x 3000", 4),
-              ("1.2 galv flashing, folded, 3 m", 11)], "small")
+levels = table(["Level above datum", "mm"], P["levels"], "small")
+index = table(["Sheet", "Contents"], [("01", "Notes, levels, sheet list"), ("02", "Base frame: I-beams and PFC cross members"), ("03", "1.2 sheet layout"),
+              ("04", "Purlin frame and setting-out"), ("05", "Floor pans and rails"), ("06", "Section A-A and wall base detail"),
+              ("07", "Rail details and fabricated parts"), ("08", "Door threshold"), ("09", "Cutting list: steel"), ("10", "Sheet, insulation, fixings, stock order")], "small")
+order = table(["Stock to order", "Qty"], P["order"], "small")
+build = "<p class='sub'><b>Build-up, bottom to top:</b> 125 I-beams along the two long sides, 125 PFC cross members between them every 600, 1.2 sheet over the lot, C200 purlin frame on the sheet, 200 rockwool between the purlins, loose 3.0 floor pans, rails bolted to the rail purlins.</p>"
 sheets = [
-    ("Notes, levels and sheet list", "-", f'<div class="cover"><div><h2>Insulated oven floor platform - floor only</h2><p class="sub">For the RDM electric box oven (RDM drg 36482 rev C), run at 180 C with 200 mm outer insulation. Platform 12 000 x 4 350, floor 430 above slab.</p>{notes}</div><div>{levels}<div style="height:5mm"></div>{index}</div></div>'),
-    ("Frame plan and purlin setting-out", "1:40", dwg("frame") + pur_tbl),
-    ("Tray, wall strip and rail supports", "1:40", dwg("supports") + '<p class="sub">Order of work: tray, flat bars, brick strip, cups, blocks, saddles, RHS, then rockwool. Tray starts 200 in front of the door line. There is no tray or rockwool under the apron.</p>'),
-    ("Floor pans and rails", "1:40", dwg("pans") + '<p class="sub">Pans are loose. Their long edges sit in the 4 mm slot under the rail base plates. Pan pieces per run: 3 at 3000 and 1 at 2296, lapped 50 with the door-end sheet on top.</p>'),
+    ("Notes, levels and sheet list", "-", f'<div class="cover"><div><h2>Insulated oven floor platform - floor only (rev B)</h2><p class="sub">For the RDM electric box oven (RDM drg 36482 rev C), run at 180 C with 200 mm outer insulation. Platform 12 000 x 4 350, floor 332 above slab.</p><div style="height:3mm"></div>{build}{notes}</div><div>{levels}<div style="height:5mm"></div>{index}</div></div>'),
+    ("Base frame: I-beams and PFC cross members", "1:40", dwg("frame") + '<p class="sub">Both beams and all 21 PFCs sit on the slab, tops flush at 125. PFCs C1 to C20 have their backs at x = -700, -100, 500 ... 10 700 with toes to the rear. C21 is turned round with its back at x = 11 300.</p>'),
+    ("1.2 sheet layout", "1:40", dwg("sheet") + '<p class="sub">Sheets run lengthwise. Screw to every PFC at 300 centres. The sheet is the underside of the insulation box and stops rockwool dropping through; the purlins carry the loads.</p>'),
+    ("Purlin frame and setting-out", "1:40", dwg("purlins") + setting),
+    ("Floor pans and rails", "1:40", dwg("pans") + '<p class="sub">Pans are loose. Pan pieces per run: 3 at 3000 and 1 at 2296, lapped 50 with the door-end sheet on top.</p>'),
     ("Section A-A and wall base detail", "1:20, 1:5", dwg("section") + dwg("wall")),
     ("Rail details and fabricated parts", "1:5, 1:6", '<div class="row">' + dwg("vrail") + dwg("frail") + '</div>' + dwg("fab")),
-    ("Door threshold", "1:6", dwg("door") + '<p class="sub">The hot rails, base plates and RHS stop 12 inside the door line. The cold rails stop 3 outside it. Nothing made of steel crosses the insulating strip except the cold rail end resting on it.</p>'),
-    ("Cutting list: steel", "-", table(["Mark", "Section", "Cut length", "Qty", "Where it goes", "Stock"], cut_rows)),
-    ("Sheet, insulation and fixings", "-", '<div class="cols3"><div>' + table(["Mark", "Sheet", "Size", "Qty", "Use"], P["sheet"], "small") + '<div style="height:4mm"></div>' +
+    ("Door threshold", "1:6", dwg("door") + '<p class="sub">The rail purlins run through the door line in one length. Only the rails and base plates are cut there, with a 15 gap.</p>'),
+    ("Cutting list: steel", "-", table(["Mark", "Section", "Cut length", "Qty", "Where it goes", "Stock"], P["cut"])),
+    ("Sheet, insulation, fixings and stock order", "-", '<div class="cols3"><div>' + table(["Mark", "Sheet", "Size", "Qty", "Use"], P["sheet"], "small") + '<div style="height:4mm"></div>' +
         table(["Mark", "Insulation", "Qty", "Notes"], P["insul"], "small") + '</div><div>' + table(["Mark", "Fixing", "Qty", "Where"], P["fix"], "small") + '</div><div>' + order + '</div></div>'),
 ]
 N = len(sheets)

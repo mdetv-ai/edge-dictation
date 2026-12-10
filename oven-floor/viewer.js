@@ -34,31 +34,28 @@
   new MutationObserver(applyColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
   var S=0.001, layers={}, order=['frame','tray','supports','wool','top','oven','outer','rack'];
-  var LAYER={frame:['Frame','--steel'],tray:['Bottom tray','--galv'],supports:['Blocks, rail supports, wall strip','--board'],wool:['Floor rockwool','--wool'],top:['Floor skin + rails','--accent'],oven:['Oven, ducts, doors','--galv'],outer:['Outer insulation','--wool'],rack:['Example racks','--ink']};
+  var LAYER={frame:['Base frame','--steel'],tray:['1.2 sheet','--galv'],supports:['Purlin frame','--steel2'],wool:['Floor rockwool','--wool'],top:['Floor skin + rails','--accent'],oven:['Oven, ducts, doors','--galv'],outer:['Outer insulation','--wool'],rack:['Example racks','--ink']};
   var EXP={frame:0,tray:1,supports:2,wool:3,top:4,oven:5.4,outer:6.4,rack:4};
   order.forEach(function(k){var g=new THREE.Group();layers[k]=g;scene.add(g);});
 
   var N={
-    hb:['125×125 H-beam (yours)','Lies on the slab under each side wall. The purlins sit on it, so wall weight goes straight down into the concrete.'],
-    pfc:['125 PFC bearer','One under each rail line, on the slab. Wheel loads go straight down through it, so the purlins never have to bend.'],
-    pur:['C100 purlin','Across the width at about 580 mm centres, on the cold side under the tray. Leave these uninsulated.'],
-    web:['Web block','A short piece of RHS inside the purlin under each rail, so the thin purlin web cannot crush.'],
-    tray:['Bottom tray, 2 mm galv','The cold underside of the insulation box. Everything above it is the warm side.'],
-    blk:['Rail insulating block, 150 × 150 × 144','Calcium silicate or glass-mica board. Sits in a steel cup on the purlin and under a steel saddle on the rail support, so it only ever takes squash load and nothing is screwed into it.'],
-    cup:['Block cup / saddle','Folded 3 mm steel trays that locate the block top and bottom with nothing fixed through it. Two lugs on the saddle guide the rail support so it can slide lengthwise.'],
-    rhs:['75×50 RHS rail support','Spans block to block under each rail. Sits loose between the saddle lugs and is pinned at the first block only, so it can grow about 20 mm toward the back.'],
-    strip:['Continuous insulating strip','Runs unbroken under all four walls and across the doorway, 114 wide × 190 high. The wall panels sit straight on it.'],
-    fb:['150×10 flat bar','Under the wall strip, on the cold side. Carries the wall load between purlins so the thin tray does not have to.'],
-    post:['Door post base','Steel stub under each door post, bolted to the frame, with a 25 mm insulating pad. The heavy insulated doors hang off these, not off the brick.'],
-    wool:['Floor rockwool, 200 mm','Two 100 mm layers with staggered joints, filling everything between blocks and strips out to the platform edge.'],
-    pan:['Floor skin pan, 2.5–3 mm galv','Loose-laid lengthwise pans between the rails. The edges tuck under the rail base plates and are free to slide, so the floor cannot buckle when it heats up.'],
-    base:['Rail base plate, 100×10','Bolted to the rail support through the gap between pans. Holds the pan edges down without clamping them.'],
+    hb:['125×125 I-beam (yours)','Lies on the slab along each long side. The outside of the base frame.'],
+    pfc:['125 PFC cross member','Hot-rolled channel between the two I-beams every 600 mm, sitting on the slab. Everything above bears on these.'],
+    tray:['1.2 mm galv sheet','Covers the base frame. It is the underside of the insulation box and keeps the rockwool in. It carries no wheel load.'],
+    lp:['Rail purlin, C200 × 2.4','Runs the full 12 m with its web directly under the rail, so wheel load goes straight down the web into the PFCs. One tight bolt near the door; slotted holes elsewhere so it can grow.'],
+    wp:['Wall purlin, C200 × 1.9','Runs under each side wall. The wall panel sits on its top flange.'],
+    ep:['Edge purlin, C200 × 1.9','Closes the side of the insulation box, flush with the outside of the I-beam.'],
+    nog:['Noggin, C200 × 1.9','Short cross pieces between the long purlins: under the front and rear walls, and closing the two ends of the box.'],
+    post:['Door post','Lands on the front wall noggin. Position and stiffening to be confirmed with RDM.'],
+    wool:['Floor rockwool, 200 mm','Two 100 mm layers with staggered joints, cut tight between the purlins and pushed into the open side of each C.'],
+    pan:['Floor pan, 3 mm galv','Loose-laid lengthwise pans between the rails. The edges tuck under the rail base plates and are free to slide, so the floor cannot buckle when it heats up.'],
+    base:['Rail base plate, 100×10','Bolted to the rail purlin top flange through the gap between pans. Holds the pan edges down without clamping them.'],
     vrail:['V rail (guide rail)','One per rack lane. The V-groove wheels on this side steer the rack. Stops at the door line with a 15 mm angled joint.'],
     frail:['Flat rail','One per rack lane. Plain wheels run on it and can drift sideways a few millimetres, so the rack does not bind as it heats and widens.'],
     orail:['Outside rail (cold)','Carries on from the door line across the apron to your runway. Separate from the hot rails inside, so heat does not conduct out and the hot rails can grow.'],
     stool:['Apron rail stool','Plain steel packer under the outside rail. No insulation needed out here.'],
     stop:['Rail end stop','Bolted to the rail itself, so it moves back with the rail as it grows.'],
-    panel:['Oven wall / roof panel (RDM)','The existing 50 mm panels, about 1 m wide. They stand on the insulating strip.'],
+    panel:['Oven wall / roof panel (RDM)','The existing 50 mm panels, about 1 m wide. They stand on the wall purlins and noggins.'],
     duct:['RDM side air duct (approx.)','The supplied ducts stand on the floor along both walls. Size and position are approximate here. Take them from RDM.'],
     door:['Door leaf','Shown open. Needs the extra 200 mm as well, and trimming to clear the rails.'],
     burner:['Burner box','On the roof, 5.3–6.8 m from the doors. Insulate around it too.'],
@@ -89,56 +86,30 @@
   function TRI(){return shape([[-35,0],[35,0],[0,35]]);}
 
   var VR=[-200,200], FR=[-1200,1200], RAILS=[-1200,-200,200,1200];
-  var WALL=1925, EDGE=2175, X0=-700, X1=11300, XI=-200; // XI: front edge of the insulated box
+  var EDGE=2175, X0=-700, X1=11300, XI=-200, BEAMC=2112.5;
   var slab=new THREE.Mesh(new THREE.BoxGeometry(15,0.15,7),mSlab);slab.position.set(5.3,-0.077,0);slab.userData={name:N.slab[0],note:N.slab[1]};scene.add(slab);
-
-  // ---- frame (cold side)
-  [-WALL,WALL].forEach(function(c){alongX('frame',I(125,125,6.5,9),X0,X1,0,c,mSteel,'hb');});
-  RAILS.forEach(function(c){alongX('frame',PFC(65,125,4.7,7.5,c>0),X0,X1,0,c,mSteel,'pfc');});
-  var blkX=[];for(var i=0;i<20;i++)blkX.push(Math.round(110+(10790-110)/19*i));
-  var pur=[-675,-175,-82.5,-31.5].concat(blkX,[11017.5,11068.5,11274]);
-  var cp=CP(51,100,3,15);
-  pur.forEach(function(x){alongZ('frame',cp,-EDGE,EDGE,125,x-25.5,mPur,'pur');
-    if(x===-675||x===-175||blkX.indexOf(x)>=0)RAILS.forEach(function(c){B('frame',x-20,x+20,128,222,c-20,c+20,mSteel,'web',false);});});
-  // ---- tray
-  B('tray',XI,X1,225,227,-EDGE,EDGE,mGalv,'tray');
-  var zb=227, zt=zb+200; // zt = top of insulation = underside of floor skin
-  // ---- supports
-  RAILS.forEach(function(c){
-    blkX.forEach(function(m){
-      B('supports',m-81,m+81,zb,zb+3,c-81,c+81,mSteel,'cup',false);
-      [[-81,-78],[78,81]].forEach(function(e){B('supports',m+e[0],m+e[1],zb,zb+43,c-81,c+81,mSteel,'cup',false);B('supports',m-81,m+81,zb,zb+43,c+e[0],c+e[1],mSteel,'cup',false);
-        B('supports',m+e[0],m+e[1],zb+107,zb+150,c-81,c+81,mSteel,'cup',false);B('supports',m-81,m+81,zb+107,zb+150,c+e[0],c+e[1],mSteel,'cup',false);});
-      B('supports',m-75,m+75,zb+3,zb+147,c-75,c+75,mBlk,'blk');
-      B('supports',m-81,m+81,zb+147,zb+150,c-81,c+81,mSteel,'cup',false);
-      [-1,1].forEach(function(sg){B('supports',m-50,m+50,zb+150,zb+190,c+sg*39.5,c+sg*42.5,mSteel,'cup',false);});
-    });
-    alongX('supports',RHS(75,50,3),12,10900,zb+150,c,mSteel,'rhs');
-    // cold side: apron stools + outside rail support
-    [-675,-175].forEach(function(m){B('supports',m-37.5,m+37.5,225,zb+150,c-37.5,c+37.5,mSteel,'stool');});
-    alongX('supports',RHS(75,50,3),X0,-126,zb+150,c,mSteel,'stool');
-  });
-  // continuous wall strip + flat bar: sides, rear, front (across the doorway too)
-  [[-1950,-1836,-1950,-1800],[1836,1950,1800,1950]].forEach(function(a){
-    B('supports',-114,11100,zb,zb+10,a[2],a[3],mSteel,'fb');B('supports',-114,11100,zb+10,zt,a[0],a[1],mBlk,'strip');});
-  B('supports',10986,11100,zb,zb+10,-1836,1836,mSteel,'fb');B('supports',10986,11100,zb+10,zt,-1836,1836,mBlk,'strip');
-  B('supports',-132,18,zb,zb+10,-1800,1800,mSteel,'fb');B('supports',-114,0,zb+10,zt,-1836,1836,mBlk,'strip');
-  [-1550,1550].forEach(function(z){B('supports',-100,0,zb,zb+25,z-50,z+50,mBlk,'post',false);B('supports',-100,0,zb+25,zt+2,z-50,z+50,mSteel,'post');});
-  // ---- floor rockwool (inside the strip) + edge fill under the outer insulation
-  [[-1836,-1275],[-1125,-275],[-125,125],[275,1125],[1275,1836]].forEach(function(r){B('wool',0,10986,zb,zt,r[0],r[1],mWool,'wool');});
-  RAILS.forEach(function(c){for(var j=0;j<blkX.length-1;j++){B('wool',blkX[j]+81,blkX[j+1]-81,zb,zb+150,c-75,c+75,mWool,'wool',false);}
-    B('wool',0,10986,zb+150,zt,c-75,c-37.5,mWool,'wool',false);B('wool',0,10986,zb+150,zt,c+37.5,c+75,mWool,'wool',false);});
-  [[-EDGE+3,-1950],[1950,EDGE-3]].forEach(function(r){B('wool',XI,X1,zb,zt,r[0],r[1],mWool,'wool');});
-  B('wool',11100,X1,zb,zt,-1950,1950,mWool,'wool');B('wool',XI,-114,zb,zt,-1950,1950,mWool,'wool');
-  // ---- floor skin: loose pans between rails, rail base plates, V + flat rails (hot, inside only)
+  function C200(d){var b=76*d,t=4*d,l=20;return shape([[0,0],[b,0],[b,l],[b-t,l],[b-t,4],[t,4],[t,199],[b-t,199],[b-t,203-l],[b,203-l],[b,203],[0,203]]);}
+  // ---- base frame: I-beams along the sides, PFC cross members every 600
+  [-BEAMC,BEAMC].forEach(function(c){alongX('frame',I(125,125,6.5,9),X0,X1,0,c,mSteel,'hb');});
+  for(var i=0;i<21;i++){var px=X0+600*i, d=i<20?1:-1;
+    alongZ('frame',shape([[0,0],[65*d,0],[65*d,7.5],[4.7*d,7.5],[4.7*d,117.5],[65*d,117.5],[65*d,125],[0,125]]),-2045,2045,0,px,mPur,'pfc');}
+  // ---- 1.2 sheet
+  B('tray',X0,X1,125,127,-EDGE,EDGE,mGalv,'tray');
+  var zb=127, zt=zb+203;
+  // ---- purlin frame
+  var LONG=[[-EDGE,1,XI,'ep'],[-1950,1,XI,'wp'],[-1200,-1,X0,'lp'],[-200,-1,X0,'lp'],[200,1,X0,'lp'],[1200,1,X0,'lp'],[1950,-1,XI,'wp'],[EDGE,-1,XI,'ep']];
+  LONG.forEach(function(l){alongX('supports',C200(-l[1]),l[2],X1,zb,l[0],mSteel,l[3]);});
+  var WEBS=LONG.map(function(l){return l[0];});
+  [[XI,1,0,7],[0,1,1,6],[11100,-1,1,6],[X1,-1,0,7]].forEach(function(n){
+    for(var j=n[2];j<n[3];j++){alongZ('supports',C200(n[1]),WEBS[j]+4,WEBS[j+1]-4,zb,n[0],mPur,'nog');}});
+  // ---- rockwool between the purlins
+  for(var j=0;j<7;j++){B('wool',XI+6,X1-6,zb,zt-1,WEBS[j]+6,WEBS[j+1]-6,mWool,'wool');}
+  // ---- floor skin: loose pans, rail base plates, V + flat rails (hot, inside only)
   [[-1897,-1242.5],[-1157.5,-242.5],[-157.5,157.5],[242.5,1157.5],[1242.5,1897]].forEach(function(r){B('top',-100,11046,zt,zt+3,r[0],r[1],mGalv,'pan');});
-  RAILS.forEach(function(c){B('top',12,10900,zt+4,zt+14,c-50,c+50,mSteel,'base');B('top',10790,10890,zt+14,zt+89,c-37,c+37,mSteel,'stop');});
-  VR.forEach(function(c){alongX('top',TRI(),12,10900,zt+14,c,mRail,'vrail');});
-  FR.forEach(function(c){B('top',12,10900,zt+14,zt+39,c-25,c+25,mRail,'frail');});
-  // cold side: outside rails + apron deck
-  RAILS.forEach(function(c){B('top',X0,-3,zt+4,zt+14,c-50,c+50,mSteel,'orail');});
-  VR.forEach(function(c){alongX('top',TRI(),X0,-3,zt+14,c,mRail,'orail');});
-  FR.forEach(function(c){B('top',X0,-3,zt+14,zt+39,c-25,c+25,mRail,'orail');});
+  RAILS.forEach(function(c){B('top',12,10900,zt+4,zt+14,c-50,c+50,mSteel,'base');B('top',10790,10890,zt+14,zt+89,c-37,c+37,mSteel,'stop');
+    B('top',X0,-3,zt+4,zt+14,c-50,c+50,mSteel,'orail');});
+  VR.forEach(function(c){alongX('top',TRI(),12,10900,zt+14,c,mRail,'vrail');alongX('top',TRI(),X0,-3,zt+14,c,mRail,'orail');});
+  FR.forEach(function(c){B('top',12,10900,zt+14,zt+39,c-25,c+25,mRail,'frail');B('top',X0,-3,zt+14,zt+39,c-25,c+25,mRail,'orail');});
   // ---- oven (translucent): walls in 1 m panels, roof, ducts, doors, burner box
   var yw=zt+3, H=2500;
   [-1,1].forEach(function(sg){var a=sg>0?[1900,1950]:[-1950,-1900];
@@ -190,11 +161,11 @@
   var P={
     apart:function(){preset(0.6,0,ALL,[-7,8.6,13.8,5.2,0.6,0],['Pulled apart','Each layer lifted off the one below. Tap any part to see what it is.']);},
     built:function(){preset(0,0,ALL,[-6.5,5.2,10.5,5.2,1.2,0],['Built','Everything in place. The oven and outer insulation are see-through.']);},
-    floor:function(){preset(0.45,0,FLOOR,[-3.8,4.4,7.8,3.5,0.3,0],['Floor only','Oven hidden. Frame, tray, blocks, rockwool, then the floor skin and rails.']);},
-    slice:function(){preset(0,cutAt(4096),ALL,[1.0,1.5,2.6,4.1,0.3,0.4],['Slice across','Cut through the whole oven on a purlin line. Drag "Cut away" to move the cut.']);},
-    rail:function(){preset(0,cutAt(2351),BARE,[1.35,0.78,1.72,2.35,0.3,0.72],['Rail close-up','Wheel load path: rail, base plate, RHS, insulating block in its steel cup, tray, purlin, bearer, slab. V rail on the left, flat rail on the right.']);},
-    wall:function(){preset(0,cutAt(2351),ALL,[1.25,1.05,3.05,2.35,0.45,1.95],['Wall base close-up','The wall panel sits on the insulating strip. The outer insulation stands on the edge of the floor rockwool.']);},
-    door:function(){preset(0,0,['frame','tray','supports','wool','top','oven'],[-2.6,1.5,2.2,0.1,0.35,0.55],['Door threshold','The hot rails and floor skin stop at the door line. Separate cold rails carry on across the apron.']);}
+    floor:function(){preset(0.45,0,FLOOR,[-3.8,4.4,7.8,3.5,0.3,0],['Floor only','Oven hidden. Base frame, sheet, purlin frame, rockwool, then the floor pans and rails.']);},
+    slice:function(){preset(0,cutAt(4250),ALL,[1.0,1.5,2.6,4.1,0.3,0.4],['Slice across','Cut through the whole oven. Drag "Cut away" to move the cut.']);},
+    rail:function(){preset(0,cutAt(2500),BARE,[1.55,0.68,1.72,2.5,0.22,0.72],['Rail close-up','Wheel load path: rail, base plate, purlin web, PFC cross member, slab. V rail on the left, flat rail on the right.']);},
+    wall:function(){preset(0,cutAt(2500),ALL,[1.4,0.95,3.05,2.5,0.35,1.95],['Wall base close-up','The wall panel sits on the wall purlin. The outer insulation stands on the rockwool between the wall purlin and the edge purlin.']);},
+    door:function(){preset(0,0,['frame','tray','supports','wool','top','oven'],[-2.6,1.5,2.2,0.1,0.35,0.55],['Door threshold','The rail purlins run straight through. Only the rails are cut at the door line, with a 15 mm gap.']);}
   };
   Object.keys(P).forEach(function(k){var b=document.getElementById('v3d-p-'+k);if(b)b.addEventListener('click',P[k]);});
   var mx=document.getElementById('v3d-max');
