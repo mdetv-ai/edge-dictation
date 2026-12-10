@@ -14,7 +14,7 @@ EDGE = 2175                     # half platform width (4350)
 BEAM_C = 2112.5                 # I-beam centres (4225), flush with platform edge
 PFC_HALF = 2045                 # PFC cross member half length (4090)
 PFCX = [X0 + 600 * k for k in range(21)]
-VR, FR = [-200, 200], [-1200, 1200]
+VR, FR = [-1200, -200, 200, 1200], []
 RAILS = sorted(VR + FR)
 Z_B, Z_S = 125, 126             # top of beams/PFC, top of 1.2 sheet
 PD, PB, PL = 203, 76, 20        # C200 purlin depth, flange, lip
@@ -212,8 +212,7 @@ def plan_pans():
     r = X1 + d.f(6)
     for (y0, y1), nm in zip(PANS, ["OUTER 655 + 80 UP", "915", "315", "915", "OUTER 655 + 80 UP"]):
         d.vdim(r, -y0, -y1, nm, 1.9, ext=PANX1)
-    d.lead(600, -200, 1500, -640, "V rail (50 x 50 x 6 angle, apex up) on y = +200 and -200", 2.2)
-    d.lead(900, -1200, 1500, -1560, "Flat rail (50 x 25 flat) on y = +1200 and -1200", 2.2)
+    d.lead(600, -200, 1500, -640, "V rail (50 x 50 x 6 angle, apex up) on all four rail lines: y = +/-200 and +/-1200", 2.2)
     d.lead(4, 200, 420, 700, "15 gap at the door line. Rails and base plates cut 45 deg in plan, set cold", 2.2)
     d.lead(HOT1 - 60, 1200, HOT1 - 500, 1620, "End stop bolted to rail", 2.2, "end")
     d.lead(PANX0 + 2975, 700, PANX0 + 3300, 430, "End laps 50, door-end sheet on top, not fixed together", 2.2)
@@ -275,14 +274,14 @@ def section_aa():
     d.text(0, b + d.f(3.2), "PURLIN WEBS", 2.0, "dt", "middle")
     d.hdim(-1897, 1897, Zs(700), "3794 BETWEEN PAN UPSTANDS (3800 INTERNAL)", ext=Zs(Z_P + 90))
     lv = [(0, "0 SLAB / SHIMS"), (Z_B, "125 TOP OF BEAMS AND PFC"), (Z_P, "329 TOP OF PURLINS"), (Z_PAN, "332 FLOOR (TOP OF PANS)"),
-          (Z_F, f"{Z_F} TOP OF FLAT RAIL"), (Z_V, f"{Z_V} TOP OF V RAIL")]
+          (Z_V, f"{Z_V} TOP OF V RAILS")]
     x = 2450 + d.f(4)
     for i, (z, t) in enumerate(lv):
         ty = Zs(-60 + i * 120)
         d.line(2200 if z <= Z_B else (2180 if z < Z_PAN + 5 and z > Z_B else 1260), Zs(z), x, Zs(z), "dim n"); d.line(x, Zs(z), x + d.f(3), ty, "dim n")
         d.text(x + d.f(4), ty + d.f(0.8), t, 2.2, "dt")
-    d.lead(-1200, Zs(Z_F), -1500, Zs(560), "Flat rail|y = -1200", 2.3, "end"); d.lead(-200, Zs(Z_V), -520, Zs(560), "V rail|y = -200", 2.3, "end")
-    d.lead(200, Zs(Z_V), 330, Zs(560), "V rail|y = +200", 2.3); d.lead(1200, Zs(Z_F), 1330, Zs(560), "Flat rail|y = +1200", 2.3)
+    d.lead(-1200, Zs(Z_V), -1500, Zs(560), "V rail|y = -1200", 2.3, "end"); d.lead(-200, Zs(Z_V), -520, Zs(560), "V rail|y = -200", 2.3, "end")
+    d.lead(200, Zs(Z_V), 330, Zs(560), "V rail|y = +200", 2.3); d.lead(1200, Zs(Z_V), 1330, Zs(560), "V rail|y = +1200", 2.3)
     d.lead(700, Zs(230), 620, Zs(-520), "Rockwool 2 x 100 between purlins", 2.3, "end"); d.lead(-700, Zs(Z_PAN), -760, Zs(480), "Loose floor pan 3.0 galv", 2.3, "end")
     d.lead(-1500, Zs(60), -1560, Zs(-520), "125 PFC cross member (section on a PFC)", 2.3)
     d.lead(1950, Zs(640), 1700, Zs(760), "Oven wall and outer insulation (later, shown dashed)", 2.3, "end")
@@ -355,7 +354,7 @@ def detail_door():
     d.lead(-170, Zs(250), -330, Zs(450), "Front closer noggin (dashed, behind)", 2.3, "end")
     d.lead(40, Zs(280), 250, Zs(520), "Noggin under the front wall and doorway", 2.3)
     d.lead(300, Zs(Z_PLT + 10), 420, Zs(450), "Hot rail starts 12 inside the door line", 2.3)
-    return d.svg((xa - d.f(4), Zs(800) - d.f(3), xb - xa + d.f(10), 800 + 140 + d.f(32)), "Detail 4 - door threshold, long section on a rail purlin")
+    return d.svg((xa - d.f(4), Zs(800) - d.f(3), xb - xa + d.f(10), 800 + 140 + d.f(32)), "Detail 3 - door threshold, long section on a rail purlin")
 
 
 def fab():
@@ -400,7 +399,7 @@ def setting_table():
     rows = []
     for i, (w, dr, xa, xb, nm, g) in enumerate(LONG):
         rows.append((f"L{i+1}", f"{w:g}", "toward +y" if dr > 0 else "toward -y", f"C200-{g.replace('.', '')}", f"{xb - xa:g}", f"{xa:g} to {xb:g}",
-                     {"edge": "edge of platform", "wall": "under side wall", "rail": "under " + ("V" if w in VR else "flat") + " rail"}[nm]))
+                     {"edge": "edge of platform", "wall": "under side wall", "rail": "under V rail"}[nm]))
     return rows
 
 
@@ -425,13 +424,10 @@ CUT = [
     ("A8a", "100 x 10 flat", 6000, 4, "Hot rail base plate, door end", "8 x 6 m"),
     ("A8b", "100 x 10 flat", 4888, 4, "Hot rail base plate, rear end", ""),
     ("A8c", "100 x 10 flat", 697, 4, "Cold rail base plate", ""),
-    ("A9a", "50 x 50 x 6 angle", 6000, 2, "Hot V rail, door end", "4 x 6 m"),
-    ("A9b", "50 x 50 x 6 angle", 4888, 2, "Hot V rail, rear end", ""),
-    ("A9c", "50 x 50 x 6 angle", 697, 2, "Cold V rail", ""),
-    ("A10a", "50 x 25 flat", 6000, 2, "Hot flat rail, door end", "4 x 6 m"),
-    ("A10b", "50 x 25 flat", 4888, 2, "Hot flat rail, rear end", ""),
-    ("A10c", "50 x 25 flat", 697, 2, "Cold flat rail", ""),
-    ("A11", "75 x 75 x 8 angle", 100, 4, "Rail end stops", "1 x 0.5 m"),
+    ("A9a", "50 x 50 x 6 angle", 6000, 4, "Hot V rail, door end", "8 x 6 m"),
+    ("A9b", "50 x 50 x 6 angle", 4888, 4, "Hot V rail, rear end", ""),
+    ("A9c", "50 x 50 x 6 angle", 697, 4, "Cold V rail", ""),
+    ("A10", "75 x 75 x 8 angle", 100, 4, "Rail end stops", "1 x 0.5 m"),
 ]
 CUT[1] = ("A2", "125 PFC (125 x 65)", 4090, 21, "Cross members C1-C21", "21 cut to length (or 11 x 9 m, 2 per length)")
 SHEET = [
@@ -458,18 +454,19 @@ FIX = [
     ("F8", "High-temp silicone, 260 C+", "8 tubes", "Pan upstands, sheet joints at the platform edge"),
 ]
 ORDER = [("125 PFC, cut 4090", 21), ("150 x 90 x 8 angle x 6 m", 1), ("C200-24 purlin x 12 m", 4), ("C200-19 purlin x 11.5 m", 4), ("C200-19 purlin x 6 m (noggins)", 3),
-         ("50 x 50 x 3 angle x 6 m", 2), ("100 x 10 flat x 6 m", 8), ("50 x 50 x 6 angle x 6 m", 4), ("50 x 25 flat x 6 m", 4),
+         ("50 x 50 x 3 angle x 6 m", 2), ("100 x 10 flat x 6 m", 8), ("50 x 50 x 6 angle x 6 m", 8),
          ("1.2 galv sheet 1250 x 3000", 16), ("3.0 galv sheet 1500 x 3000", 8), ("3.0 galv sheet 1200 x 3000", 4), ("Rockwool 100 mm slab, m2", 100)]
 LEVELS = [("Top of I-beams and PFC cross members", Z_B), ("Top of 1.2 sheet", "126"), ("Top of purlins and rockwool", Z_P), ("Floor (top of pans)", Z_PAN),
-          ("Top of flat rail", Z_F), ("Top of V rail", Z_V)]
+          ("Top of V rails", Z_V)]
 NOTES = [
     "Concept design, not checked by a structural engineer. Have the layout checked against your real rack loads before loading it. Rough checks allow about 1 t per wheel on the C200-24 rail purlins.",
-    "HOLD POINT - rail lines. The four rail purlins are drawn with their webs on y = +/-200 (V rails) and +/-1200 (flat rails). Confirm your rack wheel spacing before drilling the PFCs for them. The base frame and sheet do not depend on it.",
+    "HOLD POINT - rail lines. The four rail purlins are drawn with their webs on y = +/-200 and +/-1200. All four rails are V rails. Confirm your rack wheel spacing before drilling the PFCs for them. The base frame and sheet do not depend on it.",
     "HOLD POINT - door posts. RDM's door posts land on the front wall noggin. Confirm their positions and the door weight with RDM, then add a short C200 stiffener under each post.",
     "Datum for levels is the underside of the I-beams and PFCs after shimming. Everything sits on the slab. Shim the whole frame level to +/-2 mm before fixing the sheet.",
     "x is measured from the door line: the outside face of the oven's front wall panel. The beams start 700 in front of it. y is measured from the oven centreline.",
     "Heat: the purlins cross the insulation, so this build loses about 3 to 4 kW more than a floor on insulating blocks. The bottom of each purlin stays cool and the top runs hot.",
     "Expansion: each rail purlin has one tight bolt, at C2 next to the door line. Every other purlin-to-PFC bolt goes through a 14 x 30 slot with the nut snug, so the purlins can grow toward the rear.",
+    "Rails: all four are V rails, two per rack, as instructed. A hot rack grows about 2 mm across a 1 m wheel spacing while the rails stay put, so give the V wheels on one side of each rack 3 mm of side float on their axles.",
     "The floor pans are loose. Do not screw them down. Their long edges sit in the 4 mm slot under the rail base plates.",
     "Weld rails to base plates in the shop: 50 mm stitch welds at 200 centres, both sides, staggered. Touch up cut and welded galvanising with zinc-rich paint.",
     "Fit the M10 rivnuts in the rail purlin top flanges before the rockwool goes in. Measure and cut the noggins on site after the long purlins are bolted down.",
@@ -497,7 +494,7 @@ def csv_out(path):
 if __name__ == "__main__":
     drawings = {
         "frame": plan_frame(), "sheet": plan_sheet(), "purlins": plan_purlins(), "pans": plan_pans(), "section": section_aa(),
-        "wall": detail_wall(), "vrail": detail_rail(200, "Detail 2 - V rail"), "frail": detail_rail(1200, "Detail 3 - flat rail"),
+        "wall": detail_wall(), "vrail": detail_rail(200, "Detail 2 - V rail (all four rails)"),
         "door": detail_door(), "fab": fab(),
     }
     json.dump({"style": STYLE, "print_vars": PRINT_VARS, "drawings": drawings, "setting": setting_table(), "cut": CUT, "sheet": SHEET,

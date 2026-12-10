@@ -17,23 +17,23 @@ def table(head, rows, cls=""):
     b = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
     return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
 
-REV = "B"
+REV = "C"
 setting = table(["Purlin", "Web at y", "Flange points", "Section", "Length", "x range", "Role"], P["setting"], "small")
 notes = "<ol class='notes'>" + "".join(f"<li>{html.escape(n)}</li>" for n in P["notes"]) + "</ol>"
 levels = table(["Level above datum", "mm"], P["levels"], "small")
 index = table(["Sheet", "Contents"], [("01", "Notes, levels, sheet list"), ("02", "Base frame: I-beams and PFC cross members"), ("03", "1.2 sheet layout"),
               ("04", "Purlin frame and setting-out"), ("05", "Floor pans and rails"), ("06", "Section A-A and wall base detail"),
-              ("07", "Rail details and fabricated parts"), ("08", "Door threshold"), ("09", "Cutting list: steel"), ("10", "Sheet, insulation, fixings, stock order")], "small")
+              ("07", "Rail detail and fabricated parts"), ("08", "Door threshold"), ("09", "Cutting list: steel"), ("10", "Sheet, insulation, fixings, stock order")], "small")
 order = table(["Stock to order", "Qty"], P["order"], "small")
 build = "<p class='sub'><b>Build-up, bottom to top:</b> 125 I-beams along the two long sides, 125 PFC cross members between them every 600, 1.2 sheet over the lot, C200 purlin frame on the sheet, 200 rockwool between the purlins, loose 3.0 floor pans, rails bolted to the rail purlins.</p>"
 sheets = [
-    ("Notes, levels and sheet list", "-", f'<div class="cover"><div><h2>Insulated oven floor platform - floor only (rev B)</h2><p class="sub">For the RDM electric box oven (RDM drg 36482 rev C), run at 180 C with 200 mm outer insulation. Platform 12 000 x 4 350, floor 332 above slab.</p><div style="height:3mm"></div>{build}{notes}</div><div>{levels}<div style="height:5mm"></div>{index}</div></div>'),
+    ("Notes, levels and sheet list", "-", f'<div class="cover"><div><h2>Insulated oven floor platform - floor only (rev C)</h2><p class="sub">For the RDM electric box oven (RDM drg 36482 rev C), run at 180 C with 200 mm outer insulation. Platform 12 000 x 4 350, floor 332 above slab.</p><div style="height:3mm"></div>{build}{notes}</div><div>{levels}<div style="height:5mm"></div>{index}</div></div>'),
     ("Base frame: I-beams and PFC cross members", "1:40", dwg("frame") + '<p class="sub">Both beams and all 21 PFCs sit on the slab, tops flush at 125. PFCs C1 to C20 have their backs at x = -700, -100, 500 ... 10 700 with toes to the rear. C21 is turned round with its back at x = 11 300.</p>'),
     ("1.2 sheet layout", "1:40", dwg("sheet") + '<p class="sub">Sheets run lengthwise. Screw to every PFC at 300 centres. The sheet is the underside of the insulation box and stops rockwool dropping through; the purlins carry the loads.</p>'),
     ("Purlin frame and setting-out", "1:40", dwg("purlins") + setting),
     ("Floor pans and rails", "1:40", dwg("pans") + '<p class="sub">Pans are loose. Pan pieces per run: 3 at 3000 and 1 at 2296, lapped 50 with the door-end sheet on top.</p>'),
     ("Section A-A and wall base detail", "1:20, 1:5", dwg("section") + dwg("wall")),
-    ("Rail details and fabricated parts", "1:5, 1:6", '<div class="row">' + dwg("vrail") + dwg("frail") + '</div>' + dwg("fab")),
+    ("Rail detail and fabricated parts", "1:5, 1:6", dwg("vrail") + dwg("fab")),
     ("Door threshold", "1:6", dwg("door") + '<p class="sub">The rail purlins run through the door line in one length. Only the rails and base plates are cut there, with a 15 gap.</p>'),
     ("Cutting list: steel", "-", table(["Mark", "Section", "Cut length", "Qty", "Where it goes", "Stock"], P["cut"])),
     ("Sheet, insulation, fixings and stock order", "-", '<div class="cols3"><div>' + table(["Mark", "Sheet", "Size", "Qty", "Use"], P["sheet"], "small") + '<div style="height:4mm"></div>' +

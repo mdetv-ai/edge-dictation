@@ -12,13 +12,10 @@ A7,50 x 50 x 3 angle,180,48,Noggin cleats,2 x 6 m
 A8a,100 x 10 flat,6000,4,"Hot rail base plate, door end",8 x 6 m
 A8b,100 x 10 flat,4888,4,"Hot rail base plate, rear end",
 A8c,100 x 10 flat,697,4,Cold rail base plate,
-A9a,50 x 50 x 6 angle,6000,2,"Hot V rail, door end",4 x 6 m
-A9b,50 x 50 x 6 angle,4888,2,"Hot V rail, rear end",
-A9c,50 x 50 x 6 angle,697,2,Cold V rail,
-A10a,50 x 25 flat,6000,2,"Hot flat rail, door end",4 x 6 m
-A10b,50 x 25 flat,4888,2,"Hot flat rail, rear end",
-A10c,50 x 25 flat,697,2,Cold flat rail,
-A11,75 x 75 x 8 angle,100,4,Rail end stops,1 x 0.5 m
+A9a,50 x 50 x 6 angle,6000,4,"Hot V rail, door end",8 x 6 m
+A9b,50 x 50 x 6 angle,4888,4,"Hot V rail, rear end",
+A9c,50 x 50 x 6 angle,697,4,Cold V rail,
+A10,75 x 75 x 8 angle,100,4,Rail end stops,1 x 0.5 m
 S1,1.2 mm galv sheet,1250 x 3000 (full),12,Sheet over the base frame,
 S2,1.2 mm galv sheet,720 x 3000 (cut from 1250 x 3000),4,Last row of the sheet layout,
 S3,3.0 mm galv sheet,735 girth x 3000 (655 flat + 80 upstand),6,Outer floor pans,
@@ -40,9 +37,9 @@ F8,"High-temp silicone, 260 C+",,8 tubes,"Pan upstands, sheet joints at the plat
 Purlin,Web at y,Flange points,Section,Length,x range,Role
 L1,-2175,toward +y,C200-19,11500,-200 to 11300,edge of platform
 L2,-1950,toward +y,C200-19,11500,-200 to 11300,under side wall
-L3,-1200,toward -y,C200-24,12000,-700 to 11300,under flat rail
+L3,-1200,toward -y,C200-24,12000,-700 to 11300,under V rail
 L4,-200,toward -y,C200-24,12000,-700 to 11300,under V rail
 L5,200,toward +y,C200-24,12000,-700 to 11300,under V rail
-L6,1200,toward +y,C200-24,12000,-700 to 11300,under flat rail
+L6,1200,toward +y,C200-24,12000,-700 to 11300,under V rail
 L7,1950,toward -y,C200-19,11500,-200 to 11300,under side wall
 L8,2175,toward -y,C200-19,11500,-200 to 11300,edge of platform
