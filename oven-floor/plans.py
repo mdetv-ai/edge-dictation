@@ -323,8 +323,8 @@ def detail_rail(c, name):
     d.lead(c + dr * 38, Zs(Z_S + 6), R, Zs(175), "M12 to PFC flange through the sheet.|Slotted hole in the purlin (tight at C2 only)", 2.4)
     d.lead(c + 100, Zs(60), R, Zs(75), "125 PFC cross member every 600", 2.4)
     d.lead(c - 120, Zs(Z_PAN), c - 150, Zs(460), "Loose pan", 2.4, "end")
-    d.lead(c - 120, Zs(240), c - 200, Zs(-70), "Rigid rockwool slab 2 x 100", 2.4, "end")
-    d.lead(c + dr * 40, Zs(180), c - 200, Zs(-25), "Soft wool roll packed inside the C", 2.4, "end")
+    d.lead(c + dr * 40, Zs(180), R, Zs(20), "Soft wool roll packed inside the C", 2.4)
+    d.lead(c + 150, Zs(150), R, Zs(-35), "Rigid rockwool slab 2 x 100, cut square to the lips", 2.4)
     return d.svg((c - 330, Zs(520), 920, 520 + 110), name)
 
 
