@@ -4,12 +4,35 @@ Usage: python3 make_manual.py <dir with stage renders p1.png ... p9.png, cover.p
 import base64, html, io, json, os, sys
 from PIL import Image
 from plans import render
+import parts
+from geom import *
 
 here = os.path.dirname(os.path.abspath(__file__))
 STAGE = sys.argv[1]
 P = json.load(open(os.path.join(here, "plans.json")))
 D = P["drawings"]
-REV, DATE = "E", "10 Dec 2026"
+DATE = "10 Dec 2026"
+_DB = parts.build()
+_S = parts.schedules(_DB)
+_CNT = {T["key"]: T["count"] for T in _DB.types}
+
+
+def n(*keys):
+    return sum(_CNT.get(k, 0) for k in keys)
+
+
+def fx(mark):
+    return [r for r in _S["FIX"] if r[0] == mark][0][2]
+
+
+SHEETS = ['01 Notes, levels, sheet list', '02 Base frame', '03 Sheet layout', '04 Purlin frame and setting-out', '05 Floor pans and rails',
+          '06 Section and wall base', '07 Rail detail', '08 Fabricated parts and fixing details', '09 Door threshold',
+          '10 Connection schedule', '11 Cutting list: steel', '12 Sheet, insulation, fixings, stock']
+TABX = [PFCX[i] + PFC["b"] + (PFCX[i + 1] - PFCX[i] - PFC["b"]) / 2 for i in ANCHOR_BAYS]
+NOGS = {}
+for p in _DB.parts:
+    if _DB.types[p["t"]]["key"] == "nog":
+        L = int(p["l"].split("(")[1].split(" long")[0]); NOGS[L] = NOGS.get(L, 0) + 1
 
 
 def img(name, w=1500):
@@ -66,12 +89,12 @@ page("Oven floor platform", f"""
   <div class="cover-text">
     <div class="eyebrow">Construction manual · floor only · rev {REV}</div>
     <h1>Oven floor platform</h1>
-    <p class="lede">Step-by-step build of the insulated floor for the RDM box oven, run at 180&nbsp;°C. It goes with the 10-sheet A3 plan set (rev {REV}) and the cutting list. Every mark in this manual (A2, S1, F1 …) is a line on the cutting list.</p>
+    <p class="lede">Step-by-step build of the insulated floor for the RDM box oven, run at 180&nbsp;°C. It goes with the 12-sheet A3 plan set (rev {REV}), the cutting list and the 3D model. Every mark in this manual (A2, S1, F1 …) is a line on the cutting list, and every quantity is counted from the 3D model of the floor.</p>
     <h3>The build, bottom to top</h3>
     <table class="stack">
-      <tr><td>6</td><td>Floor pans 3&nbsp;mm + four V rails</td><td>top 332 / rails 378</td></tr>
-      <tr><td>5</td><td>Rockwool 2 × 100 + soft roll inside the purlins</td><td>to 329</td></tr>
-      <tr><td>4</td><td>C200 purlin frame + noggins</td><td>126 – 329</td></tr>
+      <tr><td>6</td><td>Floor pans 3&nbsp;mm + four V rails</td><td>top {Z_PAN:.0f} / rails {Z_V:.0f}</td></tr>
+      <tr><td>5</td><td>Rockwool 2 × 100 + soft roll inside the purlins</td><td>to {Z_P:.0f}</td></tr>
+      <tr><td>4</td><td>C200 purlin frame + noggins</td><td>{Z_S:.0f} – {Z_P:.0f}</td></tr>
       <tr><td>3</td><td>1.2&nbsp;mm galv sheet</td><td>125 – 126</td></tr>
       <tr><td>2</td><td>125 PFC cross members every 600</td><td>0 – 125</td></tr>
       <tr><td>1</td><td>125 × 125 I-beams on the long sides</td><td>0 – 125</td></tr>
@@ -82,30 +105,33 @@ page("Oven floor platform", f"""
 </div>""")
 
 # ------------------------------------------------------------------ design check
-page("Design check", """
+page("Design check", f"""
 <div class="cols2">
 <div>
-<h3>Fixed in this revision (rev E)</h3>
+<h3>Changed in this revision (rev {REV})</h3>
+<p>Every part, bolt, washer, nut, screw, rivnut, cope and weld is now in the 3D model, and a clash check runs over all {len(_DB.parts):,} of them. Building that model turned up these:</p>
 <ol class="steps">
-<li><b>Noggins would not fit.</b> Where a noggin meets the open side of a C purlin, its flanges and its 203 mm web cannot get past the 20 mm lips. Those ends are now <b>coped</b>: flanges cut back 80 mm and the web trimmed to 155 high, then cleated to the purlin web (sheet 07).</li>
-<li><b>No floor on the apron.</b> The rail purlins carried on over the 500 mm in front of the doors with nothing between them, leaving 200 mm-deep troughs. There are now two rows of apron noggins and 6 mm chequer plate between the rail purlins.</li>
-<li><b>Purlins bow when hot.</b> Hot on top and cooler underneath, a 12 m purlin tries to bow upward. The bolts to the PFCs hold it flat, so they must be real M12 bolts with 30 mm washers and lock nuts, never screws. The end two on each purlin work hardest.</li>
-<li><b>Slots were short.</b> The purlin bottoms grow up to about 8 mm toward the rear. The slots go from 14 × 30 to 14 × 40.</li>
-<li><b>Pans only just tucked in.</b> With 100 mm rail base plates, the pan edges went only 7.5 mm under them. The plates are now 120 mm wide, giving 17.5 mm.</li>
+<li><b>PFC end cleats are 80 long, not 100.</b> Between the I-beam's root fillets the flat web is only about 87 high, so a 100 cleat would not sit flat.</li>
+<li><b>Anchors go through welded tabs.</b> A drill can't reach the beam's bottom flange: the top flange is directly above it. {n("tab")} tabs, 100 × 80 × 10, are welded to the inner bottom-flange tips (A11), and the anchors go through them. The PFC mid-length anchors are dropped for the same reason.</li>
+<li><b>Sheet joints moved onto the PFC flanges.</b> The first sheet now starts on the middle of the C1 flange (x = −667.5), so every end joint lands on the middle of a 65 flange with a screw row each side. The rows across are 1 250 / 1 115 / 1 250 / 855, so no side lap falls under a purlin.</li>
+<li><b>Edge purlins are bolted.</b> Through 1.9 + 1.2 + 9 = 12.1 mm a self-driller is at its limit. They now take one M10 bolt per bay into the beam top flange (F4).</li>
+<li><b>Wider rail base plates.</b> With M10 heads 32 off the rail line, the heads hit the rail toes and welds. The plates are now 180 wide with the bolts 58 off the line, 50 from each plate end and no more than 500 apart.</li>
+<li><b>Welded end stops.</b> A stop can't be bolted to an inverted V rail, and the old one sat below the wheel axle. The stop is now a 100 × 100 × 10 angle welded across the base plate in the shop.</li>
 </ol>
 </div>
 <div>
 <h3>Checked and fine</h3>
 <ul class="dots">
-<li>The C200-24 web takes a 1 t wheel at a PFC with a good margin (rough nominal crushing strength about 3 t). The continuous 120 × 10 base plate spreads wheel loads between PFCs.</li>
-<li>Cut at 4 090, the PFC ends clear the I-beam flanges by about 8 mm.</li>
-<li>Every 1.2 sheet end joint lands on a PFC (C6, C11, C16).</li>
-<li>The 50 mm wall panels sit fully on the 76 mm wall purlin flange.</li>
+<li>No two solid parts overlap anywhere in the model; every bolt and screw only passes through the plies it is meant to.</li>
+<li>Every bolt has at least 9 mm of thread past its nut (sheet 10 lists each joint ply by ply).</li>
+<li>The C20024 web takes a 1 t wheel at a PFC with a good margin. The continuous 180 × 10 base plate spreads wheel loads between PFCs.</li>
+<li>Cut at 4 090, each PFC end stops 5 short of the beam flange tips.</li>
+<li>The 50 wall panels sit fully on the 76 wall purlin flange.</li>
 </ul>
 <h3>Know this</h3>
 <ul class="dots">
-<li><b>Heat.</b> The purlins cross the insulation. Expect roughly 4 to 6 kW more loss than a floor on insulating blocks (I said 3 to 4 before). That is under 10% of the 70 kW heater.</li>
-<li><b>The slab will run warm</b> under the frame, because the bays between PFCs are closed in by the beams. That is fine for concrete.</li>
+<li><b>Heat.</b> The purlin webs cross the insulation. Expect roughly 4 to 6 kW more loss than a floor on insulating blocks: under 10% of the 70 kW heater.</li>
+<li><b>The slab will run warm</b> under the frame. That is fine for concrete.</li>
 </ul>
 <h3>Still open</h3>
 <ul class="dots">
@@ -115,7 +141,7 @@ page("Design check", """
 <li><b>Engineer sign-off</b> with your real rack loads: before loading racks.</li>
 </ul>
 </div>
-</div>""", "Review of rev D")
+</div>""", "What changed and why")
 
 # ------------------------------------------------------------------ before you start
 page("Before you start", f"""
@@ -142,7 +168,8 @@ page("Before you start", f"""
 <h3>Tools</h3>
 <ul class="dots">
 <li>Laser level or dumpy, 30 m tape, chalk line, string lines</li>
-<li>Drill or mag drill, 14 mm and 11 mm bits; impact driver for self-drillers</li>
+<li>Mag drill or drill press: 14 (M12 holes and anchors), 11 (M10 holes) and the rivnut maker's hole size (about 13)</li>
+<li>Impact driver for self-drillers; masonry drill and resin gun for the anchors</li>
 <li>M12 and M10 spanners and sockets, torque wrench</li>
 <li>M10 rivnut tool</li>
 <li>Angle grinder with cutting and flap discs; saw for sections</li>
@@ -152,7 +179,7 @@ page("Before you start", f"""
 <h3>Lifting</h3>
 <ul class="dots">
 <li>Each 12 m I-beam is about 290 kg: forklift, gantry or chain blocks.</li>
-<li>Each 12 m C200-24 purlin is about 85 kg: three people.</li>
+<li>Each 12 m C20024 purlin is about 85 kg: three people.</li>
 </ul>
 </div>
 <div>
@@ -190,111 +217,116 @@ def phase(n, title, layer, images, needs, steps, chk, warn=None, hp=None, drawin
     page(f"Phase {n} · {title}", f'<div class="phase"><div class="left">{left}</div><div class="right">{right}</div></div>', f"{layer} · plan sheets {sheets}")
 
 
-phase(1, "Set out and place the I-beams", "Layer 1", ["p1"],
-      [("A1", "125 × 125 I-beam, 12 000", "2"), ("F7", "Steel shim packs 75 × 75", "as needed")],
-      ["Clean the slab where the frame will sit. Mark the <b>door line</b> (x = 0) and the oven <b>centreline</b> (y = 0).",
+phase(1, "Set out and place the I-beams", "Layer 1", ["p1", "p1b"],
+      [("A1", "125 × 125 I-beam, 12 000 (yours)", n("hb")), ("A11", "Anchor tab 100 × 80 × 10, welded", n("tab")), ("F7", "Steel shim packs 75 × 75", "as needed")],
+      [f"<b>Before the beams go down</b>, weld the anchor tabs (A11) to the inner tip of each beam's bottom flange, 6 fillet both sides: 7 per beam, centred at x = {", ".join(f"{x:,.1f}".replace(",", " ") for x in TABX)}. Drill each tab 14, 40 in from the flange tip.",
+       "Clean the slab. Mark the <b>door line</b> (x = 0) and the oven <b>centreline</b> (y = 0).",
        "Mark the frame outline: 12 000 long, starting 700 in front of the door line, and 4 350 wide (2 175 each side of the centreline).",
-       "Check the diagonals. Both should be <b>12 764</b>, within 5 mm of each other.",
-       "Take slab levels every metre along both beam lines and across every 1.8 m. Find the high spot: that sets your datum.",
-       "Lay both beams with their outside faces on the 4 350 lines. Centres are 4 225 apart.",
-       "Shim under each beam about every 1.9 m (where the anchors will go) to bring the tops level."],
+       "Check the diagonals. Both should be <b>12 764</b>, within 5 of each other.",
+       "Take slab levels every metre along both beam lines. Find the high spot: that sets your datum.",
+       "Lay both beams, tabs facing in, with their outside faces on the 4 350 lines. Centres are 4 225 apart.",
+       "Shim under each beam at every PFC position and at every tab to bring the tops level."],
       ["Beam tops level within ±2 over the full 12 m, and level with each other across.",
        "4 350 out to out at both ends and the middle, ±3.",
-       "Diagonals equal within 5."],
+       "Diagonals equal within 5.", "Tabs at the right x, flat on the shims."],
       ["Don't anchor the beams yet. The anchors go in once the cross members are fitted, so you can square the frame as one piece."],
-      sheets="02")
+      sheets="02, 08")
 
 phase(2, "Fit the PFC cross members", "Layer 2", ["p2", "p2b"],
-      [("A2", "125 PFC, cut 4 090", "21"), ("A3", "Cleat 150 × 90 × 8 angle, 100 long", "42"),
-       ("F1", "M12 × 40 bolt, nut, 2 washers", "168"), ("F2", "M12 chemical anchor", "35"), ("F7", "Shims + non-shrink grout", "as needed")],
-      ["On the ground, bolt a cleat to each end of each PFC: 2 × M12 through the 150 leg into the PFC web.",
+      [("A2", "125 PFC, cut 4 090", n("pfc")), ("A3", "Cleat 150 × 90 × 8 angle, 80 long", n("cleat")),
+       ("F1", "M12 × 40 bolt, nut, 2 washers", n("cb")), ("F2", "M12 chemical anchor stud + resin", n("anc")), ("F7", "Shims + non-shrink grout", "as needed")],
+      ["Cut the cleats 80 long. Drill the 150 leg 14 at 89 and 124 from the heel, centred on the 80. Drill the 90 leg 14 at 50 from the heel, 20 in from each end.",
+       "On the ground, bolt a cleat inside each end of each PFC: 2 × M12 through the PFC web, head on the back of the web. The cleat's 90 leg lines up with the PFC end + 64.",
        "Mark the PFC positions on both beams: <b>backs</b> at x = −700, −100, 500 … 10 700, every 600.",
        "Drop each PFC between the beams with its open side facing the rear. <b>C21</b> is the exception: turn it round so its back is flush with the beam ends at x = 11 300.",
-       "Check the bottom flange sits on the slab and the top is flush with the beam tops. Shim under the middle of each PFC to match.",
-       "Drill the beam webs through the cleats (14 mm) and bolt 2 × M12 each end. Welding the cleats to the beam webs is also fine.",
-       "Re-check square and level, then fix the anchors: 7 per beam at about 1.9 m, and 1 per PFC at mid-length (y = 0). Leave them to cure as the resin maker says.",
+       "Check the bottom flange sits on its shims and the top is flush with the beam tops. Shim under each PFC at every purlin bolt line.",
+       "Drill the beam webs through the cleats (14) and bolt 2 × M12 each end, head on the outside of the beam web.",
+       f"Re-check square and level, then drill the slab 14 through each anchor tab and set the {n('anc')} anchors. Torque them once the resin has cured.",
        "Pack grout under every shim stack."],
       ["Every PFC top flush with the beam tops, ±2.",
        "Spacing 600 ±3, measured back to back.",
        "Frame still square: diagonals within 5.", "Anchors torqued after curing."],
-      ["The PFC end clears the beam flange by only about 8 mm. Cut to exactly 4 090, never longer."],
-      sheets="02, 07")
+      ["Each PFC end stops only 5 short of the beam flange tips. Cut to exactly 4 090, never longer."],
+      sheets="02, 08, 10")
 
-phase(3, "Lay the 1.2 mm sheet", "Layer 3", ["p3"],
-      [("S1", "1.2 galv sheet 1 250 × 3 000", "12"), ("S2", "1.2 galv sheet cut to 720 × 3 000", "4"),
-       ("F3a", "12-24 × 25 wafer-head self-driller, heavy-section point", "650"), ("F3b", "10g-16 × 16 wafer-head stitching screw", "300"), ("F4", "12-24 Series 500 screw", "about 50")],
-      ["Chalk the centre of every PFC onto the beams first. You'll need these lines again in phase 4.",
-       "Lay the sheets lengthwise in four rows of four, starting at the door end (x = −700). Three rows of full 1 250 sheets, and the last row cut to 720.",
-       "Lap the long edges 40 mm. Butt the end joints on a PFC: C6, C11 and C16 (x = 2 300, 5 300, 8 300).",
-       "Screw to every PFC at 300 centres with the <b>wafer-head</b> self-drillers (F3a), and stitch the laps at 300 (F3b). <b>Keep screws out of the 80 mm strips</b> where the purlins will land (rail lines y = ±200, ±1 200, wall lines ±1 950, edges ±2 175): the purlin bolts clamp the sheet there.",
-       "At the sides, screw the sheet into the beam top flange at 600 with the Series 500 screws.",
-       "Re-mark the PFC centre lines on top of the sheet."],
-      ["No gaps at joints.", "Screws snug, none stripped, all heads low (wafer).", "Purlin strips clear of screws.", "Sheet lies flat, with PFC lines marked on top."],
+ROWS = " / ".join(f"{b - a:g}" for a, b in SHEET_ROWS)
+phase(3, "Lay the 1.2 mm sheet", "Layer 3", ["p3", "p3b"],
+      [("S1", "1.2 galv sheet 1 250 × 3 000", n("sheet")), ("S2", "1.2 galv sheet, cut (see sheet 12)", n("sheetc")),
+       ("F3a", "12-24 × 25 wafer-head self-driller, #5 point", n("ss")), ("F3b", "10g-16 × 16 wafer-head stitching screw", n("st"))],
+      ["Chalk the centre of every PFC flange onto the beams first. You'll need these lines again in phase 4.",
+       f"Lay the sheets lengthwise in four rows, starting on the <b>middle of the C1 flange</b> (x = −667.5). Rows across, from y = −2 175: {ROWS}. The last sheet in each row is cut to 2 967.5.",
+       "Lap the long edges 40. The end joints land on the middle of the C6, C11 and C16 flanges (x = 2 332.5, 5 332.5, 8 332.5).",
+       "Screw to every PFC at 300 centres with the <b>wafer-head</b> self-drillers (F3a), one row 16 each side of an end joint. Stitch the laps at 300 (F3b). <b>Keep screws out of the 80 strips</b> where the purlins will land: the purlin bolts clamp the sheet there.",
+       "At the sides, screw the sheet into the beam top flange at 300, on the line y = ±2 070.",
+       "Re-mark the PFC flange centre lines on top of the sheet."],
+      ["No gaps at joints; every end joint on a flange.", "Screws snug, none stripped, all heads low (wafer).", "Purlin strips clear of screws.", "Sheet lies flat, with PFC lines marked on top."],
       ["The sheet dents if you stand between PFCs. Walk on the PFC lines or lay boards."],
       sheets="03")
 
 phase(4, "Rail purlins", "Layer 4 · part 1", ["p4", "p4b"],
-      [("A4", "C200-24 purlin, 12 000", "4"), ("F1", "M12 × 40 bolt", "84"), ("F1a", "M12 washer 30 OD", "84"), ("F1b", "M12 all-metal lock nut", "84")],
-      ["On the bench, mark the 21 PFC positions on each purlin's bottom flange, at the centre of each PFC flange (x = PFC back + 32).",
-       "Cut <b>14 × 40 slots</b> along the purlin at every position <b>except C2</b> (x = −68), which gets a round 14 mm hole.",
-       "Lay each purlin with its <b>web on its rail line</b>. At y = −1 200 and −200 the flanges point to −y. At y = +200 and +1 200 they point to +y. Each runs the full 12 m, x = −700 to 11 300.",
-       "String-line each web, then drill 14 mm through the sheet and the PFC top flange, using the slot centre as a guide.",
-       "Fit M12 bolts head down through the purlin, with a 30 mm washer under the head. The nut goes under the PFC flange: reach in from the open side of the PFC.",
-       "At <b>C2</b>, tighten fully: this is the fixed point. Everywhere else, tighten snug, back off a quarter turn and fit the lock nut, so the purlin can slide but can't lift."],
+      [("A4", "C20024 purlin, 12 000", n("lp")), ("F1", "M12 × 40 bolt", n("pb")), ("F1a", "Heavy washer 30 OD + washer 24 OD", n("pb")), ("F1b", "M12 all-metal lock nut", n("pb"))],
+      ["On the bench, mark the 21 PFC positions on each purlin's bottom flange: the middle of each PFC flange (x = PFC back + 32.5; C21 at 11 267.5), 38 in from the web.",
+       "Cut <b>14 × 40 slots</b> along the purlin at every position <b>except C2</b> (x = −67.5), which gets a round 14 hole.",
+       "Lay each purlin with its <b>web on its rail line</b>. At y = −1 200 and −200 the flanges point to −y; at y = +200 and +1 200 they point to +y. Each runs the full 12 m, x = −700 to 11 300.",
+       "String-line each web, then drill 14 through the sheet and the PFC top flange, through the middle of each slot.",
+       "Fit the M12 bolts head down through the purlin with the 30 OD washer under the head, from the open side of the C. Washer and lock nut go under the PFC flange: reach in from the open side of the PFC.",
+       "At <b>C2</b>, tighten fully: this is the fixed point. Everywhere else, snug the lock nut, then back it off a quarter turn, so the purlin can slide but can't lift."],
       ["Webs on their lines ±2 over 12 m.", "Pairs 1 000 apart ±2 (y = −1 200 to −200, and +200 to +1 200).",
-       "Purlin tops level ±2.", "C2 bolts tight; every other bolt snug and locked."],
+       "Purlin tops level ±2.", "C2 bolts tight; every other bolt snug and backed off."],
       ["Never use screws here. The purlins bow upward when hot and the bolts hold them down."],
       hp="Confirm your rack wheel spacing before drilling anything in this phase. The rails are drawn 1 000 apart in each pair, at y = ±200 and ±1 200.",
-      sheets="04, 07")
+      sheets="04, 07, 08")
 
+NOGL = ", ".join(f"{q} × {L}" for L, q in sorted(NOGS.items(), reverse=True))
 phase(5, "Wall purlins, edge purlins and noggins", "Layer 4 · part 2", ["p5", "p5b"],
-      [("A5", "C200-19 purlin, 11 500", "4"), ("A6a–d", "C200-19 noggins, cut on site", "30"), ("A7", "Noggin cleat 50 × 50 × 3, 150 long", "60"),
-       ("F1/F1a/F1b", "M12 bolt, washer, lock nut (wall purlins)", "40"), ("F4", "Series 500 screw (edge purlins)", "about 40"), ("F3c", "12g hex screws (cleats)", "480")],
-      ["<b>Wall purlins</b>: web at y = ±1 950 (under the outside face of the wall), flanges pointing in, x = −200 to 11 300. Slot and bolt them to the PFCs the same way as the rail purlins: tight at C2, snug and locked elsewhere.",
-       "<b>Edge purlins</b>: web flush with the outside of the beams (y = ±2 175), flanges pointing in, x = −200 to 11 300. Screw the bottom flange through the sheet into the beam top flange at 600.",
-       "Measure web to web for every noggin and cut it 6 mm short. The rows are at x = −700 and −450 (apron, between the rail purlins only), −200 (front closer), 0 (under the front wall), 11 100 (under the rear wall) and 11 300 (rear closer).",
-       "<b>Cope</b> each noggin end that meets the open side of a purlin: cut the flanges back 80 mm and trim the web to 155 high, so it slides past the lips (sheet 07).",
-       "Fix each end with a cleat: 4 screws into the purlin web and 4 into the noggin web. Keep the noggin tops flush with the purlins."],
-      ["Wall purlin webs at y = ±1 950, ±2.", "All 30 noggins in, tops flush ±1.",
+      [("A5", "C20019 purlin, 11 500", n("wp", "ep")), ("A6", "C20019 noggins, cut on site", n("nog")), ("A7", "Noggin cleat 50 × 50 × 3, 150 long", n("ncl")),
+       ("F1/F1a/F1b", "M12 bolt, washers, lock nut (wall purlins)", n("pbw")), ("F4", "M10 × 40 bolt, nut, 2 washers (edge purlins)", n("eb")),
+       ("F3c", "12-24 × 20 hex self-driller (cleats)", n("ns")), ("F3d", "12-24 × 32 wafer-head self-driller (noggins on PFCs)", n("nps"))],
+      ["<b>Wall purlins</b>: web at y = ±1 950 (under the outside face of the wall), flanges pointing in, x = −200 to 11 300. Slot and bolt them to the PFCs the same way as the rail purlins: tight at C2, snug and backed off elsewhere.",
+       "<b>Edge purlins</b>: web flush with the outside of the beams (y = ±2 175), flanges pointing in, x = −200 to 11 300. Drill 11 at mid-bay (x = PFC back + 332.5), 38 in from the web, through the purlin, sheet and beam flange, and bolt M10 × 40: head inside the C, nut under the beam flange from outside.",
+       f"Measure web to web for every noggin and cut it 6 short ({NOGL} nominal). Rows: x = −700 and −450 (apron, between the rail purlins only), −200 (front closer), 0 (under the front wall), 11 100 (under the rear wall) and 11 300 (rear closer).",
+       "<b>Cope</b> each noggin end that meets the open side of a purlin: cut the flanges back 80 and trim the web to 155 high so it slides past the lips (sheet 08).",
+       "Fix each end with a cleat: 4 screws into the purlin web and 4 into the noggin web. Keep the noggin tops flush with the purlins.",
+       "The x = −700 and 11 300 rows sit right on a PFC: screw through the noggin bottom flange and the sheet into the PFC (F3d)."],
+      ["Wall purlin webs at y = ±1 950, ±2.", f"All {n('nog')} noggins in, tops flush ±1.",
        "Wall purlin top flange straight: check it with a 3 m straightedge. The wall panels sit on it."],
       ["The front-wall noggin will carry the door posts. Leave room to add a stiffener under each post once RDM confirms where they are."],
-      sheets="04, 07")
+      sheets="04, 08, 10")
 
-phase(6, "Insulate", "Layer 5", ["p6"],
-      [("N2", "Soft stone-wool roll, unfaced, 50 mm", "35 m²"), ("N1", "Rockwool slab 100 mm, 140 kg/m³+", "100 m²")],
-      ["<b>Soft roll first.</b> Cut 200 mm strips, fold them double and push them inside every purlin and noggin, past the lips, along the full length. Only inside the insulated box (x = −200 to 11 300), not on the apron.",
-       "<b>Slab, layer 1.</b> Cut the 100 mm slab square to fit between purlins: tight to the web on the closed side, tight to the lips on the open side. Cut 2–3 mm oversize so it holds by friction.",
-       "<b>Slab, layer 2.</b> Same again, with the joints staggered at least 300 mm from layer 1.",
+phase(6, "Insulate", "Layer 5", ["p6", "p6b"],
+      [("N2", "Soft stone-wool roll, unfaced, 50 mm", _S["INSUL"][1][2]), ("N1", "Rockwool slab 1 200 × 600 × 100, 140 kg/m³+", _S["INSUL"][0][2])],
+      ["<b>Soft roll first.</b> Cut 200 strips, fold them double and push them inside every purlin and noggin, past the lips, along the full length. Only inside the insulated box (x = −200 to 11 300), not on the apron.",
+       "<b>Slab, layer 1.</b> Cut the 100 slab square to fit between purlins: tight to the web on the closed side, tight to the lips on the open side. Cut 2–3 oversize so it holds by friction.",
+       "<b>Slab, layer 2.</b> Same again, with the joints staggered 600 from layer 1.",
        "Fill between the wall and edge purlins too. The outer wall insulation will stand on this.",
        "Leave the apron (x = −700 to −200) empty."],
       ["No gaps or voids visible.", "Top flush with the purlin tops, nothing proud.", "Purlin insides fully packed."],
       ["Keep the rockwool dry. Cover it if the building is open to weather."],
-      drawing=("vrail", 70, "The C is packed with soft roll; the slab fills between purlins."), sheets="06, 07")
+      sheets="06, 07")
 
 phase(7, "Floor pans and V rails", "Layer 6", ["p7", "p7b"],
-      [("A8a/b", "120 × 10 base plate, hot (6 000 + 4 888)", "4 + 4"), ("A9a/b", "50 × 50 × 6 angle, hot V rail", "4 + 4"),
-       ("S3–S8", "3 mm galv floor pans", "20 pieces"), ("A10", "Rail end stop", "4"), ("F5", "M10 bolt + rivnut + 4 mm spacer", "about 90"), ("F6", "M10 × 30 bolt (end stops)", "8")],
-      ["<b>In the shop</b>: weld each angle, apex up, onto its base plate with 50 mm stitch welds at 200 centres on both sides. Drill the plates at 500 centres, 32 mm off the centreline on the purlin-flange side. Cut the door ends at 45° in plan.",
-       "Lay the pans <b>loose</b> in the five runs, from x = −100 to 11 046: three at 3 000 and one at 2 296 per run, lapped 50, with the door-end sheet on top. The outer runs have their 80 mm upstand at the wall line.",
-       "Set each rail on its purlin with the base plate centred on the web and the door end at x = 12.",
-       "Use the plate as a template to drill the purlin top flange and fit M10 rivnuts.",
+      [("A8a/b", "180 × 10 base plate, hot (6 000 + 4 888)", n("bp")), ("A9a/b", "50 × 50 × 6 angle, hot V rail (6 000 + 4 778)", n("vr")),
+       ("A10", "End stop 100 × 100 × 10 angle, 140 long", n("stop")), ("S3–S8", "3 mm galv floor pans", n("pan")), ("F5", "M10 × 35 bolt + rivnut + 4 mm spacer", n("rn"))],
+      ["<b>In the shop</b>: drill the plates 11 for M10, 58 off the centreline on the purlin-flange side, 50 from each plate end and evenly at no more than 500 between. Weld each angle, apex up, onto its plate with 50 stitch welds at 200 centres both sides, staggered. Weld the end stops across the rear plates with the face at x = 10 800. Cut the door ends at 45° in plan.",
+       "Lay the pans <b>loose</b> in the five runs, from x = −127 to 11 046: three at 3 000 and one at 2 323 per run, lapped 50, with the door-end sheet on top. The outer runs have their 80 upstand at the wall line.",
+       "Set each rail on its purlin with the base plate centred on the web, the door end at x = 12 and the joint at x = 6 012.",
+       "Use the plate as a template to drill the purlin top flange and set the M10 rivnuts.",
        "Bolt down with a 4 mm spacer washer under the plate at every bolt, so the pan edges are free to slide underneath.",
-       "String-line and level every rail. Adjust with thin shims under the plate if you need to.",
-       "Bolt the end stops onto the rails at the rear, x = 10 790 to 10 890."],
+       "String-line and level every rail. Grind the rail heads flush across the joint at 6 012."],
       ["Each pan edge slides by hand under the plates.", "No bolt goes through a pan.",
        "Rails straight ±1 in any 3 m.", "Gauge 1 000 ±2.", "Level across each pair ±1."],
       ["Don't screw or seal the pans down along the rails. They must be free to grow about 20 mm when hot."],
-      sheets="05, 07")
+      sheets="05, 07, 08")
 
 phase(8, "Apron, rail joint and roll test", "Apron", ["p8"],
-      [("A8c/A9c", "Cold rail assembly, 697", "4"), ("S9", "6 mm chequer plate infill", "3"), ("F5", "M10 bolt + rivnut", "about 12")],
+      [("A8c/A9c", "Cold rail assembly, 697", n("vrc")), ("S9", "6 mm chequer plate infill", n("chq")), ("F5", "M10 bolt + rivnut (apron)", n("rnc")), ("F3a", "Wafer screws, chequer plate", n("cs"))],
       ["Fit the cold rails from x = −700 to −3, on the rail purlins in front of the doors. These can be bolted tight: they stay cold.",
-       "Set the joint at the door line: <b>15 mm</b> gap, 45° cuts lined up, everything cold.",
-       "Drop the chequer plate panels in between the rail purlins onto the apron noggins and screw them at the corners.",
+       "Set the joint at the door line: <b>15</b> gap, 45° cuts lined up.",
+       "Drop the chequer plate panels in between the rail base plates onto the apron noggins and screw them at the corners.",
        "<b>Roll test</b>: push an empty rack the full length and back on both lanes. Look for tight spots, and check the V wheels sit on the apex all the way."],
       ["Joint gap 15 ±1.", "Hot and cold rail tops level across the joint ±1.", "Rack rolls the full length without binding."],
-      ["Outside the outer rail purlins the apron drops 200 mm to the sheet. Your runway or a guard goes there, not covered by this set."],
-      drawing=("door", 115, "Door threshold: sheet 08."), sheets="05, 08")
+      ["Outside the outer rail purlins the apron drops 200 to the sheet. Your runway or a guard goes there, not covered by this set."],
+      drawing=("door", 115, "Door threshold: sheet 09."), sheets="05, 09")
 
 phase(9, "Hand over to the oven install", "Oven on top", ["p9"],
       [("F8", "High-temp silicone 260 °C+", "8 tubes"), ("—", "C200 stiffeners under the door posts", "2 (once RDM confirms)")],
@@ -302,8 +334,8 @@ phase(9, "Hand over to the oven install", "Oven on top", ["p9"],
        "Mark the wall lines: inside face at y = ±1 900 and outside at ±1 950 on the wall purlins; the front wall on the x = 0 noggin; the rear wall on the x = 11 100 noggin.",
        "Fit the door post stiffeners where RDM says.",
        "The walls stand on the wall purlins and noggins. Seal the pan upstands to the inside face of the walls with high-temp silicone.",
-       "The outer 200 mm insulation stands on the floor rockwool between the wall and edge purlins. Run the edge flashing from the purlin ends up behind the cladding.",
-       "<b>First heat-up</b>: bring it up in steps (60, 120, then 180 °C, an hour at each). Then check the rail joint has closed up but not shut, no rail has lifted, the purlin bolts are still snug, and a rack rolls while hot."],
+       "The outer 200 insulation stands on the floor rockwool between the wall and edge purlins. Run the edge flashing from the purlin ends up behind the cladding.",
+       "<b>First heat-up</b>: bring it up in steps (60, 120, then 180 °C, an hour at each). Check the rail gap at the door is still about 15, no rail has lifted, the purlin bolts are still snug, and a rack rolls while hot."],
       ["Levels recorded.", "Door post stiffeners in.", "First heat-up checks done."],
       ["Don't load racks until an engineer has signed off the layout against your real rack weights."],
       hp="Door post positions and door weight from RDM, plus their bleed fan rate and 180 °C rating, before the doors go on and before the first heat-up.",
@@ -316,7 +348,7 @@ for n, t in PH:
 page("Sign-off sheet", f"""
 <table class="sign"><thead><tr><th>Phase</th><th>Work</th><th>Checked by</th><th>Date</th><th>Notes / levels</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
 <div class="cols2" style="margin-top:6mm">
-<div><h3>Plan set (rev {REV})</h3>{ul(['01 Notes, levels, sheet list','02 Base frame','03 Sheet layout','04 Purlin frame and setting-out','05 Floor pans and rails','06 Section and wall base','07 Rail detail and fabricated parts','08 Door threshold','09 Cutting list: steel','10 Sheet, insulation, fixings, stock'])}</div>
+<div><h3>Plan set (rev {REV})</h3>{ul(SHEETS)}</div>
 <div><h3>Contents of this manual</h3>{ul(['Design check','Before you start'] + [f'Phase {n}: {t}' for n, t in PH] + ['Sign-off sheet'])}</div>
 </div>""", "Keep with the job")
 

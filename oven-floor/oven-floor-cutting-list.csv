@@ -1,51 +1,57 @@
 Mark,Item,Cut length / size (mm),Qty,Where / notes,Stock to order
-A1,125 x 125 I-beam,12000,2,"Side beams (existing, no cut)",have
-A2,125 PFC (125 x 65),4090,21,Cross members C1-C21,"21 cut to length (or 11 x 9 m, 2 per length)"
-A3,150 x 90 x 8 angle,100,42,PFC end cleats,1 x 6 m
-A4,C200-24 purlin,12000,4,Rail purlins L3-L6,4 x 12 m
-A5,C200-19 purlin,11500,4,"Wall purlins L2, L7 and edge purlins L1, L8",4 x 11.5 m
-A6a,C200-19 purlin,994,12,"Noggins, web to web less 6. Cope the ends that meet an open C",
-A6b,C200-19 purlin,744,8,"Noggins, web to web less 6. Cope the ends that meet an open C",
-A6c,C200-19 purlin,394,6,"Noggins, web to web less 6. Cope the ends that meet an open C",
-A6d,C200-19 purlin,219,4,"Noggins, web to web less 6. Cope the ends that meet an open C",
-A7,50 x 50 x 3 angle,150,60,"Noggin cleats, 2 per noggin",2 x 6 m
-A8a,120 x 10 flat,6000,4,"Hot rail base plate, door end",8 x 6 m
-A8b,120 x 10 flat,4888,4,"Hot rail base plate, rear end",
-A8c,120 x 10 flat,697,4,Cold rail base plate,
+A1,125 x 125 I-beam,12000,2,"Side beams (yours, no cut)",have
+A2,"125 PFC (125 x 65 x 4.7 web, 7.5 flange)",4090,21,Cross members C1-C21,11 x 9 m (2 per length) or 21 cut to length
+A3,150 x 90 x 8 angle,80,42,"PFC end cleats, inside the channel",1 x 6 m
+A4,C20024 purlin (203 x 76 x 2.4),12000,4,Rail purlins L3-L6,4 x 12 m
+A5,C20019 purlin (203 x 76 x 1.9),11500,4,"Wall purlins L2, L7 and edge purlins L1, L8",4 x 11.5 m
+A6a,C20019 purlin,992,12,"Noggin, coped one end. Measure web to web on site and cut 6 short",4 x 6 m
+A6b,C20019 purlin,740,8,"Noggin, coped both ends. Measure web to web on site and cut 6 short",
+A6c,C20019 purlin,394,6,"Noggin, square ends. Measure web to web on site and cut 6 short",
+A6d,C20019 purlin,217,4,"Noggin, coped one end. Measure web to web on site and cut 6 short",
+A7,50 x 50 x 3 angle,150,60,"Noggin cleats, one each end",2 x 6 m
+A8a,180 x 10 flat,6000,4,"Hot rail base plate, door end",8 x 6 m
+A8b,180 x 10 flat,4888,4,"Hot rail base plate, rear end",
+A8c,180 x 10 flat,697,4,"Cold rail base plate, apron",
 A9a,50 x 50 x 6 angle,6000,4,"Hot V rail, door end",8 x 6 m
-A9b,50 x 50 x 6 angle,4888,4,"Hot V rail, rear end",
-A9c,50 x 50 x 6 angle,697,4,Cold V rail,
-A10,75 x 75 x 8 angle,100,4,Rail end stops,1 x 0.5 m
-S1,1.2 mm galv sheet,1250 x 3000 (full),12,Sheet over the base frame,
-S2,1.2 mm galv sheet,720 x 3000 (cut from 1250 x 3000),4,Last row of the sheet layout,
-S3,3.0 mm galv sheet,735 girth x 3000 (655 flat + 80 upstand),6,Outer floor pans,
-S4,3.0 mm galv sheet,735 girth x 2296,2,"Outer floor pans, rear end",
-S5,3.0 mm galv sheet,915 x 3000,6,Middle floor pans,
-S6,3.0 mm galv sheet,915 x 2296,2,"Middle floor pans, rear end",
-S7,3.0 mm galv sheet,315 x 3000,3,Centre floor pans,
-S8,3.0 mm galv sheet,315 x 2296,1,"Centre floor pan, rear end",
-S9,6 mm chequer plate,"880 x 495 (2 off), 280 x 495 (1 off)",3,"Apron infill between the rail purlins, drops onto the apron noggins",
-N1,"Rockwool slab 100 mm, 140 kg/m3 or denser",,100 m2,"Two layers over about 49 m2, joints staggered. Cut square to fit between purlins: web to web on the closed side, lip to web on the open side",
-N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3",,35 m2,"Fill for inside the C of every purlin and noggin (about 108 m). Cut 200 wide strips, fold double and push in past the lips before the slab goes down",
-F1,"M12 x 40 bolt, grade 8.8 galv, nut, 2 washers",,300,"PFC end cleats (168), rail and wall purlins to PFCs (124). 14 mm holes",
-F1a,"M12 heavy flat washer, 30 OD x 3",,130,"Under every purlin-to-PFC bolt head, over the slot",
-F1b,M12 all-metal lock nut (prevailing torque),,130,"Every purlin-to-PFC bolt: snug, back off a quarter turn, lock",
-F2,"M12 x 160 chemical anchor stud, nut, washer + resin",,36,"7 per I-beam, 1 per PFC at mid-length",
-F3a,"12-24 x 25 wafer-head self-drilling screw, heavy-section point (drills to 12 mm steel), class 4 galv",,650,1.2 sheet to PFC flanges at 300 c/c. Low head (about 2.5 mm) so purlins and rockwool sit flat. Keep out of the 80 mm strip where each purlin lands,
-F3b,"10g-16 x 16 wafer-head self-drilling stitching screw, class 4 galv",,300,1.2 sheet side laps at 300 c/c,
-F3c,"12g-14 x 20 hex self-drilling screw, class 4",,500,"Noggin cleats (8 per noggin), chequer plate corners",
-F4,12-24 x 32 Series 500 self-drilling screw,,50,Edge purlins to I-beam top flange at 600 c/c,
-F5,M10 x 35 bolt + M10 steel rivnut + 4 mm spacer washer,,100,Rail base plates to purlin top flange at 500 c/c,
-F6,"M10 x 30 bolt, nut, washers",,8,Rail end stops,
-F7,"Steel shim packs 75 x 75 (1, 2, 5 mm) + non-shrink grout",,as needed,Under beams and PFCs at anchors,
-F8,"High-temp silicone, 260 C+",,8 tubes,"Pan upstands, sheet joints at the platform edge",
+A9b,50 x 50 x 6 angle,4778,4,"Hot V rail, rear end (stops 110 short of the plate for the end stop)",
+A9c,50 x 50 x 6 angle,697,4,"Cold V rail, apron",
+A10,100 x 100 x 10 angle,140,4,"Rail end stops, shop welded across the base plate",1 x 0.6 m
+A11,100 x 80 x 10 plate,100,14,Anchor tabs welded to the inner bottom-flange tip of the beams,1 x 1.5 m of 80 x 10 flat
+S1,1.2 mm galv sheet,1250 x 3000,6,Over the base frame,
+S2,1.2 mm galv sheet,1250 x 2967.5 (cut from 1250 x 3000),2,"Cut sheet, over the base frame",
+S2,1.2 mm galv sheet,1115 x 3000 (cut from 1250 x 3000),3,"Cut sheet, over the base frame",
+S2,1.2 mm galv sheet,1115 x 2967.5 (cut from 1250 x 3000),1,"Cut sheet, over the base frame",
+S2,1.2 mm galv sheet,855 x 3000 (cut from 1250 x 3000),3,"Cut sheet, over the base frame",
+S2,1.2 mm galv sheet,855 x 2967.5 (cut from 1250 x 3000),1,"Cut sheet, over the base frame",
+S3,3.0 mm galv sheet,856 wide x 3000,6,Floor pan,
+S4,3.0 mm galv sheet,856 wide x 2323,2,Floor pan,
+S5,3.0 mm galv sheet,625 wide + 80 upstand (705 girth) x 3000,6,"Floor pan, outer run",
+S6,3.0 mm galv sheet,625 wide + 80 upstand (705 girth) x 2323,2,"Floor pan, outer run",
+S7,3.0 mm galv sheet,256 wide x 3000,3,Floor pan,
+S8,3.0 mm galv sheet,256 wide x 2323,1,Floor pan,
+S9,6 mm chequer plate,"814 x 567 (2 off), 214 x 567 (1 off)",3,Apron infill between the rail base plates,
+N1,"Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600",,128 slabs,"208 pieces, 83.6 m2 over two layers, plus 10% cutting waste. Cut square: tight to the web on the closed side, tight to the lips on the open side",
+N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3",,48 m2,"Fill inside every purlin and noggin: 108 m of C, cut 200 wide, folded double",
+F1,"M12 x 40 bolt, grade 8.8 galv",,292,"PFC end cleats (168), purlins to PFCs (124). 14 mm holes",
+F1n,M12 nut + 2 x M12 washer 24 OD,,168,PFC end cleat bolts,
+F1a,M12 heavy washer 30 OD x 3 + M12 washer 24 OD,,124,Purlin-to-PFC bolts: 30 OD under the head over the slot,
+F1b,M12 all-metal lock nut (prevailing torque),,124,"Purlin-to-PFC bolts: snug, back off a quarter turn, lock",
+F2,"M12 x 160 chemical anchor stud, nut, washer + resin",,14,Through the anchor tabs,
+F3a,"12-24 x 25 wafer-head self-drilling screw, heavy-section point",,338,Sheet to PFC and beam flanges at 300 c/c; chequer plate corners. Keep out of purlin and noggin strips,
+F3b,10g-16 x 16 wafer-head stitching screw,,120,Sheet side laps at 300 c/c,
+F3c,12-24 x 20 hex self-drilling screw,,480,"Noggin cleats, 8 per cleat",
+F3d,12-24 x 32 wafer-head self-drilling screw,,26,"Noggins that sit on a PFC, through the noggin flange and sheet",
+F4,"M10 x 40 bolt, nut, 2 washers",,38,"Edge purlins to the beam top flange, one per bay",
+F5,M10 x 35 bolt + M10 steel rivnut + 4 mm spacer washer,,108,"Rail base plates to purlin top flange at 500 c/c, flange side only",
+F7,"Steel shim pack 75 x 75 (1, 2, 5 mm) + non-shrink grout",,182,"Under the beams at every PFC and anchor, and under each PFC at every purlin line",
+F8,"High-temp silicone, 260 C+",,8 tubes,"Pan upstands, sheet edges at the platform edge",
 
 Purlin,Web at y,Flange points,Section,Length,x range,Role
-L1,-2175,toward +y,C200-19,11500,-200 to 11300,edge of platform
-L2,-1950,toward +y,C200-19,11500,-200 to 11300,under side wall
-L3,-1200,toward -y,C200-24,12000,-700 to 11300,under V rail
-L4,-200,toward -y,C200-24,12000,-700 to 11300,under V rail
-L5,200,toward +y,C200-24,12000,-700 to 11300,under V rail
-L6,1200,toward +y,C200-24,12000,-700 to 11300,under V rail
-L7,1950,toward -y,C200-19,11500,-200 to 11300,under side wall
-L8,2175,toward -y,C200-19,11500,-200 to 11300,edge of platform
+L1,-2175,toward +y,C20019,11500,-200 to 11300,edge of platform
+L2,-1950,toward +y,C20019,11500,-200 to 11300,under side wall
+L3,-1200,toward -y,C20024,12000,-700 to 11300,under V rail
+L4,-200,toward -y,C20024,12000,-700 to 11300,under V rail
+L5,200,toward +y,C20024,12000,-700 to 11300,under V rail
+L6,1200,toward +y,C20024,12000,-700 to 11300,under V rail
+L7,1950,toward -y,C20019,11500,-200 to 11300,under side wall
+L8,2175,toward -y,C20019,11500,-200 to 11300,edge of platform

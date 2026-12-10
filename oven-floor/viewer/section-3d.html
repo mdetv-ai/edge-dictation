@@ -1,0 +1,37 @@
+<section aria-labelledby="h-3d">
+  <h2 id="h-3d">3D model <span class="ref">Every part, bolt and screw · drag to turn, pinch to zoom</span></h2>
+  <div class="v3d" id="v3d">
+    <div class="v3d-main">
+      <div class="v3d-stage" id="v3d-stage">
+        <canvas id="v3d-canvas" aria-label="3D model of the oven floor platform with every part"></canvas>
+        <div class="v3d-info" id="v3d-info" aria-live="polite"><b>Tap any part</b><span>to see what it is, its mark and how many there are.</span></div>
+        <button type="button" class="v3d-btn v3d-maxbtn" id="v3d-max">Full screen</button>
+        <p class="v3d-fallback" id="v3d-fallback" hidden>This browser can't show the 3D model. The drawings below show the same build.</p>
+      </div>
+      <aside class="v3d-side" aria-label="Parts list">
+        <div class="v3d-side-head"><label for="v3d-search" class="label">Parts in the model</label>
+          <input id="v3d-search" type="search" placeholder="Search: bolt, cleat, A2…" autocomplete="off"></div>
+        <ul class="v3d-list" id="v3d-list"></ul>
+        <div class="v3d-row"><button type="button" class="v3d-btn" id="v3d-iso" aria-pressed="false">Show only selected</button><button type="button" class="v3d-btn" id="v3d-clear">Clear</button></div>
+        <p class="v3d-legend">Count shows <b>in model / on cutting list</b>. Red means they disagree.</p>
+      </aside>
+    </div>
+    <div class="v3d-controls">
+      <div class="v3d-row" id="v3d-views" aria-label="Views"></div>
+      <div class="v3d-sliders">
+        <label class="v3d-slider" for="v3d-stagein"><span>Build stage <em id="v3d-stage-lbl"></em></span><input type="range" id="v3d-stagein" min="1" max="9" step="1" value="9"></label>
+        <label class="v3d-slider" for="v3d-explode"><span>Pull phases apart</span><input type="range" id="v3d-explode" min="0" max="1" step="0.01" value="0"></label>
+        <label class="v3d-slider" for="v3d-cutx"><span>Cut across <em id="v3d-cutx-l">off</em></span><input type="range" id="v3d-cutx" min="0" max="1" step="0.001" value="0"></label>
+        <label class="v3d-slider" for="v3d-cuty"><span>Cut along <em id="v3d-cuty-l">off</em></span><input type="range" id="v3d-cuty" min="0" max="1" step="0.001" value="0"></label>
+        <label class="v3d-slider" for="v3d-cutz"><span>Cut height <em id="v3d-cutz-l">off</em></span><input type="range" id="v3d-cutz" min="0" max="1" step="0.001" value="0"></label>
+      </div>
+      <div class="v3d-row"><button type="button" class="v3d-btn" id="v3d-measure" aria-pressed="false">Measure</button></div>
+    </div>
+  </div>
+  <div class="v3d-cwrap">
+    <h3 class="v3d-ch">Every connection, one by one</h3>
+    <p class="v3d-cnote">Each card is one kind of joint: what it fastens, every ply it passes through with its thickness, and how much thread is left past the nut. <b>Show in 3D</b> flies the model to one real instance, cut open where that helps.</p>
+    <ol class="v3d-conns" id="v3d-conns"></ol>
+  </div>
+  <p class="note">Every part on the cutting list is placed where it goes: beams, channels, cleats, every bolt with its washers and nut, every screw, rivnut, slot, cope and weld, and every piece of rockwool. Use the parts list to find a part, the build stage slider to step through the phases, and the two cuts to look inside.</p>
+</section>

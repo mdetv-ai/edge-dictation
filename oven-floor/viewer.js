@@ -2,209 +2,247 @@
   var stage=document.getElementById('v3d-stage'), canvas=document.getElementById('v3d-canvas');
   var info=document.getElementById('v3d-info'), wrap=document.getElementById('v3d');
   function fail(){document.getElementById('v3d-fallback').hidden=false;canvas.hidden=true;info.hidden=true;}
-  if(!window.THREE||!THREE.OrbitControls){fail();return;}
+  if(!window.THREE||!THREE.OrbitControls||!window.OVEN_PARTS){fail();return;}
+  var DATA=window.OVEN_PARTS;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var renderer;
-  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});}catch(e){fail();return;}
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});}catch(e){fail();return;}
   renderer.localClippingEnabled=true;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   var scene=new THREE.Scene();
-  var camera=new THREE.PerspectiveCamera(32,1.6,0.05,200);
+  var camera=new THREE.PerspectiveCamera(32,1.6,0.01,200);
   var controls=new THREE.OrbitControls(camera,canvas);
-  controls.enableDamping=true;controls.dampingFactor=0.08;controls.target.set(5.2,0.6,0);
-  camera.position.set(-7,8.6,13.8);
-  scene.add(new THREE.HemisphereLight(0xffffff,0x6f757a,0.55));
-  var sun=new THREE.DirectionalLight(0xffffff,0.55);sun.position.set(-6,12,9);scene.add(sun);
-  var fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(10,5,-8);scene.add(fill);
+  controls.enableDamping=true;controls.dampingFactor=0.08;
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6f757a,0.6));
+  var sun=new THREE.DirectionalLight(0xffffff,0.55);sun.position.set(-6,12,-9);scene.add(sun);
+  var fill=new THREE.DirectionalLight(0xffffff,0.28);fill.position.set(10,5,8);scene.add(fill);
 
-  var cut=new THREE.Plane(new THREE.Vector3(1,0,0),0.9);
-  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';}
-  var mats=[];
-  function mat(token,o){var m=new THREE.MeshStandardMaterial(Object.assign({roughness:.7,metalness:.15,clippingPlanes:[cut],side:THREE.DoubleSide},o||{}));m.userData.token=token;mats.push(m);return m;}
-  var mSteel=mat('--steel',{metalness:.35,roughness:.5}), mPur=mat('--steel2',{metalness:.3,roughness:.5}),
-      mGalv=mat('--galv',{metalness:.35,roughness:.45}), mWool=mat('--wool',{roughness:.95}), mSoft=mat('--woolline',{roughness:1}),
-      mBlk=mat('--board',{roughness:.9}), mRail=mat('--accent',{roughness:.5}),
-      mPanel=mat('--galv',{transparent:true,opacity:.26,depthWrite:false}),
-      mDuct=mat('--steel2',{transparent:true,opacity:.3,depthWrite:false}),
-      mOuter=mat('--wool',{transparent:true,opacity:.2,depthWrite:false}),
-      mRack=mat('--ink',{roughness:.6}), mSlab=mat('--slab',{roughness:1});
-  var edgeMat=new THREE.LineBasicMaterial({color:0x1c2731,transparent:true,opacity:.32,clippingPlanes:[cut]});
-  function applyColors(){mats.forEach(function(m){m.color.set(css(m.userData.token));});scene.background=new THREE.Color(css('--card'));edgeMat.color.set(css('--ink'));}
-  applyColors();
-  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyColors);}catch(e){}
-  new MutationObserver(applyColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  var S=0.001, hiMats={}, IN2=0.2;
+  // plan (x along, y across, z up) -> world (X=x, Y=z, Z=-y)
+  var cutX=new THREE.Plane(new THREE.Vector3(1,0,0),100), cutY=new THREE.Plane(new THREE.Vector3(0,0,1),100), cutZ=new THREE.Plane(new THREE.Vector3(0,-1,0),100);
+  var CLIP=[cutX,cutY,cutZ];
+  function css(n,f){var v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return v||f||'#888';}
+  var MATDEF=DATA.mats; // key -> {token, fallback, transparent, opacity, metal, rough, edges}
+  var mats={}, solid={}, baseCol={}, caps={}, solidCap={};
+  var CAPK=0.62; // cut faces show flat and darker, so a section reads as solid steel / wool
+  Object.keys(MATDEF).forEach(function(k){var d=MATDEF[k];
+    var o={color:0xffffff,roughness:d.rough==null?.7:d.rough,metalness:d.metal==null?.15:d.metal,
+      clippingPlanes:CLIP,side:d.transparent?THREE.DoubleSide:THREE.FrontSide,transparent:!!d.transparent,opacity:d.opacity||1,depthWrite:!d.transparent};
+    mats[k]=new THREE.MeshStandardMaterial(o);solid[k]=new THREE.MeshStandardMaterial(o);
+    if(!d.transparent){caps[k]=new THREE.MeshBasicMaterial({color:new THREE.Color(CAPK,CAPK,CAPK),side:THREE.BackSide,clippingPlanes:CLIP});
+      solidCap[k]=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.BackSide,clippingPlanes:CLIP});}});
+  var edgeMat=new THREE.LineBasicMaterial({color:0x1c2731,transparent:true,opacity:.28,clippingPlanes:CLIP});
+  var HILITE=new THREE.Color();
+  function readColors(){Object.keys(MATDEF).forEach(function(k){baseCol[k]=new THREE.Color(css(MATDEF[k].token,MATDEF[k].fallback));});
+    Object.keys(solid).forEach(function(k){solid[k].color.copy(baseCol[k]);if(solidCap[k])solidCap[k].color.copy(baseCol[k]).multiplyScalar(CAPK);});
+    HILITE.set(css('--accent','#c4361b'));Object.keys(hiMats||{}).forEach(function(k){hiMats[k].color.copy(HILITE);});edgeMat.color.set(css('--ink','#1c2731'));scene.background=new THREE.Color(css('--card','#fbfcfc'));}
+  readColors();
 
-  var S=0.001, layers={}, order=['frame','tray','supports','wool','top','oven','outer','rack'];
-  var LAYER={frame:['Base frame','--steel'],tray:['1.2 sheet','--galv'],supports:['Purlin frame','--steel2'],wool:['Floor rockwool','--wool'],top:['Floor skin + rails','--accent'],oven:['Oven, ducts, doors','--galv'],outer:['Outer insulation','--wool'],rack:['Example racks','--ink']};
-  var EXP={frame:0,tray:1,supports:2,wool:3,top:4,oven:5.4,outer:6.4,rack:4};
-  order.forEach(function(k){var g=new THREE.Group();layers[k]=g;scene.add(g);});
+  // ---------------------------------------------------------------- build
+  var TYPES=DATA.types, PARTS=DATA.parts; // part: {t: typeIndex, l: label, b:[x0,x1,y0,y1,z0,z1,...], c:[axis,cx,cy,cz,r,len,seg,...], p:[{x0,x1,poly}], m: matKey override per prim? }
+  var NPH=DATA.phases.length;
+  var phaseGroups=[];for(var i=0;i<=NPH;i++){var g=new THREE.Group();g.userData.phase=i;scene.add(g);phaseGroups.push(g);}
+  var unitBox=new THREE.BoxGeometry(1,1,1), cylHex=new THREE.CylinderGeometry(1,1,1,6), cylRnd=new THREE.CylinderGeometry(1,1,1,18);
+  var buckets={}; // key: phase|mat|geom -> {inst:[], owner:[]}
+  function bucket(ph,mat,geom){var k=ph+'|'+mat+'|'+geom;if(!buckets[k])buckets[k]={ph:ph,mat:mat,geom:geom,m:[],owner:[]};return buckets[k];}
+  var tmpM=new THREE.Matrix4(), tmpQ=new THREE.Quaternion(), tmpS=new THREE.Vector3(), tmpP=new THREE.Vector3();
+  var qX=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-Math.PI/2); // world Y -> world X
+  var qY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2);  // world Y -> world Z
+  var qZ=new THREE.Quaternion();
+  var edgePos={}; // phase -> []
+  var partBoxes=[]; // per part: world AABB [minx..] for framing
+  var prismMeshes=[];
+  PARTS.forEach(function(p,pi){
+    var T=TYPES[p.t], ph=T.ph, mat=T.mat;
+    var bb=[1e9,1e9,1e9,-1e9,-1e9,-1e9];
+    function grow(x0,x1,y0,y1,z0,z1){bb[0]=Math.min(bb[0],x0);bb[1]=Math.min(bb[1],y0);bb[2]=Math.min(bb[2],z0);bb[3]=Math.max(bb[3],x1);bb[4]=Math.max(bb[4],y1);bb[5]=Math.max(bb[5],z1);}
+    var b=p.b||[];
+    for(var i=0;i<b.length;i+=7){
+      var mk=b[i+6]||mat, x0=b[i],x1=b[i+1],y0=b[i+2],y1=b[i+3],z0=b[i+4],z1=b[i+5];
+      var B=bucket(ph,mk,'box');
+      tmpP.set((x0+x1)/2*S,(z0+z1)/2*S,-(y0+y1)/2*S);tmpS.set(Math.max(x1-x0-IN2,.05)*S,Math.max(z1-z0-IN2,.05)*S,Math.max(y1-y0-IN2,.05)*S);
+      tmpM.compose(tmpP,qZ,tmpS);B.m.push(tmpM.clone());B.owner.push(pi);grow(x0,x1,y0,y1,z0,z1);
+      if(MATDEF[mk].edges){var E=edgePos[ph]||(edgePos[ph]=[]);
+        var X=[x0*S,x1*S],Y=[z0*S,z1*S],Z=[-y1*S,-y0*S];
+        for(var a=0;a<2;a++)for(var c=0;c<2;c++){E.push(X[0],Y[a],Z[c],X[1],Y[a],Z[c]);E.push(X[a],Y[0],Z[c],X[a],Y[1],Z[c]);E.push(X[a],Y[c],Z[0],X[a],Y[c],Z[1]);}}
+    }
+    var c=p.c||[];
+    for(var i=0;i<c.length;i+=9){
+      var ax=c[i],cx=c[i+1],cy=c[i+2],cz=c[i+3],r=c[i+4],len=c[i+5],seg=c[i+6],mk=c[i+7]||mat,rot=c[i+8]||0;
+      var B=bucket(ph,mk,seg===6?'hex':'rnd');
+      var q=ax==='x'?qX:(ax==='y'?qY:qZ);
+      if(rot){q=q.clone().premultiply(new THREE.Quaternion().setFromAxisAngle(ax==='x'?new THREE.Vector3(1,0,0):(ax==='y'?new THREE.Vector3(0,0,1):new THREE.Vector3(0,1,0)),rot));}
+      tmpP.set(cx*S,cz*S,-cy*S);tmpS.set(Math.max(r-IN2/2,.05)*S,Math.max(len-IN2,.05)*S,Math.max(r-IN2/2,.05)*S);tmpM.compose(tmpP,q,tmpS);B.m.push(tmpM.clone());B.owner.push(pi);
+      var h=len/2;grow(cx-(ax==='x'?h:r),cx+(ax==='x'?h:r),cy-(ax==='y'?h:r),cy+(ax==='y'?h:r),cz-(ax==='z'?h:r),cz+(ax==='z'?h:r));
+    }
+    (p.p||[]).forEach(function(pr){
+      var sh=new THREE.Shape();pr.poly.forEach(function(pt,k){if(k)sh.lineTo(pt[0]*S,pt[1]*S);else sh.moveTo(pt[0]*S,pt[1]*S);});
+      var g=new THREE.ExtrudeGeometry(sh,{depth:(pr.x1-pr.x0)*S,bevelEnabled:false});
+      var m=new THREE.Mesh(g,solid[pr.m||mat]);m.rotation.y=Math.PI/2;m.position.set(pr.x0*S,0,0);
+      m.userData.owner=pi;phaseGroups[ph].add(m);prismMeshes.push(m);
+      if(solidCap[pr.m||mat]){var cm=new THREE.Mesh(g,solidCap[pr.m||mat]);cm.rotation.y=Math.PI/2;cm.position.copy(m.position);cm.userData.owner=pi;cm.userData.cap=true;phaseGroups[ph].add(cm);prismMeshes.push(cm);}
+      pr.poly.forEach(function(pt){grow(pr.x0,pr.x1,pt[0],pt[0],pt[1],pt[1]);});
+      if(MATDEF[pr.m||mat].edges){var e=new THREE.LineSegments(new THREE.EdgesGeometry(g,20),edgeMat);e.rotation.y=Math.PI/2;e.position.copy(m.position);e.raycast=function(){};phaseGroups[ph].add(e);}
+    });
+    partBoxes.push(bb);
+  });
+  var inst=[], capInst=[];
+  Object.keys(buckets).forEach(function(k){var B=buckets[k];
+    var geo=B.geom==='box'?unitBox:(B.geom==='hex'?cylHex:cylRnd);
+    var im=new THREE.InstancedMesh(geo,mats[B.mat],B.m.length);
+    for(var i=0;i<B.m.length;i++){im.setMatrixAt(i,B.m[i]);im.setColorAt(i,baseCol[B.mat]);}
+    im.instanceMatrix.needsUpdate=true;im.userData={owner:B.owner,mat:B.mat,orig:B.m};
+    phaseGroups[B.ph].add(im);inst.push(im);
+    if(caps[B.mat]){var cp=new THREE.InstancedMesh(geo,caps[B.mat],B.m.length);cp.instanceMatrix=im.instanceMatrix;cp.instanceColor=im.instanceColor;
+      cp.userData={owner:B.owner,mat:B.mat,cap:true};phaseGroups[B.ph].add(cp);capInst.push(cp);}});
+  Object.keys(edgePos).forEach(function(ph){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(edgePos[ph],3));
+    var l=new THREE.LineSegments(g,edgeMat);l.raycast=function(){};phaseGroups[ph].add(l);});
 
-  var N={
-    hb:['125×125 I-beam (yours)','Lies on the slab along each long side. The outside of the base frame.'],
-    pfc:['125 PFC cross member','Hot-rolled channel between the two I-beams every 600 mm, sitting on the slab. Everything above bears on these.'],
-    tray:['1.2 mm galv sheet','Covers the base frame. It is the underside of the insulation box and keeps the rockwool in. It carries no wheel load.'],
-    lp:['Rail purlin, C200 × 2.4','Runs the full 12 m with its web directly under the rail, so wheel load goes straight down the web into the PFCs. One tight bolt near the door; slotted holes elsewhere so it can grow.'],
-    wp:['Wall purlin, C200 × 1.9','Runs under each side wall. The wall panel sits on its top flange.'],
-    ep:['Edge purlin, C200 × 1.9','Closes the side of the insulation box, flush with the outside of the I-beam.'],
-    nog:['Noggin, C200 × 1.9','Short cross pieces between the long purlins: under the front and rear walls, and closing the two ends of the box.'],
-    post:['Door post','Lands on the front wall noggin. Position and stiffening to be confirmed with RDM.'],
-    wool:['Floor rockwool, 200 mm','Two 100 mm layers of rigid slab with staggered joints, cut square between the purlins. The inside of each C is packed with soft stone-wool roll first.'],
-    pan:['Floor pan, 3 mm galv','Loose-laid lengthwise pans between the rails. The edges tuck under the rail base plates and are free to slide, so the floor cannot buckle when it heats up.'],
-    base:['Rail base plate, 100×10','Bolted to the rail purlin top flange through the gap between pans. Holds the pan edges down without clamping them.'],
-    vrail:['V rail','Two per rack. Inverted 50 × 50 × 6 angle on a base plate. Stops at the door line with a 15 mm angled joint.'],
-    orail:['Outside rail (cold)','Carries on from the door line across the apron to your runway. Separate from the hot rails inside, so heat does not conduct out and the hot rails can grow.'],
-    stool:['Apron rail stool','Plain steel packer under the outside rail. No insulation needed out here.'],
-    stop:['Rail end stop','Bolted to the rail itself, so it moves back with the rail as it grows.'],
-    panel:['Oven wall / roof panel (RDM)','The existing 50 mm panels, about 1 m wide. They stand on the wall purlins and noggins.'],
-    duct:['RDM side air duct (approx.)','The supplied ducts stand on the floor along both walls. Size and position are approximate here. Take them from RDM.'],
-    door:['Door leaf','Shown open. Needs the extra 200 mm as well, and trimming to clear the rails.'],
-    burner:['Burner box','On the roof, 5.3–6.8 m from the doors. Insulate around it too.'],
-    fan:['Fan (approx.)','Motors must stay outside the new insulation.'],
-    outer:['Outer insulation, 200 mm','Your added rockwool and cladding. Stands on the edge of the floor insulation so the wrap is continuous.'],
-    rack:['Example cantilever rack','Not your real rack. V-groove wheels on both rails, with high-temperature bearings and a little side float on one side.'],
-    soft:['Soft stone-wool roll','Unfaced loft-type roll, folded double and pushed inside every purlin and noggin past the lips, before the rigid slab goes down.'],
-    chq:['Apron chequer plate, 6 mm','Infill between the rail purlins in front of the doors. Drops onto two rows of apron noggins.'],
-    slab:['Concrete slab','Existing floor.']
-  };
-  function reg(layer,mesh,key,edges){mesh.userData={name:N[key][0],note:N[key][1],key:key};layers[layer].add(mesh);
-    if(edges!==false&&!mesh.material.transparent){var e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,30),edgeMat);e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);e.raycast=function(){};e.userData={key:key,edge:true};layers[layer].add(e);}
-    return mesh;}
-  // box in mm: x along oven (door line = 0), y up, z across
-  function B(layer,x0,x1,y0,y1,z0,z1,m,key,edges){
-    var mesh=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,(z1-z0)*S),m);
-    mesh.position.set((x0+x1)/2*S,(y0+y1)/2*S,(z0+z1)/2*S);return reg(layer,mesh,key,edges);}
-  function shape(pts,hole){var s=new THREE.Shape();pts.forEach(function(p,i){if(i)s.lineTo(p[0]*S,p[1]*S);else s.moveTo(p[0]*S,p[1]*S);});
-    if(hole){var h=new THREE.Path();hole.forEach(function(p,i){if(i)h.lineTo(p[0]*S,p[1]*S);else h.moveTo(p[0]*S,p[1]*S);});s.holes.push(h);}return s;}
-  // profile (u across, v up) extruded along x from x0 to x1, centred at z=zc, base at y=y0
-  function alongX(layer,sh,x0,x1,y0,zc,m,key){var g=new THREE.ExtrudeGeometry(sh,{depth:(x1-x0)*S,bevelEnabled:false});
-    var mesh=new THREE.Mesh(g,m);mesh.rotation.y=Math.PI/2;mesh.position.set(x0*S,y0*S,zc*S);return reg(layer,mesh,key);}
-  // profile (u along x, v up) extruded along z from z0 to z1, at x=xc
-  function alongZ(layer,sh,z0,z1,y0,xc,m,key){var g=new THREE.ExtrudeGeometry(sh,{depth:(z1-z0)*S,bevelEnabled:false});
-    var mesh=new THREE.Mesh(g,m);mesh.position.set(xc*S,y0*S,z0*S);return reg(layer,mesh,key);}
-  function I(w,h,tw,tf){var a=w/2,b=tw/2;return shape([[-a,0],[a,0],[a,tf],[b,tf],[b,h-tf],[a,h-tf],[a,h],[-a,h],[-a,h-tf],[-b,h-tf],[-b,tf],[-a,tf]]);}
-  function PFC(w,h,tw,tf,flip){var a=w/2,d=flip?-1:1;return shape([[-a*d,0],[a*d,0],[a*d,tf],[(-a+tw)*d,tf],[(-a+tw)*d,h-tf],[a*d,h-tf],[a*d,h],[-a*d,h]]);}
-  function CP(b,h,t,lip){return shape([[0,0],[b,0],[b,lip],[b-t,lip],[b-t,t],[t,t],[t,h-t],[b-t,h-t],[b-t,h-lip],[b,h-lip],[b,h],[0,h]]);}
-  function RHS(w,h,t){var a=w/2;return shape([[-a,0],[a,0],[a,h],[-a,h]],[[-a+t,t],[-a+t,h-t],[a-t,h-t],[a-t,t]]);}
-  function TRI(){return shape([[-35,0],[35,0],[0,35]]);}
-
-  var VR=[-1200,-200,200,1200], FR=[], RAILS=[-1200,-200,200,1200];
-  var EDGE=2175, X0=-700, X1=11300, XI=-200, BEAMC=2112.5;
-  var slab=new THREE.Mesh(new THREE.BoxGeometry(15,0.15,7),mSlab);slab.position.set(5.3,-0.077,0);slab.userData={name:N.slab[0],note:N.slab[1]};scene.add(slab);
-  function C200(d){var b=76*d,t=4*d,l=20;return shape([[0,0],[b,0],[b,l],[b-t,l],[b-t,4],[t,4],[t,199],[b-t,199],[b-t,203-l],[b,203-l],[b,203],[0,203]]);}
-  // ---- base frame: I-beams along the sides, PFC cross members every 600
-  [-BEAMC,BEAMC].forEach(function(c){alongX('frame',I(125,125,6.5,9),X0,X1,0,c,mSteel,'hb');});
-  for(var i=0;i<21;i++){var px=X0+600*i, d=i<20?1:-1;
-    alongZ('frame',shape([[0,0],[65*d,0],[65*d,7.5],[4.7*d,7.5],[4.7*d,117.5],[65*d,117.5],[65*d,125],[0,125]]),-2045,2045,0,px,mPur,'pfc');}
-  // ---- 1.2 sheet
-  B('tray',X0,X1,125,127,-EDGE,EDGE,mGalv,'tray');
-  var zb=127, zt=zb+203;
-  // ---- purlin frame
-  var LONG=[[-EDGE,1,XI,'ep'],[-1950,1,XI,'wp'],[-1200,-1,X0,'lp'],[-200,-1,X0,'lp'],[200,1,X0,'lp'],[1200,1,X0,'lp'],[1950,-1,XI,'wp'],[EDGE,-1,XI,'ep']];
-  LONG.forEach(function(l){alongX('supports',C200(-l[1]),l[2],X1,zb,l[0],mSteel,l[3]);});
-  var WEBS=LONG.map(function(l){return l[0];});
-  [[X0,1,2,5],[-450,1,2,5],[XI,1,0,7],[0,1,1,6],[11100,-1,1,6],[X1,-1,0,7]].forEach(function(n){
-    for(var j=n[2];j<n[3];j++){alongZ('supports',C200(n[1]),WEBS[j]+4,WEBS[j+1]-4,zb,n[0],mPur,'nog');}});
-  // ---- rockwool between the purlins
-  var DIRS=LONG.map(function(l){return l[1];});
-  for(var j=0;j<7;j++){var a=WEBS[j]+(DIRS[j]>0?78:4), b=WEBS[j+1]-(DIRS[j+1]<0?78:4);B('wool',XI+6,X1-6,zb,zt-1,a,b,mWool,'wool');}
-  LONG.forEach(function(l){var a=l[0]+l[1]*4, b=l[0]+l[1]*74;B('wool',XI+6,X1-6,zb+4,zt-4,Math.min(a,b),Math.max(a,b),mSoft,'soft',false);});
-  // ---- floor skin: loose pans, rail base plates and V rails (hot, inside only)
-  [[-1897,-1242.5],[-1157.5,-242.5],[-157.5,157.5],[242.5,1157.5],[1242.5,1897]].forEach(function(r){B('top',-100,11046,zt,zt+3,r[0],r[1],mGalv,'pan');});
-  RAILS.forEach(function(c){B('top',12,10900,zt+4,zt+14,c-60,c+60,mSteel,'base');B('top',10790,10890,zt+14,zt+89,c-37,c+37,mSteel,'stop');
-    B('top',X0,-3,zt+4,zt+14,c-60,c+60,mSteel,'orail');});
-  [[-1140,-260],[-140,140],[260,1140]].forEach(function(r){B('top',X0,XI,zt,zt+6,r[0],r[1],mPur,'chq');});
-  VR.forEach(function(c){alongX('top',TRI(),12,10900,zt+14,c,mRail,'vrail');alongX('top',TRI(),X0,-3,zt+14,c,mRail,'orail');});
-  FR.forEach(function(c){B('top',12,10900,zt+14,zt+39,c-25,c+25,mRail,'frail');B('top',X0,-3,zt+14,zt+39,c-25,c+25,mRail,'orail');});
-  // ---- oven (translucent): walls in 1 m panels, roof, ducts, doors, burner box
-  var yw=zt+3, H=2500;
-  [-1,1].forEach(function(sg){var a=sg>0?[1900,1950]:[-1950,-1900];
-    B('oven',0,11100,yw,yw+H,a[0],a[1],mPanel,'panel');
-    for(var x=1000;x<11100;x+=1000){B('oven',x-4,x+4,yw,yw+H,a[0]-1,a[1]+1,mSteel,'panel',false);}
-    var st=sg>0?[1500,1950]:[-1950,-1500];B('oven',0,50,yw,yw+H,st[0],st[1],mPanel,'panel');
-    var du=sg>0?[1655,1900]:[-1900,-1655];B('oven',300,10800,yw,yw+1700,du[0],du[1],mDuct,'duct');
-    var d=sg>0?[1500,1750]:[-1750,-1500];B('oven',-1750,-250,yw+60,yw+H-20,d[0],d[1],mPanel,'door');
-    B('oven',-100,0,yw,yw+H,sg*1550-50,sg*1550+50,mSteel,'post');});
-  B('oven',11050,11100,yw,yw+H,-1900,1900,mPanel,'panel');
-  B('oven',0,11100,yw+H,yw+H+100,-1950,1950,mPanel,'panel');
-  B('oven',5300,6800,yw+H+100,yw+H+1000,-1950,1950,mPanel,'burner');
-  [-1,1].forEach(function(sg){B('oven',5850,6250,yw+H+350,yw+H+750,sg*1950,sg*2400,mPur,'fan');});
-  // ---- outer insulation
-  [-1,1].forEach(function(sg){var a=sg>0?[1950,2150]:[-2150,-1950];B('outer',-200,11300,yw,yw+H+100,a[0],a[1],mOuter,'outer');
-    var st=sg>0?[1600,1950]:[-1950,-1600];B('outer',-200,0,yw,yw+H+100,st[0],st[1],mOuter,'outer');});
-  B('outer',11100,11300,yw,yw+H+100,-1950,1950,mOuter,'outer');
-  B('outer',-200,11300,yw+H+100,yw+H+300,-2150,2150,mOuter,'outer');
-  // ---- example racks: one inside, one half out through the doors
-  function rack(xc,lane){
-    var zv=lane>0?200:-200, zf=lane>0?1200:-1200, yv=zt+49+44, cy=zt+39+62;
-    [xc-850,xc+850].forEach(function(x){[zv,zf].forEach(function(z){
-      var w=new THREE.Mesh(new THREE.CylinderGeometry(62*S,62*S,44*S,28),mRack);w.rotation.x=Math.PI/2;w.position.set(x*S,yv*S,z*S);reg('rack',w,'rack',false);});});
-    [zv,zf].forEach(function(z){B('rack',xc-1050,xc+1050,yv+40,yv+120,z-40,z+40,mRack,'rack');});
-    [xc-900,xc+900].forEach(function(x){B('rack',x-40,x+40,yv+40,yv+120,Math.min(zv,zf)-40,Math.max(zv,zf)+40,mRack,'rack');});
-    [xc-650,xc+650].forEach(function(x){B('rack',x-50,x+50,yv+120,yw+2200,lane-50,lane+50,mRack,'rack');
-      [700,1200,1700,2150].forEach(function(y){B('rack',x-30,x+30,yw+y,yw+y+50,lane-600,lane+600,mRack,'rack');});});
+  // ---------------------------------------------------------------- state
+  var stageN=NPH, hiType=-1, isolate=false, explode=0, exC=0, tintK=.12;
+  var ZERO=new THREE.Matrix4().makeScale(0,0,0);
+  function partVisible(pi){var T=TYPES[PARTS[pi].t];if(T.ph>stageN)return false;if(isolate&&hiType>=0&&PARTS[pi].t!==hiType)return false;if(hidden[T.ph])return false;if(hideT[PARTS[pi].t])return false;return true;}
+  var hideT={};
+  function typeByMark(m){if(typeof m==='number')return m;for(var i=0;i<TYPES.length;i++)if(TYPES[i].mk===m||TYPES[i].key===m)return i;return -1;}
+  var hidden={};
+  function refresh(){
+    inst.forEach(function(im){var o=im.userData.owner, mk=im.userData.mat;
+      for(var i=0;i<o.length;i++){var pi=o[i], vis=partVisible(pi);
+        im.setMatrixAt(i,vis?im.userData.orig[i]:ZERO);
+        var T=TYPES[PARTS[pi].t];
+        var col=baseCol[mk];
+        if(hiType>=0&&PARTS[pi].t===hiType)col=HILITE;
+        else if(T.ph===stageN&&stageN<NPH)col=baseCol[mk].clone().lerp(HILITE,tintK);
+        im.setColorAt(i,col);}
+      im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;});
+    prismMeshes.forEach(function(m){m.visible=partVisible(m.userData.owner);if(m.userData.cap)return;
+      var hi=hiType>=0&&PARTS[m.userData.owner].t===hiType;m.material=hi?hiMat(m):m.userData.base||(m.userData.base=m.material);});
+    phaseGroups.forEach(function(g,i){g.visible=i<=stageN;});
+    var lbl=document.getElementById('v3d-stage-lbl');if(lbl)lbl.textContent=stageN>=NPH?'Everything':('Phase '+stageN+': '+DATA.phases[stageN-1]);
   }
-  rack(3200,700);rack(300,-700);
+  function hiMat(m){var b=m.userData.base||(m.userData.base=m.material);var k=b.uuid;if(!hiMats[k]){hiMats[k]=b.clone();hiMats[k].color=HILITE.clone();hiMats[k].clippingPlanes=CLIP;}return hiMats[k];}
 
-  // ---- controls
-  var visible={};order.forEach(function(k){visible[k]=true;});
-  var chips=document.getElementById('v3d-layers');
-  order.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='v3d-chip';b.id='v3d-l-'+k;b.setAttribute('aria-pressed','true');
-    b.innerHTML='<i style="background:var('+LAYER[k][1]+')"></i>'+LAYER[k][0];
-    b.addEventListener('click',function(){visible[k]=!visible[k];sync();});chips.appendChild(b);});
-  var ex=document.getElementById('v3d-explode'), cu=document.getElementById('v3d-cut');
-  var exT=+ex.value, exC=exT;
-  var CMIN=X0-200, CMAX=11400;
-  function sync(){order.forEach(function(k){layers[k].visible=visible[k];document.getElementById('v3d-l-'+k).setAttribute('aria-pressed',String(visible[k]));});
-    cut.constant=-(CMIN+(+cu.value)*(CMAX-CMIN))*S;}
-  ex.addEventListener('input',function(){exT=+ex.value;});
-  cu.addEventListener('input',sync);
-  function cutAt(x){return (x-CMIN)/(CMAX-CMIN);}
-  function show(text){info.innerHTML='<b>'+text[0]+'</b><span>'+text[1]+'</span>';}
-  function preset(e,c,vis,cam,text){ex.value=e;exT=e;cu.value=c;order.forEach(function(k){visible[k]=vis.indexOf(k)>=0;});sync();
-    camera.position.set(cam[0],cam[1],cam[2]);controls.target.set(cam[3],cam[4],cam[5]);if(text)show(text);}
-  var ALL=order.slice(), FLOOR=['frame','tray','supports','wool','top','rack'], BARE=['frame','tray','supports','wool','top'];
-  var P={
-    apart:function(){preset(0.6,0,ALL,[-7,8.6,13.8,5.2,0.6,0],['Pulled apart','Each layer lifted off the one below. Tap any part to see what it is.']);},
-    built:function(){preset(0,0,ALL,[-6.5,5.2,10.5,5.2,1.2,0],['Built','Everything in place. The oven and outer insulation are see-through.']);},
-    floor:function(){preset(0.45,0,FLOOR,[-3.8,4.4,7.8,3.5,0.3,0],['Floor only','Oven hidden. Base frame, sheet, purlin frame, rockwool, then the floor pans and rails.']);},
-    slice:function(){preset(0,cutAt(4250),ALL,[1.0,1.5,2.6,4.1,0.3,0.4],['Slice across','Cut through the whole oven. Drag "Cut away" to move the cut.']);},
-    rail:function(){preset(0,cutAt(2500),BARE,[1.55,0.68,1.72,2.5,0.22,0.72],['Rail close-up','Wheel load path: rail, base plate, purlin web, PFC cross member, slab. All four rails are V rails.']);},
-    wall:function(){preset(0,cutAt(2500),ALL,[1.4,0.95,3.05,2.5,0.35,1.95],['Wall base close-up','The wall panel sits on the wall purlin. The outer insulation stands on the rockwool between the wall purlin and the edge purlin.']);},
-    door:function(){preset(0,0,['frame','tray','supports','wool','top','oven'],[-2.6,1.5,2.2,0.1,0.35,0.55],['Door threshold','The rail purlins run straight through. Only the rails are cut at the door line, with a 15 mm gap.']);}
-  };
-  Object.keys(P).forEach(function(k){var b=document.getElementById('v3d-p-'+k);if(b)b.addEventListener('click',P[k]);});
-  var mx=document.getElementById('v3d-max');
-  if(mx)mx.addEventListener('click',function(){var on=wrap.classList.toggle('v3d-full');mx.textContent=on?'Close full screen':'Full screen';document.documentElement.style.overflow=on?'hidden':'';resize();});
-  sync();
-
+  // ---------------------------------------------------------------- info, picking, measuring
+  function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+  function showPart(pi){var p=PARTS[pi], T=TYPES[p.t];
+    info.innerHTML='<b>'+(T.mk?T.mk+' · ':'')+T.n+'</b><span>'+(p.l?p.l+'. ':'')+T.note+'</span><span class="v3d-qty">In model: '+T.count+(T.list!=null?' · Cutting list: '+T.list:'')+'</span>'+
+      '<button type="button" class="v3d-btn v3d-mini" id="v3d-find">Highlight all '+(T.mk||'of these')+'</button>';
+    document.getElementById('v3d-find').onclick=function(){selectType(p.t,true);};}
+  var measuring=false, mA=null, mLine=null, mDots=[];
+  var dotGeo=new THREE.SphereGeometry(0.008,12,8), dotMat=new THREE.MeshBasicMaterial({color:0xd2452a,depthTest:false});
+  function clearMeasure(){mA=null;if(mLine){scene.remove(mLine);mLine=null;}mDots.forEach(function(d){scene.remove(d);});mDots=[];}
+  function dot(p){var d=new THREE.Mesh(dotGeo,dotMat);d.position.copy(p);d.renderOrder=9;scene.add(d);mDots.push(d);}
   var ray=new THREE.Raycaster(), down=null;
+  function pick(e){var r=canvas.getBoundingClientRect();
+    ray.setFromCamera({x:((e.clientX-r.left)/r.width)*2-1,y:-((e.clientY-r.top)/r.height)*2+1},camera);
+    var objs=inst.concat(capInst,prismMeshes).filter(function(o){return o.parent&&o.parent.visible&&(o.visible!==false);});
+    var hits=ray.intersectObjects(objs,false).filter(function(h){return cutX.distanceToPoint(h.point)>=-1e-5&&cutY.distanceToPoint(h.point)>=-1e-5&&cutZ.distanceToPoint(h.point)>=-1e-5;});
+    for(var i=0;i<hits.length;i++){var h=hits[i], o=h.object;var pi=o.isInstancedMesh?o.userData.owner[h.instanceId]:o.userData.owner;
+      if(pi==null||!partVisible(pi))continue;var mk=o.isInstancedMesh?o.userData.mat:null;
+      if(mk&&MATDEF[mk].transparent&&i<hits.length-1)continue;return {pi:pi,point:h.point};}
+    return null;}
   canvas.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];});
   canvas.addEventListener('pointerup',function(e){
     if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
-    var r=canvas.getBoundingClientRect();
-    ray.setFromCamera({x:((e.clientX-r.left)/r.width)*2-1,y:-((e.clientY-r.top)/r.height)*2+1},camera);
-    var objs=[];scene.traverse(function(o){if(o.isMesh&&o.userData.name&&(!o.parent||o.parent.visible))objs.push(o);});
-    var hits=ray.intersectObjects(objs,false).filter(function(h){return cut.distanceToPoint(h.point)>=-1e-4;});
-    var solid=hits.filter(function(h){return !h.object.material.transparent;});
-    var h=(hits[0]&&hits[0].object.material.transparent&&solid[0]&&solid[0].distance-hits[0].distance<4)?solid[0]:hits[0];
-    if(h)show([h.object.userData.name,h.object.userData.note]);
-  });
+    var h=pick(e);if(!h)return;
+    if(measuring){var p=h.point.clone();
+      if(!mA||mDots.length>=2){clearMeasure();mA=p;dot(p);info.innerHTML='<b>Measuring</b><span>Now tap the second point.</span>';}
+      else{dot(p);var g=new THREE.BufferGeometry().setFromPoints([mA,p]);mLine=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xd2452a,depthTest:false}));mLine.renderOrder=9;scene.add(mLine);
+        var dx=(p.x-mA.x)/S, dz=(p.y-mA.y)/S, dy=-(p.z-mA.z)/S, d=Math.sqrt(dx*dx+dy*dy+dz*dz);
+        info.innerHTML='<b>'+fmt(d)+' mm</b><span>Along x '+fmt(Math.abs(dx))+' · across y '+fmt(Math.abs(dy))+' · up z '+fmt(Math.abs(dz))+'</span><span class="v3d-qty">Tap two more points to measure again.</span>';mA=null;}
+      return;}
+    showPart(h.pi);});
 
-  window.__v3dStage=function(show,fresh,cam){
-    ex.value=0;exT=0;exC=0;
-    order.forEach(function(k){layers[k].visible=true;});
-    scene.traverse(function(o){var k=o.userData&&o.userData.key;if(!k)return;
-      o.visible=show.indexOf(k)>=0;
-      if(o.isMesh&&!o.userData.edge){if(!o.userData.orig)o.userData.orig=o.material;
-        if(fresh.indexOf(k)>=0){if(!o.userData.hi){var m=o.userData.orig.clone();m.emissive=new THREE.Color(css('--accent'));m.emissiveIntensity=0.16;o.userData.hi=m;}o.material=o.userData.hi;}
-        else o.material=o.userData.orig;}});
-    cut.constant=-((cam.cut!=null?cam.cut:-1500))*S;
-    camera.position.set(cam.p[0],cam.p[1],cam.p[2]);controls.target.set(cam.t[0],cam.t[1],cam.t[2]);controls.update();
-    order.forEach(function(k){layers[k].position.y=0;});renderer.render(scene,camera);return true;};
+  // ---------------------------------------------------------------- parts browser
+  var list=document.getElementById('v3d-list'), search=document.getElementById('v3d-search');
+  function selectType(t,frame){hiType=(hiType===t&&!frame)?-1:t;refresh();
+    Array.prototype.forEach.call(list.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.t===hiType));});
+    if(hiType>=0&&frame)frameType(hiType);
+    if(hiType>=0){var T=TYPES[hiType];info.innerHTML='<b>'+(T.mk?T.mk+' · ':'')+T.n+'</b><span>'+T.note+'</span><span class="v3d-qty">In model: '+T.count+(T.list!=null?' · Cutting list: '+T.list:'')+'</span>';}}
+  function frameType(t){var bb=[1e9,1e9,1e9,-1e9,-1e9,-1e9];PARTS.forEach(function(p,pi){if(p.t!==t)return;var b=partBoxes[pi];for(var i=0;i<3;i++){bb[i]=Math.min(bb[i],b[i]);bb[i+3]=Math.max(bb[i+3],b[i+3]);}});
+    if(TYPES[t].ph>stageN){stageN=NPH;stageIn.value=NPH;refresh();}
+    var c=new THREE.Vector3((bb[0]+bb[3])/2*S,(bb[2]+bb[5])/2*S,-(bb[1]+bb[4])/2*S);var size=Math.max(bb[3]-bb[0],bb[4]-bb[1],bb[5]-bb[2])*S;
+    var dist=Math.max(size*1.2,0.35);controls.target.copy(c);camera.position.set(c.x-dist*0.65,c.y+dist*0.55,c.z+dist*0.75);}
+  function buildList(){var q=(search.value||'').toLowerCase();var html='';var cur=-1;
+    TYPES.map(function(T,i){return [T,i];}).sort(function(a,b){return a[0].ph-b[0].ph||(a[0].mk||'zz').localeCompare(b[0].mk||'zz',undefined,{numeric:true});}).forEach(function(r){var T=r[0],i=r[1];
+      if(q&&(T.n+' '+(T.mk||'')).toLowerCase().indexOf(q)<0)return;
+      if(T.ph!==cur){cur=T.ph;html+='<li class="v3d-lh">'+(cur?('Phase '+cur+' · '+DATA.phases[cur-1]):'Context')+'</li>';}
+      var bad=T.list!=null&&T.list!==T.count;
+      html+='<li><button type="button" data-t="'+i+'" aria-pressed="'+(i===hiType)+'"><span class="v3d-mk">'+(T.mk||'·')+'</span><span class="v3d-nm">'+T.n+'</span><span class="v3d-ct'+(bad?' bad':'')+'">'+T.count+(T.list!=null?' / '+T.list:'')+'</span></button></li>';});
+    list.innerHTML=html;}
+  list.addEventListener('click',function(e){var b=e.target.closest('button');if(b)selectType(+b.dataset.t,true);});
+  search.addEventListener('input',buildList);
+
+  // ---------------------------------------------------------------- controls
+  var stageIn=document.getElementById('v3d-stagein'), exIn=document.getElementById('v3d-explode'), cxIn=document.getElementById('v3d-cutx'), cyIn=document.getElementById('v3d-cuty'), czIn=document.getElementById('v3d-cutz');
+  stageIn.max=NPH;stageIn.value=NPH;
+  stageIn.addEventListener('input',function(){stageN=+stageIn.value;refresh();});
+  exIn.addEventListener('input',function(){explode=+exIn.value;});
+  var flipX=1, flipY=1;
+  function setCuts(){var x=-1100+(+cxIn.value)*(11700+1100), y=2500-(+cyIn.value)*5000, z=460-(+czIn.value)*460;
+    cutX.normal.set(flipX,0,0);cutX.constant=+cxIn.value>0?-flipX*x*S:100;
+    cutY.normal.set(0,0,flipY);cutY.constant=+cyIn.value>0?flipY*y*S:100;
+    cutZ.constant=+czIn.value>0?z*S:100;
+    var lx=document.getElementById('v3d-cutx-l'),ly=document.getElementById('v3d-cuty-l'),lz=document.getElementById('v3d-cutz-l');
+    if(lx)lx.textContent=+cxIn.value>0?'x = '+fmt(x):'off';if(ly)ly.textContent=+cyIn.value>0?'y = '+fmt(y):'off';if(lz)lz.textContent=+czIn.value>0?'z = '+fmt(z):'off';}
+  function userCut(){flipX=1;flipY=1;setCuts();}
+  cxIn.addEventListener('input',userCut);cyIn.addEventListener('input',userCut);czIn.addEventListener('input',userCut);
+  var mBtn=document.getElementById('v3d-measure');
+  mBtn.addEventListener('click',function(){measuring=!measuring;mBtn.setAttribute('aria-pressed',String(measuring));clearMeasure();
+    info.innerHTML=measuring?'<b>Measuring</b><span>Tap two points on the model.</span>':'<b>Tap any part</b><span>to see what it is, its mark and how many there are.</span>';});
+  document.getElementById('v3d-clear').addEventListener('click',function(){hiType=-1;isolate=false;hidden={};hideT={};document.getElementById('v3d-iso').setAttribute('aria-pressed','false');refresh();buildList();});
+  document.getElementById('v3d-iso').addEventListener('click',function(){isolate=!isolate;this.setAttribute('aria-pressed',String(isolate));refresh();});
+  function cutAtX(x){return (x+1100)/(11700+1100);}
+  function cutAtY(y){return (2500-y)/5000;}
+  function cutAtZ(z){return (460-z)/460;}
+  var VIEWS=DATA.views;
+  function go(v){if(v.stage!=null){stageN=v.stage;stageIn.value=v.stage;}else{stageN=NPH;stageIn.value=NPH;}
+    tintK=v.tint!=null?v.tint:.12;exIn.value=v.ex||0;explode=v.ex||0;cxIn.value=v.cx!=null?cutAtX(v.cx):0;cyIn.value=v.cy!=null?cutAtY(v.cy):0;czIn.value=v.cz!=null?cutAtZ(v.cz):0;
+    flipX=v.cxf?-1:1;flipY=v.cyf?-1:1;setCuts();
+    camera.position.set(v.p[0],v.p[1],v.p[2]);controls.target.set(v.t[0],v.t[1],v.t[2]);hiType=v.hi!=null?typeByMark(v.hi):-1;isolate=!!v.iso;
+    hidden={};(v.hide||[]).forEach(function(ph){hidden[ph]=true;});hideT={};(v.hideT||[]).forEach(function(m){var i=typeByMark(m);if(i>=0)hideT[i]=true;});
+    document.getElementById('v3d-iso').setAttribute('aria-pressed',String(isolate));refresh();buildList();if(v.note)info.innerHTML='<b>'+v.name+'</b><span>'+v.note+'</span>';}
+  var vrow=document.getElementById('v3d-views');
+  VIEWS.forEach(function(v,i){var b=document.createElement('button');b.type='button';b.className='v3d-btn'+(v.close?' v3d-zoom':'');b.textContent=v.name;b.id='v3d-view-'+i;b.addEventListener('click',function(){go(v);});vrow.appendChild(b);});
+  var mx=document.getElementById('v3d-max');
+  if(mx)mx.addEventListener('click',function(){var on=wrap.classList.toggle('v3d-full');mx.textContent=on?'Close full screen':'Full screen';document.documentElement.style.overflow=on?'hidden':'';resize();});
+  function fitNear(){var d=camera.position.distanceTo(controls.target),n=Math.min(Math.max(d/160,0.003),0.15);
+    if(Math.abs(n-camera.near)/camera.near>0.15){camera.near=n;camera.far=Math.max(60,d*30);camera.updateProjectionMatrix();}}
+  window.__v3dGo=function(i){go(VIEWS[i]);controls.update();fitNear();renderer.render(scene,camera);return true;};
+  window.__v3dView=function(v){go(v);controls.update();fitNear();renderer.render(scene,camera);return true;};
+  window.__v3dShot=function(v){if(v)go(v);controls.update();fitNear();renderer.render(scene,camera);return canvas.toDataURL('image/png');};
+  window.__v3dTypes=function(){return TYPES.map(function(T,i){return {i:i,mk:T.mk,key:T.key,n:T.n,ph:T.ph,count:T.count};});};
+  window.__v3dCount=function(){return {parts:PARTS.length,meshes:inst.length,types:TYPES.length};};
+
   function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(stage);resize();
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){readColors();refresh();});}catch(e){}
+  new MutationObserver(function(){readColors();refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  // ---------------------------------------------------------------- connection catalogue
+  var cl=document.getElementById('v3d-conns');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function mm(n){return (Math.round(n*10)/10).toString();}
+  if(cl&&DATA.conns){var h='';
+    DATA.conns.forEach(function(c,i){
+      var rows='';
+      if(c.stack){c.stack.forEach(function(r){var ply=c.plies.some(function(p){return p[0]===r[0]&&p[1]===r[1];});rows+='<tr class="'+(ply?'ply':'')+'"><td>'+esc(r[0])+'</td><td>'+mm(r[1])+'</td></tr>';});
+        rows+='<tr class="tot"><td>Grip (plies) '+mm(c.grip)+' · used under the head</td><td>'+mm(c.used)+'</td></tr>';
+        rows+='<tr><td>Bolt length</td><td>'+c.L+'</td></tr>';
+        rows+='<tr class="'+(c.past>=3?'ok':'bad')+'"><td>Thread past the nut</td><td>'+mm(c.past)+'</td></tr>';}
+      else{c.plies.forEach(function(r){rows+='<tr class="ply"><td>'+esc(r[0])+'</td><td>'+mm(r[1])+'</td></tr>';});
+        if(c.plies.length>1)rows+='<tr class="tot"><td>Total</td><td>'+mm(c.grip)+'</td></tr>';}
+      var q=(c.qty||[]).map(function(r){return (r[0]?r[0]+' ':'')+esc(r[1])+': '+r[2];}).join(' · ');
+      h+='<li class="v3d-conn"><div class="v3d-conn-h"><b>'+esc(c.name)+'</b><button type="button" class="v3d-btn v3d-mini" data-c="'+i+'">Show in 3D</button></div>'+
+        '<p class="v3d-f">'+esc(c.fastener)+'</p><table class="v3d-stack">'+rows+'</table><p>'+esc(c.check)+'</p>'+
+        (c.access&&c.access!=='—'?'<p class="v3d-acc"><b>Access:</b> '+esc(c.access)+'</p>':'')+(q?'<p class="v3d-cq">In the model: '+q+'</p>':'')+'</li>';});
+    cl.innerHTML=h;
+    cl.addEventListener('click',function(e){var b=e.target.closest('button[data-c]');if(!b)return;var c=DATA.conns[+b.dataset.c];
+      go(c.view);try{stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});}catch(er){stage.scrollIntoView();}});}
+  window.__v3dConn=function(i){var c=DATA.conns[i];go(c.view);controls.update();fitNear();renderer.render(scene,camera);return canvas.toDataURL('image/png');};
+
+  buildList();go(VIEWS[0]);
   (function loop(){requestAnimationFrame(loop);
-    exC+=reduce?(exT-exC):(exT-exC)*0.15;
-    order.forEach(function(k){layers[k].position.y=exC*EXP[k]*0.55;});
-    controls.update();renderer.render(scene,camera);})();
+    exC+=reduce?(explode-exC):(explode-exC)*0.15;
+    phaseGroups.forEach(function(g,i){g.position.y=exC*Math.max(i-1,0)*0.16;});
+    controls.update();fitNear();renderer.render(scene,camera);})();
 })();
