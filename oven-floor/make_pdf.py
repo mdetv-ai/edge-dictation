@@ -17,7 +17,8 @@ def table(head, rows, cls=""):
     b = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in r) + "</tr>" for r in rows)
     return f'<table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
 
-from geom import REV
+from geom import REV, PANX0, PANX1
+PAN_LAST = PANX1 - (PANX0 + 8900 - 50)   # same split as parts.py: 3000 / 3000 / 3000 / rest, lapped 50
 setting = table(["Purlin", "Web at y", "Flange points", "Section", "Length", "x range", "Role"], P["setting"], "small")
 notes = "<ol class='notes'>" + "".join(f"<li>{html.escape(n)}</li>" for n in P["notes"]) + "</ol>"
 levels = table(["Level above datum", "mm"], P["levels"], "small")
@@ -32,7 +33,7 @@ sheets = [
     ("Base frame: I-beams and PFC cross members", "1:40", dwg("frame") + '<p class="sub">Both beams and all 21 PFCs sit on the slab, tops flush at 125. PFCs C1 to C20 have their backs at x = -700, -100, 500 ... 10 700 with toes to the rear. C21 is turned round with its back at x = 11 300.</p>'),
     ("1.2 sheet layout", "1:40", dwg("sheet") + '<p class="sub">Sheets run lengthwise. Screw to every PFC at 300 centres. The sheet is the underside of the insulation box and stops rockwool dropping through; the purlins carry the loads.</p>'),
     ("Purlin frame and setting-out", "1:40", dwg("purlins") + setting),
-    ("Floor pans and rails", "1:40", dwg("pans") + '<p class="sub">Pans are loose. Pan pieces per run: 3 at 3000 and 1 at 2296, lapped 50 with the door-end sheet on top.</p>'),
+    ("Floor pans and rails", "1:40", dwg("pans") + f'<p class="sub">Pans are loose. Pan pieces per run: 3 at 3000 and 1 at {PAN_LAST:g}, lapped 50 with the door-end sheet on top.</p>'),
     ("Section A-A and wall base detail", "1:20, 1:5", dwg("section") + dwg("wall")),
     ("Rail detail", "1:3", dwg("vrail") + '<p class="sub">All four rails are the same: rail purlin webs at y = -1200, -200, +200 and +1200. The base plate is centred on the purlin web and bolted on the flange side only.</p>'),
     ("Fabricated parts and fixing details", "1:6", dwg("fab")),
