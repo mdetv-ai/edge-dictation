@@ -1,0 +1,2175 @@
+<title>Oven Floor Platform</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a drawing sheet. Title block up top, findings, then the drawing set, parts list, build order, prompts. */
+:root{
+  --paper:#f3f5f6; --card:#fbfcfc; --ink:#1c2731; --muted:#566571; --rule:#cdd5da;
+  --steel:#6f7d88; --steel2:#b7c1c8; --galv:#d8dee2; --wool:#e2c46b; --woolline:#a3812a;
+  --pad:#9a6440; --board:#efe9dc; --accent:#c4361b; --dim:#2a6a8a; --slab:#dcdcd6;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#11181d; --card:#172028; --ink:#dbe3e8; --muted:#97a6b1; --rule:#2c3943;
+  --steel:#7d8c97; --steel2:#4b5862; --galv:#37434c; --wool:#b8963f; --woolline:#7b6022;
+  --pad:#a8734f; --board:#6d675c; --accent:#ff6d4c; --dim:#74b6d6; --slab:#272c30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#11181d; --card:#172028; --ink:#dbe3e8; --muted:#97a6b1; --rule:#2c3943;
+  --steel:#7d8c97; --steel2:#4b5862; --galv:#37434c; --wool:#b8963f; --woolline:#7b6022;
+  --pad:#a8734f; --board:#6d675c; --accent:#ff6d4c; --dim:#74b6d6; --slab:#272c30; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--cond);font-weight:600;letter-spacing:.01em;text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(40px,7vw,68px);font-weight:700;text-transform:uppercase}
+h2{font-size:30px;text-transform:uppercase;display:flex;gap:14px;align-items:baseline}
+h2 .ref{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.06em}
+h3{font-size:21px}
+p{margin:0;max-width:68ch}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+section{display:grid;gap:22px}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1.5px solid var(--ink)}
+.sheet-head>div{padding:22px 24px;display:grid;gap:14px;align-content:start;min-width:0}
+.sheet-head .tb{border-left:1.5px solid var(--ink);padding:0;gap:0}
+.tb dl{margin:0;display:grid;grid-template-columns:auto 1fr}
+.tb dt,.tb dd{margin:0;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:14px}
+.tb dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--rule)}
+.tb dd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tb dl>:nth-last-child(-n+2){border-bottom:0}
+.lede{font-size:18px;max-width:62ch}
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.finding{padding:20px 22px 22px 0;display:grid;gap:8px;border-bottom:1px solid var(--rule);align-content:start}
+.finding:nth-child(even){padding-left:22px;padding-right:0;border-left:1px solid var(--rule)}
+.finding .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.finding p{font-size:15.5px}
+figure{margin:0;display:grid;gap:10px}
+.fig{background:var(--card);border:1px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig svg{display:block;width:100%;height:auto}
+figcaption{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+figcaption b{font-family:var(--cond);font-size:19px;color:var(--ink);letter-spacing:.02em;text-transform:uppercase;font-weight:600}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.details figure.wide{grid-column:1/-1}
+.scroll-hint{display:none;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+.tablewrap{overflow-x:auto;border-top:1.5px solid var(--ink)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td.n{font-family:var(--mono);font-weight:600;width:44px}
+td.n span{display:inline-grid;place-items:center;width:28px;height:28px;border:1.25px solid var(--ink);border-radius:50%;font-size:13px}
+td.q{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14.5px;color:var(--muted)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:0;border-top:1.5px solid var(--ink)}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-weight:600;color:var(--accent);font-size:15px;padding-top:2px}
+ol.steps b{font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15.5px}
+.checks li::before{content:"";width:16px;height:16px;border:1.5px solid var(--ink);margin-top:4px}
+.prompt{display:grid;gap:10px;border:1px solid var(--rule);background:var(--card);padding:18px 20px}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.prompt pre{margin:0;white-space:pre-wrap;font-family:var(--mono);font-size:13.5px;line-height:1.6;color:var(--ink)}
+button.copy{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;padding:8px 14px;cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{font-size:13.5px;color:var(--muted);border-top:1.5px solid var(--ink);padding-top:14px;display:grid;gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;border:1px solid var(--ink);vertical-align:-1px;margin-right:6px}
+@media (max-width:760px){
+  .sheet-head{grid-template-columns:minmax(0,1fr)}
+  .sheet-head .tb{border-left:0;border-top:1.5px solid var(--ink)}
+  .findings,.details,.checks{grid-template-columns:minmax(0,1fr)}
+  .finding,.finding:nth-child(even){padding:18px 0;border-left:0}
+  .scroll-hint{display:block}
+  h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.v3d{display:grid;gap:14px}
+.v3d-stage{position:relative;background:var(--card);border:1px solid var(--rule);aspect-ratio:16/10;min-height:340px;max-width:100%;overflow:hidden}
+.v3d-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.v3d-stage canvas:active{cursor:grabbing}
+.v3d-info{position:absolute;left:12px;bottom:12px;max-width:min(380px,calc(100% - 24px));background:var(--paper);border:1px solid var(--ink);padding:10px 12px;display:grid;gap:4px;font-size:14px;line-height:1.45}
+.v3d-info b{font-family:var(--cond);font-size:18px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.v3d-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+.v3d-controls{display:grid;gap:12px}
+.v3d-row{display:flex;flex-wrap:wrap;gap:8px}
+.v3d-btn,.v3d-chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;border:1.25px solid var(--ink);background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer}
+.v3d-btn:hover,.v3d-chip:hover{background:var(--rule)}
+.v3d-btn:focus-visible,.v3d-chip:focus-visible,.v3d-slider input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.v3d-chip{display:inline-flex;align-items:center;gap:8px}
+.v3d-chip i{width:12px;height:12px;border:1px solid var(--ink);display:inline-block}
+.v3d-chip[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.v3d-slider{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px;align-items:center;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.v3d-slider input{width:100%;accent-color:var(--accent)}
+@media (max-width:760px){.v3d-stage{aspect-ratio:4/5}.v3d-slider{grid-template-columns:minmax(0,1fr)}}
+
+.v3d-fallback[hidden]{display:none}
+
+.v3d-stage{aspect-ratio:auto;height:min(78vh,720px);min-height:420px}
+.v3d-maxbtn{position:absolute;right:12px;top:12px;background:var(--paper)}
+.v3d-zoom{border-style:dashed}
+.v3d.v3d-full{position:fixed;inset:0;z-index:60;background:var(--paper);padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));grid-template-rows:minmax(0,1fr) auto;overflow:auto}
+.v3d.v3d-full .v3d-stage{height:auto;min-height:0}
+.v3d.v3d-full .v3d-controls{max-height:38vh;overflow:auto}
+.stale{border:1.5px solid var(--accent);padding:12px 14px;font-size:15px;max-width:none}
+@media (max-width:760px){.v3d-stage{aspect-ratio:auto;height:72vh}}
+/* drawing classes */
+svg.dw .ink{stroke:var(--ink);fill:none}
+svg.dw .f-steel{fill:var(--steel);stroke:var(--ink)}
+svg.dw .f-steel2{fill:var(--steel2);stroke:var(--ink)}
+svg.dw .f-galv{fill:var(--galv);stroke:var(--ink)}
+svg.dw .f-wool{stroke:var(--ink)}
+svg.dw .f-woolp{fill:var(--wool)}
+svg.dw .f-pad{fill:var(--pad);stroke:var(--ink)}
+svg.dw .f-blk{fill:var(--board);stroke:var(--ink)}
+svg.dw .f-rail{fill:var(--accent);stroke:var(--ink)}
+svg.dw .f-slab{stroke:var(--ink)}
+svg.dw .f-bg{fill:var(--paper);stroke:var(--ink)}
+svg.dw .f-wall{stroke:var(--ink)}
+svg.dw .ghost{fill:none;stroke:var(--ink);stroke-dasharray:6 4;opacity:.6}
+svg.dw .hid{fill:none;stroke:var(--ink);stroke-dasharray:3 3;opacity:.7}
+svg.dw .dim{stroke:var(--dim);fill:none}
+svg.dw .dimt{fill:var(--dim);font-family:var(--mono);}
+svg.dw .lead{stroke:var(--ink);fill:none}
+svg.dw .bal{fill:var(--paper);stroke:var(--ink)}
+svg.dw .lbl{fill:var(--ink);font-family:var(--mono);font-weight:600}
+svg.dw .balt{fill:var(--ink);font-family:var(--mono);font-weight:600;text-anchor:middle;dominant-baseline:central}
+svg.dw .t{fill:var(--ink);font-family:var(--mono)}
+svg.dw .tm{fill:var(--muted);font-family:var(--mono)}
+svg.dw .ta{fill:var(--accent);font-family:var(--mono);font-weight:600}
+svg.dw .zone{fill:var(--ink);font-family:var(--cond);font-weight:600;letter-spacing:.04em}
+svg.dw .ruled{stroke:var(--ink);fill:none}
+svg.dw .pat-ink{stroke:var(--ink);fill:none}
+svg.dw .pat-wool{stroke:var(--woolline);fill:none}
+svg.dw .pat-bg-wool{fill:var(--wool)}
+svg.dw .pat-bg-slab{fill:var(--slab)}
+svg.dw .pat-dot{fill:var(--ink);opacity:.35}
+svg.dw rect,svg.dw line,svg.dw path,svg.dw polygon,svg.dw polyline,svg.dw circle{vector-effect:non-scaling-stroke;stroke-width:1}
+svg.dw .thick{stroke-width:2}
+svg.dw .thin{stroke-width:.6}
+svg.dw .iso-st-t{fill:var(--steel);stroke:var(--ink)}
+svg.dw .iso-st-x{fill:color-mix(in srgb,var(--steel) 80%,#000);stroke:var(--ink)}
+svg.dw .iso-st-y{fill:color-mix(in srgb,var(--steel) 62%,#000);stroke:var(--ink)}
+svg.dw .iso-pu-t{fill:var(--steel2);stroke:var(--ink)}
+svg.dw .iso-pu-x{fill:color-mix(in srgb,var(--steel2) 80%,#000);stroke:var(--ink)}
+svg.dw .iso-pu-y{fill:color-mix(in srgb,var(--steel2) 65%,#000);stroke:var(--ink)}
+svg.dw .iso-gv-t{fill:var(--galv);stroke:var(--ink)}
+svg.dw .iso-gv-x{fill:color-mix(in srgb,var(--galv) 80%,#000);stroke:var(--ink)}
+svg.dw .iso-gv-y{fill:color-mix(in srgb,var(--galv) 65%,#000);stroke:var(--ink)}
+svg.dw .iso-wo-t{fill:var(--wool);stroke:var(--ink)}
+svg.dw .iso-wo-x{fill:color-mix(in srgb,var(--wool) 82%,#000);stroke:var(--ink)}
+svg.dw .iso-wo-y{fill:color-mix(in srgb,var(--wool) 68%,#000);stroke:var(--ink)}
+svg.dw .iso-pd-t{fill:var(--pad);stroke:var(--ink)}
+svg.dw .iso-pd-x{fill:color-mix(in srgb,var(--pad) 80%,#000);stroke:var(--ink)}
+svg.dw .iso-pd-y{fill:color-mix(in srgb,var(--pad) 65%,#000);stroke:var(--ink)}
+svg.dw .iso-rl-t{fill:var(--accent);stroke:var(--ink)}
+svg.dw .iso-rl-x{fill:color-mix(in srgb,var(--accent) 80%,#000);stroke:var(--ink)}
+svg.dw .iso-rl-y{fill:color-mix(in srgb,var(--accent) 65%,#000);stroke:var(--ink)}
+svg.dw .iso-bk-t{fill:var(--board);stroke:var(--ink)}
+svg.dw .iso-bk-x{fill:color-mix(in srgb,var(--board) 80%,#000);stroke:var(--ink)}
+svg.dw .iso-bk-y{fill:color-mix(in srgb,var(--board) 65%,#000);stroke:var(--ink)}
+svg.dw .iso-gh{fill:var(--ink);fill-opacity:.04;stroke:var(--ink);stroke-dasharray:6 4;opacity:.7}
+svg.dw .iso-slab{fill:var(--slab);stroke:var(--ink);opacity:.8}
+</style>
+
+<div class="wrap">
+
+<header class="sheet-head">
+  <div>
+    <span class="label">RDM drg 36482 rev C · electric box oven · Plant Materials Ltd</span>
+    <h1>Oven Floor Platform</h1>
+    <p class="lede">An insulated all-steel floor for the powder-coating oven, built on your two 125 × 125 beams and good for 180 °C. The frame sits under the insulation in a ventilated air gap. The floor gets 200 mm of rockwool to match the 200 mm going on the outside of the walls and roof. The walls sit straight on a continuous strip of insulating block. Each rack runs on one V rail and one flat rail, carried on steel supports that touch only insulating blocks.</p>
+  </div>
+  <div class="tb">
+    <dl>
+      <dt>Oven, external</dt><dd>11 100 × 3 900 (11 500 × 4 300 clad)</dd>
+      <dt>Oven, internal</dt><dd>11 000 × 3 800 × 2 500</dd>
+      <dt>Walls / roof</dt><dd>+200 mm rockwool outside</dd>
+      <dt>Running temp</dt><dd>180 °C (RDM drg says 30–80)</dd>
+      <dt>Floor insulation</dt><dd>200 mm rockwool</dd>
+      <dt>Top of floor</dt><dd>430 above slab</dd>
+      <dt>Top of rail</dt><dd>≈ 480 above slab</dd>
+      <dt>Dimensions</dt><dd>mm, not to scale on screen</dd>
+    </dl>
+  </div>
+</header>
+
+<section aria-labelledby="h-3d">
+  <h2 id="h-3d">3D model <span class="ref">Drag to turn · scroll or pinch to zoom</span></h2>
+  <div class="v3d" id="v3d">
+    <div class="v3d-stage" id="v3d-stage">
+      <canvas id="v3d-canvas" aria-label="3D model of the oven floor platform"></canvas>
+      <div class="v3d-info" id="v3d-info" aria-live="polite"><b>Tap any part</b><span>to see what it is and what it does.</span></div>
+      <button type="button" class="v3d-btn v3d-maxbtn" id="v3d-max">Full screen</button>
+      <p class="v3d-fallback" id="v3d-fallback" hidden>This browser can't show the 3D model. The drawings below show the same build.</p>
+    </div>
+    <div class="v3d-controls">
+      <div class="v3d-row" aria-label="Whole-oven views">
+        <button type="button" class="v3d-btn" id="v3d-p-apart">Pulled apart</button>
+        <button type="button" class="v3d-btn" id="v3d-p-built">Built</button>
+        <button type="button" class="v3d-btn" id="v3d-p-floor">Floor only</button>
+        <button type="button" class="v3d-btn" id="v3d-p-slice">Slice across</button>
+      </div>
+      <div class="v3d-row" aria-label="Close-up views">
+        <button type="button" class="v3d-btn v3d-zoom" id="v3d-p-rail">Rail close-up</button>
+        <button type="button" class="v3d-btn v3d-zoom" id="v3d-p-wall">Wall base close-up</button>
+        <button type="button" class="v3d-btn v3d-zoom" id="v3d-p-door">Door threshold</button>
+      </div>
+      <label class="v3d-slider" for="v3d-explode"><span>Pull layers apart</span><input type="range" id="v3d-explode" min="0" max="1" step="0.01" value="0.6"></label>
+      <label class="v3d-slider" for="v3d-cut"><span>Cut away from the door end</span><input type="range" id="v3d-cut" min="0" max="1" step="0.002" value="0"></label>
+      <div class="v3d-row v3d-layers" id="v3d-layers"></div>
+    </div>
+  </div>
+  <p class="note">The model is to scale and shows the design after the review below, with real steel profiles. The racks, fans and RDM side ducts are placeholders: swap in the real sizes when you have them.</p>
+</section>
+
+
+<section aria-labelledby="h-review">
+  <h2 id="h-review">Review <span class="ref">What didn't make sense, and the fix</span></h2>
+  <div class="findings">
+    <div class="finding">
+      <span class="tag">Rails · would bind</span>
+      <h3>One V rail and one flat rail per rack</h3>
+      <p>Four V rails don't work. At 180 °C a rack grows about 2 mm across a 1 m wheel spacing, but the rails are held by the cold frame and stay put. V wheels on both sides would bind or climb the rail. Each rack now runs V-groove wheels on one V rail, which steers it, and plain wheels on a flat rail, which can drift sideways.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Floor skin · would buckle</span>
+      <h3>Loose floor pans, not one clamped sheet</h3>
+      <p>The floor skin was bolted down under all four rails. Each 1 m bay wants to grow about 2 mm when hot, and held at both edges it would bow up roughly 25 mm. The skin is now five lengthwise pans laid loose between the rails. Their edges tuck under the rail base plates and are free to slide.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Door line · heat leak</span>
+      <h3>Stop the hot steel at the doors</h3>
+      <p>The rails and floor skin ran straight out under the doors. That conducts roughly 0.5 kW out, makes the apron hot to touch, and ties the hot rails to the cold ones. The hot rails now stop at the door line with a 15 mm angled joint, and separate cold rails carry on outside. Fix the hot rails at the door end and let them grow about 20 mm toward the back, with a 25 mm gap before the end stops. The insulating strip now runs across the doorway too, and the apron is plain steel with no rockwool.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Rail blocks · fragile</span>
+      <h3>Bigger blocks, held in steel cups</h3>
+      <p>The rail blocks were 75 mm wide and 150 mm tall, with screws into the board. That shape tips under side loads, and screws pull out of brittle board. They are now 150 mm cubes of glass-mica board, sitting in a folded steel cup on the purlin and under a steel saddle on the rail support. The block only ever takes squash load and nothing is fixed through it.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Doors · unsupported</span>
+      <h3>Steel under the door posts</h3>
+      <p>The doors need the extra 200 mm too, or they lose about 1 kW on their own. That makes each leaf heavy, and the posts they hang from were standing on brick. Each post now has a steel stub bolted to the frame, on a 25 mm insulating pad. Check the hinges and swing with RDM, trim about 60 mm off the door bottoms, and fit a high-temperature brush sweep notched over the rails.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Heater · check with RDM</span>
+      <h3>70 kW may not hold 180 °C with the bleed fans open</h3>
+      <p>The oven has two fume bleed fans. If they move about 1 500 m³/h each, as the FF1500 name suggests, pushing that much 180 °C air out takes around 100 kW, more than the heater. The walls and floor lose only about 5 kW after insulating, so the exhaust rate decides whether it reaches temperature. Ask RDM for the bleed rate and whether it can be throttled. Heating 4 t of racks and product also takes about 90 kWh per load.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Ducts · check the fit</span>
+      <h3>RDM's side ducts stand on the floor</h3>
+      <p>The supplied air ducts run along both walls and sit on the oven floor, so the outer floor pans must stay flat and clear. RDM gives 3.0 m usable width between them. Two racks on these rails need about 2.8 m, so check your real rack width against that before fixing the rail positions.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Savings</span>
+      <h3>Where to trim cost</h3>
+      <p>The apron no longer needs tray, rockwool or blocks. If your loaded racks come in under about 500 kg per wheel, 2.4 mm purlins can replace the 1.9 mm ones and the 88 web blocks can go. Rack wheels need high-temperature bearings or plain bronze bushes, because ordinary greased bearings won't last at 180 °C.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-changes">
+  <h2 id="h-changes">Design basis <span class="ref">Unchanged by the review</span></h2>
+  <div class="findings">
+    <div class="finding">
+      <span class="tag">Match the walls</span>
+      <h3>200 mm of rockwool in the floor</h3>
+      <p>With 200 mm outside the walls and roof, a 100 mm floor would be the biggest heat loss. Rough figures at 180 °C: walls about 2 kW, roof about 1 kW, and the floor about 4 kW at 100 mm or about 2 kW at 200 mm. Use two 100 mm layers with staggered joints.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">One continuous wrap</span>
+      <h3>Platform wide enough for the outer insulation</h3>
+      <p>The clad oven is about 11.5 × 4.3 m. The purlins are cut to 4 350 so the floor rockwool runs out under the wall rockwool, and a flashing laps up behind the cladding. The oven sits 200 mm toward the doors on the 12 m beams, which leaves a 700 mm apron, or 500 mm clear in front of the insulated front wall.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Raised floor · no steel through</span>
+      <h3>Walls sit straight on insulating block</h3>
+      <p>The frame, bearers and purlins sit under the tray in a ventilated 225 mm gap, so they stay cool. The walls stand on a continuous strip of high-temp insulating block, 114 wide × 190 high, with no steel sill. A 150 × 10 flat bar on the cold side under the strip spreads the wall load between purlins. Only the rails keep a steel support, because rolling wheels would chip the block.</p>
+    </div>
+    <div class="finding">
+      <span class="tag">Check with RDM</span>
+      <h3>The old outer skin will run at about 150 °C</h3>
+      <p>Under 200 mm of extra insulation, the panels' outer skin sits close to oven temperature. Anything fixed to it has to be rated for that heat or stood off past the new cladding: control panel, cable trays, glands, fan motors, hinges and handles. RDM's drawing still says 30–80 °C, so get the seals, fans and controls confirmed for 180 °C.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-cut">
+  <h2 id="h-cut">Build-up <span class="ref">Cutaway · door end</span></h2>
+  <p class="stale"><b>These 2D drawings were made before the review.</b> The frame, tray, rockwool and wall details (Details 1 and 4) are still right. The rails, floor skin, rail blocks and door threshold have changed: use the 3D model and the review list for those until the drawings are redone.</p>
+  <figure>
+    <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2100 -2350 11600 6300" class="dw" role="img" aria-label="Cutaway of the floor build-up at the door end" style="min-width:720px"><title>Cutaway of the floor build-up at the door end</title><defs>
+<pattern id="isWOOL" patternUnits="userSpaceOnUse" width="120" height="60">
+<rect class="pat-bg-wool" width="120" height="60"/>
+<path class="pat-wool thin" d="M0 30.0 q30.0 -27.0 60 0 t60 0"/></pattern>
+<pattern id="isSLAB" patternUnits="userSpaceOnUse" width="144.0" height="144.0">
+<rect class="pat-bg-slab" width="144.0" height="144.0"/>
+<circle class="pat-dot" cx="30.0" cy="36.0" r="7.199999999999999"/><circle class="pat-dot" cx="102.0" cy="90.0" r="10.799999999999999"/>
+<path class="pat-ink thin" style="opacity:.35" d="M66.0 18.0 l18.0 15.0 l-24.0 6.0z"/></pattern>
+<pattern id="isWALLW" patternUnits="userSpaceOnUse" width="60" height="60">
+<rect class="pat-bg-wool" width="60" height="60"/>
+<path class="pat-wool thin" d="M0 60 L60 0"/></pattern>
+</defs><polygon points="1818.7,-1450.0 7967.4,2100.0 3637.3,4600.0 -2511.5,1050.0" class="iso-slab"/>
+<polygon points="1721.2,-1002.8 6917.4,1997.2 6809.1,2059.8 1613.0,-940.2" class="iso-st-t"/>
+<polygon points="6917.4,2006.2 6809.1,2068.8 6809.1,2059.8 6917.4,1997.2" class="iso-st-x"/>
+<polygon points="1613.0,-931.2 6809.1,2068.8 6809.1,2059.8 1613.0,-940.2" class="iso-st-y"/>
+<polygon points="1669.9,-1080.1 6866.1,1919.9 6860.4,1923.1 1664.3,-1076.9" class="iso-st-t"/>
+<polygon points="6866.1,2026.9 6860.4,2030.1 6860.4,1923.1 6866.1,1919.9" class="iso-st-x"/>
+<polygon points="1664.3,-969.9 6860.4,2030.1 6860.4,1923.1 1664.3,-1076.9" class="iso-st-y"/>
+<polygon points="1721.2,-1118.8 6917.4,1881.2 6809.1,1943.8 1613.0,-1056.2" class="iso-st-t"/>
+<polygon points="6917.4,1890.2 6809.1,1952.8 6809.1,1943.8 6917.4,1881.2" class="iso-st-x"/>
+<polygon points="1613.0,-1047.2 6809.1,1952.8 6809.1,1943.8 1613.0,-1056.2" class="iso-st-y"/>
+<polygon points="1067.4,-623.8 6263.5,2376.2 6207.2,2408.8 1011.1,-591.2" class="iso-st-t"/>
+<polygon points="6263.5,2383.8 6207.2,2416.2 6207.2,2408.8 6263.5,2376.2" class="iso-st-x"/>
+<polygon points="1011.1,-583.8 6207.2,2416.2 6207.2,2408.8 1011.1,-591.2" class="iso-st-y"/>
+<polygon points="1067.4,-733.8 6263.5,2266.2 6259.2,2268.8 1063.0,-731.2" class="iso-st-t"/>
+<polygon points="6263.5,2376.2 6259.2,2378.8 6259.2,2268.8 6263.5,2266.2" class="iso-st-x"/>
+<polygon points="1063.0,-621.2 6259.2,2378.8 6259.2,2268.8 1063.0,-731.2" class="iso-st-y"/>
+<polygon points="1067.4,-741.2 6263.5,2258.8 6207.2,2291.2 1011.1,-708.8" class="iso-st-t"/>
+<polygon points="6263.5,2266.2 6207.2,2298.8 6207.2,2291.2 6263.5,2258.8" class="iso-st-x"/>
+<polygon points="1011.1,-701.2 6207.2,2298.8 6207.2,2291.2 1011.1,-708.8" class="iso-st-y"/>
+<polygon points="201.4,-123.8 5397.5,2876.2 5341.2,2908.8 145.1,-91.2" class="iso-st-t"/>
+<polygon points="5397.5,2883.8 5341.2,2916.2 5341.2,2908.8 5397.5,2876.2" class="iso-st-x"/>
+<polygon points="145.1,-83.8 5341.2,2916.2 5341.2,2908.8 145.1,-91.2" class="iso-st-y"/>
+<polygon points="201.4,-233.8 5397.5,2766.2 5393.2,2768.8 197.0,-231.2" class="iso-st-t"/>
+<polygon points="5397.5,2876.2 5393.2,2878.8 5393.2,2768.8 5397.5,2766.2" class="iso-st-x"/>
+<polygon points="197.0,-121.2 5393.2,2878.8 5393.2,2768.8 197.0,-231.2" class="iso-st-y"/>
+<polygon points="201.4,-241.2 5397.5,2758.8 5341.2,2791.2 145.1,-208.8" class="iso-st-t"/>
+<polygon points="5397.5,2766.2 5341.2,2798.8 5341.2,2791.2 5397.5,2758.8" class="iso-st-x"/>
+<polygon points="145.1,-201.2 5341.2,2798.8 5341.2,2791.2 145.1,-208.8" class="iso-st-y"/>
+<polygon points="-145.1,76.2 5051.1,3076.2 4994.8,3108.8 -201.4,108.8" class="iso-st-t"/>
+<polygon points="5051.1,3083.8 4994.8,3116.2 4994.8,3108.8 5051.1,3076.2" class="iso-st-x"/>
+<polygon points="-201.4,116.2 4994.8,3116.2 4994.8,3108.8 -201.4,108.8" class="iso-st-y"/>
+<polygon points="-197.0,-3.8 4999.1,2996.2 4994.8,2998.8 -201.4,-1.2" class="iso-st-t"/>
+<polygon points="4999.1,3106.2 4994.8,3108.8 4994.8,2998.8 4999.1,2996.2" class="iso-st-x"/>
+<polygon points="-201.4,108.8 4994.8,3108.8 4994.8,2998.8 -201.4,-1.2" class="iso-st-y"/>
+<polygon points="-145.1,-41.2 5051.1,2958.8 4994.8,2991.2 -201.4,-8.8" class="iso-st-t"/>
+<polygon points="5051.1,2966.2 4994.8,2998.8 4994.8,2991.2 5051.1,2958.8" class="iso-st-x"/>
+<polygon points="-201.4,-1.2 4994.8,2998.8 4994.8,2991.2 -201.4,-8.8" class="iso-st-y"/>
+<polygon points="-1011.1,576.2 4185.1,3576.2 4128.8,3608.8 -1067.4,608.8" class="iso-st-t"/>
+<polygon points="4185.1,3583.8 4128.8,3616.2 4128.8,3608.8 4185.1,3576.2" class="iso-st-x"/>
+<polygon points="-1067.4,616.2 4128.8,3616.2 4128.8,3608.8 -1067.4,608.8" class="iso-st-y"/>
+<polygon points="-1063.0,496.2 4133.1,3496.2 4128.8,3498.8 -1067.4,498.8" class="iso-st-t"/>
+<polygon points="4133.1,3606.2 4128.8,3608.8 4128.8,3498.8 4133.1,3496.2" class="iso-st-x"/>
+<polygon points="-1067.4,608.8 4128.8,3608.8 4128.8,3498.8 -1067.4,498.8" class="iso-st-y"/>
+<polygon points="-1011.1,458.8 4185.1,3458.8 4128.8,3491.2 -1067.4,491.2" class="iso-st-t"/>
+<polygon points="4185.1,3466.2 4128.8,3498.8 4128.8,3491.2 4185.1,3458.8" class="iso-st-x"/>
+<polygon points="-1067.4,498.8 4128.8,3498.8 4128.8,3491.2 -1067.4,491.2" class="iso-st-y"/>
+<polygon points="-1613.0,922.2 3583.2,3922.2 3474.9,3984.8 -1721.2,984.8" class="iso-st-t"/>
+<polygon points="3583.2,3931.2 3474.9,3993.8 3474.9,3984.8 3583.2,3922.2" class="iso-st-x"/>
+<polygon points="-1721.2,993.8 3474.9,3993.8 3474.9,3984.8 -1721.2,984.8" class="iso-st-y"/>
+<polygon points="-1664.3,844.9 3531.9,3844.9 3526.2,3848.1 -1669.9,848.1" class="iso-st-t"/>
+<polygon points="3531.9,3951.9 3526.2,3955.1 3526.2,3848.1 3531.9,3844.9" class="iso-st-x"/>
+<polygon points="-1669.9,955.1 3526.2,3955.1 3526.2,3848.1 -1669.9,848.1" class="iso-st-y"/>
+<polygon points="-1613.0,806.2 3583.2,3806.2 3474.9,3868.8 -1721.2,868.8" class="iso-st-t"/>
+<polygon points="3583.2,3815.2 3474.9,3877.8 3474.9,3868.8 3583.2,3806.2" class="iso-st-x"/>
+<polygon points="-1721.2,877.8 3474.9,3877.8 3474.9,3868.8 -1721.2,868.8" class="iso-st-y"/>
+<polygon points="1896.6,-1208.0 1940.8,-1182.5 -1826.4,992.5 -1870.6,967.0" class="iso-pu-t"/>
+<polygon points="1940.8,-1179.5 -1826.4,995.5 -1826.4,992.5 1940.8,-1182.5" class="iso-pu-x"/>
+<polygon points="-1870.6,970.0 -1826.4,995.5 -1826.4,992.5 -1870.6,967.0" class="iso-pu-y"/>
+<polygon points="1896.6,-1302.0 1900.1,-1300.0 -1867.2,875.0 -1870.6,873.0" class="iso-pu-t"/>
+<polygon points="1900.1,-1206.0 -1867.2,969.0 -1867.2,875.0 1900.1,-1300.0" class="iso-pu-x"/>
+<polygon points="-1870.6,967.0 -1867.2,969.0 -1867.2,875.0 -1870.6,873.0" class="iso-pu-y"/>
+<polygon points="1896.6,-1305.0 1940.8,-1279.5 -1826.4,895.5 -1870.6,870.0" class="iso-pu-t"/>
+<polygon points="1940.8,-1276.5 -1826.4,898.5 -1826.4,895.5 1940.8,-1279.5" class="iso-pu-x"/>
+<polygon points="-1870.6,873.0 -1826.4,898.5 -1826.4,895.5 -1870.6,870.0" class="iso-pu-y"/>
+<polygon points="2400.6,-917.0 2444.8,-891.5 -1322.4,1283.5 -1366.6,1258.0" class="iso-pu-t"/>
+<polygon points="2444.8,-888.5 -1322.4,1286.5 -1322.4,1283.5 2444.8,-891.5" class="iso-pu-x"/>
+<polygon points="-1366.6,1261.0 -1322.4,1286.5 -1322.4,1283.5 -1366.6,1258.0" class="iso-pu-y"/>
+<polygon points="2400.6,-1011.0 2404.1,-1009.0 -1363.1,1166.0 -1366.6,1164.0" class="iso-pu-t"/>
+<polygon points="2404.1,-915.0 -1363.1,1260.0 -1363.1,1166.0 2404.1,-1009.0" class="iso-pu-x"/>
+<polygon points="-1366.6,1258.0 -1363.1,1260.0 -1363.1,1166.0 -1366.6,1164.0" class="iso-pu-y"/>
+<polygon points="2400.6,-1014.0 2444.8,-988.5 -1322.4,1186.5 -1366.6,1161.0" class="iso-pu-t"/>
+<polygon points="2444.8,-985.5 -1322.4,1189.5 -1322.4,1186.5 2444.8,-988.5" class="iso-pu-x"/>
+<polygon points="-1366.6,1164.0 -1322.4,1189.5 -1322.4,1186.5 -1366.6,1161.0" class="iso-pu-y"/>
+<polygon points="2904.6,-626.0 2948.8,-600.5 -818.4,1574.5 -862.6,1549.0" class="iso-pu-t"/>
+<polygon points="2948.8,-597.5 -818.4,1577.5 -818.4,1574.5 2948.8,-600.5" class="iso-pu-x"/>
+<polygon points="-862.6,1552.0 -818.4,1577.5 -818.4,1574.5 -862.6,1549.0" class="iso-pu-y"/>
+<polygon points="2904.6,-720.0 2908.1,-718.0 -859.1,1457.0 -862.6,1455.0" class="iso-pu-t"/>
+<polygon points="2908.1,-624.0 -859.1,1551.0 -859.1,1457.0 2908.1,-718.0" class="iso-pu-x"/>
+<polygon points="-862.6,1549.0 -859.1,1551.0 -859.1,1457.0 -862.6,1455.0" class="iso-pu-y"/>
+<polygon points="2904.6,-723.0 2948.8,-697.5 -818.4,1477.5 -862.6,1452.0" class="iso-pu-t"/>
+<polygon points="2948.8,-694.5 -818.4,1480.5 -818.4,1477.5 2948.8,-697.5" class="iso-pu-x"/>
+<polygon points="-862.6,1455.0 -818.4,1480.5 -818.4,1477.5 -862.6,1452.0" class="iso-pu-y"/>
+<polygon points="3407.8,-335.5 3452.0,-310.0 -315.2,1865.0 -359.4,1839.5" class="iso-pu-t"/>
+<polygon points="3452.0,-307.0 -315.2,1868.0 -315.2,1865.0 3452.0,-310.0" class="iso-pu-x"/>
+<polygon points="-359.4,1842.5 -315.2,1868.0 -315.2,1865.0 -359.4,1839.5" class="iso-pu-y"/>
+<polygon points="3407.8,-429.5 3411.3,-427.5 -355.9,1747.5 -359.4,1745.5" class="iso-pu-t"/>
+<polygon points="3411.3,-333.5 -355.9,1841.5 -355.9,1747.5 3411.3,-427.5" class="iso-pu-x"/>
+<polygon points="-359.4,1839.5 -355.9,1841.5 -355.9,1747.5 -359.4,1745.5" class="iso-pu-y"/>
+<polygon points="3407.8,-432.5 3452.0,-407.0 -315.2,1768.0 -359.4,1742.5" class="iso-pu-t"/>
+<polygon points="3452.0,-404.0 -315.2,1771.0 -315.2,1768.0 3452.0,-407.0" class="iso-pu-x"/>
+<polygon points="-359.4,1745.5 -315.2,1771.0 -315.2,1768.0 -359.4,1742.5" class="iso-pu-y"/>
+<polygon points="3911.0,-45.0 3955.1,-19.5 187.9,2155.5 143.8,2130.0" class="iso-pu-t"/>
+<polygon points="3955.1,-16.5 187.9,2158.5 187.9,2155.5 3955.1,-19.5" class="iso-pu-x"/>
+<polygon points="143.8,2133.0 187.9,2158.5 187.9,2155.5 143.8,2130.0" class="iso-pu-y"/>
+<polygon points="3911.0,-139.0 3914.4,-137.0 147.2,2038.0 143.8,2036.0" class="iso-pu-t"/>
+<polygon points="3914.4,-43.0 147.2,2132.0 147.2,2038.0 3914.4,-137.0" class="iso-pu-x"/>
+<polygon points="143.8,2130.0 147.2,2132.0 147.2,2038.0 143.8,2036.0" class="iso-pu-y"/>
+<polygon points="3911.0,-142.0 3955.1,-116.5 187.9,2058.5 143.8,2033.0" class="iso-pu-t"/>
+<polygon points="3955.1,-113.5 187.9,2061.5 187.9,2058.5 3955.1,-116.5" class="iso-pu-x"/>
+<polygon points="143.8,2036.0 187.9,2061.5 187.9,2058.5 143.8,2033.0" class="iso-pu-y"/>
+<polygon points="4415.0,246.0 4459.2,271.5 692.0,2446.5 647.8,2421.0" class="iso-pu-t"/>
+<polygon points="4459.2,274.5 692.0,2449.5 692.0,2446.5 4459.2,271.5" class="iso-pu-x"/>
+<polygon points="647.8,2424.0 692.0,2449.5 692.0,2446.5 647.8,2421.0" class="iso-pu-y"/>
+<polygon points="4415.0,152.0 4418.5,154.0 651.3,2329.0 647.8,2327.0" class="iso-pu-t"/>
+<polygon points="4418.5,248.0 651.3,2423.0 651.3,2329.0 4418.5,154.0" class="iso-pu-x"/>
+<polygon points="647.8,2421.0 651.3,2423.0 651.3,2329.0 647.8,2327.0" class="iso-pu-y"/>
+<polygon points="4415.0,149.0 4459.2,174.5 692.0,2349.5 647.8,2324.0" class="iso-pu-t"/>
+<polygon points="4459.2,177.5 692.0,2352.5 692.0,2349.5 4459.2,174.5" class="iso-pu-x"/>
+<polygon points="647.8,2327.0 692.0,2352.5 692.0,2349.5 647.8,2324.0" class="iso-pu-y"/>
+<polygon points="4919.0,537.0 4963.2,562.5 1196.0,2737.5 1151.8,2712.0" class="iso-pu-t"/>
+<polygon points="4963.2,565.5 1196.0,2740.5 1196.0,2737.5 4963.2,562.5" class="iso-pu-x"/>
+<polygon points="1151.8,2715.0 1196.0,2740.5 1196.0,2737.5 1151.8,2712.0" class="iso-pu-y"/>
+<polygon points="4919.0,443.0 4922.5,445.0 1155.3,2620.0 1151.8,2618.0" class="iso-pu-t"/>
+<polygon points="4922.5,539.0 1155.3,2714.0 1155.3,2620.0 4922.5,445.0" class="iso-pu-x"/>
+<polygon points="1151.8,2712.0 1155.3,2714.0 1155.3,2620.0 1151.8,2618.0" class="iso-pu-y"/>
+<polygon points="4919.0,440.0 4963.2,465.5 1196.0,2640.5 1151.8,2615.0" class="iso-pu-t"/>
+<polygon points="4963.2,468.5 1196.0,2643.5 1196.0,2640.5 4963.2,465.5" class="iso-pu-x"/>
+<polygon points="1151.8,2618.0 1196.0,2643.5 1196.0,2640.5 1151.8,2615.0" class="iso-pu-y"/>
+<polygon points="5422.2,827.5 5466.4,853.0 1699.1,3028.0 1655.0,3002.5" class="iso-pu-t"/>
+<polygon points="5466.4,856.0 1699.1,3031.0 1699.1,3028.0 5466.4,853.0" class="iso-pu-x"/>
+<polygon points="1655.0,3005.5 1699.1,3031.0 1699.1,3028.0 1655.0,3002.5" class="iso-pu-y"/>
+<polygon points="5422.2,733.5 5425.6,735.5 1658.4,2910.5 1655.0,2908.5" class="iso-pu-t"/>
+<polygon points="5425.6,829.5 1658.4,3004.5 1658.4,2910.5 5425.6,735.5" class="iso-pu-x"/>
+<polygon points="1655.0,3002.5 1658.4,3004.5 1658.4,2910.5 1655.0,2908.5" class="iso-pu-y"/>
+<polygon points="5422.2,730.5 5466.4,756.0 1699.1,2931.0 1655.0,2905.5" class="iso-pu-t"/>
+<polygon points="5466.4,759.0 1699.1,2934.0 1699.1,2931.0 5466.4,756.0" class="iso-pu-x"/>
+<polygon points="1655.0,2908.5 1699.1,2934.0 1699.1,2931.0 1655.0,2905.5" class="iso-pu-y"/>
+<polygon points="5925.3,1118.0 5969.5,1143.5 2202.3,3318.5 2158.1,3293.0" class="iso-pu-t"/>
+<polygon points="5969.5,1146.5 2202.3,3321.5 2202.3,3318.5 5969.5,1143.5" class="iso-pu-x"/>
+<polygon points="2158.1,3296.0 2202.3,3321.5 2202.3,3318.5 2158.1,3293.0" class="iso-pu-y"/>
+<polygon points="5925.3,1024.0 5928.8,1026.0 2161.6,3201.0 2158.1,3199.0" class="iso-pu-t"/>
+<polygon points="5928.8,1120.0 2161.6,3295.0 2161.6,3201.0 5928.8,1026.0" class="iso-pu-x"/>
+<polygon points="2158.1,3293.0 2161.6,3295.0 2161.6,3201.0 2158.1,3199.0" class="iso-pu-y"/>
+<polygon points="5925.3,1021.0 5969.5,1046.5 2202.3,3221.5 2158.1,3196.0" class="iso-pu-t"/>
+<polygon points="5969.5,1049.5 2202.3,3224.5 2202.3,3221.5 5969.5,1046.5" class="iso-pu-x"/>
+<polygon points="2158.1,3199.0 2202.3,3224.5 2202.3,3221.5 2158.1,3196.0" class="iso-pu-y"/>
+<polygon points="6429.4,1409.0 6473.5,1434.5 2706.3,3609.5 2662.2,3584.0" class="iso-pu-t"/>
+<polygon points="6473.5,1437.5 2706.3,3612.5 2706.3,3609.5 6473.5,1434.5" class="iso-pu-x"/>
+<polygon points="2662.2,3587.0 2706.3,3612.5 2706.3,3609.5 2662.2,3584.0" class="iso-pu-y"/>
+<polygon points="6429.4,1315.0 6432.8,1317.0 2665.6,3492.0 2662.2,3490.0" class="iso-pu-t"/>
+<polygon points="6432.8,1411.0 2665.6,3586.0 2665.6,3492.0 6432.8,1317.0" class="iso-pu-x"/>
+<polygon points="2662.2,3584.0 2665.6,3586.0 2665.6,3492.0 2662.2,3490.0" class="iso-pu-y"/>
+<polygon points="6429.4,1312.0 6473.5,1337.5 2706.3,3512.5 2662.2,3487.0" class="iso-pu-t"/>
+<polygon points="6473.5,1340.5 2706.3,3515.5 2706.3,3512.5 6473.5,1337.5" class="iso-pu-x"/>
+<polygon points="2662.2,3490.0 2706.3,3515.5 2706.3,3512.5 2662.2,3487.0" class="iso-pu-y"/>
+<polygon points="6473.5,1434.5 6517.7,1460.0 2750.5,3635.0 2706.3,3609.5" class="iso-pu-t"/>
+<polygon points="6517.7,1463.0 2750.5,3638.0 2750.5,3635.0 6517.7,1460.0" class="iso-pu-x"/>
+<polygon points="2706.3,3612.5 2750.5,3638.0 2750.5,3635.0 2706.3,3609.5" class="iso-pu-y"/>
+<polygon points="6473.5,1340.5 6477.0,1342.5 2709.8,3517.5 2706.3,3515.5" class="iso-pu-t"/>
+<polygon points="6477.0,1436.5 2709.8,3611.5 2709.8,3517.5 6477.0,1342.5" class="iso-pu-x"/>
+<polygon points="2706.3,3609.5 2709.8,3611.5 2709.8,3517.5 2706.3,3515.5" class="iso-pu-y"/>
+<polygon points="6473.5,1337.5 6517.7,1363.0 2750.5,3538.0 2706.3,3512.5" class="iso-pu-t"/>
+<polygon points="6517.7,1366.0 2750.5,3541.0 2750.5,3538.0 6517.7,1363.0" class="iso-pu-x"/>
+<polygon points="2706.3,3515.5 2750.5,3541.0 2750.5,3538.0 2706.3,3512.5" class="iso-pu-y"/>
+<polygon points="6732.5,1584.0 6776.6,1609.5 3009.4,3784.5 2965.3,3759.0" class="iso-pu-t"/>
+<polygon points="6776.6,1612.5 3009.4,3787.5 3009.4,3784.5 6776.6,1609.5" class="iso-pu-x"/>
+<polygon points="2965.3,3762.0 3009.4,3787.5 3009.4,3784.5 2965.3,3759.0" class="iso-pu-y"/>
+<polygon points="6732.5,1490.0 6735.9,1492.0 2968.7,3667.0 2965.3,3665.0" class="iso-pu-t"/>
+<polygon points="6735.9,1586.0 2968.7,3761.0 2968.7,3667.0 6735.9,1492.0" class="iso-pu-x"/>
+<polygon points="2965.3,3759.0 2968.7,3761.0 2968.7,3667.0 2965.3,3665.0" class="iso-pu-y"/>
+<polygon points="6732.5,1487.0 6776.6,1512.5 3009.4,3687.5 2965.3,3662.0" class="iso-pu-t"/>
+<polygon points="6776.6,1515.5 3009.4,3690.5 3009.4,3687.5 6776.6,1512.5" class="iso-pu-x"/>
+<polygon points="2965.3,3665.0 3009.4,3690.5 3009.4,3687.5 2965.3,3662.0" class="iso-pu-y"/>
+<polygon points="7035.6,1759.0 7079.8,1784.5 3312.5,3959.5 3268.4,3934.0" class="iso-pu-t"/>
+<polygon points="7079.8,1787.5 3312.5,3962.5 3312.5,3959.5 7079.8,1784.5" class="iso-pu-x"/>
+<polygon points="3268.4,3937.0 3312.5,3962.5 3312.5,3959.5 3268.4,3934.0" class="iso-pu-y"/>
+<polygon points="7035.6,1665.0 7039.1,1667.0 3271.8,3842.0 3268.4,3840.0" class="iso-pu-t"/>
+<polygon points="7039.1,1761.0 3271.8,3936.0 3271.8,3842.0 7039.1,1667.0" class="iso-pu-x"/>
+<polygon points="3268.4,3934.0 3271.8,3936.0 3271.8,3842.0 3268.4,3840.0" class="iso-pu-y"/>
+<polygon points="7035.6,1662.0 7079.8,1687.5 3312.5,3862.5 3268.4,3837.0" class="iso-pu-t"/>
+<polygon points="7079.8,1690.5 3312.5,3865.5 3312.5,3862.5 7079.8,1687.5" class="iso-pu-x"/>
+<polygon points="3268.4,3840.0 3312.5,3865.5 3312.5,3862.5 3268.4,3837.0" class="iso-pu-y"/>
+<polygon points="3009.4,-668.5 7079.8,1681.5 3312.5,3856.5 -757.8,1506.5" class="iso-gv-t"/>
+<polygon points="7079.8,1687.5 3312.5,3862.5 3312.5,3856.5 7079.8,1681.5" class="iso-gv-x"/>
+<polygon points="-757.8,1512.5 3312.5,3862.5 3312.5,3856.5 -757.8,1506.5" class="iso-gv-y"/>
+<polygon points="4046.1,-267.0 7077.2,1483.0 6884.9,1594.0 3853.8,-156.0" class="iso-wo-t"/>
+<polygon points="7077.2,1683.0 6884.9,1794.0 6884.9,1594.0 7077.2,1483.0" class="iso-wo-x"/>
+<polygon points="3853.8,44.0 6884.9,1794.0 6884.9,1594.0 3853.8,-156.0" class="iso-wo-y"/>
+<polygon points="2814.6,-756.0 6278.7,1244.0 6180.0,1301.0 2715.9,-699.0" class="iso-bk-t"/>
+<polygon points="6278.7,1444.0 6180.0,1501.0 6180.0,1301.0 6278.7,1244.0" class="iso-bk-x"/>
+<polygon points="2715.9,-499.0 6180.0,1501.0 6180.0,1301.0 2715.9,-699.0" class="iso-bk-y"/>
+<polygon points="3755.1,-99.0 6786.2,1651.0 6267.9,1950.2 3236.8,200.2" class="iso-wo-t"/>
+<polygon points="6786.2,1851.0 6267.9,2150.2 6267.9,1950.2 6786.2,1651.0" class="iso-wo-x"/>
+<polygon points="3236.8,400.2 6267.9,2150.2 6267.9,1950.2 3236.8,200.2" class="iso-wo-y"/>
+<polygon points="2574.7,-132.0 2661.3,-82.0 2596.3,-44.5 2509.7,-94.5" class="iso-bk-t"/>
+<polygon points="2661.3,68.0 2596.3,105.5 2596.3,-44.5 2661.3,-82.0" class="iso-bk-x"/>
+<polygon points="2509.7,55.5 2596.3,105.5 2596.3,-44.5 2509.7,-94.5" class="iso-bk-y"/>
+<polygon points="3077.9,158.5 3164.5,208.5 3099.5,246.0 3012.9,196.0" class="iso-bk-t"/>
+<polygon points="3164.5,358.5 3099.5,396.0 3099.5,246.0 3164.5,208.5" class="iso-bk-x"/>
+<polygon points="3012.9,346.0 3099.5,396.0 3099.5,246.0 3012.9,196.0" class="iso-bk-y"/>
+<polygon points="3581.9,449.5 3668.5,499.5 3603.5,537.0 3516.9,487.0" class="iso-bk-t"/>
+<polygon points="3668.5,649.5 3603.5,687.0 3603.5,537.0 3668.5,499.5" class="iso-bk-x"/>
+<polygon points="3516.9,637.0 3603.5,687.0 3603.5,537.0 3516.9,487.0" class="iso-bk-y"/>
+<polygon points="4085.9,740.5 4172.5,790.5 4107.6,828.0 4021.0,778.0" class="iso-bk-t"/>
+<polygon points="4172.5,940.5 4107.6,978.0 4107.6,828.0 4172.5,790.5" class="iso-bk-x"/>
+<polygon points="4021.0,928.0 4107.6,978.0 4107.6,828.0 4021.0,778.0" class="iso-bk-y"/>
+<polygon points="4589.1,1031.0 4675.7,1081.0 4610.7,1118.5 4524.1,1068.5" class="iso-bk-t"/>
+<polygon points="4675.7,1231.0 4610.7,1268.5 4610.7,1118.5 4675.7,1081.0" class="iso-bk-x"/>
+<polygon points="4524.1,1218.5 4610.7,1268.5 4610.7,1118.5 4524.1,1068.5" class="iso-bk-y"/>
+<polygon points="5092.2,1321.5 5178.8,1371.5 5113.9,1409.0 5027.3,1359.0" class="iso-bk-t"/>
+<polygon points="5178.8,1521.5 5113.9,1559.0 5113.9,1409.0 5178.8,1371.5" class="iso-bk-x"/>
+<polygon points="5027.3,1509.0 5113.9,1559.0 5113.9,1409.0 5027.3,1359.0" class="iso-bk-y"/>
+<polygon points="5596.3,1612.5 5682.9,1662.5 5617.9,1700.0 5531.3,1650.0" class="iso-bk-t"/>
+<polygon points="5682.9,1812.5 5617.9,1850.0 5617.9,1700.0 5682.9,1662.5" class="iso-bk-x"/>
+<polygon points="5531.3,1800.0 5617.9,1850.0 5617.9,1700.0 5531.3,1650.0" class="iso-bk-y"/>
+<polygon points="5640.4,1638.0 5727.0,1688.0 5662.1,1725.5 5575.5,1675.5" class="iso-bk-t"/>
+<polygon points="5727.0,1838.0 5662.1,1875.5 5662.1,1725.5 5727.0,1688.0" class="iso-bk-x"/>
+<polygon points="5575.5,1825.5 5662.1,1875.5 5662.1,1725.5 5575.5,1675.5" class="iso-bk-y"/>
+<polygon points="5899.4,1787.5 5986.0,1837.5 5921.0,1875.0 5834.4,1825.0" class="iso-bk-t"/>
+<polygon points="5986.0,1987.5 5921.0,2025.0 5921.0,1875.0 5986.0,1837.5" class="iso-bk-x"/>
+<polygon points="5834.4,1975.0 5921.0,2025.0 5921.0,1875.0 5834.4,1825.0" class="iso-bk-y"/>
+<polygon points="2197.5,-399.8 6267.9,1950.2 6202.9,1987.8 2132.6,-362.2" class="iso-st-t"/>
+<polygon points="6267.9,2000.2 6202.9,2037.8 6202.9,1987.8 6267.9,1950.2" class="iso-st-x"/>
+<polygon points="2132.6,-312.2 6202.9,2037.8 6202.9,1987.8 2132.6,-362.2" class="iso-st-y"/>
+<polygon points="3171.8,237.8 6202.9,1987.8 5401.8,2450.2 2370.7,700.2" class="iso-wo-t"/>
+<polygon points="6202.9,2187.8 5401.8,2650.2 5401.8,2450.2 6202.9,1987.8" class="iso-wo-x"/>
+<polygon points="2370.7,900.2 5401.8,2650.2 5401.8,2450.2 2370.7,700.2" class="iso-wo-y"/>
+<polygon points="1708.7,368.0 1795.3,418.0 1730.3,455.5 1643.7,405.5" class="iso-bk-t"/>
+<polygon points="1795.3,568.0 1730.3,605.5 1730.3,455.5 1795.3,418.0" class="iso-bk-x"/>
+<polygon points="1643.7,555.5 1730.3,605.5 1730.3,455.5 1643.7,405.5" class="iso-bk-y"/>
+<polygon points="2211.8,658.5 2298.4,708.5 2233.5,746.0 2146.9,696.0" class="iso-bk-t"/>
+<polygon points="2298.4,858.5 2233.5,896.0 2233.5,746.0 2298.4,708.5" class="iso-bk-x"/>
+<polygon points="2146.9,846.0 2233.5,896.0 2233.5,746.0 2146.9,696.0" class="iso-bk-y"/>
+<polygon points="2715.9,949.5 2802.5,999.5 2737.5,1037.0 2650.9,987.0" class="iso-bk-t"/>
+<polygon points="2802.5,1149.5 2737.5,1187.0 2737.5,1037.0 2802.5,999.5" class="iso-bk-x"/>
+<polygon points="2650.9,1137.0 2737.5,1187.0 2737.5,1037.0 2650.9,987.0" class="iso-bk-y"/>
+<polygon points="3219.9,1240.5 3306.5,1290.5 3241.5,1328.0 3154.9,1278.0" class="iso-bk-t"/>
+<polygon points="3306.5,1440.5 3241.5,1478.0 3241.5,1328.0 3306.5,1290.5" class="iso-bk-x"/>
+<polygon points="3154.9,1428.0 3241.5,1478.0 3241.5,1328.0 3154.9,1278.0" class="iso-bk-y"/>
+<polygon points="3723.0,1531.0 3809.6,1581.0 3744.7,1618.5 3658.1,1568.5" class="iso-bk-t"/>
+<polygon points="3809.6,1731.0 3744.7,1768.5 3744.7,1618.5 3809.6,1581.0" class="iso-bk-x"/>
+<polygon points="3658.1,1718.5 3744.7,1768.5 3744.7,1618.5 3658.1,1568.5" class="iso-bk-y"/>
+<polygon points="4226.2,1821.5 4312.8,1871.5 4247.9,1909.0 4161.3,1859.0" class="iso-bk-t"/>
+<polygon points="4312.8,2021.5 4247.9,2059.0 4247.9,1909.0 4312.8,1871.5" class="iso-bk-x"/>
+<polygon points="4161.3,2009.0 4247.9,2059.0 4247.9,1909.0 4161.3,1859.0" class="iso-bk-y"/>
+<polygon points="4730.2,2112.5 4816.8,2162.5 4751.9,2200.0 4665.3,2150.0" class="iso-bk-t"/>
+<polygon points="4816.8,2312.5 4751.9,2350.0 4751.9,2200.0 4816.8,2162.5" class="iso-bk-x"/>
+<polygon points="4665.3,2300.0 4751.9,2350.0 4751.9,2200.0 4665.3,2150.0" class="iso-bk-y"/>
+<polygon points="4774.4,2138.0 4861.0,2188.0 4796.0,2225.5 4709.4,2175.5" class="iso-bk-t"/>
+<polygon points="4861.0,2338.0 4796.0,2375.5 4796.0,2225.5 4861.0,2188.0" class="iso-bk-x"/>
+<polygon points="4709.4,2325.5 4796.0,2375.5 4796.0,2225.5 4709.4,2175.5" class="iso-bk-y"/>
+<polygon points="5033.3,2287.5 5119.9,2337.5 5055.0,2375.0 4968.4,2325.0" class="iso-bk-t"/>
+<polygon points="5119.9,2487.5 5055.0,2525.0 5055.0,2375.0 5119.9,2337.5" class="iso-bk-x"/>
+<polygon points="4968.4,2475.0 5055.0,2525.0 5055.0,2375.0 4968.4,2325.0" class="iso-bk-y"/>
+<polygon points="1331.5,100.2 5401.8,2450.2 5336.9,2487.8 1266.6,137.8" class="iso-st-t"/>
+<polygon points="5401.8,2500.2 5336.9,2537.8 5336.9,2487.8 5401.8,2450.2" class="iso-st-x"/>
+<polygon points="1266.6,187.8 5336.9,2537.8 5336.9,2487.8 1266.6,137.8" class="iso-st-y"/>
+<polygon points="2305.8,737.8 5336.9,2487.8 5055.4,2650.2 2024.3,900.2" class="iso-wo-t"/>
+<polygon points="5336.9,2687.8 5055.4,2850.2 5055.4,2650.2 5336.9,2487.8" class="iso-wo-x"/>
+<polygon points="2024.3,1100.2 5055.4,2850.2 5055.4,2650.2 2024.3,900.2" class="iso-wo-y"/>
+<polygon points="1362.3,568.0 1448.9,618.0 1383.9,655.5 1297.3,605.5" class="iso-bk-t"/>
+<polygon points="1448.9,768.0 1383.9,805.5 1383.9,655.5 1448.9,618.0" class="iso-bk-x"/>
+<polygon points="1297.3,755.5 1383.9,805.5 1383.9,655.5 1297.3,605.5" class="iso-bk-y"/>
+<polygon points="1865.4,858.5 1952.0,908.5 1887.1,946.0 1800.5,896.0" class="iso-bk-t"/>
+<polygon points="1952.0,1058.5 1887.1,1096.0 1887.1,946.0 1952.0,908.5" class="iso-bk-x"/>
+<polygon points="1800.5,1046.0 1887.1,1096.0 1887.1,946.0 1800.5,896.0" class="iso-bk-y"/>
+<polygon points="2369.4,1149.5 2456.0,1199.5 2391.1,1237.0 2304.5,1187.0" class="iso-bk-t"/>
+<polygon points="2456.0,1349.5 2391.1,1387.0 2391.1,1237.0 2456.0,1199.5" class="iso-bk-x"/>
+<polygon points="2304.5,1337.0 2391.1,1387.0 2391.1,1237.0 2304.5,1187.0" class="iso-bk-y"/>
+<polygon points="2873.5,1440.5 2960.1,1490.5 2895.1,1528.0 2808.5,1478.0" class="iso-bk-t"/>
+<polygon points="2960.1,1640.5 2895.1,1678.0 2895.1,1528.0 2960.1,1490.5" class="iso-bk-x"/>
+<polygon points="2808.5,1628.0 2895.1,1678.0 2895.1,1528.0 2808.5,1478.0" class="iso-bk-y"/>
+<polygon points="3376.6,1731.0 3463.2,1781.0 3398.3,1818.5 3311.7,1768.5" class="iso-bk-t"/>
+<polygon points="3463.2,1931.0 3398.3,1968.5 3398.3,1818.5 3463.2,1781.0" class="iso-bk-x"/>
+<polygon points="3311.7,1918.5 3398.3,1968.5 3398.3,1818.5 3311.7,1768.5" class="iso-bk-y"/>
+<polygon points="3879.8,2021.5 3966.4,2071.5 3901.4,2109.0 3814.8,2059.0" class="iso-bk-t"/>
+<polygon points="3966.4,2221.5 3901.4,2259.0 3901.4,2109.0 3966.4,2071.5" class="iso-bk-x"/>
+<polygon points="3814.8,2209.0 3901.4,2259.0 3901.4,2109.0 3814.8,2059.0" class="iso-bk-y"/>
+<polygon points="4383.8,2312.5 4470.4,2362.5 4405.5,2400.0 4318.9,2350.0" class="iso-bk-t"/>
+<polygon points="4470.4,2512.5 4405.5,2550.0 4405.5,2400.0 4470.4,2362.5" class="iso-bk-x"/>
+<polygon points="4318.9,2500.0 4405.5,2550.0 4405.5,2400.0 4318.9,2350.0" class="iso-bk-y"/>
+<polygon points="4428.0,2338.0 4514.6,2388.0 4449.6,2425.5 4363.0,2375.5" class="iso-bk-t"/>
+<polygon points="4514.6,2538.0 4449.6,2575.5 4449.6,2425.5 4514.6,2388.0" class="iso-bk-x"/>
+<polygon points="4363.0,2525.5 4449.6,2575.5 4449.6,2425.5 4363.0,2375.5" class="iso-bk-y"/>
+<polygon points="4686.9,2487.5 4773.5,2537.5 4708.6,2575.0 4622.0,2525.0" class="iso-bk-t"/>
+<polygon points="4773.5,2687.5 4708.6,2725.0 4708.6,2575.0 4773.5,2537.5" class="iso-bk-x"/>
+<polygon points="4622.0,2675.0 4708.6,2725.0 4708.6,2575.0 4622.0,2525.0" class="iso-bk-y"/>
+<polygon points="985.1,300.2 5055.4,2650.2 4990.5,2687.8 920.2,337.8" class="iso-st-t"/>
+<polygon points="5055.4,2700.2 4990.5,2737.8 4990.5,2687.8 5055.4,2650.2" class="iso-st-x"/>
+<polygon points="920.2,387.8 4990.5,2737.8 4990.5,2687.8 920.2,337.8" class="iso-st-y"/>
+<polygon points="1959.4,937.8 4990.5,2687.8 4189.4,3150.2 1158.3,1400.2" class="iso-wo-t"/>
+<polygon points="4990.5,2887.8 4189.4,3350.2 4189.4,3150.2 4990.5,2687.8" class="iso-wo-x"/>
+<polygon points="1158.3,1600.2 4189.4,3350.2 4189.4,3150.2 1158.3,1400.2" class="iso-wo-y"/>
+<polygon points="496.2,1068.0 582.8,1118.0 517.9,1155.5 431.3,1105.5" class="iso-bk-t"/>
+<polygon points="582.8,1268.0 517.9,1305.5 517.9,1155.5 582.8,1118.0" class="iso-bk-x"/>
+<polygon points="431.3,1255.5 517.9,1305.5 517.9,1155.5 431.3,1105.5" class="iso-bk-y"/>
+<polygon points="999.4,1358.5 1086.0,1408.5 1021.0,1446.0 934.4,1396.0" class="iso-bk-t"/>
+<polygon points="1086.0,1558.5 1021.0,1596.0 1021.0,1446.0 1086.0,1408.5" class="iso-bk-x"/>
+<polygon points="934.4,1546.0 1021.0,1596.0 1021.0,1446.0 934.4,1396.0" class="iso-bk-y"/>
+<polygon points="1503.4,1649.5 1590.0,1699.5 1525.1,1737.0 1438.5,1687.0" class="iso-bk-t"/>
+<polygon points="1590.0,1849.5 1525.1,1887.0 1525.1,1737.0 1590.0,1699.5" class="iso-bk-x"/>
+<polygon points="1438.5,1837.0 1525.1,1887.0 1525.1,1737.0 1438.5,1687.0" class="iso-bk-y"/>
+<polygon points="2007.4,1940.5 2094.0,1990.5 2029.1,2028.0 1942.5,1978.0" class="iso-bk-t"/>
+<polygon points="2094.0,2140.5 2029.1,2178.0 2029.1,2028.0 2094.0,1990.5" class="iso-bk-x"/>
+<polygon points="1942.5,2128.0 2029.1,2178.0 2029.1,2028.0 1942.5,1978.0" class="iso-bk-y"/>
+<polygon points="2510.6,2231.0 2597.2,2281.0 2532.3,2318.5 2445.7,2268.5" class="iso-bk-t"/>
+<polygon points="2597.2,2431.0 2532.3,2468.5 2532.3,2318.5 2597.2,2281.0" class="iso-bk-x"/>
+<polygon points="2445.7,2418.5 2532.3,2468.5 2532.3,2318.5 2445.7,2268.5" class="iso-bk-y"/>
+<polygon points="3013.8,2521.5 3100.4,2571.5 3035.4,2609.0 2948.8,2559.0" class="iso-bk-t"/>
+<polygon points="3100.4,2721.5 3035.4,2759.0 3035.4,2609.0 3100.4,2571.5" class="iso-bk-x"/>
+<polygon points="2948.8,2709.0 3035.4,2759.0 3035.4,2609.0 2948.8,2559.0" class="iso-bk-y"/>
+<polygon points="3517.8,2812.5 3604.4,2862.5 3539.4,2900.0 3452.8,2850.0" class="iso-bk-t"/>
+<polygon points="3604.4,3012.5 3539.4,3050.0 3539.4,2900.0 3604.4,2862.5" class="iso-bk-x"/>
+<polygon points="3452.8,3000.0 3539.4,3050.0 3539.4,2900.0 3452.8,2850.0" class="iso-bk-y"/>
+<polygon points="3562.0,2838.0 3648.6,2888.0 3583.6,2925.5 3497.0,2875.5" class="iso-bk-t"/>
+<polygon points="3648.6,3038.0 3583.6,3075.5 3583.6,2925.5 3648.6,2888.0" class="iso-bk-x"/>
+<polygon points="3497.0,3025.5 3583.6,3075.5 3583.6,2925.5 3497.0,2875.5" class="iso-bk-y"/>
+<polygon points="3820.9,2987.5 3907.5,3037.5 3842.6,3075.0 3756.0,3025.0" class="iso-bk-t"/>
+<polygon points="3907.5,3187.5 3842.6,3225.0 3842.6,3075.0 3907.5,3037.5" class="iso-bk-x"/>
+<polygon points="3756.0,3175.0 3842.6,3225.0 3842.6,3075.0 3756.0,3025.0" class="iso-bk-y"/>
+<polygon points="119.1,800.2 4189.4,3150.2 4124.4,3187.8 54.1,837.8" class="iso-st-t"/>
+<polygon points="4189.4,3200.2 4124.4,3237.8 4124.4,3187.8 4189.4,3150.2" class="iso-st-x"/>
+<polygon points="54.1,887.8 4124.4,3237.8 4124.4,3187.8 54.1,837.8" class="iso-st-y"/>
+<polygon points="1093.4,1437.8 4124.4,3187.8 3606.1,3487.0 575.0,1737.0" class="iso-wo-t"/>
+<polygon points="4124.4,3387.8 3606.1,3687.0 3606.1,3487.0 4124.4,3187.8" class="iso-wo-x"/>
+<polygon points="575.0,1937.0 3606.1,3687.0 3606.1,3487.0 575.0,1737.0" class="iso-wo-y"/>
+<polygon points="-464.2,1137.0 2999.9,3137.0 2901.2,3194.0 -562.9,1194.0" class="iso-bk-t"/>
+<polygon points="2999.9,3337.0 2901.2,3394.0 2901.2,3194.0 2999.9,3137.0" class="iso-bk-x"/>
+<polygon points="-562.9,1394.0 2901.2,3394.0 2901.2,3194.0 -562.9,1194.0" class="iso-bk-y"/>
+<polygon points="476.3,1794.0 3507.4,3544.0 3315.1,3655.0 284.1,1905.0" class="iso-wo-t"/>
+<polygon points="3507.4,3744.0 3315.1,3855.0 3315.1,3655.0 3507.4,3544.0" class="iso-wo-x"/>
+<polygon points="284.1,2105.0 3315.1,3855.0 3315.1,3655.0 284.1,1905.0" class="iso-wo-y"/>
+<polygon points="6180.0,1187.0 6278.7,1244.0 5889.0,1469.0 5790.2,1412.0" class="iso-bk-t"/>
+<polygon points="6278.7,1444.0 5889.0,1669.0 5889.0,1469.0 6278.7,1244.0" class="iso-bk-x"/>
+<polygon points="5790.2,1612.0 5889.0,1669.0 5889.0,1469.0 5790.2,1412.0" class="iso-bk-y"/>
+<polygon points="3192.2,2912.0 3290.9,2969.0 2901.2,3194.0 2802.5,3137.0" class="iso-bk-t"/>
+<polygon points="3290.9,3169.0 2901.2,3394.0 2901.2,3194.0 3290.9,2969.0" class="iso-bk-x"/>
+<polygon points="2802.5,3337.0 2901.2,3394.0 2901.2,3194.0 2802.5,3137.0" class="iso-bk-y"/>
+<polygon points="4763.1,413.0 6841.6,1613.0 3550.7,3513.0 1472.2,2313.0" class="iso-gv-t"/>
+<polygon points="6841.6,1619.0 3550.7,3519.0 3550.7,3513.0 6841.6,1613.0" class="iso-gv-x"/>
+<polygon points="1472.2,2319.0 3550.7,3519.0 3550.7,3513.0 1472.2,2313.0" class="iso-gv-y"/>
+<polygon points="3236.3,150.5 6267.4,1900.5 6203.3,1937.5 3172.3,187.5" class="iso-rl-t"/>
+<polygon points="6267.4,1944.5 6203.3,1981.5 6203.3,1937.5 6267.4,1900.5" class="iso-rl-x"/>
+<polygon points="3172.3,231.5 6203.3,1981.5 6203.3,1937.5 3172.3,187.5" class="iso-rl-y"/>
+<polygon points="2370.3,650.5 5401.4,2400.5 5337.3,2437.5 2306.2,687.5" class="iso-rl-t"/>
+<polygon points="5401.4,2444.5 5337.3,2481.5 5337.3,2437.5 5401.4,2400.5" class="iso-rl-x"/>
+<polygon points="2306.2,731.5 5337.3,2481.5 5337.3,2437.5 2306.2,687.5" class="iso-rl-y"/>
+<polygon points="2023.9,850.5 5055.0,2600.5 4990.9,2637.5 1959.8,887.5" class="iso-rl-t"/>
+<polygon points="5055.0,2644.5 4990.9,2681.5 4990.9,2637.5 5055.0,2600.5" class="iso-rl-x"/>
+<polygon points="1959.8,931.5 4990.9,2681.5 4990.9,2637.5 1959.8,887.5" class="iso-rl-y"/>
+<polygon points="1157.9,1350.5 4189.0,3100.5 4124.9,3137.5 1093.8,1387.5" class="iso-rl-t"/>
+<polygon points="4189.0,3144.5 4124.9,3181.5 4124.9,3137.5 4189.0,3100.5" class="iso-rl-x"/>
+<polygon points="1093.8,1431.5 4124.9,3181.5 4124.9,3137.5 1093.8,1387.5" class="iso-rl-y"/>
+<line x1="-1493.9" y1="937.5" x2="-1684.4" y2="-206.3" class="lead thin"/>
+<circle cx="-1493.9" cy="937.5" r="12.3" class="f-steel"/>
+<circle cx="-1700.0" cy="-300.0" r="95.0" class="bal"/>
+<text x="-1700.0" y="-300.0" class="balt" font-size="95" text-anchor="middle" >1</text>
+<text x="-1550.0" y="-266.0" class="t" font-size="100" text-anchor="start" >125×125 H-beams under walls</text>
+<line x1="-909.3" y1="550.0" x2="-1650.6" y2="-668.8" class="lead thin"/>
+<circle cx="-909.3" cy="550.0" r="12.3" class="f-steel"/>
+<circle cx="-1700.0" cy="-750.0" r="95.0" class="bal"/>
+<text x="-1700.0" y="-750.0" class="balt" font-size="95" text-anchor="middle" >2</text>
+<text x="-1550.0" y="-716.0" class="t" font-size="100" text-anchor="start" >125 PFC bearers under rails</text>
+<line x1="103.9" y1="135.0" x2="-1623.6" y2="-1143.5" class="lead thin"/>
+<circle cx="103.9" cy="135.0" r="12.3" class="f-steel"/>
+<circle cx="-1700.0" cy="-1200.0" r="95.0" class="bal"/>
+<text x="-1700.0" y="-1200.0" class="balt" font-size="95" text-anchor="middle" >3</text>
+<text x="-1550.0" y="-1166.0" class="t" font-size="100" text-anchor="start" >C100 purlins ≈580 c/c</text>
+<line x1="2771.3" y1="-331.0" x2="1946.3" y2="-1807.8" class="lead thin"/>
+<circle cx="2771.3" cy="-331.0" r="12.3" class="f-steel"/>
+<circle cx="1900.0" cy="-1890.7" r="95.0" class="bal"/>
+<text x="1900.0" y="-1890.7" class="balt" font-size="95" text-anchor="middle" >5</text>
+<text x="2050.0" y="-1856.7" class="t" font-size="100" text-anchor="start" >Bottom tray 2 mm galv</text>
+<line x1="2379.4" y1="-94.8" x2="3235.2" y2="-1013.4" class="lead thin"/>
+<circle cx="2379.4" cy="-94.8" r="12.3" class="f-steel"/>
+<circle cx="3300.0" cy="-1082.9" r="95.0" class="bal"/>
+<text x="3300.0" y="-1082.9" class="balt" font-size="95" text-anchor="middle" >6</text>
+<text x="3450.0" y="-1048.9" class="t" font-size="100" text-anchor="start" >150 mm high-temp insulating blocks</text>
+<line x1="2684.7" y1="-81.0" x2="4605.4" y2="-266.0" class="lead thin"/>
+<circle cx="2684.7" cy="-81.0" r="12.3" class="f-steel"/>
+<circle cx="4700.0" cy="-275.1" r="95.0" class="bal"/>
+<text x="4700.0" y="-275.1" class="balt" font-size="95" text-anchor="middle" >7</text>
+<text x="4850.0" y="-241.1" class="t" font-size="100" text-anchor="start" >75×50 RHS on blocks (rails only)</text>
+<line x1="3810.5" y1="269.0" x2="6005.6" y2="521.8" class="lead thin"/>
+<circle cx="3810.5" cy="269.0" r="12.3" class="f-steel"/>
+<circle cx="6100.0" cy="532.7" r="95.0" class="bal"/>
+<text x="6100.0" y="532.7" class="balt" font-size="95" text-anchor="middle" >8</text>
+<text x="6250.0" y="566.7" class="t" font-size="100" text-anchor="start" >200 mm dense rockwool (2 layers)</text>
+<line x1="5369.4" y1="963.0" x2="6909.8" y2="1470.3" class="lead thin"/>
+<circle cx="5369.4" cy="963.0" r="12.3" class="f-steel"/>
+<circle cx="7000.0" cy="1500.0" r="95.0" class="bal"/>
+<text x="7000.0" y="1500.0" class="balt" font-size="95" text-anchor="middle" >9</text>
+<text x="7150.0" y="1534.0" class="t" font-size="100" text-anchor="start" >Top skin 2.5–3 mm galv</text>
+<line x1="5889.0" y1="1719.0" x2="6914.3" y2="2209.0" class="lead thin"/>
+<circle cx="5889.0" cy="1719.0" r="12.3" class="f-steel"/>
+<circle cx="7000.0" cy="2250.0" r="95.0" class="bal"/>
+<text x="7000.0" y="2250.0" class="balt" font-size="95" text-anchor="middle" >10</text>
+<text x="7150.0" y="2221.5" class="t" font-size="100" text-anchor="start" >V-track rails ×4, run</text>
+<text x="7150.0" y="2346.5" class="t" font-size="100" text-anchor="start" >out over the apron</text>
+<text x="5496.2" y="3420.0" class="zone" font-size="150" text-anchor="middle" >DOOR END · APRON</text></svg></div>
+    <figcaption><b>Stepped cutaway</b> Each layer stops short so you can see the one beneath. The far end shows the bare frame and the near end shows the finished floor, with rails running out over the apron.</figcaption>
+  </figure>
+  <div class="legend" aria-label="Material key">
+    <span><i style="background:var(--steel)"></i>Structural steel</span>
+    <span><i style="background:var(--steel2)"></i>Purlins</span>
+    <span><i style="background:var(--galv)"></i>Galv sheet</span>
+    <span><i style="background:var(--wool)"></i>Rockwool</span>
+    <span><i style="background:var(--board)"></i>Insulating block</span>
+    <span><i style="background:var(--accent)"></i>Rail</span>
+  </div>
+</section>
+
+<section aria-labelledby="h-plan">
+  <h2 id="h-plan">Plan <span class="ref">Peeled · doors on the left</span></h2>
+  <figure>
+    <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1650 -3200 14000 6900" class="dw" role="img" aria-label="Plan of the floor platform, peeled layer by layer" style="min-width:860px"><title>Plan of the floor platform, peeled layer by layer</title><defs>
+<pattern id="plWOOL" patternUnits="userSpaceOnUse" width="220" height="110">
+<rect class="pat-bg-wool" width="220" height="110"/>
+<path class="pat-wool thin" d="M0 55.0 q55.0 -49.5 110 0 t110 0"/></pattern>
+<pattern id="plSLAB" patternUnits="userSpaceOnUse" width="264.0" height="264.0">
+<rect class="pat-bg-slab" width="264.0" height="264.0"/>
+<circle class="pat-dot" cx="55.0" cy="66.0" r="13.2"/><circle class="pat-dot" cx="187.0" cy="165.0" r="19.8"/>
+<path class="pat-ink thin" style="opacity:.35" d="M121.00000000000001 33.0 l33.0 27.5 l-44.0 11.0z"/></pattern>
+<pattern id="plWALLW" patternUnits="userSpaceOnUse" width="110" height="110">
+<rect class="pat-bg-wool" width="110" height="110"/>
+<path class="pat-wool thin" d="M0 110 L110 0"/></pattern>
+</defs><rect x="8300.0" y="1862.5" width="3000.0" height="125.0" class="f-steel" />
+<line x1="8300.0" y1="1925.0" x2="11300.0" y2="1925.0" class="ink thin"/>
+<rect x="8300.0" y="-1987.5" width="3000.0" height="125.0" class="f-steel" />
+<line x1="8300.0" y1="-1925.0" x2="11300.0" y2="-1925.0" class="ink thin"/>
+<rect x="8300.0" y="1167.5" width="3000.0" height="65.0" class="f-steel" />
+<rect x="8300.0" y="167.5" width="3000.0" height="65.0" class="f-steel" />
+<rect x="8300.0" y="-232.5" width="3000.0" height="65.0" class="f-steel" />
+<rect x="8300.0" y="-1232.5" width="3000.0" height="65.0" class="f-steel" />
+<rect x="8723.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="9304.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="9886.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="10467.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="10998.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="11049.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="11150.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="11249.0" y="-2175.0" width="51.0" height="4350.0" class="f-steel2" />
+<rect x="8731.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="8731.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="8731.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="8731.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="9312.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="9312.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="9312.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="9312.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="9894.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="9894.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="9894.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="9894.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="10475.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="10475.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="10475.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="10475.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11006.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11006.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11006.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11006.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11057.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11057.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11057.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11057.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11158.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11158.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11158.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11158.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11257.0" y="1182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11257.0" y="182.0" width="35.0" height="36.0" class="hid" />
+<rect x="11257.0" y="-218.0" width="35.0" height="36.0" class="hid" />
+<rect x="11257.0" y="-1218.0" width="35.0" height="36.0" class="hid" />
+<rect x="5500.0" y="-2175.0" width="2800.0" height="4350.0" class="f-galv" />
+<rect x="5790.5" y="1162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="5790.5" y="162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="5790.5" y="-237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="5790.5" y="-1237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6372.5" y="1162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6372.5" y="162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6372.5" y="-237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6372.5" y="-1237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6953.5" y="1162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6953.5" y="162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6953.5" y="-237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="6953.5" y="-1237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="7535.5" y="1162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="7535.5" y="162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="7535.5" y="-237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="7535.5" y="-1237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="8116.5" y="1162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="8116.5" y="162.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="8116.5" y="-237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="8116.5" y="-1237.5" width="100.0" height="75.0" class="f-blk" />
+<rect x="5500.0" y="1836.0" width="2800.0" height="114.0" class="f-blk" />
+<rect x="5500.0" y="-1950.0" width="2800.0" height="114.0" class="f-blk" />
+<rect x="2700.0" y="-1900.0" width="2800.0" height="3800.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="2700.0" y="-2175.0" width="2800.0" height="275.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="2700.0" y="1900.0" width="2800.0" height="275.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="2700.0" y="1162.5" width="2800.0" height="75.0" class="f-steel" />
+<rect x="2700.0" y="162.5" width="2800.0" height="75.0" class="f-steel" />
+<rect x="2700.0" y="-237.5" width="2800.0" height="75.0" class="f-steel" />
+<rect x="2700.0" y="-1237.5" width="2800.0" height="75.0" class="f-steel" />
+<rect x="2700.0" y="1836.0" width="2800.0" height="114.0" class="f-blk" />
+<rect x="2700.0" y="-1950.0" width="2800.0" height="114.0" class="f-blk" />
+<rect x="-700.0" y="-2175.0" width="3400.0" height="4350.0" class="f-galv" />
+<rect x="-700.0" y="-1900.0" width="3400.0" height="3800.0" class="f-galv" />
+<rect x="-700.0" y="1162.5" width="3400.0" height="75.0" class="f-rail" />
+<line x1="-700.0" y1="1200.0" x2="2700.0" y2="1200.0" class="ink thin"/>
+<rect x="-700.0" y="162.5" width="3400.0" height="75.0" class="f-rail" />
+<line x1="-700.0" y1="200.0" x2="2700.0" y2="200.0" class="ink thin"/>
+<rect x="-700.0" y="-237.5" width="3400.0" height="75.0" class="f-rail" />
+<line x1="-700.0" y1="-200.0" x2="2700.0" y2="-200.0" class="ink thin"/>
+<rect x="-700.0" y="-1237.5" width="3400.0" height="75.0" class="f-rail" />
+<line x1="-700.0" y1="-1200.0" x2="2700.0" y2="-1200.0" class="ink thin"/>
+<line x1="2700.0" y1="-2235.0" x2="2700.0" y2="2235.0" class="ink thick"/>
+<line x1="5500.0" y1="-2235.0" x2="5500.0" y2="2235.0" class="ink thick"/>
+<line x1="8300.0" y1="-2235.0" x2="8300.0" y2="2235.0" class="ink thick"/>
+<rect x="0.0" y="1900.0" width="11100.0" height="50.0" fill="url(#plWALLW)" class="f-wall" />
+<rect x="0.0" y="-1950.0" width="11100.0" height="50.0" fill="url(#plWALLW)" class="f-wall" />
+<rect x="11050.0" y="-1900.0" width="50.0" height="3800.0" fill="url(#plWALLW)" class="f-wall" />
+<rect x="-200.0" y="1950.0" width="11500.0" height="200.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="-200.0" y="1500.0" width="200.0" height="450.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="-200.0" y="-2150.0" width="11500.0" height="200.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="-200.0" y="-1950.0" width="200.0" height="450.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="11100.0" y="-1950.0" width="200.0" height="3900.0" fill="url(#plWOOL)" class="f-wool" />
+<rect x="-200.0" y="-1500.0" width="200.0" height="3000.0" class="ghost" />
+<rect x="0.0" y="1500.0" width="50.0" height="400.0" fill="url(#plWALLW)" class="f-wall" />
+<rect x="0.0" y="-1900.0" width="50.0" height="400.0" fill="url(#plWALLW)" class="f-wall" />
+<line x1="0.0" y1="1500.0" x2="-1500.0" y2="1500.0" class="ghost"/>
+<path d="M 0 0 A 1500 1500 0 0 0 -1500 1500" class="ghost"/>
+<line x1="0.0" y1="-1500.0" x2="-1500.0" y2="-1500.0" class="ghost"/>
+<path d="M 0 0 A 1500 1500 0 0 1 -1500 -1500" class="ghost"/>
+<rect x="5300.0" y="-1950.0" width="1500.0" height="3900.0" class="ghost" />
+<text x="6050.0" y="2400.0" class="ta" font-size="120" text-anchor="middle" >BURNER BOX ON ROOF ABOVE (5300–6800 FROM DOORS)</text>
+<text x="1000.0" y="-2290.0" class="zone" font-size="165" text-anchor="middle" >1 · FINISHED FLOOR + RAILS</text>
+<text x="4100.0" y="-2290.0" class="zone" font-size="165" text-anchor="middle" >2 · INSULATION + RISERS</text>
+<text x="6900.0" y="-2290.0" class="zone" font-size="165" text-anchor="middle" >3 · TRAY + INSULATING BLOCKS</text>
+<text x="9800.0" y="-2290.0" class="zone" font-size="165" text-anchor="middle" >4 · FRAME</text>
+<line x1="-700.0" y1="-2950.0" x2="11300.0" y2="-2950.0" class="dim thin"/>
+<line x1="-745.0" y1="-2905.0" x2="-655.0" y2="-2995.0" class="dim"/>
+<line x1="-700.0" y1="-2245.0" x2="-700.0" y2="-2905.0" class="dim thin"/>
+<line x1="11255.0" y1="-2905.0" x2="11345.0" y2="-2995.0" class="dim"/>
+<line x1="11300.0" y1="-2245.0" x2="11300.0" y2="-2905.0" class="dim thin"/>
+<text x="5300.0" y="-2993.8" class="dimt" font-size="125" text-anchor="middle" >12000 BEAMS / BEARERS</text>
+<line x1="-700.0" y1="-2620.0" x2="0.0" y2="-2620.0" class="dim thin"/>
+<line x1="-745.0" y1="-2575.0" x2="-655.0" y2="-2665.0" class="dim"/>
+<line x1="-45.0" y1="-2575.0" x2="45.0" y2="-2665.0" class="dim"/>
+<text x="-350.0" y="-2663.8" class="dimt" font-size="125" text-anchor="middle" >700</text>
+<line x1="0.0" y1="-2620.0" x2="5300.0" y2="-2620.0" class="dim thin"/>
+<line x1="-45.0" y1="-2575.0" x2="45.0" y2="-2665.0" class="dim"/>
+<line x1="5255.0" y1="-2575.0" x2="5345.0" y2="-2665.0" class="dim"/>
+<text x="2650.0" y="-2663.8" class="dimt" font-size="125" text-anchor="middle" >5300</text>
+<line x1="5300.0" y1="-2620.0" x2="6800.0" y2="-2620.0" class="dim thin"/>
+<line x1="5255.0" y1="-2575.0" x2="5345.0" y2="-2665.0" class="dim"/>
+<line x1="6755.0" y1="-2575.0" x2="6845.0" y2="-2665.0" class="dim"/>
+<text x="6050.0" y="-2663.8" class="dimt" font-size="125" text-anchor="middle" >1500</text>
+<line x1="6800.0" y1="-2620.0" x2="11100.0" y2="-2620.0" class="dim thin"/>
+<line x1="6755.0" y1="-2575.0" x2="6845.0" y2="-2665.0" class="dim"/>
+<line x1="11055.0" y1="-2575.0" x2="11145.0" y2="-2665.0" class="dim"/>
+<text x="8950.0" y="-2663.8" class="dimt" font-size="125" text-anchor="middle" >4300</text>
+<line x1="11100.0" y1="-2620.0" x2="11300.0" y2="-2620.0" class="dim thin"/>
+<line x1="11055.0" y1="-2575.0" x2="11145.0" y2="-2665.0" class="dim"/>
+<line x1="11255.0" y1="-2575.0" x2="11345.0" y2="-2665.0" class="dim"/>
+<text x="11200.0" y="-2663.8" class="dimt" font-size="125" text-anchor="middle" >200</text>
+<line x1="11950.0" y1="-2175.0" x2="11950.0" y2="2175.0" class="dim thin"/>
+<line x1="11905.0" y1="-2130.0" x2="11995.0" y2="-2220.0" class="dim"/>
+<line x1="11320.0" y1="-2175.0" x2="11905.0" y2="-2175.0" class="dim thin"/>
+<line x1="11905.0" y1="2220.0" x2="11995.0" y2="2130.0" class="dim"/>
+<line x1="11320.0" y1="2175.0" x2="11905.0" y2="2175.0" class="dim thin"/>
+<text x="12087.5" y="0.0" class="dimt" font-size="125" text-anchor="middle" transform="rotate(-90 12087.5 0.0)" >4350</text>
+<line x1="11700.0" y1="-1900.0" x2="11700.0" y2="1900.0" class="dim thin"/>
+<line x1="11655.0" y1="-1855.0" x2="11745.0" y2="-1945.0" class="dim"/>
+<line x1="11320.0" y1="-1900.0" x2="11655.0" y2="-1900.0" class="dim thin"/>
+<line x1="11655.0" y1="1945.0" x2="11745.0" y2="1855.0" class="dim"/>
+<line x1="11320.0" y1="1900.0" x2="11655.0" y2="1900.0" class="dim thin"/>
+<text x="11837.5" y="0.0" class="dimt" font-size="125" text-anchor="middle" transform="rotate(-90 11837.5 0.0)" >3800 INT</text>
+<line x1="11320.0" y1="1200.0" x2="11450.0" y2="1200.0" class="dim thin"/>
+<line x1="11320.0" y1="200.0" x2="11450.0" y2="200.0" class="dim thin"/>
+<line x1="11320.0" y1="-200.0" x2="11450.0" y2="-200.0" class="dim thin"/>
+<line x1="11320.0" y1="-1200.0" x2="11450.0" y2="-1200.0" class="dim thin"/>
+<text x="11470.0" y="-1160.0" class="tm" font-size="90" text-anchor="start" >RAIL</text>
+<text x="11470.0" y="1240.0" class="tm" font-size="90" text-anchor="start" >RAIL</text>
+<line x1="1300.0" y1="-1200.0" x2="1300.0" y2="2730.0" class="lead thin"/>
+<circle cx="1300.0" cy="-1200.0" r="15.6" class="f-steel"/>
+<circle cx="1300.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="1300.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >10</text>
+<text x="1300.0" y="3114.9" class="lbl" font-size="138.0" text-anchor="middle" >V-track rail</text>
+<line x1="1900.0" y1="-700.0" x2="1900.0" y2="2730.0" class="lead thin"/>
+<circle cx="1900.0" cy="-700.0" r="15.6" class="f-steel"/>
+<circle cx="1900.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="1900.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >9</text>
+<text x="1900.0" y="3273.6" class="lbl" font-size="138.0" text-anchor="middle" >Top skin</text>
+<line x1="3500.0" y1="700.0" x2="3500.0" y2="2730.0" class="lead thin"/>
+<circle cx="3500.0" cy="700.0" r="15.6" class="f-steel"/>
+<circle cx="3500.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="3500.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >8</text>
+<text x="3500.0" y="3114.9" class="lbl" font-size="138.0" text-anchor="middle" >Rockwool</text>
+<line x1="4100.0" y1="1200.0" x2="4100.0" y2="2730.0" class="lead thin"/>
+<circle cx="4100.0" cy="1200.0" r="15.6" class="f-steel"/>
+<circle cx="4100.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="4100.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >7</text>
+<text x="4100.0" y="3273.6" class="lbl" font-size="138.0" text-anchor="middle" >Rail RHS</text>
+<line x1="6900.0" y1="-900.0" x2="6900.0" y2="2730.0" class="lead thin"/>
+<circle cx="6900.0" cy="-900.0" r="15.6" class="f-steel"/>
+<circle cx="6900.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="6900.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >5</text>
+<text x="6900.0" y="3114.9" class="lbl" font-size="138.0" text-anchor="middle" >Bottom tray</text>
+<line x1="7600.0" y1="-1200.0" x2="7600.0" y2="2730.0" class="lead thin"/>
+<circle cx="7600.0" cy="-1200.0" r="15.6" class="f-steel"/>
+<circle cx="7600.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="7600.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >6</text>
+<text x="7600.0" y="3273.6" class="lbl" font-size="138.0" text-anchor="middle" >Insulating block</text>
+<line x1="9329.4" y1="-600.0" x2="8818.2" y2="2731.4" class="lead thin"/>
+<circle cx="9329.4" cy="-600.0" r="15.6" class="f-steel"/>
+<circle cx="8800.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="8800.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >3</text>
+<text x="8800.0" y="3114.9" class="lbl" font-size="138.0" text-anchor="middle" >C100 purlin</text>
+<line x1="9300.0" y1="1925.0" x2="9300.0" y2="2730.0" class="lead thin"/>
+<circle cx="9300.0" cy="1925.0" r="15.6" class="f-steel"/>
+<circle cx="9300.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="9300.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >1</text>
+<text x="9300.0" y="3273.6" class="lbl" font-size="138.0" text-anchor="middle" >H-beam</text>
+<line x1="10000.0" y1="1200.0" x2="10000.0" y2="2730.0" class="lead thin"/>
+<circle cx="10000.0" cy="1200.0" r="15.6" class="f-steel"/>
+<circle cx="10000.0" cy="2850.0" r="120.0" class="bal"/>
+<text x="10000.0" y="2850.0" class="balt" font-size="120" text-anchor="middle" >2</text>
+<text x="10000.0" y="3114.9" class="lbl" font-size="138.0" text-anchor="middle" >PFC bearer</text></svg></div>
+    <figcaption><b>Plan, layer by layer</b> Zone 1 is the finished floor and zone 4 is the bare frame. Zone 3 shows an insulating block at every purlin crossing. The yellow band around the walls is the new 200 mm outer insulation, standing on the floor insulation edge. The dashed box marks the burner box on the roof, 5.3–6.8 m from the doors.</figcaption>
+    <span class="scroll-hint">Scroll the drawing sideways →</span>
+  </figure>
+</section>
+
+<section aria-labelledby="h-sec">
+  <h2 id="h-sec">Section A-A <span class="ref">Across the oven, through a purlin</span></h2>
+  <figure>
+    <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-3420 -1420 6840 2260" class="dw" role="img" aria-label="Section A-A across the oven floor" style="min-width:900px"><title>Section A-A across the oven floor</title><defs>
+<pattern id="aaWOOL" patternUnits="userSpaceOnUse" width="56" height="28">
+<rect class="pat-bg-wool" width="56" height="28"/>
+<path class="pat-wool thin" d="M0 14.0 q14.0 -12.6 28 0 t28 0"/></pattern>
+<pattern id="aaSLAB" patternUnits="userSpaceOnUse" width="67.2" height="67.2">
+<rect class="pat-bg-slab" width="67.2" height="67.2"/>
+<circle class="pat-dot" cx="14.0" cy="16.8" r="3.36"/><circle class="pat-dot" cx="47.6" cy="42.0" r="5.04"/>
+<path class="pat-ink thin" style="opacity:.35" d="M30.800000000000004 8.4 l8.4 7.0 l-11.200000000000001 2.8000000000000003z"/></pattern>
+<pattern id="aaWALLW" patternUnits="userSpaceOnUse" width="28" height="28">
+<rect class="pat-bg-wool" width="28" height="28"/>
+<path class="pat-wool thin" d="M0 28 L28 0"/></pattern>
+</defs><rect x="-2400.0" y="0.0" width="4800.0" height="220.0" fill="url(#aaSLAB)" class="f-slab" />
+<rect x="-1987.5" y="-9.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="-1928.2" y="-116.0" width="6.5" height="107.0" class="f-steel" />
+<rect x="-1987.5" y="-125.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="1862.5" y="-9.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="1921.8" y="-116.0" width="6.5" height="107.0" class="f-steel" />
+<rect x="1862.5" y="-125.0" width="125.0" height="9.0" class="f-steel" />
+<polygon points="-1232.5,0.0 -1167.5,0.0 -1167.5,-125.0 -1232.5,-125.0" class="f-steel"/>
+<rect x="-1227.8" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="-232.5,0.0 -167.5,0.0 -167.5,-125.0 -232.5,-125.0" class="f-steel"/>
+<rect x="-227.8" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="167.5,0.0 232.5,0.0 232.5,-125.0 167.5,-125.0" class="f-steel"/>
+<rect x="167.5" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="1167.5,0.0 1232.5,0.0 1232.5,-125.0 1167.5,-125.0" class="f-steel"/>
+<rect x="1167.5" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<rect x="-2175.0" y="-225.0" width="4350.0" height="100.0" class="f-steel2" />
+<line x1="-2175.0" y1="-126.5" x2="2175.0" y2="-126.5" class="ink thick"/>
+<line x1="-2175.0" y1="-223.5" x2="2175.0" y2="-223.5" class="ink thick"/>
+<rect x="-1225.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="-225.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="175.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="1175.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="-2175.0" y="-227.0" width="4350.0" height="2.0" class="f-galv thick" />
+<rect x="-2172.0" y="-427.0" width="4344.0" height="200.0" fill="url(#aaWOOL)" class="f-wool" />
+<rect x="-1950.0" y="-237.0" width="150.0" height="10.0" class="f-steel" />
+<rect x="-1950.0" y="-427.0" width="114.0" height="190.0" class="f-blk" />
+<rect x="1800.0" y="-237.0" width="150.0" height="10.0" class="f-steel" />
+<rect x="1836.0" y="-427.0" width="114.0" height="190.0" class="f-blk" />
+<rect x="-1237.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="-1237.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="-1234.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="-237.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="-237.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="-234.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="162.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="162.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="165.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="1162.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="1162.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="1165.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="-1897.0" y="-430.0" width="3794.0" height="3.0" class="f-galv thick" />
+<rect x="-1900.0" y="-510.0" width="3.0" height="80.0" class="f-galv" />
+<rect x="1897.0" y="-510.0" width="3.0" height="80.0" class="f-galv" />
+<rect x="-1950.0" y="-1150.0" width="50.0" height="723.0" fill="url(#aaWALLW)" class="f-wall" />
+<line x1="-1949.4" y1="-427.0" x2="-1949.4" y2="-1150.0" class="ink thick"/>
+<line x1="-1900.6" y1="-427.0" x2="-1900.6" y2="-1150.0" class="ink thick"/>
+<polyline points="-1980.0,-1150.0 -1935.0,-1150.0 -1925.0,-1175.0 -1925.0,-1125.0 -1915.0,-1150.0 -1870.0,-1150.0" class="ink"/>
+<rect x="-2150.0" y="-1150.0" width="200.0" height="723.0" fill="url(#aaWOOL)" class="f-wool" />
+<line x1="-2151.5" y1="-387.0" x2="-2151.5" y2="-1150.0" class="ink thick"/>
+<polyline points="-2170.0,-1150.0 -1930.0,-1150.0" class="ink"/>
+<polyline points="-2178.0,-130.0 -2178.0,-447.0 -2153.0,-447.0" class="ink thick"/>
+<rect x="1900.0" y="-1150.0" width="50.0" height="723.0" fill="url(#aaWALLW)" class="f-wall" />
+<line x1="1900.6" y1="-427.0" x2="1900.6" y2="-1150.0" class="ink thick"/>
+<line x1="1949.4" y1="-427.0" x2="1949.4" y2="-1150.0" class="ink thick"/>
+<polyline points="1870.0,-1150.0 1915.0,-1150.0 1925.0,-1175.0 1925.0,-1125.0 1935.0,-1150.0 1980.0,-1150.0" class="ink"/>
+<rect x="1950.0" y="-1150.0" width="200.0" height="723.0" fill="url(#aaWOOL)" class="f-wool" />
+<line x1="2151.5" y1="-387.0" x2="2151.5" y2="-1150.0" class="ink thick"/>
+<polyline points="1930.0,-1150.0 2170.0,-1150.0" class="ink"/>
+<polyline points="2178.0,-130.0 2178.0,-447.0 2153.0,-447.0" class="ink thick"/>
+<rect x="-1237.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="-1235.0,-440.0 -1200.0,-475.0 -1165.0,-440.0 -1173.0,-440.0 -1200.0,-466.5 -1227.0,-440.0" class="f-rail"/>
+<rect x="-237.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="-235.0,-440.0 -200.0,-475.0 -165.0,-440.0 -173.0,-440.0 -200.0,-466.5 -227.0,-440.0" class="f-rail"/>
+<rect x="162.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="165.0,-440.0 200.0,-475.0 235.0,-440.0 227.0,-440.0 200.0,-466.5 173.0,-440.0" class="f-rail"/>
+<rect x="1162.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="1165.0,-440.0 1200.0,-475.0 1235.0,-440.0 1227.0,-440.0 1200.0,-466.5 1173.0,-440.0" class="f-rail"/>
+<circle cx="-1200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-1200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="-200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="1200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="1200.0" cy="-519.0" r="14.0" class="ghost"/>
+<rect x="-1350.0" y="-680.0" width="1300.0" height="80.0" class="ghost" />
+<rect x="-745.0" y="-1150.0" width="90.0" height="470.0" class="ghost" />
+<rect x="50.0" y="-680.0" width="1300.0" height="80.0" class="ghost" />
+<rect x="655.0" y="-1150.0" width="90.0" height="470.0" class="ghost" />
+<line x1="-1200.0" y1="330.0" x2="-200.0" y2="330.0" class="dim thin"/>
+<line x1="-1222.0" y1="352.0" x2="-1178.0" y2="308.0" class="dim"/>
+<line x1="-1200.0" y1="225.0" x2="-1200.0" y2="308.0" class="dim thin"/>
+<line x1="-222.0" y1="352.0" x2="-178.0" y2="308.0" class="dim"/>
+<line x1="-200.0" y1="225.0" x2="-200.0" y2="308.0" class="dim thin"/>
+<text x="-700.0" y="308.3" class="dimt" font-size="62" text-anchor="middle" >1000</text>
+<line x1="200.0" y1="330.0" x2="1200.0" y2="330.0" class="dim thin"/>
+<line x1="178.0" y1="352.0" x2="222.0" y2="308.0" class="dim"/>
+<line x1="200.0" y1="225.0" x2="200.0" y2="308.0" class="dim thin"/>
+<line x1="1178.0" y1="352.0" x2="1222.0" y2="308.0" class="dim"/>
+<line x1="1200.0" y1="225.0" x2="1200.0" y2="308.0" class="dim thin"/>
+<text x="700.0" y="308.3" class="dimt" font-size="62" text-anchor="middle" >1000</text>
+<line x1="-200.0" y1="330.0" x2="200.0" y2="330.0" class="dim thin"/>
+<line x1="-222.0" y1="352.0" x2="-178.0" y2="308.0" class="dim"/>
+<line x1="-200.0" y1="225.0" x2="-200.0" y2="308.0" class="dim thin"/>
+<line x1="178.0" y1="352.0" x2="222.0" y2="308.0" class="dim"/>
+<line x1="200.0" y1="225.0" x2="200.0" y2="308.0" class="dim thin"/>
+<text x="0.0" y="308.3" class="dimt" font-size="62" text-anchor="middle" >400</text>
+<text x="-700.0" y="420.0" class="tm" font-size="49.6" text-anchor="middle" >RAIL GAUGE (TBC)</text>
+<text x="700.0" y="420.0" class="tm" font-size="49.6" text-anchor="middle" >RAIL GAUGE (TBC)</text>
+<line x1="-1987.5" y1="560.0" x2="1987.5" y2="560.0" class="dim thin"/>
+<line x1="-2009.5" y1="582.0" x2="-1965.5" y2="538.0" class="dim"/>
+<line x1="-1987.5" y1="5.0" x2="-1987.5" y2="538.0" class="dim thin"/>
+<line x1="1965.5" y1="582.0" x2="2009.5" y2="538.0" class="dim"/>
+<line x1="1987.5" y1="5.0" x2="1987.5" y2="538.0" class="dim thin"/>
+<text x="0.0" y="538.3" class="dimt" font-size="62" text-anchor="middle" >3975 BEAM O/O</text>
+<line x1="-2175.0" y1="720.0" x2="2175.0" y2="720.0" class="dim thin"/>
+<line x1="-2197.0" y1="742.0" x2="-2153.0" y2="698.0" class="dim"/>
+<line x1="-2175.0" y1="-120.0" x2="-2175.0" y2="698.0" class="dim thin"/>
+<line x1="2153.0" y1="742.0" x2="2197.0" y2="698.0" class="dim"/>
+<line x1="2175.0" y1="-120.0" x2="2175.0" y2="698.0" class="dim thin"/>
+<text x="0.0" y="698.3" class="dimt" font-size="62" text-anchor="middle" >4350 PLATFORM</text>
+<line x1="-1900.0" y1="-1330.0" x2="1900.0" y2="-1330.0" class="dim thin"/>
+<line x1="-1922.0" y1="-1308.0" x2="-1878.0" y2="-1352.0" class="dim"/>
+<line x1="-1900.0" y1="-1160.0" x2="-1900.0" y2="-1308.0" class="dim thin"/>
+<line x1="1878.0" y1="-1308.0" x2="1922.0" y2="-1352.0" class="dim"/>
+<line x1="1900.0" y1="-1160.0" x2="1900.0" y2="-1308.0" class="dim thin"/>
+<text x="0.0" y="-1351.7" class="dimt" font-size="62" text-anchor="middle" >3800 INTERNAL</text>
+<line x1="-2330.0" y1="0.0" x2="-2330.0" y2="-430.0" class="dim thin"/>
+<line x1="-2352.0" y1="22.0" x2="-2308.0" y2="-22.0" class="dim"/>
+<line x1="-2190.0" y1="0.0" x2="-2308.0" y2="0.0" class="dim thin"/>
+<line x1="-2352.0" y1="-408.0" x2="-2308.0" y2="-452.0" class="dim"/>
+<line x1="-2190.0" y1="-430.0" x2="-2308.0" y2="-430.0" class="dim thin"/>
+<text x="-2354.8" y="-215.0" class="dimt" font-size="62" text-anchor="middle" transform="rotate(-90 -2354.8 -215.0)" >430</text>
+<line x1="2460.0" y1="0.0" x2="2460.0" y2="-475.0" class="dim thin"/>
+<line x1="2438.0" y1="22.0" x2="2482.0" y2="-22.0" class="dim"/>
+<line x1="2438.0" y1="-453.0" x2="2482.0" y2="-497.0" class="dim"/>
+<text x="2528.2" y="-237.5" class="dimt" font-size="62" text-anchor="middle" transform="rotate(-90 2528.2 -237.5)" >475 RAIL</text>
+<line x1="1235.0" y1="-475.0" x2="2330.0" y2="-475.0" class="dim thin"/>
+<line x1="1925.0" y1="-980.0" x2="2642.2" y2="-1044.8" class="lead thin"/>
+<circle cx="1925.0" cy="-980.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-1050.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-1050.0" class="balt" font-size="60" text-anchor="middle" >11</text>
+<text x="2778.3" y="-1033.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >Oven wall panel</text>
+<line x1="2050.0" y1="-850.0" x2="2642.2" y2="-895.6" class="lead thin"/>
+<circle cx="2050.0" cy="-850.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-900.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-900.0" class="balt" font-size="60" text-anchor="middle" >18</text>
+<text x="2778.3" y="-883.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >Outer insulation</text>
+<line x1="1893.0" y1="-327.0" x2="2645.9" y2="-619.0" class="lead thin"/>
+<circle cx="1893.0" cy="-327.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-640.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-640.0" class="balt" font-size="60" text-anchor="middle" >6</text>
+<text x="2778.3" y="-623.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >Insulating block</text>
+<line x1="2178.0" y1="-250.0" x2="2646.9" y2="-456.6" class="lead thin"/>
+<circle cx="2178.0" cy="-250.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-480.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-480.0" class="balt" font-size="60" text-anchor="middle" >12</text>
+<text x="2778.3" y="-463.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >Edge flashing</text>
+<line x1="1820.0" y1="-232.0" x2="2642.4" y2="-323.6" class="lead thin"/>
+<circle cx="1820.0" cy="-232.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-330.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-330.0" class="balt" font-size="60" text-anchor="middle" >19</text>
+<text x="2778.3" y="-313.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >Flat bar</text>
+<line x1="1500.0" y1="-226.0" x2="2642.0" y2="-182.2" class="lead thin"/>
+<circle cx="1500.0" cy="-226.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-180.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-180.0" class="balt" font-size="60" text-anchor="middle" >5</text>
+<text x="2778.3" y="-163.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >Bottom tray</text>
+<line x1="1600.0" y1="-175.0" x2="2642.5" y2="-37.6" class="lead thin"/>
+<circle cx="1600.0" cy="-175.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="-30.0" r="58.0" class="bal"/>
+<text x="2700.0" y="-30.0" class="balt" font-size="60" text-anchor="middle" >3</text>
+<text x="2778.3" y="-13.6" class="lbl" font-size="46.800000000000004" text-anchor="start" >C100 purlin</text>
+<line x1="1200.0" y1="-60.0" x2="2642.4" y2="113.1" class="lead thin"/>
+<circle cx="1200.0" cy="-60.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="120.0" r="58.0" class="bal"/>
+<text x="2700.0" y="120.0" class="balt" font-size="60" text-anchor="middle" >2</text>
+<text x="2778.3" y="136.4" class="lbl" font-size="46.800000000000004" text-anchor="start" >PFC bearer</text>
+<line x1="1965.0" y1="-60.0" x2="2647.1" y2="246.2" class="lead thin"/>
+<circle cx="1965.0" cy="-60.0" r="7.5" class="f-steel"/>
+<circle cx="2700.0" cy="270.0" r="58.0" class="bal"/>
+<text x="2700.0" y="270.0" class="balt" font-size="60" text-anchor="middle" >1</text>
+<text x="2778.3" y="286.4" class="lbl" font-size="46.800000000000004" text-anchor="start" >H-beam</text>
+<line x1="-1200.0" y1="-470.0" x2="-2644.2" y2="-884.0" class="lead thin"/>
+<circle cx="-1200.0" cy="-470.0" r="7.5" class="f-steel"/>
+<circle cx="-2700.0" cy="-900.0" r="58.0" class="bal"/>
+<text x="-2700.0" y="-900.0" class="balt" font-size="60" text-anchor="middle" >10</text>
+<text x="-2778.3" y="-883.6" class="lbl" font-size="46.800000000000004" text-anchor="end" >V-track rail</text>
+<line x1="-900.0" y1="-430.0" x2="-2642.8" y2="-730.2" class="lead thin"/>
+<circle cx="-900.0" cy="-430.0" r="7.5" class="f-steel"/>
+<circle cx="-2700.0" cy="-740.0" r="58.0" class="bal"/>
+<text x="-2700.0" y="-740.0" class="balt" font-size="60" text-anchor="middle" >9</text>
+<text x="-2778.3" y="-723.6" class="lbl" font-size="46.800000000000004" text-anchor="end" >Top skin</text>
+<line x1="-1500.0" y1="-330.0" x2="-2643.2" y2="-568.2" class="lead thin"/>
+<circle cx="-1500.0" cy="-330.0" r="7.5" class="f-steel"/>
+<circle cx="-2700.0" cy="-580.0" r="58.0" class="bal"/>
+<text x="-2700.0" y="-580.0" class="balt" font-size="60" text-anchor="middle" >8</text>
+<text x="-2778.3" y="-563.6" class="lbl" font-size="46.800000000000004" text-anchor="end" >Rockwool</text>
+<line x1="-1175.0" y1="-402.0" x2="-2642.0" y2="-419.3" class="lead thin"/>
+<circle cx="-1175.0" cy="-402.0" r="7.5" class="f-steel"/>
+<circle cx="-2700.0" cy="-420.0" r="58.0" class="bal"/>
+<text x="-2700.0" y="-420.0" class="balt" font-size="60" text-anchor="middle" >7</text>
+<text x="-2778.3" y="-403.6" class="lbl" font-size="46.800000000000004" text-anchor="end" >Rail RHS</text>
+<line x1="-1200.0" y1="-160.0" x2="-2642.0" y2="-150.4" class="lead thin"/>
+<circle cx="-1200.0" cy="-160.0" r="7.5" class="f-steel"/>
+<circle cx="-2700.0" cy="-150.0" r="58.0" class="bal"/>
+<text x="-2700.0" y="-150.0" class="balt" font-size="60" text-anchor="middle" >4</text>
+<text x="-2778.3" y="-133.6" class="lbl" font-size="46.800000000000004" text-anchor="end" >Web block</text>
+<text x="-640.0" y="-1000.0" class="tm" font-size="46.5" text-anchor="start" >CANTILEVER RACK</text>
+<text x="-640.0" y="-930.0" class="tm" font-size="46.5" text-anchor="start" >(BY OTHERS)</text>
+<text x="760.0" y="-1000.0" class="tm" font-size="46.5" text-anchor="start" >CANTILEVER RACK</text>
+<text x="760.0" y="-930.0" class="tm" font-size="46.5" text-anchor="start" >(BY OTHERS)</text></svg></div>
+    <figcaption><b>Section A-A, to scale</b> Shown with two rack lanes at ±700 to match the trolley layout in RDM section D-D, on an assumed 1000 mm wheel gauge. Set the rail centres to your racks before cutting anything.</figcaption>
+    <span class="scroll-hint">Scroll the drawing sideways →</span>
+  </figure>
+</section>
+
+<section aria-labelledby="h-det">
+  <h2 id="h-det">Details</h2>
+  <div class="details">
+    <figure>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="1620 -780 680 880" class="dw" role="img" aria-label="Detail 1, wall sill junction"><title>Detail 1, wall sill junction</title><defs>
+<pattern id="dwWOOL" patternUnits="userSpaceOnUse" width="18" height="9">
+<rect class="pat-bg-wool" width="18" height="9"/>
+<path class="pat-wool thin" d="M0 4.5 q4.5 -4.05 9 0 t9 0"/></pattern>
+<pattern id="dwSLAB" patternUnits="userSpaceOnUse" width="21.599999999999998" height="21.599999999999998">
+<rect class="pat-bg-slab" width="21.599999999999998" height="21.599999999999998"/>
+<circle class="pat-dot" cx="4.5" cy="5.3999999999999995" r="1.08"/><circle class="pat-dot" cx="15.299999999999999" cy="13.5" r="1.6199999999999999"/>
+<path class="pat-ink thin" style="opacity:.35" d="M9.9 2.6999999999999997 l2.6999999999999997 2.25 l-3.6 0.9z"/></pattern>
+<pattern id="dwWALLW" patternUnits="userSpaceOnUse" width="9" height="9">
+<rect class="pat-bg-wool" width="9" height="9"/>
+<path class="pat-wool thin" d="M0 9 L9 0"/></pattern>
+</defs><rect x="-2400.0" y="0.0" width="4800.0" height="220.0" fill="url(#dwSLAB)" class="f-slab" />
+<rect x="-1987.5" y="-9.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="-1928.2" y="-116.0" width="6.5" height="107.0" class="f-steel" />
+<rect x="-1987.5" y="-125.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="1862.5" y="-9.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="1921.8" y="-116.0" width="6.5" height="107.0" class="f-steel" />
+<rect x="1862.5" y="-125.0" width="125.0" height="9.0" class="f-steel" />
+<polygon points="-1232.5,0.0 -1167.5,0.0 -1167.5,-125.0 -1232.5,-125.0" class="f-steel"/>
+<rect x="-1227.8" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="-232.5,0.0 -167.5,0.0 -167.5,-125.0 -232.5,-125.0" class="f-steel"/>
+<rect x="-227.8" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="167.5,0.0 232.5,0.0 232.5,-125.0 167.5,-125.0" class="f-steel"/>
+<rect x="167.5" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="1167.5,0.0 1232.5,0.0 1232.5,-125.0 1167.5,-125.0" class="f-steel"/>
+<rect x="1167.5" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<rect x="-2175.0" y="-225.0" width="4350.0" height="100.0" class="f-steel2" />
+<line x1="-2175.0" y1="-126.5" x2="2175.0" y2="-126.5" class="ink thick"/>
+<line x1="-2175.0" y1="-223.5" x2="2175.0" y2="-223.5" class="ink thick"/>
+<rect x="-1225.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="-225.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="175.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="1175.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="-2175.0" y="-227.0" width="4350.0" height="2.0" class="f-galv thick" />
+<rect x="-2172.0" y="-427.0" width="4344.0" height="200.0" fill="url(#dwWOOL)" class="f-wool" />
+<rect x="-1950.0" y="-237.0" width="150.0" height="10.0" class="f-steel" />
+<rect x="-1950.0" y="-427.0" width="114.0" height="190.0" class="f-blk" />
+<rect x="1800.0" y="-237.0" width="150.0" height="10.0" class="f-steel" />
+<rect x="1836.0" y="-427.0" width="114.0" height="190.0" class="f-blk" />
+<rect x="-1237.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="-1237.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="-1234.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="-237.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="-237.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="-234.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="162.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="162.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="165.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="1162.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="1162.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="1165.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="-1897.0" y="-430.0" width="3794.0" height="3.0" class="f-galv thick" />
+<rect x="-1900.0" y="-510.0" width="3.0" height="80.0" class="f-galv" />
+<rect x="1897.0" y="-510.0" width="3.0" height="80.0" class="f-galv" />
+<rect x="-1950.0" y="-1150.0" width="50.0" height="723.0" fill="url(#dwWALLW)" class="f-wall" />
+<line x1="-1949.4" y1="-427.0" x2="-1949.4" y2="-1150.0" class="ink thick"/>
+<line x1="-1900.6" y1="-427.0" x2="-1900.6" y2="-1150.0" class="ink thick"/>
+<polyline points="-1980.0,-1150.0 -1935.0,-1150.0 -1925.0,-1175.0 -1925.0,-1125.0 -1915.0,-1150.0 -1870.0,-1150.0" class="ink"/>
+<rect x="-2150.0" y="-1150.0" width="200.0" height="723.0" fill="url(#dwWOOL)" class="f-wool" />
+<line x1="-2151.5" y1="-387.0" x2="-2151.5" y2="-1150.0" class="ink thick"/>
+<polyline points="-2170.0,-1150.0 -1930.0,-1150.0" class="ink"/>
+<polyline points="-2178.0,-130.0 -2178.0,-447.0 -2153.0,-447.0" class="ink thick"/>
+<rect x="1900.0" y="-1150.0" width="50.0" height="723.0" fill="url(#dwWALLW)" class="f-wall" />
+<line x1="1900.6" y1="-427.0" x2="1900.6" y2="-1150.0" class="ink thick"/>
+<line x1="1949.4" y1="-427.0" x2="1949.4" y2="-1150.0" class="ink thick"/>
+<polyline points="1870.0,-1150.0 1915.0,-1150.0 1925.0,-1175.0 1925.0,-1125.0 1935.0,-1150.0 1980.0,-1150.0" class="ink"/>
+<rect x="1950.0" y="-1150.0" width="200.0" height="723.0" fill="url(#dwWOOL)" class="f-wool" />
+<line x1="2151.5" y1="-387.0" x2="2151.5" y2="-1150.0" class="ink thick"/>
+<polyline points="1930.0,-1150.0 2170.0,-1150.0" class="ink"/>
+<polyline points="2178.0,-130.0 2178.0,-447.0 2153.0,-447.0" class="ink thick"/>
+<rect x="-1237.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="-1235.0,-440.0 -1200.0,-475.0 -1165.0,-440.0 -1173.0,-440.0 -1200.0,-466.5 -1227.0,-440.0" class="f-rail"/>
+<rect x="-237.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="-235.0,-440.0 -200.0,-475.0 -165.0,-440.0 -173.0,-440.0 -200.0,-466.5 -227.0,-440.0" class="f-rail"/>
+<rect x="162.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="165.0,-440.0 200.0,-475.0 235.0,-440.0 227.0,-440.0 200.0,-466.5 173.0,-440.0" class="f-rail"/>
+<rect x="1162.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="1165.0,-440.0 1200.0,-475.0 1235.0,-440.0 1227.0,-440.0 1200.0,-466.5 1173.0,-440.0" class="f-rail"/>
+<circle cx="-1200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-1200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="-200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="1200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="1200.0" cy="-519.0" r="14.0" class="ghost"/>
+<rect x="-1350.0" y="-680.0" width="1300.0" height="80.0" class="ghost" />
+<rect x="-745.0" y="-1150.0" width="90.0" height="470.0" class="ghost" />
+<rect x="50.0" y="-680.0" width="1300.0" height="80.0" class="ghost" />
+<rect x="655.0" y="-1150.0" width="90.0" height="470.0" class="ghost" />
+<rect x="-1222.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="-1225.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="-1186.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="-222.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="-225.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="-186.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="178.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="175.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="214.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="1178.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="1175.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="1214.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="-1897.0" y="-457.0" width="8.0" height="244.0" class="hid" />
+<rect x="1889.0" y="-457.0" width="8.0" height="244.0" class="hid" />
+<rect x="-1234.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-1174.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-234.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-174.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="166.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="226.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="1166.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="1226.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-1976.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="-1981.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<rect x="-1886.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="-1891.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<rect x="1874.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="1869.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<rect x="1964.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="1959.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<polyline points="-1952.0,-472.0 -1952.0,-427.0 -1898.0,-427.0 -1898.0,-472.0" class="ink thick"/>
+<polygon points="-1897.0,-510.0 -1897.0,-525.0 -1885.0,-510.0" class="f-rail"/>
+<polygon points="-2178.0,-447.0 -2153.0,-447.0 -2153.0,-461.0" class="f-rail"/>
+<polyline points="1898.0,-472.0 1898.0,-427.0 1952.0,-427.0 1952.0,-472.0" class="ink thick"/>
+<polygon points="1897.0,-510.0 1897.0,-525.0 1885.0,-510.0" class="f-rail"/>
+<polygon points="2178.0,-447.0 2153.0,-447.0 2153.0,-461.0" class="f-rail"/>
+<line x1="1690.0" y1="0.0" x2="1690.0" y2="-125.0" class="dim thin"/>
+<line x1="1684.0" y1="6.0" x2="1696.0" y2="-6.0" class="dim"/>
+<line x1="1740.0" y1="0.0" x2="1696.0" y2="0.0" class="dim thin"/>
+<line x1="1684.0" y1="-119.0" x2="1696.0" y2="-131.0" class="dim"/>
+<line x1="1740.0" y1="-125.0" x2="1696.0" y2="-125.0" class="dim thin"/>
+<text x="1684.0" y="-62.5" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 1684.0 -62.5)" >125</text>
+<line x1="1690.0" y1="-125.0" x2="1690.0" y2="-225.0" class="dim thin"/>
+<line x1="1684.0" y1="-119.0" x2="1696.0" y2="-131.0" class="dim"/>
+<line x1="1740.0" y1="-125.0" x2="1696.0" y2="-125.0" class="dim thin"/>
+<line x1="1684.0" y1="-219.0" x2="1696.0" y2="-231.0" class="dim"/>
+<line x1="1740.0" y1="-225.0" x2="1696.0" y2="-225.0" class="dim thin"/>
+<text x="1684.0" y="-175.0" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 1684.0 -175.0)" >100</text>
+<line x1="1690.0" y1="-227.0" x2="1690.0" y2="-427.0" class="dim thin"/>
+<line x1="1684.0" y1="-221.0" x2="1696.0" y2="-233.0" class="dim"/>
+<line x1="1740.0" y1="-227.0" x2="1696.0" y2="-227.0" class="dim thin"/>
+<line x1="1684.0" y1="-421.0" x2="1696.0" y2="-433.0" class="dim"/>
+<line x1="1740.0" y1="-427.0" x2="1696.0" y2="-427.0" class="dim thin"/>
+<text x="1684.0" y="-327.0" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 1684.0 -327.0)" >200</text>
+<line x1="1650.0" y1="0.0" x2="1650.0" y2="-430.0" class="dim thin"/>
+<line x1="1644.0" y1="6.0" x2="1656.0" y2="-6.0" class="dim"/>
+<line x1="1644.0" y1="-424.0" x2="1656.0" y2="-436.0" class="dim"/>
+<text x="1644.0" y="-215.0" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 1644.0 -215.0)" >430</text>
+<line x1="1900.0" y1="-730.0" x2="1950.0" y2="-730.0" class="dim thin"/>
+<line x1="1894.0" y1="-724.0" x2="1906.0" y2="-736.0" class="dim"/>
+<line x1="1900.0" y1="-700.0" x2="1900.0" y2="-724.0" class="dim thin"/>
+<line x1="1944.0" y1="-724.0" x2="1956.0" y2="-736.0" class="dim"/>
+<line x1="1950.0" y1="-700.0" x2="1950.0" y2="-724.0" class="dim thin"/>
+<text x="1925.0" y="-735.2" class="dimt" font-size="15" text-anchor="middle" >50</text>
+<line x1="1950.0" y1="-730.0" x2="2150.0" y2="-730.0" class="dim thin"/>
+<line x1="1944.0" y1="-724.0" x2="1956.0" y2="-736.0" class="dim"/>
+<line x1="1950.0" y1="-700.0" x2="1950.0" y2="-724.0" class="dim thin"/>
+<line x1="2144.0" y1="-724.0" x2="2156.0" y2="-736.0" class="dim"/>
+<line x1="2150.0" y1="-700.0" x2="2150.0" y2="-724.0" class="dim thin"/>
+<text x="2050.0" y="-735.2" class="dimt" font-size="15" text-anchor="middle" >200</text>
+<line x1="1895.0" y1="-60.0" x2="1833.5" y2="-43.6" class="lead thin"/>
+<circle cx="1895.0" cy="-60.0" r="1.8" class="f-steel"/>
+<circle cx="1820.0" cy="-40.0" r="14.0" class="bal"/>
+<text x="1820.0" y="-40.0" class="balt" font-size="14" text-anchor="middle" >1</text>
+<text x="1801.1" y="-36.2" class="lbl" font-size="10.92" text-anchor="end" >H-beam</text>
+<line x1="1970.0" y1="60.0" x2="2236.0" y2="60.0" class="lead thin"/>
+<circle cx="1970.0" cy="60.0" r="1.8" class="f-steel"/>
+<circle cx="2250.0" cy="60.0" r="14.0" class="bal"/>
+<text x="2250.0" y="60.0" class="balt" font-size="14" text-anchor="middle" >14</text>
+<text x="2268.9" y="63.8" class="lbl" font-size="10.92" text-anchor="start" >Anchor</text>
+<line x1="1850.0" y1="-175.0" x2="1804.0" y2="-175.0" class="lead thin"/>
+<circle cx="1850.0" cy="-175.0" r="1.8" class="f-steel"/>
+<circle cx="1790.0" cy="-175.0" r="14.0" class="bal"/>
+<text x="1790.0" y="-175.0" class="balt" font-size="14" text-anchor="middle" >3</text>
+<text x="1771.1" y="-171.2" class="lbl" font-size="10.92" text-anchor="end" >C100 purlin</text>
+<line x1="1820.0" y1="-226.0" x2="1799.3" y2="-249.5" class="lead thin"/>
+<circle cx="1820.0" cy="-226.0" r="1.8" class="f-steel"/>
+<circle cx="1790.0" cy="-260.0" r="14.0" class="bal"/>
+<text x="1790.0" y="-260.0" class="balt" font-size="14" text-anchor="middle" >5</text>
+<text x="1771.1" y="-256.2" class="lbl" font-size="10.92" text-anchor="end" >Bottom tray</text>
+<line x1="1870.0" y1="-347.0" x2="2236.0" y2="-330.6" class="lead thin"/>
+<circle cx="1870.0" cy="-347.0" r="1.8" class="f-steel"/>
+<circle cx="2250.0" cy="-330.0" r="14.0" class="bal"/>
+<text x="2250.0" y="-330.0" class="balt" font-size="14" text-anchor="middle" >6</text>
+<text x="2268.9" y="-326.2" class="lbl" font-size="10.92" text-anchor="start" >Insulating block</text>
+<line x1="1815.0" y1="-232.0" x2="2236.0" y2="-249.4" class="lead thin"/>
+<circle cx="1815.0" cy="-232.0" r="1.8" class="f-steel"/>
+<circle cx="2250.0" cy="-250.0" r="14.0" class="bal"/>
+<text x="2250.0" y="-250.0" class="balt" font-size="14" text-anchor="middle" >19</text>
+<text x="2268.9" y="-246.2" class="lbl" font-size="10.92" text-anchor="start" >Flat bar</text>
+<line x1="1840.0" y1="-330.0" x2="1804.0" y2="-330.0" class="lead thin"/>
+<circle cx="1840.0" cy="-330.0" r="1.8" class="f-steel"/>
+<circle cx="1790.0" cy="-330.0" r="14.0" class="bal"/>
+<text x="1790.0" y="-330.0" class="balt" font-size="14" text-anchor="middle" >8</text>
+<text x="1771.1" y="-326.2" class="lbl" font-size="10.92" text-anchor="end" >Rockwool</text>
+<line x1="1800.0" y1="-430.0" x2="1713.9" y2="-421.4" class="lead thin"/>
+<circle cx="1800.0" cy="-430.0" r="1.8" class="f-steel"/>
+<circle cx="1700.0" cy="-420.0" r="14.0" class="bal"/>
+<text x="1700.0" y="-420.0" class="balt" font-size="14" text-anchor="middle" >9</text>
+<text x="1681.1" y="-416.2" class="lbl" font-size="10.92" text-anchor="end" >Top skin</text>
+<line x1="1925.0" y1="-620.0" x2="2236.4" y2="-696.7" class="lead thin"/>
+<circle cx="1925.0" cy="-620.0" r="1.8" class="f-steel"/>
+<circle cx="2250.0" cy="-700.0" r="14.0" class="bal"/>
+<text x="2250.0" y="-700.0" class="balt" font-size="14" text-anchor="middle" >11</text>
+<text x="2268.9" y="-696.2" class="lbl" font-size="10.92" text-anchor="start" >Oven wall panel</text>
+<line x1="2178.0" y1="-200.0" x2="2237.1" y2="-175.4" class="lead thin"/>
+<circle cx="2178.0" cy="-200.0" r="1.8" class="f-steel"/>
+<circle cx="2250.0" cy="-170.0" r="14.0" class="bal"/>
+<text x="2250.0" y="-170.0" class="balt" font-size="14" text-anchor="middle" >12</text>
+<text x="2268.9" y="-166.2" class="lbl" font-size="10.92" text-anchor="start" >Edge flashing</text>
+<line x1="2050.0" y1="-560.0" x2="2236.3" y2="-597.3" class="lead thin"/>
+<circle cx="2050.0" cy="-560.0" r="1.8" class="f-steel"/>
+<circle cx="2250.0" cy="-600.0" r="14.0" class="bal"/>
+<text x="2250.0" y="-600.0" class="balt" font-size="14" text-anchor="middle" >18</text>
+<text x="2268.9" y="-596.2" class="lbl" font-size="10.92" text-anchor="start" >Outer insulation</text>
+<line x1="1890.0" y1="-515.0" x2="1807.4" y2="-648.1" class="lead thin"/>
+<circle cx="1890.0" cy="-515.0" r="1.8" class="f-steel"/>
+<circle cx="1800.0" cy="-660.0" r="14.0" class="bal"/>
+<text x="1800.0" y="-660.0" class="balt" font-size="14" text-anchor="middle" >13</text>
+<text x="1781.1" y="-656.2" class="lbl" font-size="10.92" text-anchor="end" >High-temp seal</text>
+<text x="1880.0" y="-150.0" class="tm" font-size="12" text-anchor="end" >HOLD-DOWN STUD ≈1000 C/C</text>
+<text x="1880.0" y="-136.0" class="tm" font-size="12" text-anchor="end" >IN A BLOCK JOINT</text>
+<line x1="1882.0" y1="-153.0" x2="1889.0" y2="-217.0" class="lead thin"/>
+<text x="1885.0" y="-491.0" class="tm" font-size="12" text-anchor="end" >PANEL BASE CHANNEL</text>
+<text x="1885.0" y="-477.0" class="tm" font-size="12" text-anchor="end" >SITS STRAIGHT ON STRIP</text></svg></div>
+      <figcaption><b>Detail 1 · wall base</b> The panel stands straight on a continuous insulating strip, with a flat bar under it on the cold side. The 200 mm outer insulation stands on the floor insulation, so the wrap is unbroken. A folded flashing runs from the purlin ends up behind the cladding.</figcaption>
+    </figure>
+    <figure>
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="950 -720 500 820" class="dw" role="img" aria-label="Detail 2, rail riser over bearer"><title>Detail 2, rail riser over bearer</title><defs>
+<pattern id="drWOOL" patternUnits="userSpaceOnUse" width="18" height="9">
+<rect class="pat-bg-wool" width="18" height="9"/>
+<path class="pat-wool thin" d="M0 4.5 q4.5 -4.05 9 0 t9 0"/></pattern>
+<pattern id="drSLAB" patternUnits="userSpaceOnUse" width="21.599999999999998" height="21.599999999999998">
+<rect class="pat-bg-slab" width="21.599999999999998" height="21.599999999999998"/>
+<circle class="pat-dot" cx="4.5" cy="5.3999999999999995" r="1.08"/><circle class="pat-dot" cx="15.299999999999999" cy="13.5" r="1.6199999999999999"/>
+<path class="pat-ink thin" style="opacity:.35" d="M9.9 2.6999999999999997 l2.6999999999999997 2.25 l-3.6 0.9z"/></pattern>
+<pattern id="drWALLW" patternUnits="userSpaceOnUse" width="9" height="9">
+<rect class="pat-bg-wool" width="9" height="9"/>
+<path class="pat-wool thin" d="M0 9 L9 0"/></pattern>
+</defs><rect x="-2400.0" y="0.0" width="4800.0" height="220.0" fill="url(#drSLAB)" class="f-slab" />
+<rect x="-1987.5" y="-9.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="-1928.2" y="-116.0" width="6.5" height="107.0" class="f-steel" />
+<rect x="-1987.5" y="-125.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="1862.5" y="-9.0" width="125.0" height="9.0" class="f-steel" />
+<rect x="1921.8" y="-116.0" width="6.5" height="107.0" class="f-steel" />
+<rect x="1862.5" y="-125.0" width="125.0" height="9.0" class="f-steel" />
+<polygon points="-1232.5,0.0 -1167.5,0.0 -1167.5,-125.0 -1232.5,-125.0" class="f-steel"/>
+<rect x="-1227.8" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="-232.5,0.0 -167.5,0.0 -167.5,-125.0 -232.5,-125.0" class="f-steel"/>
+<rect x="-227.8" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="167.5,0.0 232.5,0.0 232.5,-125.0 167.5,-125.0" class="f-steel"/>
+<rect x="167.5" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<polygon points="1167.5,0.0 1232.5,0.0 1232.5,-125.0 1167.5,-125.0" class="f-steel"/>
+<rect x="1167.5" y="-117.5" width="60.3" height="110.0" class="f-bg thin" />
+<rect x="-2175.0" y="-225.0" width="4350.0" height="100.0" class="f-steel2" />
+<line x1="-2175.0" y1="-126.5" x2="2175.0" y2="-126.5" class="ink thick"/>
+<line x1="-2175.0" y1="-223.5" x2="2175.0" y2="-223.5" class="ink thick"/>
+<rect x="-1225.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="-225.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="175.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="1175.0" y="-222.0" width="50.0" height="94.0" class="hid" />
+<rect x="-2175.0" y="-227.0" width="4350.0" height="2.0" class="f-galv thick" />
+<rect x="-2172.0" y="-427.0" width="4344.0" height="200.0" fill="url(#drWOOL)" class="f-wool" />
+<rect x="-1950.0" y="-237.0" width="150.0" height="10.0" class="f-steel" />
+<rect x="-1950.0" y="-427.0" width="114.0" height="190.0" class="f-blk" />
+<rect x="1800.0" y="-237.0" width="150.0" height="10.0" class="f-steel" />
+<rect x="1836.0" y="-427.0" width="114.0" height="190.0" class="f-blk" />
+<rect x="-1237.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="-1237.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="-1234.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="-237.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="-237.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="-234.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="162.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="162.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="165.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="1162.5" y="-377.0" width="75.0" height="150.0" class="f-blk" />
+<rect x="1162.5" y="-427.0" width="75.0" height="50.0" class="f-steel" />
+<rect x="1165.5" y="-424.0" width="69.0" height="44.0" class="f-bg thin" />
+<rect x="-1897.0" y="-430.0" width="3794.0" height="3.0" class="f-galv thick" />
+<rect x="-1900.0" y="-510.0" width="3.0" height="80.0" class="f-galv" />
+<rect x="1897.0" y="-510.0" width="3.0" height="80.0" class="f-galv" />
+<rect x="-1950.0" y="-1150.0" width="50.0" height="723.0" fill="url(#drWALLW)" class="f-wall" />
+<line x1="-1949.4" y1="-427.0" x2="-1949.4" y2="-1150.0" class="ink thick"/>
+<line x1="-1900.6" y1="-427.0" x2="-1900.6" y2="-1150.0" class="ink thick"/>
+<polyline points="-1980.0,-1150.0 -1935.0,-1150.0 -1925.0,-1175.0 -1925.0,-1125.0 -1915.0,-1150.0 -1870.0,-1150.0" class="ink"/>
+<rect x="-2150.0" y="-1150.0" width="200.0" height="723.0" fill="url(#drWOOL)" class="f-wool" />
+<line x1="-2151.5" y1="-387.0" x2="-2151.5" y2="-1150.0" class="ink thick"/>
+<polyline points="-2170.0,-1150.0 -1930.0,-1150.0" class="ink"/>
+<polyline points="-2178.0,-130.0 -2178.0,-447.0 -2153.0,-447.0" class="ink thick"/>
+<rect x="1900.0" y="-1150.0" width="50.0" height="723.0" fill="url(#drWALLW)" class="f-wall" />
+<line x1="1900.6" y1="-427.0" x2="1900.6" y2="-1150.0" class="ink thick"/>
+<line x1="1949.4" y1="-427.0" x2="1949.4" y2="-1150.0" class="ink thick"/>
+<polyline points="1870.0,-1150.0 1915.0,-1150.0 1925.0,-1175.0 1925.0,-1125.0 1935.0,-1150.0 1980.0,-1150.0" class="ink"/>
+<rect x="1950.0" y="-1150.0" width="200.0" height="723.0" fill="url(#drWOOL)" class="f-wool" />
+<line x1="2151.5" y1="-387.0" x2="2151.5" y2="-1150.0" class="ink thick"/>
+<polyline points="1930.0,-1150.0 2170.0,-1150.0" class="ink"/>
+<polyline points="2178.0,-130.0 2178.0,-447.0 2153.0,-447.0" class="ink thick"/>
+<rect x="-1237.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="-1235.0,-440.0 -1200.0,-475.0 -1165.0,-440.0 -1173.0,-440.0 -1200.0,-466.5 -1227.0,-440.0" class="f-rail"/>
+<rect x="-237.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="-235.0,-440.0 -200.0,-475.0 -165.0,-440.0 -173.0,-440.0 -200.0,-466.5 -227.0,-440.0" class="f-rail"/>
+<rect x="162.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="165.0,-440.0 200.0,-475.0 235.0,-440.0 227.0,-440.0 200.0,-466.5 173.0,-440.0" class="f-rail"/>
+<rect x="1162.5" y="-440.0" width="75.0" height="10.0" class="f-rail" />
+<polygon points="1165.0,-440.0 1200.0,-475.0 1235.0,-440.0 1227.0,-440.0 1200.0,-466.5 1173.0,-440.0" class="f-rail"/>
+<circle cx="-1200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-1200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="-200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="200.0" cy="-519.0" r="14.0" class="ghost"/>
+<circle cx="1200.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="1200.0" cy="-519.0" r="14.0" class="ghost"/>
+<rect x="-1350.0" y="-680.0" width="1300.0" height="80.0" class="ghost" />
+<rect x="-745.0" y="-1150.0" width="90.0" height="470.0" class="ghost" />
+<rect x="50.0" y="-680.0" width="1300.0" height="80.0" class="ghost" />
+<rect x="655.0" y="-1150.0" width="90.0" height="470.0" class="ghost" />
+<rect x="-1222.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="-1225.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="-1186.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="-222.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="-225.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="-186.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="178.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="175.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="214.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="1178.0" y="-257.0" width="8.0" height="42.0" class="f-steel thin" />
+<rect x="1175.0" y="-217.0" width="14.0" height="7.0" class="f-steel thin" />
+<rect x="1214.0" y="-383.0" width="8.0" height="31.0" class="f-steel thin" />
+<rect x="-1897.0" y="-457.0" width="8.0" height="244.0" class="hid" />
+<rect x="1889.0" y="-457.0" width="8.0" height="244.0" class="hid" />
+<rect x="-1234.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-1174.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-234.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-174.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="166.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="226.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="1166.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="1226.0" y="-445.0" width="8.0" height="32.0" class="f-steel thin" />
+<rect x="-1976.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="-1981.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<rect x="-1886.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="-1891.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<rect x="1874.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="1869.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<rect x="1964.0" y="-16.0" width="12.0" height="126.0" class="f-steel thin" />
+<rect x="1959.0" y="-17.0" width="22.0" height="8.0" class="f-steel thin" />
+<polyline points="-1952.0,-472.0 -1952.0,-427.0 -1898.0,-427.0 -1898.0,-472.0" class="ink thick"/>
+<polygon points="-1897.0,-510.0 -1897.0,-525.0 -1885.0,-510.0" class="f-rail"/>
+<polygon points="-2178.0,-447.0 -2153.0,-447.0 -2153.0,-461.0" class="f-rail"/>
+<polyline points="1898.0,-472.0 1898.0,-427.0 1952.0,-427.0 1952.0,-472.0" class="ink thick"/>
+<polygon points="1897.0,-510.0 1897.0,-525.0 1885.0,-510.0" class="f-rail"/>
+<polygon points="2178.0,-447.0 2153.0,-447.0 2153.0,-461.0" class="f-rail"/>
+<line x1="1162.5" y1="60.0" x2="1237.5" y2="60.0" class="dim thin"/>
+<line x1="1156.5" y1="66.0" x2="1168.5" y2="54.0" class="dim"/>
+<line x1="1162.5" y1="5.0" x2="1162.5" y2="54.0" class="dim thin"/>
+<line x1="1231.5" y1="66.0" x2="1243.5" y2="54.0" class="dim"/>
+<line x1="1237.5" y1="5.0" x2="1237.5" y2="54.0" class="dim thin"/>
+<text x="1200.0" y="54.8" class="dimt" font-size="15" text-anchor="middle" >75</text>
+<line x1="990.0" y1="-430.0" x2="990.0" y2="-475.0" class="dim thin"/>
+<line x1="984.0" y1="-424.0" x2="996.0" y2="-436.0" class="dim"/>
+<line x1="1160.0" y1="-430.0" x2="996.0" y2="-430.0" class="dim thin"/>
+<line x1="984.0" y1="-469.0" x2="996.0" y2="-481.0" class="dim"/>
+<line x1="1160.0" y1="-475.0" x2="996.0" y2="-475.0" class="dim thin"/>
+<text x="984.0" y="-452.5" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 984.0 -452.5)" >45</text>
+<line x1="990.0" y1="-227.0" x2="990.0" y2="-377.0" class="dim thin"/>
+<line x1="984.0" y1="-221.0" x2="996.0" y2="-233.0" class="dim"/>
+<line x1="1160.0" y1="-227.0" x2="996.0" y2="-227.0" class="dim thin"/>
+<line x1="984.0" y1="-371.0" x2="996.0" y2="-383.0" class="dim"/>
+<line x1="1160.0" y1="-377.0" x2="996.0" y2="-377.0" class="dim thin"/>
+<text x="984.0" y="-302.0" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 984.0 -302.0)" >150</text>
+<line x1="990.0" y1="-377.0" x2="990.0" y2="-427.0" class="dim thin"/>
+<line x1="984.0" y1="-371.0" x2="996.0" y2="-383.0" class="dim"/>
+<line x1="1160.0" y1="-377.0" x2="996.0" y2="-377.0" class="dim thin"/>
+<line x1="984.0" y1="-421.0" x2="996.0" y2="-433.0" class="dim"/>
+<line x1="1160.0" y1="-427.0" x2="996.0" y2="-427.0" class="dim thin"/>
+<text x="984.0" y="-402.0" class="dimt" font-size="15" text-anchor="middle" transform="rotate(-90 984.0 -402.0)" >50</text>
+<line x1="1220.0" y1="-60.0" x2="1356.0" y2="-52.7" class="lead thin"/>
+<circle cx="1220.0" cy="-60.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-52.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-52.0" class="balt" font-size="14" text-anchor="middle" >2</text>
+<text x="1388.9" y="-48.2" class="lbl" font-size="10.92" text-anchor="start" >PFC bearer</text>
+<line x1="1215.0" y1="-175.0" x2="1356.1" y2="-193.2" class="lead thin"/>
+<circle cx="1215.0" cy="-175.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-195.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-195.0" class="balt" font-size="14" text-anchor="middle" >4</text>
+<text x="1388.9" y="-191.2" class="lbl" font-size="10.92" text-anchor="start" >Web block</text>
+<line x1="1320.0" y1="-200.0" x2="1361.0" y2="-249.2" class="lead thin"/>
+<circle cx="1320.0" cy="-200.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-260.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-260.0" class="balt" font-size="14" text-anchor="middle" >3</text>
+<text x="1388.9" y="-256.2" class="lbl" font-size="10.92" text-anchor="start" >C100 purlin</text>
+<line x1="1300.0" y1="-226.0" x2="1361.9" y2="-313.6" class="lead thin"/>
+<circle cx="1300.0" cy="-226.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-325.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-325.0" class="balt" font-size="14" text-anchor="middle" >5</text>
+<text x="1388.9" y="-321.2" class="lbl" font-size="10.92" text-anchor="start" >Bottom tray</text>
+<line x1="1205.0" y1="-252.0" x2="1359.3" y2="-381.0" class="lead thin"/>
+<circle cx="1205.0" cy="-252.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-390.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-390.0" class="balt" font-size="14" text-anchor="middle" >6</text>
+<text x="1388.9" y="-386.2" class="lbl" font-size="10.92" text-anchor="start" >Insulating block</text>
+<line x1="1230.0" y1="-402.0" x2="1356.7" y2="-443.6" class="lead thin"/>
+<circle cx="1230.0" cy="-402.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-448.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-448.0" class="balt" font-size="14" text-anchor="middle" >7</text>
+<text x="1388.9" y="-444.2" class="lbl" font-size="10.92" text-anchor="start" >Rail RHS</text>
+<line x1="1310.0" y1="-290.0" x2="1371.1" y2="-500.6" class="lead thin"/>
+<circle cx="1310.0" cy="-290.0" r="1.8" class="f-steel"/>
+<circle cx="1375.0" cy="-514.0" r="14.0" class="bal"/>
+<text x="1375.0" y="-514.0" class="balt" font-size="14" text-anchor="middle" >8</text>
+<text x="1393.9" y="-510.2" class="lbl" font-size="10.92" text-anchor="start" >Rockwool</text>
+<line x1="1320.0" y1="-430.0" x2="1365.5" y2="-564.7" class="lead thin"/>
+<circle cx="1320.0" cy="-430.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-578.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-578.0" class="balt" font-size="14" text-anchor="middle" >9</text>
+<text x="1388.9" y="-574.2" class="lbl" font-size="10.92" text-anchor="start" >Top skin</text>
+<line x1="1220.0" y1="-448.0" x2="1361.5" y2="-632.9" class="lead thin"/>
+<circle cx="1220.0" cy="-448.0" r="1.8" class="f-steel"/>
+<circle cx="1370.0" cy="-644.0" r="14.0" class="bal"/>
+<text x="1370.0" y="-644.0" class="balt" font-size="14" text-anchor="middle" >10</text>
+<text x="1388.9" y="-640.2" class="lbl" font-size="10.92" text-anchor="start" >V-track rail</text>
+<text x="1130.0" y="-625.0" class="tm" font-size="12" text-anchor="end" >V-GROOVE WHEEL</text>
+<text x="1130.0" y="-611.0" class="tm" font-size="12" text-anchor="end" >ON RACK (GHOST)</text>
+<text x="1130.0" y="-454.0" class="tm" font-size="12" text-anchor="end" >RIVNUT</text>
+<line x1="1132.0" y1="-450.0" x2="1166.0" y2="-419.0" class="lead thin"/></svg></div>
+      <figcaption><b>Detail 2 · rail line</b> Load path: wheel → V-track → top skin → RHS → insulating block → tray → purlin (with a web block) → PFC bearer → slab. The section is cut on a purlin line. Between purlins, the RHS sits over rockwool.</figcaption>
+    </figure>
+    <figure class="wide">
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1190 -1060 2180 1300" class="dw" role="img" aria-label="Detail 3, door threshold long section" style="min-width:640px"><title>Detail 3, door threshold long section</title><defs>
+<pattern id="ddWOOL" patternUnits="userSpaceOnUse" width="20" height="10">
+<rect class="pat-bg-wool" width="20" height="10"/>
+<path class="pat-wool thin" d="M0 5.0 q5.0 -4.5 10 0 t10 0"/></pattern>
+<pattern id="ddSLAB" patternUnits="userSpaceOnUse" width="24.0" height="24.0">
+<rect class="pat-bg-slab" width="24.0" height="24.0"/>
+<circle class="pat-dot" cx="5.0" cy="6.0" r="1.2"/><circle class="pat-dot" cx="17.0" cy="15.0" r="1.7999999999999998"/>
+<path class="pat-ink thin" style="opacity:.35" d="M11.0 3.0 l3.0 2.5 l-4.0 1.0z"/></pattern>
+<pattern id="ddWALLW" patternUnits="userSpaceOnUse" width="10" height="10">
+<rect class="pat-bg-wool" width="10" height="10"/>
+<path class="pat-wool thin" d="M0 10 L10 0"/></pattern>
+</defs><rect x="-1150.0" y="0.0" width="1900.0" height="200.0" fill="url(#ddSLAB)" class="f-slab" />
+<rect x="-1150.0" y="-125.0" width="1900.0" height="125.0" class="f-steel2" />
+<line x1="-1150.0" y1="-7.5" x2="750.0" y2="-7.5" class="ink"/>
+<line x1="-1150.0" y1="-117.5" x2="750.0" y2="-117.5" class="ink"/>
+<polygon points="-700.0,-125.0 -649.0,-125.0 -649.0,-140.0 -652.0,-140.0 -652.0,-128.0 -697.0,-128.0 -697.0,-222.0 -652.0,-222.0 -652.0,-210.0 -649.0,-210.0 -649.0,-225.0 -700.0,-225.0" class="f-steel"/>
+<rect x="-695.0" y="-220.0" width="41.0" height="90.0" class="hid" />
+<polygon points="-350.0,-125.0 -299.0,-125.0 -299.0,-140.0 -302.0,-140.0 -302.0,-128.0 -347.0,-128.0 -347.0,-222.0 -302.0,-222.0 -302.0,-210.0 -299.0,-210.0 -299.0,-225.0 -350.0,-225.0" class="f-steel"/>
+<rect x="-345.0" y="-220.0" width="41.0" height="90.0" class="hid" />
+<polygon points="585.0,-125.0 636.0,-125.0 636.0,-140.0 633.0,-140.0 633.0,-128.0 588.0,-128.0 588.0,-222.0 633.0,-222.0 633.0,-210.0 636.0,-210.0 636.0,-225.0 585.0,-225.0" class="f-steel"/>
+<rect x="590.0" y="-220.0" width="41.0" height="90.0" class="hid" />
+<polygon points="0.0,-125.0 -51.0,-125.0 -51.0,-140.0 -48.0,-140.0 -48.0,-128.0 -3.0,-128.0 -3.0,-222.0 -48.0,-222.0 -48.0,-210.0 -51.0,-210.0 -51.0,-225.0 0.0,-225.0" class="f-steel"/>
+<rect x="-46.0" y="-220.0" width="41.0" height="90.0" class="hid" />
+<polygon points="0.0,-125.0 51.0,-125.0 51.0,-140.0 48.0,-140.0 48.0,-128.0 3.0,-128.0 3.0,-222.0 48.0,-222.0 48.0,-210.0 51.0,-210.0 51.0,-225.0 0.0,-225.0" class="f-steel"/>
+<rect x="5.0" y="-220.0" width="41.0" height="90.0" class="hid" />
+<rect x="-1150.0" y="-227.0" width="1900.0" height="2.0" class="f-galv thick" />
+<rect x="-1150.0" y="-377.0" width="1900.0" height="150.0" fill="url(#ddWOOL)" class="f-wool" />
+<rect x="-724.5" y="-377.0" width="100.0" height="150.0" class="f-blk" />
+<rect x="-374.5" y="-377.0" width="100.0" height="150.0" class="f-blk" />
+<rect x="-50.0" y="-377.0" width="100.0" height="150.0" class="f-blk" />
+<rect x="560.5" y="-377.0" width="100.0" height="150.0" class="f-blk" />
+<rect x="-1150.0" y="-427.0" width="1900.0" height="50.0" class="f-steel" />
+<rect x="-1150.0" y="-424.0" width="1900.0" height="44.0" class="f-bg thin" />
+<rect x="-1150.0" y="-430.0" width="1900.0" height="3.0" class="f-galv thick" />
+<rect x="-1150.0" y="-440.0" width="1900.0" height="10.0" class="f-rail" />
+<rect x="-1150.0" y="-475.0" width="1900.0" height="35.0" class="f-rail" />
+<polyline points="-1150.0,200.0 -1150.0,-150.0 -1132.0,-200.0 -1168.0,-260.0 -1150.0,-300.0 -1150.0,-495.0" class="ink"/>
+<polyline points="750.0,200.0 750.0,-150.0 768.0,-200.0 732.0,-260.0 750.0,-300.0 750.0,-495.0" class="ink"/>
+<rect x="-604.0" y="-479.0" width="8.0" height="66.0" class="f-steel thin" />
+<rect x="296.0" y="-479.0" width="8.0" height="66.0" class="f-steel thin" />
+<rect x="-200.0" y="-1000.0" width="200.0" height="510.0" class="ghost" />
+<text x="-210.0" y="-960.0" class="tm" font-size="24" text-anchor="end" >+200 ON DOORS</text>
+<text x="-210.0" y="-930.0" class="tm" font-size="24" text-anchor="end" >(CHECK WITH RDM)</text>
+<rect x="0.0" y="-1000.0" width="60.0" height="510.0" fill="url(#ddWALLW)" class="f-wall" />
+<line x1="0.6" y1="-490.0" x2="0.6" y2="-1000.0" class="ink thick"/>
+<line x1="59.4" y1="-490.0" x2="59.4" y2="-1000.0" class="ink thick"/>
+<rect x="0.0" y="-490.0" width="60.0" height="11.0" class="f-steel thin" />
+<rect x="4.0" y="-490.0" width="52.0" height="59.0" class="hid" />
+<polyline points="-30.0,-1000.0 15.0,-1000.0 25.0,-1025.0 35.0,-975.0 45.0,-1000.0 90.0,-1000.0" class="ink"/>
+<text x="90.0" y="-930.0" class="tm" font-size="24" text-anchor="start" >DOOR LEAF (CLOSED)</text>
+<text x="90.0" y="-898.0" class="tm" font-size="24" text-anchor="start" >TRIM BOTTOM TO CLEAR RAIL</text>
+<circle cx="-330.0" cy="-519.0" r="62.0" class="ghost"/>
+<circle cx="-330.0" cy="-519.0" r="14.0" class="ghost"/>
+<text x="-560.0" y="-840.0" class="zone" font-size="40" text-anchor="middle" >OUTSIDE · APRON</text>
+<text x="400.0" y="-840.0" class="zone" font-size="40" text-anchor="middle" >INSIDE OVEN</text>
+<text x="-1140.0" y="-545.0" class="tm" font-size="24" text-anchor="start" >← RAILS CONTINUE TO</text>
+<text x="-1140.0" y="-515.0" class="tm" font-size="24" text-anchor="start" >   EXTERNAL RUNWAY</text>
+<line x1="-700.0" y1="80.0" x2="0.0" y2="80.0" class="dim thin"/>
+<line x1="-710.0" y1="90.0" x2="-690.0" y2="70.0" class="dim"/>
+<line x1="-700.0" y1="-121.0" x2="-700.0" y2="70.0" class="dim thin"/>
+<line x1="-10.0" y1="90.0" x2="10.0" y2="70.0" class="dim"/>
+<line x1="0.0" y1="-121.0" x2="0.0" y2="70.0" class="dim thin"/>
+<text x="-350.0" y="70.9" class="dimt" font-size="26" text-anchor="middle" >700 APRON</text>
+<line x1="0.0" y1="80.0" x2="585.0" y2="80.0" class="dim thin"/>
+<line x1="-10.0" y1="90.0" x2="10.0" y2="70.0" class="dim"/>
+<line x1="575.0" y1="90.0" x2="595.0" y2="70.0" class="dim"/>
+<text x="292.5" y="70.9" class="dimt" font-size="26" text-anchor="middle" >≈580 PURLIN C/C</text>
+<line x1="830.0" y1="0.0" x2="830.0" y2="-430.0" class="dim thin"/>
+<line x1="820.0" y1="10.0" x2="840.0" y2="-10.0" class="dim"/>
+<line x1="750.0" y1="0.0" x2="820.0" y2="0.0" class="dim thin"/>
+<line x1="820.0" y1="-420.0" x2="840.0" y2="-440.0" class="dim"/>
+<line x1="750.0" y1="-430.0" x2="820.0" y2="-430.0" class="dim thin"/>
+<text x="858.6" y="-215.0" class="dimt" font-size="26" text-anchor="middle" transform="rotate(-90 858.6 -215.0)" >430</text>
+<line x1="920.0" y1="0.0" x2="920.0" y2="-475.0" class="dim thin"/>
+<line x1="910.0" y1="10.0" x2="930.0" y2="-10.0" class="dim"/>
+<line x1="750.0" y1="0.0" x2="910.0" y2="0.0" class="dim thin"/>
+<line x1="910.0" y1="-465.0" x2="930.0" y2="-485.0" class="dim"/>
+<line x1="750.0" y1="-475.0" x2="910.0" y2="-475.0" class="dim thin"/>
+<text x="948.6" y="-237.5" class="dimt" font-size="26" text-anchor="middle" transform="rotate(-90 948.6 -237.5)" >475</text>
+<line x1="30.0" y1="-485.0" x2="186.3" y2="-737.9" class="lead thin"/>
+<circle cx="30.0" cy="-485.0" r="3.4" class="f-steel"/>
+<circle cx="200.0" cy="-760.0" r="26.0" class="bal"/>
+<text x="200.0" y="-760.0" class="balt" font-size="24" text-anchor="middle" >16</text>
+<text x="235.1" y="-753.4" class="lbl" font-size="18.72" text-anchor="start" >Door sweep</text>
+<line x1="600.0" y1="-287.0" x2="637.8" y2="-734.1" class="lead thin"/>
+<circle cx="600.0" cy="-287.0" r="3.4" class="f-steel"/>
+<circle cx="640.0" cy="-760.0" r="26.0" class="bal"/>
+<text x="640.0" y="-760.0" class="balt" font-size="24" text-anchor="middle" >6</text>
+<text x="675.1" y="-753.4" class="lbl" font-size="18.72" text-anchor="start" >Insulating block</text>
+<line x1="-325.0" y1="-175.0" x2="-415.8" y2="-734.3" class="lead thin"/>
+<circle cx="-325.0" cy="-175.0" r="3.4" class="f-steel"/>
+<circle cx="-420.0" cy="-760.0" r="26.0" class="bal"/>
+<text x="-420.0" y="-760.0" class="balt" font-size="24" text-anchor="middle" >4</text>
+<text x="-384.9" y="-753.4" class="lbl" font-size="18.72" text-anchor="start" >Web block</text>
+<line x1="-675.0" y1="-205.0" x2="-1064.7" y2="-739.0" class="lead thin"/>
+<circle cx="-675.0" cy="-205.0" r="3.4" class="f-steel"/>
+<circle cx="-1080.0" cy="-760.0" r="26.0" class="bal"/>
+<text x="-1080.0" y="-760.0" class="balt" font-size="24" text-anchor="middle" >3</text>
+<text x="-1044.9" y="-753.4" class="lbl" font-size="18.72" text-anchor="start" >C100 purlin</text>
+<line x1="-200.0" y1="-60.0" x2="-743.8" y2="-739.7" class="lead thin"/>
+<circle cx="-200.0" cy="-60.0" r="3.4" class="f-steel"/>
+<circle cx="-760.0" cy="-760.0" r="26.0" class="bal"/>
+<text x="-760.0" y="-760.0" class="balt" font-size="24" text-anchor="middle" >2</text>
+<text x="-724.9" y="-753.4" class="lbl" font-size="18.72" text-anchor="start" >PFC bearer</text>
+<text x="-600.0" y="-705.0" class="ta" font-size="24" text-anchor="middle" >FIXED POINT</text>
+<text x="-600.0" y="-675.0" class="tm" font-size="24" text-anchor="middle" >ROUND HOLES</text>
+<text x="320.0" y="-705.0" class="ta" font-size="24" text-anchor="middle" >SLOTTED HOLES</text>
+<text x="320.0" y="-675.0" class="tm" font-size="24" text-anchor="middle" >FROM HERE BACK</text></svg></div>
+      <figcaption><b>Detail 3 · door threshold</b> Long section along a rail line. The floor and rails carry on unbroken through the doorway. The doors take 200 mm of added insulation and close above the rail with a notched brush sweep.</figcaption>
+      <span class="scroll-hint">Scroll the drawing sideways →</span>
+    </figure>
+    <figure class="wide">
+      <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-390 -1160 4350 1400" class="dw" role="img" aria-label="Detail 4, wall base along its length" style="min-width:640px"><title>Detail 4, wall base along its length</title><defs>
+<pattern id="deWOOL" patternUnits="userSpaceOnUse" width="20" height="10">
+<rect class="pat-bg-wool" width="20" height="10"/>
+<path class="pat-wool thin" d="M0 5.0 q5.0 -4.5 10 0 t10 0"/></pattern>
+<pattern id="deSLAB" patternUnits="userSpaceOnUse" width="24.0" height="24.0">
+<rect class="pat-bg-slab" width="24.0" height="24.0"/>
+<circle class="pat-dot" cx="5.0" cy="6.0" r="1.2"/><circle class="pat-dot" cx="17.0" cy="15.0" r="1.7999999999999998"/>
+<path class="pat-ink thin" style="opacity:.35" d="M11.0 3.0 l3.0 2.5 l-4.0 1.0z"/></pattern>
+<pattern id="deWALLW" patternUnits="userSpaceOnUse" width="10" height="10">
+<rect class="pat-bg-wool" width="10" height="10"/>
+<path class="pat-wool thin" d="M0 10 L10 0"/></pattern>
+</defs><rect x="-350.0" y="0.0" width="4050.0" height="200.0" fill="url(#deSLAB)" class="f-slab" />
+<rect x="-350.0" y="-125.0" width="4050.0" height="125.0" class="f-steel2" />
+<line x1="-350.0" y1="-9.0" x2="3700.0" y2="-9.0" class="ink"/>
+<line x1="-350.0" y1="-116.0" x2="3700.0" y2="-116.0" class="ink"/>
+<polygon points="0.0,-125.0 -51.0,-125.0 -51.0,-140.0 -48.0,-140.0 -48.0,-128.0 -3.0,-128.0 -3.0,-222.0 -48.0,-222.0 -48.0,-210.0 -51.0,-210.0 -51.0,-225.0 0.0,-225.0" class="f-steel"/>
+<polygon points="0.0,-125.0 51.0,-125.0 51.0,-140.0 48.0,-140.0 48.0,-128.0 3.0,-128.0 3.0,-222.0 48.0,-222.0 48.0,-210.0 51.0,-210.0 51.0,-225.0 0.0,-225.0" class="f-steel"/>
+<polygon points="582.0,-125.0 633.0,-125.0 633.0,-140.0 630.0,-140.0 630.0,-128.0 585.0,-128.0 585.0,-222.0 630.0,-222.0 630.0,-210.0 633.0,-210.0 633.0,-225.0 582.0,-225.0" class="f-steel"/>
+<polygon points="1163.0,-125.0 1214.0,-125.0 1214.0,-140.0 1211.0,-140.0 1211.0,-128.0 1166.0,-128.0 1166.0,-222.0 1211.0,-222.0 1211.0,-210.0 1214.0,-210.0 1214.0,-225.0 1163.0,-225.0" class="f-steel"/>
+<polygon points="1744.0,-125.0 1795.0,-125.0 1795.0,-140.0 1792.0,-140.0 1792.0,-128.0 1747.0,-128.0 1747.0,-222.0 1792.0,-222.0 1792.0,-210.0 1795.0,-210.0 1795.0,-225.0 1744.0,-225.0" class="f-steel"/>
+<polygon points="2326.0,-125.0 2377.0,-125.0 2377.0,-140.0 2374.0,-140.0 2374.0,-128.0 2329.0,-128.0 2329.0,-222.0 2374.0,-222.0 2374.0,-210.0 2377.0,-210.0 2377.0,-225.0 2326.0,-225.0" class="f-steel"/>
+<polygon points="2908.0,-125.0 2959.0,-125.0 2959.0,-140.0 2956.0,-140.0 2956.0,-128.0 2911.0,-128.0 2911.0,-222.0 2956.0,-222.0 2956.0,-210.0 2959.0,-210.0 2959.0,-225.0 2908.0,-225.0" class="f-steel"/>
+<polygon points="3489.0,-125.0 3540.0,-125.0 3540.0,-140.0 3537.0,-140.0 3537.0,-128.0 3492.0,-128.0 3492.0,-222.0 3537.0,-222.0 3537.0,-210.0 3540.0,-210.0 3540.0,-225.0 3489.0,-225.0" class="f-steel"/>
+<rect x="-350.0" y="-227.0" width="4050.0" height="2.0" class="f-galv thick" />
+<rect x="-350.0" y="-237.0" width="4050.0" height="10.0" class="f-steel" />
+<rect x="-350.0" y="-427.0" width="4050.0" height="190.0" class="f-blk" />
+<line x1="-350.0" y1="-237.0" x2="3700.0" y2="-237.0" class="ink thin"/>
+<line x1="-350.0" y1="-237.0" x2="-350.0" y2="-300.3" class="ink thin"/>
+<line x1="-120.0" y1="-237.0" x2="-120.0" y2="-300.3" class="ink thin"/>
+<line x1="110.0" y1="-237.0" x2="110.0" y2="-300.3" class="ink thin"/>
+<line x1="340.0" y1="-237.0" x2="340.0" y2="-300.3" class="ink thin"/>
+<line x1="570.0" y1="-237.0" x2="570.0" y2="-300.3" class="ink thin"/>
+<line x1="800.0" y1="-237.0" x2="800.0" y2="-300.3" class="ink thin"/>
+<line x1="1030.0" y1="-237.0" x2="1030.0" y2="-300.3" class="ink thin"/>
+<line x1="1260.0" y1="-237.0" x2="1260.0" y2="-300.3" class="ink thin"/>
+<line x1="1490.0" y1="-237.0" x2="1490.0" y2="-300.3" class="ink thin"/>
+<line x1="1720.0" y1="-237.0" x2="1720.0" y2="-300.3" class="ink thin"/>
+<line x1="1950.0" y1="-237.0" x2="1950.0" y2="-300.3" class="ink thin"/>
+<line x1="2180.0" y1="-237.0" x2="2180.0" y2="-300.3" class="ink thin"/>
+<line x1="2410.0" y1="-237.0" x2="2410.0" y2="-300.3" class="ink thin"/>
+<line x1="2640.0" y1="-237.0" x2="2640.0" y2="-300.3" class="ink thin"/>
+<line x1="2870.0" y1="-237.0" x2="2870.0" y2="-300.3" class="ink thin"/>
+<line x1="3100.0" y1="-237.0" x2="3100.0" y2="-300.3" class="ink thin"/>
+<line x1="3330.0" y1="-237.0" x2="3330.0" y2="-300.3" class="ink thin"/>
+<line x1="3560.0" y1="-237.0" x2="3560.0" y2="-300.3" class="ink thin"/>
+<line x1="-350.0" y1="-300.3" x2="3700.0" y2="-300.3" class="ink thin"/>
+<line x1="-235.0" y1="-300.3" x2="-235.0" y2="-363.7" class="ink thin"/>
+<line x1="-5.0" y1="-300.3" x2="-5.0" y2="-363.7" class="ink thin"/>
+<line x1="225.0" y1="-300.3" x2="225.0" y2="-363.7" class="ink thin"/>
+<line x1="455.0" y1="-300.3" x2="455.0" y2="-363.7" class="ink thin"/>
+<line x1="685.0" y1="-300.3" x2="685.0" y2="-363.7" class="ink thin"/>
+<line x1="915.0" y1="-300.3" x2="915.0" y2="-363.7" class="ink thin"/>
+<line x1="1145.0" y1="-300.3" x2="1145.0" y2="-363.7" class="ink thin"/>
+<line x1="1375.0" y1="-300.3" x2="1375.0" y2="-363.7" class="ink thin"/>
+<line x1="1605.0" y1="-300.3" x2="1605.0" y2="-363.7" class="ink thin"/>
+<line x1="1835.0" y1="-300.3" x2="1835.0" y2="-363.7" class="ink thin"/>
+<line x1="2065.0" y1="-300.3" x2="2065.0" y2="-363.7" class="ink thin"/>
+<line x1="2295.0" y1="-300.3" x2="2295.0" y2="-363.7" class="ink thin"/>
+<line x1="2525.0" y1="-300.3" x2="2525.0" y2="-363.7" class="ink thin"/>
+<line x1="2755.0" y1="-300.3" x2="2755.0" y2="-363.7" class="ink thin"/>
+<line x1="2985.0" y1="-300.3" x2="2985.0" y2="-363.7" class="ink thin"/>
+<line x1="3215.0" y1="-300.3" x2="3215.0" y2="-363.7" class="ink thin"/>
+<line x1="3445.0" y1="-300.3" x2="3445.0" y2="-363.7" class="ink thin"/>
+<line x1="3675.0" y1="-300.3" x2="3675.0" y2="-363.7" class="ink thin"/>
+<line x1="-350.0" y1="-363.7" x2="3700.0" y2="-363.7" class="ink thin"/>
+<line x1="-350.0" y1="-363.7" x2="-350.0" y2="-427.0" class="ink thin"/>
+<line x1="-120.0" y1="-363.7" x2="-120.0" y2="-427.0" class="ink thin"/>
+<line x1="110.0" y1="-363.7" x2="110.0" y2="-427.0" class="ink thin"/>
+<line x1="340.0" y1="-363.7" x2="340.0" y2="-427.0" class="ink thin"/>
+<line x1="570.0" y1="-363.7" x2="570.0" y2="-427.0" class="ink thin"/>
+<line x1="800.0" y1="-363.7" x2="800.0" y2="-427.0" class="ink thin"/>
+<line x1="1030.0" y1="-363.7" x2="1030.0" y2="-427.0" class="ink thin"/>
+<line x1="1260.0" y1="-363.7" x2="1260.0" y2="-427.0" class="ink thin"/>
+<line x1="1490.0" y1="-363.7" x2="1490.0" y2="-427.0" class="ink thin"/>
+<line x1="1720.0" y1="-363.7" x2="1720.0" y2="-427.0" class="ink thin"/>
+<line x1="1950.0" y1="-363.7" x2="1950.0" y2="-427.0" class="ink thin"/>
+<line x1="2180.0" y1="-363.7" x2="2180.0" y2="-427.0" class="ink thin"/>
+<line x1="2410.0" y1="-363.7" x2="2410.0" y2="-427.0" class="ink thin"/>
+<line x1="2640.0" y1="-363.7" x2="2640.0" y2="-427.0" class="ink thin"/>
+<line x1="2870.0" y1="-363.7" x2="2870.0" y2="-427.0" class="ink thin"/>
+<line x1="3100.0" y1="-363.7" x2="3100.0" y2="-427.0" class="ink thin"/>
+<line x1="3330.0" y1="-363.7" x2="3330.0" y2="-427.0" class="ink thin"/>
+<line x1="3560.0" y1="-363.7" x2="3560.0" y2="-427.0" class="ink thin"/>
+<rect x="-350.0" y="-472.0" width="4050.0" height="45.0" class="f-galv" />
+<rect x="-350.0" y="-1000.0" width="4050.0" height="528.0" class="f-galv" />
+<rect x="-4.0" y="-1000.0" width="8.0" height="528.0" class="f-steel thin" />
+<rect x="996.0" y="-1000.0" width="8.0" height="528.0" class="f-steel thin" />
+<rect x="1996.0" y="-1000.0" width="8.0" height="528.0" class="f-steel thin" />
+<rect x="2996.0" y="-1000.0" width="8.0" height="528.0" class="f-steel thin" />
+<polyline points="-350.0,200.0 -350.0,-600.0 -325.0,-660.0 -375.0,-720.0 -350.0,-780.0 -350.0,-1000.0" class="ink"/>
+<polyline points="3700.0,200.0 3700.0,-600.0 3725.0,-660.0 3675.0,-720.0 3700.0,-780.0 3700.0,-1000.0" class="ink"/>
+<line x1="-350.0" y1="-1000.0" x2="3700.0" y2="-1000.0" class="ink"/>
+<line x1="2000.0" y1="-900.0" x2="2000.0" y2="-459.0" class="f-rail thick"/>
+<polygon points="1978.0,-469.0 2022.0,-469.0 2000.0,-429.0" class="f-rail"/>
+<line x1="2000.0" y1="-422.0" x2="2000.0" y2="-269.0" class="f-rail thick"/>
+<polygon points="1978.0,-279.0 2022.0,-279.0 2000.0,-239.0" class="f-rail"/>
+<text x="2050.0" y="-860.0" class="ta" font-size="44" text-anchor="start" >PANEL / POST LOAD</text>
+<path d="M 2000.0 -232.0 Q 1885.2 -225.0 1770.5 -220.0" class="lead thick" style="stroke:var(--accent)"/>
+<line x1="1770.5" y1="-120.0" x2="1770.5" y2="-35.0" class="f-rail thick"/>
+<polygon points="1748.5,-45.0 1792.5,-45.0 1770.5,-5.0" class="f-rail"/>
+<path d="M 2000.0 -232.0 Q 2175.8 -225.0 2351.5 -220.0" class="lead thick" style="stroke:var(--accent)"/>
+<line x1="2351.5" y1="-120.0" x2="2351.5" y2="-35.0" class="f-rail thick"/>
+<polygon points="2329.5,-45.0 2373.5,-45.0 2351.5,-5.0" class="f-rail"/>
+<text x="-300.0" y="-1080.0" class="zone" font-size="64" text-anchor="start" >WALL PANELS SEEN FROM INSIDE · JOINTS ≈1000 APART</text>
+<line x1="1770.5" y1="90.0" x2="2351.5" y2="90.0" class="dim thin"/>
+<line x1="1754.5" y1="106.0" x2="1786.5" y2="74.0" class="dim"/>
+<line x1="1770.5" y1="-125.0" x2="1770.5" y2="74.0" class="dim thin"/>
+<line x1="2335.5" y1="106.0" x2="2367.5" y2="74.0" class="dim"/>
+<line x1="2351.5" y1="-125.0" x2="2351.5" y2="74.0" class="dim thin"/>
+<text x="2061.0" y="74.6" class="dimt" font-size="44" text-anchor="middle" >≈580 PURLIN TO PURLIN</text>
+<line x1="3780.0" y1="0.0" x2="3780.0" y2="-427.0" class="dim thin"/>
+<line x1="3764.0" y1="16.0" x2="3796.0" y2="-16.0" class="dim"/>
+<line x1="3700.0" y1="0.0" x2="3764.0" y2="0.0" class="dim thin"/>
+<line x1="3764.0" y1="-411.0" x2="3796.0" y2="-443.0" class="dim"/>
+<line x1="3700.0" y1="-427.0" x2="3764.0" y2="-427.0" class="dim thin"/>
+<text x="3828.4" y="-213.5" class="dimt" font-size="44" text-anchor="middle" transform="rotate(-90 3828.4 -213.5)" >427</text>
+<line x1="300.0" y1="-60.0" x2="-222.8" y2="-725.4" class="lead thin"/>
+<circle cx="300.0" cy="-60.0" r="5.7" class="f-steel"/>
+<circle cx="-250.0" cy="-760.0" r="44.0" class="bal"/>
+<text x="-250.0" y="-760.0" class="balt" font-size="40" text-anchor="middle" >1</text>
+<text x="-190.6" y="-744.6" class="lbl" font-size="44.0" text-anchor="start" >H-beam</text>
+<line x1="591.0" y1="-175.0" x2="460.3" y2="-717.2" class="lead thin"/>
+<circle cx="591.0" cy="-175.0" r="5.7" class="f-steel"/>
+<circle cx="450.0" cy="-760.0" r="44.0" class="bal"/>
+<text x="450.0" y="-760.0" class="balt" font-size="40" text-anchor="middle" >3</text>
+<text x="509.4" y="-744.6" class="lbl" font-size="44.0" text-anchor="start" >C100 purlin</text>
+<line x1="1188.0" y1="-347.0" x2="1243.5" y2="-716.5" class="lead thin"/>
+<circle cx="1188.0" cy="-347.0" r="5.7" class="f-steel"/>
+<circle cx="1250.0" cy="-760.0" r="44.0" class="bal"/>
+<text x="1250.0" y="-760.0" class="balt" font-size="40" text-anchor="middle" >6</text>
+<text x="1309.4" y="-744.6" class="lbl" font-size="44.0" text-anchor="start" >Insulating block</text>
+<line x1="2900.0" y1="-232.0" x2="2284.2" y2="-732.3" class="lead thin"/>
+<circle cx="2900.0" cy="-232.0" r="5.7" class="f-steel"/>
+<circle cx="2250.0" cy="-760.0" r="44.0" class="bal"/>
+<text x="2250.0" y="-760.0" class="balt" font-size="40" text-anchor="middle" >19</text>
+<text x="2309.4" y="-744.6" class="lbl" font-size="44.0" text-anchor="start" >Flat bar</text>
+<line x1="3400.0" y1="-700.0" x2="3043.5" y2="-753.5" class="lead thin"/>
+<circle cx="3400.0" cy="-700.0" r="5.7" class="f-steel"/>
+<circle cx="3000.0" cy="-760.0" r="44.0" class="bal"/>
+<text x="3000.0" y="-760.0" class="balt" font-size="40" text-anchor="middle" >11</text>
+<text x="3059.4" y="-744.6" class="lbl" font-size="44.0" text-anchor="start" >Oven wall panel</text>
+<text x="2300.0" y="-537.0" class="ta" font-size="44" text-anchor="start" >CONTINUOUS INSULATING STRIP ↓</text></svg></div>
+      <figcaption><b>Detail 4 · what the walls stand on</b> Seen from inside, along a side wall. The panels sit on a continuous strip of insulating block, with no steel sill and no gaps. Under it, on the cold side, a 150 × 10 flat bar carries the load sideways to the purlins about 580 mm apart. The purlins sit directly on the H-beam, which rests on the slab its whole length. Under the burner box, ask RDM for the post loads and use the stronger glass-mica grade there.</figcaption>
+      <span class="scroll-hint">Scroll the drawing sideways →</span>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-bom">
+  <h2 id="h-bom">Parts list <span class="ref">Numbers match the balloons</span></h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Item</th><th>Part</th><th>Qty (approx.)</th><th>Where and how</th></tr></thead>
+      <tbody>
+        <tr><td class="n"><span>1</span></td><td>125 × 125 H-beam</td><td class="q">2 × 12.0 m</td><td>The beams you already have. They run under the wall lines at 3 850 centres, from 700 mm in front of the door line to the back of the rear outer insulation.</td></tr>
+        <tr><td class="n"><span>2</span></td><td>125 PFC bearer (or any 125-high section)</td><td class="q">4 × 12.0 m</td><td>One under each rail line, the same height as the H-beams so the purlins sit level. They carry the wheel loads into the slab.</td></tr>
+        <tr><td class="n"><span>3</span></td><td>C100 purlin, 1.9 mm</td><td class="q">26 × 4 350</td><td>About 580 c/c, doubled under the front and rear walls, plus 2 under the apron and 2 under the rear outer insulation. Go to 2.4 mm and drop item 4 if wheel loads are under about 500 kg.</td></tr>
+        <tr><td class="n"><span>4</span></td><td>Web block, 75 × 50 RHS × 95 long</td><td class="q">≈ 88</td><td>Fits inside each purlin where it crosses a rail so the thin web can't crush.</td></tr>
+        <tr><td class="n"><span>5</span></td><td>Galv sheet 2.0 mm, bottom tray</td><td class="q">≈ 50 m²</td><td>Strips across the width, lapped over purlins and tek-fixed. Starts under the front outer insulation, not under the apron. Drill a few 6 mm weep holes at low points.</td></tr>
+        <tr><td class="n"><span>6</span></td><td>High-temp insulating block: 150 mm cubes under rails; continuous 114 × 190 strip under walls</td><td class="q">≈ 76 cubes + ≈ 31 m strip</td><td>Rail cubes in glass-mica press board, rated 250 °C or more, one at every purlin crossing inside the oven. The wall strip can be calcium silicate or insulating firebrick (JM26 grade). It runs under all four walls and across the doorway, laid dead level, with a hold-down stud through a joint about every metre.</td></tr>
+        <tr><td class="n"><span>7</span></td><td>75 × 50 × 3 RHS, laid flat</td><td class="q">4 × 10.9 m + 4 × 0.7 m</td><td>Rail supports. The long hot lengths stop 12 mm inside the door line, held at that end and free to slide toward the back. The short cold lengths carry the outside rails over the apron.</td></tr>
+        <tr><td class="n"><span>8</span></td><td>Rockwool slab, ≥ 140 kg/m³, 2 × 100 mm</td><td class="q">≈ 47 m² × 2</td><td>Two layers with staggered joints, rated well above 180 °C (standard rock wool is). Fit it tight between blocks and strips and out to the platform edge. None under the apron.</td></tr>
+        <tr><td class="n"><span>9</span></td><td>Galv sheet 2.5–3.0 mm, floor pans</td><td class="q">≈ 41 m²</td><td>Five lengthwise runs between the rails, laid loose. Edges tuck 5 mm under the rail base plates and are not fixed. Lap the end joints 50 mm and rivet one side only. Turn up 80 mm at the walls.</td></tr>
+        <tr><td class="n"><span>10</span></td><td>Rails on 110 × 10 base plate</td><td class="q">2 V + 2 flat, each 10.9 m + 0.7 m</td><td>V rail: inverted 50 × 50 × 6 angle. Flat rail: 50 × 35 flat bar, top level with the V. Base plates bolt to the RHS through the gap between pans. Cut the door-line joint at 45° with a 15 mm gap, set cold.</td></tr>
+        <tr><td class="n"><span>11</span></td><td>Oven wall panels</td><td class="q">existing</td><td>Stand straight on the insulating strip. Hold the base channels down with the studs through the strip joints.</td></tr>
+        <tr><td class="n"><span>12</span></td><td>Galv outer flashing, folded</td><td class="q">≈ 28 m</td><td>Runs from the purlin ends up behind the base of the wall cladding, closing off the edge of the floor insulation.</td></tr>
+        <tr><td class="n"><span>13</span></td><td>High-temp silicone, rated 260 °C+</td><td class="q">≈ 10 tubes</td><td>Pan upstand to wall, pan end laps, flashing. Don't seal the pan edges under the rail plates: they have to slide.</td></tr>
+        <tr><td class="n"><span>14</span></td><td>M12 chemical anchors</td><td class="q">≈ 40</td><td>Beams and bearers to the slab at about 1.5 m centres.</td></tr>
+        <tr><td class="n"><span>15</span></td><td>Steel shims and non-shrink grout</td><td class="q">as needed</td><td>Level every line to ±2 mm. This adds 10–20 mm to the heights shown.</td></tr>
+        <tr><td class="n"><span>16</span></td><td>High-temp door sweep</td><td class="q">2</td><td>Stainless or glass-fibre brush, notched over the rails.</td></tr>
+        <tr><td class="n"><span>17</span></td><td>Rail end stop</td><td class="q">4</td><td>Bolted to the cold frame at the rear, not to the rail, with 25 mm clear of the cold rail end.</td></tr>
+        <tr><td class="n"><span>18</span></td><td>Outer insulation, 200 mm rockwool + cladding</td><td class="q">walls, roof, doors</td><td>Your addition. It stands on the floor insulation edge at the base. Use as few through-fixings into the old panel skin as you can.</td></tr>
+        <tr><td class="n"><span>19</span></td><td>150 × 10 flat bar under the wall strip</td><td class="q">≈ 31 m</td><td>On the tray along every wall line and across the doorway, bolted through into the purlins. Cold side, so it doesn't carry heat out.</td></tr>
+        <tr><td class="n"><span>20</span></td><td>Block cup and saddle, 3 mm folded steel</td><td class="q">≈ 76 pairs</td><td>Cup tek-fixed to the tray over the purlin; saddle welded or bolted under the RHS. Each has a 15 mm lip all round to locate the block. Nothing goes through the block.</td></tr>
+        <tr><td class="n"><span>21</span></td><td>Door post base, 100 SHS stub on 25 mm insulating pad</td><td class="q">2</td><td>Bolted to the front purlins and flat bar. Carries the weight of the insulated doors.</td></tr>
+        <tr><td class="n"><span>22</span></td><td>Apron: 5 mm chequer plate + steel rail stools</td><td class="q">≈ 2 m² + 8 stools</td><td>Plain steel, no insulation. Stools sit on the two apron purlins under each outside rail.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Roughly 4 t of new steel, sheet and rockwool, plus your two beams. Quantities are for pricing and include no waste allowance. Items 20 to 22 are new from the review and have no balloon on the 2D drawings yet.</p>
+</section>
+
+<section aria-labelledby="h-build">
+  <h2 id="h-build">Build order</h2>
+  <ol class="steps">
+    <li><span><b>Survey the slab.</b> Shoot levels along all six member lines and plan the shims before any steel arrives.</span></li>
+    <li><span><b>Set the H-beams and bearers.</b> Shim and grout every line to ±2 mm, check diagonals and anchor them down.</span></li>
+    <li><span><b>Fit the purlins.</b> Space them about 580 c/c, doubled at the front and rear wall lines. Cleat them to every beam and bearer, and slide a web block in at each rail crossing.</span></li>
+    <li><span><b>Lay the bottom tray.</b> Start under the front outer insulation and run to the back. Mark the rail and wall lines on it.</span></li>
+    <li><span><b>Fix the wall strip and door post bases.</b> Bolt the flat bars down along all four wall lines, including across the doorway, and lay the insulating strip on them dead level. Bolt the two door post stubs to the frame.</span></li>
+    <li><span><b>Set the rail blocks.</b> Fix a cup at every purlin crossing on each rail line and drop a block into each. Lay the RHS on top with its saddles over the blocks. Pin each RHS at the door end only and string-line it straight.</span></li>
+    <li><span><b>Fill with rockwool.</b> Lay two 100 mm layers with staggered joints, tight around the blocks and out to the platform edge.</span></li>
+    <li><span><b>Lay the floor pans and rails.</b> Drop the pans in loose between the rail lines. Bolt the base plates and rails to the RHS so the plates just trap the pan edges. Set the V rails first, then the flat rails to the same height.</span></li>
+    <li><span><b>Build the apron.</b> Fit the stools, cold rails and chequer plate. Set the 15 mm angled joint at the door line with everything cold, and line the cold rails up with the hot ones.</span></li>
+    <li><span><b>Stand the oven, then wrap it.</b> Set the panels on the strip, seal the base, and fit the flashing, outer insulation and cladding. Trim the doors and fit the sweeps and end stops. Run one heat cycle empty, check the rail joint has closed up but not shut, and roll an empty rack through hot.</span></li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-confirm">
+  <h2 id="h-confirm">Confirm before cutting steel</h2>
+  <ul class="checks">
+    <li><span><b>Heater and bleed fans.</b> Ask RDM for the fume bleed rate and whether it can be throttled. At full flow the 70 kW heater may not reach 180 °C.</span></li>
+    <li><span><b>Oven rating.</b> RDM's drawing says 30–80 °C. Confirm the seals, fans and controls for 180 °C, and that the panel skins, joints and hinges are fine at about 150 °C once wrapped.</span></li>
+    <li><span><b>Rack numbers.</b> Loaded weight, number of wheels, wheel spacing, overall width, and which side takes the V wheels. These set the rail positions and block grade.</span></li>
+    <li><span><b>Duct positions.</b> Where RDM's side ducts land on the floor, and the clear width between them.</span></li>
+    <li><span><b>Getting racks to the oven.</b> Rail tops end up about 480 mm above the slab plus grout. You'll need a runway at the same height outside, or a short ramp.</span></li>
+    <li><span><b>Engineer.</b> These are rough hand checks good to about 1 t per wheel. Have the final layout signed off with the real rack loads, door weights and burner-box post loads.</span></li>
+  </ul>
+</section>
+
+<section aria-labelledby="h-prompts">
+  <h2 id="h-prompts">Image prompts <span class="ref">For Grok Imagine or similar</span></h2>
+  <p class="note">Image generators won't hold dimensions or part counts, so use them to show people the idea and build from the drawings above.</p>
+  <div class="prompt">
+    <div class="prompt-head"><span class="label">1 · Technical cutaway</span><button class="copy" type="button" id="copy-1" data-target="p1">Copy prompt</button></div>
+    <pre id="p1">Isometric technical cutaway illustration of an insulated steel floor platform for a large industrial box oven, about 11 m long and 4 m wide, resting on a concrete factory floor. The layers are revealed in steps from the far end toward the near end: first the bare steel frame — two black 125 mm H-beams along the long edges and four smaller steel channels running lengthwise between them, with galvanised C-section purlins crossing the width every 580 mm; then a flat galvanised steel sheet tray; then four lengthwise flat steel tubes resting on small white insulating blocks spaced along their length, with dense yellow rock-wool insulation slabs filling the 200 mm layer around them; then a smooth galvanised steel top sheet. Four red steel rails run the full length on top, stop at the door line, and carry on as separate rails across a short steel apron outside the open double doors. Semi-transparent outline of the oven's insulated wall panels standing on the edges. Clean engineering-manual illustration style, white background, crisp dark linework, flat muted colours, soft shadows, no text, no labels.</pre>
+  </div>
+  <div class="prompt">
+    <div class="prompt-head"><span class="label">2 · Photoreal</span><button class="copy" type="button" id="copy-2" data-target="p2">Copy prompt</button></div>
+    <pre id="p2">Photorealistic render of a large galvanised-steel powder-coating box oven inside a clean industrial workshop, raised about 430 mm off the concrete floor, with thick insulated walls clad in galvanised sheet, on a steel platform. The front double doors are open, showing a smooth galvanised floor inside with four red steel rails running from the back of the oven to the door line and on across a short steel apron. A heavy wheeled cantilever rack loaded with long products is rolling out on the rails. The platform edge shows a black steel H-beam base with galvanised flashing. Overhead LED high-bay lighting, wide-angle eye-level shot, realistic materials, sharp detail.</pre>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Concept design for pricing and discussion, not an engineered drawing. Oven dimensions are taken from RDM Engineering drg 36482 rev C (24.05.23).</span>
+  <span>Rough checks assume up to about 1 t per wheel, 180 °C inside and a sound slab. Galvanised steel is fine up to about 200 °C.</span>
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  var stage=document.getElementById('v3d-stage'), canvas=document.getElementById('v3d-canvas');
+  var info=document.getElementById('v3d-info'), wrap=document.getElementById('v3d');
+  function fail(){document.getElementById('v3d-fallback').hidden=false;canvas.hidden=true;info.hidden=true;}
+  if(!window.THREE||!THREE.OrbitControls){fail();return;}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});}catch(e){fail();return;}
+  renderer.localClippingEnabled=true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(32,1.6,0.05,200);
+  var controls=new THREE.OrbitControls(camera,canvas);
+  controls.enableDamping=true;controls.dampingFactor=0.08;controls.target.set(5.2,0.6,0);
+  camera.position.set(-7,8.6,13.8);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x6f757a,0.55));
+  var sun=new THREE.DirectionalLight(0xffffff,0.55);sun.position.set(-6,12,9);scene.add(sun);
+  var fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(10,5,-8);scene.add(fill);
+
+  var cut=new THREE.Plane(new THREE.Vector3(1,0,0),0.9);
+  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';}
+  var mats=[];
+  function mat(token,o){var m=new THREE.MeshStandardMaterial(Object.assign({roughness:.7,metalness:.15,clippingPlanes:[cut],side:THREE.DoubleSide},o||{}));m.userData.token=token;mats.push(m);return m;}
+  var mSteel=mat('--steel',{metalness:.35,roughness:.5}), mPur=mat('--steel2',{metalness:.3,roughness:.5}),
+      mGalv=mat('--galv',{metalness:.35,roughness:.45}), mWool=mat('--wool',{roughness:.95}),
+      mBlk=mat('--board',{roughness:.9}), mRail=mat('--accent',{roughness:.5}),
+      mPanel=mat('--galv',{transparent:true,opacity:.26,depthWrite:false}),
+      mDuct=mat('--steel2',{transparent:true,opacity:.3,depthWrite:false}),
+      mOuter=mat('--wool',{transparent:true,opacity:.2,depthWrite:false}),
+      mRack=mat('--ink',{roughness:.6}), mSlab=mat('--slab',{roughness:1});
+  var edgeMat=new THREE.LineBasicMaterial({color:0x1c2731,transparent:true,opacity:.32,clippingPlanes:[cut]});
+  function applyColors(){mats.forEach(function(m){m.color.set(css(m.userData.token));});scene.background=new THREE.Color(css('--card'));edgeMat.color.set(css('--ink'));}
+  applyColors();
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyColors);}catch(e){}
+  new MutationObserver(applyColors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  var S=0.001, layers={}, order=['frame','tray','supports','wool','top','oven','outer','rack'];
+  var LAYER={frame:['Frame','--steel'],tray:['Bottom tray','--galv'],supports:['Blocks, rail supports, wall strip','--board'],wool:['Floor rockwool','--wool'],top:['Floor skin + rails','--accent'],oven:['Oven, ducts, doors','--galv'],outer:['Outer insulation','--wool'],rack:['Example racks','--ink']};
+  var EXP={frame:0,tray:1,supports:2,wool:3,top:4,oven:5.4,outer:6.4,rack:4};
+  order.forEach(function(k){var g=new THREE.Group();layers[k]=g;scene.add(g);});
+
+  var N={
+    hb:['125×125 H-beam (yours)','Lies on the slab under each side wall. The purlins sit on it, so wall weight goes straight down into the concrete.'],
+    pfc:['125 PFC bearer','One under each rail line, on the slab. Wheel loads go straight down through it, so the purlins never have to bend.'],
+    pur:['C100 purlin','Across the width at about 580 mm centres, on the cold side under the tray. Leave these uninsulated.'],
+    web:['Web block','A short piece of RHS inside the purlin under each rail, so the thin purlin web cannot crush.'],
+    tray:['Bottom tray, 2 mm galv','The cold underside of the insulation box. Everything above it is the warm side.'],
+    blk:['Rail insulating block, 150 cube','Glass-mica press board. Sits in a steel cup on the purlin and under a steel saddle on the rail support, so it only ever takes squash load and nothing is screwed into it.'],
+    cup:['Block cup / saddle','Thin folded steel that locates the block top and bottom without any fixing through the block.'],
+    rhs:['75×50 RHS rail support','Spans block to block under each rail. Runs hot, but only touches the insulating blocks. Stops at the door line.'],
+    strip:['Continuous insulating strip','Runs unbroken under all four walls and across the doorway, 114 wide × 190 high. The wall panels sit straight on it.'],
+    fb:['150×10 flat bar','Under the wall strip, on the cold side. Carries the wall load between purlins so the thin tray does not have to.'],
+    post:['Door post base','Steel stub under each door post, bolted to the frame, with a 25 mm insulating pad. The heavy insulated doors hang off these, not off the brick.'],
+    wool:['Floor rockwool, 200 mm','Two 100 mm layers with staggered joints, filling everything between blocks and strips out to the platform edge.'],
+    pan:['Floor skin pan, 2.5–3 mm galv','Loose-laid lengthwise pans between the rails. The edges tuck under the rail base plates and are free to slide, so the floor cannot buckle when it heats up.'],
+    base:['Rail base plate, 110×10','Bolted to the rail support through the gap between pans. Holds the pan edges down without clamping them.'],
+    vrail:['V rail (guide rail)','One per rack lane. The V-groove wheels on this side steer the rack. Stops at the door line with a 15 mm angled joint.'],
+    frail:['Flat rail','One per rack lane. Plain wheels run on it and can drift sideways a few millimetres, so the rack does not bind as it heats and widens.'],
+    orail:['Outside rail (cold)','Carries on from the door line across the apron to your runway. Separate from the hot rails inside, so heat does not conduct out and the hot rails can grow.'],
+    stool:['Apron rail stool','Plain steel packer under the outside rail. No insulation needed out here.'],
+    deck:['Apron deck, 5 mm chequer plate','Walk-on plate in front of the doors. Outside the oven, so no rockwool under it.'],
+    panel:['Oven wall / roof panel (RDM)','The existing 50 mm panels, about 1 m wide. They stand on the insulating strip.'],
+    duct:['RDM side air duct (approx.)','The supplied ducts stand on the floor along both walls. Size and position are approximate here. Take them from RDM.'],
+    door:['Door leaf','Shown open. Needs the extra 200 mm as well, and trimming to clear the rails.'],
+    burner:['Burner box','On the roof, 5.3–6.8 m from the doors. Insulate around it too.'],
+    fan:['Fan (approx.)','Motors must stay outside the new insulation.'],
+    outer:['Outer insulation, 200 mm','Your added rockwool and cladding. Stands on the edge of the floor insulation so the wrap is continuous.'],
+    rack:['Example cantilever rack','Not your real rack. V-groove wheels on one side, plain wheels on the other, all with high-temperature bearings.'],
+    slab:['Concrete slab','Existing floor.']
+  };
+  function reg(layer,mesh,key,edges){mesh.userData={name:N[key][0],note:N[key][1]};layers[layer].add(mesh);
+    if(edges!==false&&!mesh.material.transparent){var e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,30),edgeMat);e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);e.raycast=function(){};layers[layer].add(e);}
+    return mesh;}
+  // box in mm: x along oven (door line = 0), y up, z across
+  function B(layer,x0,x1,y0,y1,z0,z1,m,key,edges){
+    var mesh=new THREE.Mesh(new THREE.BoxGeometry((x1-x0)*S,(y1-y0)*S,(z1-z0)*S),m);
+    mesh.position.set((x0+x1)/2*S,(y0+y1)/2*S,(z0+z1)/2*S);return reg(layer,mesh,key,edges);}
+  function shape(pts,hole){var s=new THREE.Shape();pts.forEach(function(p,i){if(i)s.lineTo(p[0]*S,p[1]*S);else s.moveTo(p[0]*S,p[1]*S);});
+    if(hole){var h=new THREE.Path();hole.forEach(function(p,i){if(i)h.lineTo(p[0]*S,p[1]*S);else h.moveTo(p[0]*S,p[1]*S);});s.holes.push(h);}return s;}
+  // profile (u across, v up) extruded along x from x0 to x1, centred at z=zc, base at y=y0
+  function alongX(layer,sh,x0,x1,y0,zc,m,key){var g=new THREE.ExtrudeGeometry(sh,{depth:(x1-x0)*S,bevelEnabled:false});
+    var mesh=new THREE.Mesh(g,m);mesh.rotation.y=Math.PI/2;mesh.position.set(x0*S,y0*S,zc*S);return reg(layer,mesh,key);}
+  // profile (u along x, v up) extruded along z from z0 to z1, at x=xc
+  function alongZ(layer,sh,z0,z1,y0,xc,m,key){var g=new THREE.ExtrudeGeometry(sh,{depth:(z1-z0)*S,bevelEnabled:false});
+    var mesh=new THREE.Mesh(g,m);mesh.position.set(xc*S,y0*S,z0*S);return reg(layer,mesh,key);}
+  function I(w,h,tw,tf){var a=w/2,b=tw/2;return shape([[-a,0],[a,0],[a,tf],[b,tf],[b,h-tf],[a,h-tf],[a,h],[-a,h],[-a,h-tf],[-b,h-tf],[-b,tf],[-a,tf]]);}
+  function PFC(w,h,tw,tf,flip){var a=w/2,d=flip?-1:1;return shape([[-a*d,0],[a*d,0],[a*d,tf],[(-a+tw)*d,tf],[(-a+tw)*d,h-tf],[a*d,h-tf],[a*d,h],[-a*d,h]]);}
+  function CP(b,h,t,lip){return shape([[0,0],[b,0],[b,lip],[b-t,lip],[b-t,t],[t,t],[t,h-t],[b-t,h-t],[b-t,h-lip],[b,h-lip],[b,h],[0,h]]);}
+  function RHS(w,h,t){var a=w/2;return shape([[-a,0],[a,0],[a,h],[-a,h]],[[-a+t,t],[-a+t,h-t],[a-t,h-t],[a-t,t]]);}
+  function TRI(){return shape([[-35,0],[35,0],[0,35]]);}
+
+  var VR=[-200,200], FR=[-1200,1200], RAILS=[-1200,-200,200,1200];
+  var WALL=1925, EDGE=2175, X0=-700, X1=11300, XI=-200; // XI: front edge of the insulated box
+  var slab=new THREE.Mesh(new THREE.BoxGeometry(15,0.15,7),mSlab);slab.position.set(5.3,-0.077,0);slab.userData={name:N.slab[0],note:N.slab[1]};scene.add(slab);
+
+  // ---- frame (cold side)
+  [-WALL,WALL].forEach(function(c){alongX('frame',I(125,125,6.5,9),X0,X1,0,c,mSteel,'hb');});
+  RAILS.forEach(function(c){alongX('frame',PFC(65,125,4.7,7.5,c>0),X0,X1,0,c,mSteel,'pfc');});
+  var pur=[-700,-350,-51,0];for(var i=1;i<19;i++)pur.push(Math.round(i*581.5));pur.push(10998,11049,11150,11249);
+  var cp=CP(51,100,3,15);
+  pur.forEach(function(x){alongZ('frame',cp,-EDGE,EDGE,125,x,mPur,'pur');
+    RAILS.forEach(function(c){B('frame',x+4,x+47,128,222,c-37,c+37,mSteel,'web',false);});});
+  // ---- tray
+  B('tray',XI,X1,225,227,-EDGE,EDGE,mGalv,'tray');
+  var zb=227, zt=zb+200; // zt = top of insulation = underside of floor skin
+  // ---- supports
+  var blkX=[];pur.forEach(function(x){if(x===-51||x<0||x>10900)return;blkX.push(x===0?0:x+25.5);});
+  RAILS.forEach(function(c){
+    blkX.forEach(function(m){
+      B('supports',m-95,m+95,zb,zb+5,c-95,c+95,mSteel,'cup',false);
+      B('supports',m-75,m+75,zb+5,zb+150,c-75,c+75,mBlk,'blk');
+      B('supports',m-95,m+95,zb+145,zb+150,c-95,c+95,mSteel,'cup',false);
+    });
+    alongX('supports',RHS(75,50,3),12,10900,zb+150,c,mSteel,'rhs');
+    // cold side: apron stools + outside rail support
+    [-675,-325].forEach(function(m){B('supports',m-50,m+50,225,zb+150,c-37.5,c+37.5,mSteel,'stool');});
+    alongX('supports',RHS(75,50,3),X0,-12,zb+150,c,mSteel,'stool');
+  });
+  // continuous wall strip + flat bar: sides, rear, front (across the doorway too)
+  [[-1950,-1836,-1950,-1800],[1836,1950,1800,1950]].forEach(function(a){
+    B('supports',-114,11100,zb,zb+10,a[2],a[3],mSteel,'fb');B('supports',-114,11100,zb+10,zt,a[0],a[1],mBlk,'strip');});
+  B('supports',10986,11100,zb,zb+10,-1836,1836,mSteel,'fb');B('supports',10986,11100,zb+10,zt,-1836,1836,mBlk,'strip');
+  B('supports',-114,0,zb,zb+10,-1836,1836,mSteel,'fb');B('supports',-114,0,zb+10,zt,-1836,1836,mBlk,'strip');
+  [-1550,1550].forEach(function(z){B('supports',-100,0,zb,zb+25,z-50,z+50,mBlk,'post',false);B('supports',-100,0,zb+25,zt+2,z-50,z+50,mSteel,'post');});
+  // ---- floor rockwool (inside the strip) + edge fill under the outer insulation
+  [[-1836,-1275],[-1125,-275],[-125,125],[275,1125],[1275,1836]].forEach(function(r){B('wool',0,10986,zb,zt,r[0],r[1],mWool,'wool');});
+  RAILS.forEach(function(c){for(var j=0;j<blkX.length-1;j++){B('wool',blkX[j]+75,blkX[j+1]-75,zb,zb+150,c-75,c+75,mWool,'wool',false);}
+    B('wool',0,10986,zb+150,zt,c-75,c-37.5,mWool,'wool',false);B('wool',0,10986,zb+150,zt,c+37.5,c+75,mWool,'wool',false);});
+  [[-EDGE+3,-1950],[1950,EDGE-3]].forEach(function(r){B('wool',XI,X1,zb,zt,r[0],r[1],mWool,'wool');});
+  B('wool',11100,X1,zb,zt,-1950,1950,mWool,'wool');B('wool',XI,-114,zb,zt,-1950,1950,mWool,'wool');
+  // ---- floor skin: loose pans between rails, rail base plates, V + flat rails (hot, inside only)
+  [[-1836,-1250],[-1150,-250],[-150,150],[250,1150],[1250,1836]].forEach(function(r){B('top',5,10980,zt,zt+3,r[0],r[1],mGalv,'pan');});
+  RAILS.forEach(function(c){B('top',12,10900,zt+3,zt+13,c-55,c+55,mSteel,'base');});
+  VR.forEach(function(c){alongX('top',TRI(),12,10900,zt+13,c,mRail,'vrail');});
+  FR.forEach(function(c){B('top',12,10900,zt+13,zt+48,c-25,c+25,mRail,'frail');});
+  // cold side: outside rails + apron deck
+  RAILS.forEach(function(c){B('top',X0,-12,zt,zt+13,c-55,c+55,mSteel,'orail');});
+  VR.forEach(function(c){alongX('top',TRI(),X0,-12,zt+13,c,mRail,'orail');});
+  FR.forEach(function(c){B('top',X0,-12,zt+13,zt+48,c-25,c+25,mRail,'orail');});
+  [[-EDGE,-1255],[-1145,-255],[-145,145],[255,1145],[1255,EDGE]].forEach(function(r){B('top',X0,XI,zt-2,zt+3,r[0],r[1],mPur,'deck');});
+  // ---- oven (translucent): walls in 1 m panels, roof, ducts, doors, burner box
+  var yw=zt+3, H=2500;
+  [-1,1].forEach(function(sg){var a=sg>0?[1900,1950]:[-1950,-1900];
+    B('oven',0,11100,yw,yw+H,a[0],a[1],mPanel,'panel');
+    for(var x=1000;x<11100;x+=1000){B('oven',x-4,x+4,yw,yw+H,a[0]-1,a[1]+1,mSteel,'panel',false);}
+    var st=sg>0?[1500,1950]:[-1950,-1500];B('oven',0,50,yw,yw+H,st[0],st[1],mPanel,'panel');
+    var du=sg>0?[1655,1900]:[-1900,-1655];B('oven',300,10800,yw,yw+1700,du[0],du[1],mDuct,'duct');
+    var d=sg>0?[1500,1750]:[-1750,-1500];B('oven',-1750,-250,yw+60,yw+H-20,d[0],d[1],mPanel,'door');
+    B('oven',-100,0,yw,yw+H,sg*1550-50,sg*1550+50,mSteel,'post');});
+  B('oven',11050,11100,yw,yw+H,-1900,1900,mPanel,'panel');
+  B('oven',0,11100,yw+H,yw+H+100,-1950,1950,mPanel,'panel');
+  B('oven',5300,6800,yw+H+100,yw+H+1000,-1950,1950,mPanel,'burner');
+  [-1,1].forEach(function(sg){B('oven',5850,6250,yw+H+350,yw+H+750,sg*1950,sg*2400,mPur,'fan');});
+  // ---- outer insulation
+  [-1,1].forEach(function(sg){var a=sg>0?[1950,2150]:[-2150,-1950];B('outer',-200,11300,yw,yw+H+100,a[0],a[1],mOuter,'outer');
+    var st=sg>0?[1600,1950]:[-1950,-1600];B('outer',-200,0,yw,yw+H+100,st[0],st[1],mOuter,'outer');});
+  B('outer',11100,11300,yw,yw+H+100,-1950,1950,mOuter,'outer');
+  B('outer',-200,11300,yw+H+100,yw+H+300,-2150,2150,mOuter,'outer');
+  // ---- example racks: one inside, one half out through the doors
+  function rack(xc,lane){
+    var zv=lane>0?200:-200, zf=lane>0?1200:-1200, yv=zt+48+44, cy=zt+48+62;
+    [xc-850,xc+850].forEach(function(x){[zv,zf].forEach(function(z){
+      var w=new THREE.Mesh(new THREE.CylinderGeometry(62*S,62*S,44*S,28),mRack);w.rotation.x=Math.PI/2;w.position.set(x*S,(z===zv?yv+4:cy)*S,z*S);reg('rack',w,'rack',false);});});
+    [zv,zf].forEach(function(z){B('rack',xc-1050,xc+1050,cy+40,cy+120,z-40,z+40,mRack,'rack');});
+    [xc-900,xc+900].forEach(function(x){B('rack',x-40,x+40,cy+40,cy+120,Math.min(zv,zf)-40,Math.max(zv,zf)+40,mRack,'rack');});
+    [xc-650,xc+650].forEach(function(x){B('rack',x-50,x+50,cy+120,yw+2200,lane-50,lane+50,mRack,'rack');
+      [700,1200,1700,2150].forEach(function(y){B('rack',x-30,x+30,yw+y,yw+y+50,lane-600,lane+600,mRack,'rack');});});
+  }
+  rack(3200,700);rack(300,-700);
+
+  // ---- controls
+  var visible={};order.forEach(function(k){visible[k]=true;});
+  var chips=document.getElementById('v3d-layers');
+  order.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='v3d-chip';b.id='v3d-l-'+k;b.setAttribute('aria-pressed','true');
+    b.innerHTML='<i style="background:var('+LAYER[k][1]+')"></i>'+LAYER[k][0];
+    b.addEventListener('click',function(){visible[k]=!visible[k];sync();});chips.appendChild(b);});
+  var ex=document.getElementById('v3d-explode'), cu=document.getElementById('v3d-cut');
+  var exT=+ex.value, exC=exT;
+  var CMIN=X0-200, CMAX=11400;
+  function sync(){order.forEach(function(k){layers[k].visible=visible[k];document.getElementById('v3d-l-'+k).setAttribute('aria-pressed',String(visible[k]));});
+    cut.constant=-(CMIN+(+cu.value)*(CMAX-CMIN))*S;}
+  ex.addEventListener('input',function(){exT=+ex.value;});
+  cu.addEventListener('input',sync);
+  function cutAt(x){return (x-CMIN)/(CMAX-CMIN);}
+  function show(text){info.innerHTML='<b>'+text[0]+'</b><span>'+text[1]+'</span>';}
+  function preset(e,c,vis,cam,text){ex.value=e;exT=e;cu.value=c;order.forEach(function(k){visible[k]=vis.indexOf(k)>=0;});sync();
+    camera.position.set(cam[0],cam[1],cam[2]);controls.target.set(cam[3],cam[4],cam[5]);if(text)show(text);}
+  var ALL=order.slice(), FLOOR=['frame','tray','supports','wool','top','rack'], BARE=['frame','tray','supports','wool','top'];
+  var P={
+    apart:function(){preset(0.6,0,ALL,[-7,8.6,13.8,5.2,0.6,0],['Pulled apart','Each layer lifted off the one below. Tap any part to see what it is.']);},
+    built:function(){preset(0,0,ALL,[-6.5,5.2,10.5,5.2,1.2,0],['Built','Everything in place. The oven and outer insulation are see-through.']);},
+    floor:function(){preset(0.45,0,FLOOR,[-3.8,4.4,7.8,3.5,0.3,0],['Floor only','Oven hidden. Frame, tray, blocks, rockwool, then the floor skin and rails.']);},
+    slice:function(){preset(0,cutAt(4096),ALL,[1.0,1.5,2.6,4.1,0.3,0.4],['Slice across','Cut through the whole oven on a purlin line. Drag "Cut away" to move the cut.']);},
+    rail:function(){preset(0,cutAt(2351),BARE,[1.35,0.78,1.72,2.35,0.3,0.72],['Rail close-up','Wheel load path: rail, base plate, RHS, insulating block in its steel cup, tray, purlin, bearer, slab. V rail on the left, flat rail on the right.']);},
+    wall:function(){preset(0,cutAt(2351),ALL,[1.25,1.05,3.05,2.35,0.45,1.95],['Wall base close-up','The wall panel sits on the insulating strip. The outer insulation stands on the edge of the floor rockwool.']);},
+    door:function(){preset(0,0,['frame','tray','supports','wool','top','oven'],[-2.6,1.5,2.2,0.1,0.35,0.55],['Door threshold','The hot rails and floor skin stop at the door line. Separate cold rails carry on across the apron.']);}
+  };
+  Object.keys(P).forEach(function(k){var b=document.getElementById('v3d-p-'+k);if(b)b.addEventListener('click',P[k]);});
+  var mx=document.getElementById('v3d-max');
+  if(mx)mx.addEventListener('click',function(){var on=wrap.classList.toggle('v3d-full');mx.textContent=on?'Close full screen':'Full screen';document.documentElement.style.overflow=on?'hidden':'';resize();});
+  sync();
+
+  var ray=new THREE.Raycaster(), down=null;
+  canvas.addEventListener('pointerdown',function(e){down=[e.clientX,e.clientY];});
+  canvas.addEventListener('pointerup',function(e){
+    if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+    var r=canvas.getBoundingClientRect();
+    ray.setFromCamera({x:((e.clientX-r.left)/r.width)*2-1,y:-((e.clientY-r.top)/r.height)*2+1},camera);
+    var objs=[];scene.traverse(function(o){if(o.isMesh&&o.userData.name&&(!o.parent||o.parent.visible))objs.push(o);});
+    var hits=ray.intersectObjects(objs,false).filter(function(h){return cut.distanceToPoint(h.point)>=-1e-4;});
+    var solid=hits.filter(function(h){return !h.object.material.transparent;});
+    var h=(hits[0]&&hits[0].object.material.transparent&&solid[0]&&solid[0].distance-hits[0].distance<4)?solid[0]:hits[0];
+    if(h)show([h.object.userData.name,h.object.userData.note]);
+  });
+
+  function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  new ResizeObserver(resize).observe(stage);resize();
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function loop(){requestAnimationFrame(loop);
+    exC+=reduce?(exT-exC):(exT-exC)*0.15;
+    order.forEach(function(k){layers[k].position.y=exC*EXP[k]*0.55;});
+    controls.update();renderer.render(scene,camera);})();
+})();
+</script>
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.dataset.target);
+    var txt=el.textContent;
+    function done(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1600);}
+    function fallback(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected — press copy';}
+    try{navigator.clipboard.writeText(txt).then(done,fallback);}catch(e){fallback();}
+  });
+});
+</script>
