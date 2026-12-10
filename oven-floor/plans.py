@@ -297,6 +297,7 @@ def detail_wall():
     d.lead(1948, Zs(250), R, Zs(290), "Wall purlin C200-19, web under the|outside face of the wall panel", 2.4)
     d.lead(EDGE - 2, Zs(220), R, Zs(215), "Edge purlin C200-19 closes the box", 2.4)
     d.lead(2060, Zs(250), R, Zs(160), "Rockwool under the outer insulation", 2.4)
+    d.lead(1950 - 40, Zs(200), 1700, Zs(300), "Soft wool roll inside each C", 2.4, "end")
     d.lead(EDGE - 38, Zs(Z_S + 6), R, Zs(105), "Edge purlin screwed to beam flange at 600", 2.4)
     d.lead(BEAM_C + 45, Zs(-60), R, Zs(-80), "M12 chemical anchor", 2.4)
     d.lead(1950 - 38, Zs(Z_S + 6), 1700, Zs(60), "M12 into PFC flange,|slot in purlin", 2.4, "end")
@@ -322,7 +323,8 @@ def detail_rail(c, name):
     d.lead(c + dr * 38, Zs(Z_S + 6), R, Zs(175), "M12 to PFC flange through the sheet.|Slotted hole in the purlin (tight at C2 only)", 2.4)
     d.lead(c + 100, Zs(60), R, Zs(75), "125 PFC cross member every 600", 2.4)
     d.lead(c - 120, Zs(Z_PAN), c - 150, Zs(460), "Loose pan", 2.4, "end")
-    d.lead(c - 120, Zs(240), c - 200, Zs(-70), "Rockwool 2 x 100", 2.4, "end")
+    d.lead(c - 120, Zs(240), c - 200, Zs(-70), "Rigid rockwool slab 2 x 100", 2.4, "end")
+    d.lead(c + dr * 40, Zs(180), c - 200, Zs(-25), "Soft wool roll packed inside the C", 2.4, "end")
     return d.svg((c - 330, Zs(520), 920, 520 + 110), name)
 
 
@@ -441,7 +443,8 @@ SHEET = [
     ("S8", "3.0 mm galv sheet", "315 x 2296", 1, "Centre floor pan, rear end"),
 ]
 INSUL = [
-    ("N1", "Rockwool slab 100 mm, 140 kg/m3 or denser", "100 m2", "Two layers over about 49 m2, joints staggered, cut tight between purlins and into the open side of each C"),
+    ("N1", "Rockwool slab 100 mm, 140 kg/m3 or denser", "100 m2", "Two layers over about 49 m2, joints staggered. Cut square to fit between purlins: web to web on the closed side, lip to web on the open side"),
+    ("N2", "Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3", "35 m2", "Fill for inside the C of every purlin and noggin (about 108 m). Cut 200 wide strips, fold double and push in past the lips before the slab goes down"),
 ]
 FIX = [
     ("F1", "M12 x 40 bolt, grade 8.8 galv, nut, 2 washers", 300, "PFC end cleats (168), rail and wall purlins to PFCs (124). 14 mm holes"),
@@ -455,7 +458,7 @@ FIX = [
 ]
 ORDER = [("125 PFC, cut 4090", 21), ("150 x 90 x 8 angle x 6 m", 1), ("C200-24 purlin x 12 m", 4), ("C200-19 purlin x 11.5 m", 4), ("C200-19 purlin x 6 m (noggins)", 3),
          ("50 x 50 x 3 angle x 6 m", 2), ("100 x 10 flat x 6 m", 8), ("50 x 50 x 6 angle x 6 m", 8),
-         ("1.2 galv sheet 1250 x 3000", 16), ("3.0 galv sheet 1500 x 3000", 8), ("3.0 galv sheet 1200 x 3000", 4), ("Rockwool 100 mm slab, m2", 100)]
+         ("1.2 galv sheet 1250 x 3000", 16), ("3.0 galv sheet 1500 x 3000", 8), ("3.0 galv sheet 1200 x 3000", 4), ("Rockwool 100 mm slab, m2", 100), ("Soft stone-wool roll 50 mm, unfaced, m2", 35)]
 LEVELS = [("Top of I-beams and PFC cross members", Z_B), ("Top of 1.2 sheet", "126"), ("Top of purlins and rockwool", Z_P), ("Floor (top of pans)", Z_PAN),
           ("Top of V rails", Z_V)]
 NOTES = [
@@ -467,6 +470,7 @@ NOTES = [
     "Heat: the purlins cross the insulation, so this build loses about 3 to 4 kW more than a floor on insulating blocks. The bottom of each purlin stays cool and the top runs hot.",
     "Expansion: each rail purlin has one tight bolt, at C2 next to the door line. Every other purlin-to-PFC bolt goes through a 14 x 30 slot with the nut snug, so the purlins can grow toward the rear.",
     "Rails: all four are V rails, two per rack, as instructed. A hot rack grows about 2 mm across a 1 m wheel spacing while the rails stay put, so give the V wheels on one side of each rack 3 mm of side float on their axles.",
+    "Insulation: the rigid slab will not go past the purlin lips. Fill the inside of each C with soft unfaced stone-wool roll first (N2), then cut the rigid slab square to fit up against the lips.",
     "The floor pans are loose. Do not screw them down. Their long edges sit in the 4 mm slot under the rail base plates.",
     "Weld rails to base plates in the shop: 50 mm stitch welds at 200 centres, both sides, staggered. Touch up cut and welded galvanising with zinc-rich paint.",
     "Fit the M10 rivnuts in the rail purlin top flanges before the rockwool goes in. Measure and cut the noggins on site after the long purlins are bolted down.",

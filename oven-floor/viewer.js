@@ -47,7 +47,7 @@
     ep:['Edge purlin, C200 × 1.9','Closes the side of the insulation box, flush with the outside of the I-beam.'],
     nog:['Noggin, C200 × 1.9','Short cross pieces between the long purlins: under the front and rear walls, and closing the two ends of the box.'],
     post:['Door post','Lands on the front wall noggin. Position and stiffening to be confirmed with RDM.'],
-    wool:['Floor rockwool, 200 mm','Two 100 mm layers with staggered joints, cut tight between the purlins and pushed into the open side of each C.'],
+    wool:['Floor rockwool, 200 mm','Two 100 mm layers of rigid slab with staggered joints, cut square between the purlins. The inside of each C is packed with soft stone-wool roll first.'],
     pan:['Floor pan, 3 mm galv','Loose-laid lengthwise pans between the rails. The edges tuck under the rail base plates and are free to slide, so the floor cannot buckle when it heats up.'],
     base:['Rail base plate, 100×10','Bolted to the rail purlin top flange through the gap between pans. Holds the pan edges down without clamping them.'],
     vrail:['V rail','Two per rack. Inverted 50 × 50 × 6 angle on a base plate. Stops at the door line with a 15 mm angled joint.'],
