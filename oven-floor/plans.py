@@ -26,7 +26,7 @@ LONG = [(-EDGE, 1, XT, X1, "edge", "1.9"), (-1950, 1, XT, X1, "wall", "1.9"), (-
         (200, 1, X0, X1, "rail", "2.4"), (1200, 1, X0, X1, "rail", "2.4"), (1950, -1, XT, X1, "wall", "1.9"), (EDGE, -1, XT, X1, "edge", "1.9")]
 WEBS = [l[0] for l in LONG]
 # cross noggins: (web x, flange direction, first/last web index, name)
-NOG = [(XT, 1, 0, 7, "front closer"), (0, 1, 1, 6, "under front wall"), (11100, -1, 1, 6, "under rear wall"), (X1, -1, 0, 7, "rear closer")]
+NOG = [(X0, 1, 2, 5, "apron front"), (-450, 1, 2, 5, "apron middle"), (XT, 1, 0, 7, "front closer"), (0, 1, 1, 6, "under front wall"), (11100, -1, 1, 6, "under rear wall"), (X1, -1, 0, 7, "rear closer")]
 HOT0, HOT1, COLD1 = 12, 10900, -3
 PANX0, PANX1 = -100, 11046
 PANS = [(-1897, -1242.5), (-1157.5, -242.5), (-157.5, 157.5), (242.5, 1157.5), (1242.5, 1897)]
@@ -200,8 +200,11 @@ def plan_pans():
         d.rect(PANX0, -y0, PANX1, -y1, "galv")
         for j in joints[1:-1]:
             d.line(j, -y0, j, -y1, "o"); d.line(j - 50, -y0, j - 50, -y1, "hid n")
+    for ya, yb in ((-1140, -260), (-140, 140), (260, 1140)):
+        d.rect(X0, -ya, XT, -yb, "pur")
+    d.lead(-450, 700, -200, 1560, "6 mm chequer plate infill on the apron (S9)", 2.2)
     for c in RAILS:
-        d.rect(HOT0, -(c - 50), HOT1, -(c + 50), "steel"); d.rect(X0, -(c - 50), COLD1, -(c + 50), "steel")
+        d.rect(HOT0, -(c - 60), HOT1, -(c + 60), "steel"); d.rect(X0, -(c - 60), COLD1, -(c + 60), "steel")
         w = 12 if c in VR else 25
         d.rect(HOT0, -(c - w), HOT1, -(c + w), "rail"); d.rect(X0, -(c - w), COLD1, -(c + w), "rail")
         d.rect(HOT1 - 110, -(c - 50), HOT1 - 10, -(c + 50), "o k")
@@ -245,7 +248,7 @@ def sect(d, ghost=True, fix=False):
     for sg in (-1, 1):
         a, b = sorted((sg * 1894, sg * 1897)); d.rect(a, Zs(Z_PAN), b, Zs(Z_P + 80), "galv")
     for c in RAILS:
-        d.rect(c - 50, Zs(Z_PLB), c + 50, Zs(Z_PLT), "steel")
+        d.rect(c - 60, Zs(Z_PLB), c + 60, Zs(Z_PLT), "steel")
         if c in VR:
             d.poly([(c - 35.4, Zs(Z_PLT)), (c, Zs(Z_V)), (c + 35.4, Zs(Z_PLT)), (c + 27, Zs(Z_PLT)), (c, Zs(Z_V - 8.5)), (c - 27, Zs(Z_PLT))], "rail")
         else:
@@ -312,12 +315,12 @@ def detail_rail(c, name):
     d = D(5)
     sect(d, False, True)
     dr = [l[1] for l in LONG if l[0] == c][0]
-    d.hdim(c - 50, c + 50, Zs(420), "100 BASE PLATE")
+    d.hdim(c - 60, c + 60, Zs(420), "120 BASE PLATE")
     d.vdim(c - 190, Zs(Z_S), Zs(Z_P), "203", ext=c - 10)
     R = c + 215
     top = Z_V if c in VR else Z_F
     d.lead(c + 5, Zs(top - 6), R, Zs(430), ("50 x 50 x 6 angle, apex up," if c in VR else "50 x 25 flat bar,") + "|stitch welded to base plate", 2.4)
-    d.lead(c + 45, Zs(Z_PLT - 5), R, Zs(365), "100 x 10 base plate, centred on the purlin web", 2.4)
+    d.lead(c + 45, Zs(Z_PLT - 5), R, Zs(365), "120 x 10 base plate, centred on the purlin web", 2.4)
     d.lead(c + dr * 32, Zs(Z_PLB - 2), R, Zs(315), "M10 into rivnut in the purlin flange at 500 c/c,|4 mm spacer: pan edge slides in the slot", 2.4)
     d.lead(c + 1, Zs(230), R, Zs(240), "Rail purlin C200-24. Wheel load goes|straight down the web", 2.4)
     d.lead(c + dr * 38, Zs(Z_S + 6), R, Zs(175), "M12 to PFC flange through the sheet.|Slotted hole in the purlin (tight at C2 only)", 2.4)
@@ -375,16 +378,22 @@ def fab():
     # slotted hole
     x = 520
     d.rect(x, 80, x + 300, 156, "pur")
-    d.e.append(f'<rect x="{x+135:.1f}" y="111" width="30" height="14" rx="7" class="o k"/>')
-    d.hdim(x + 135, x + 165, 60, "30"); d.vdim(x - 30, 111, 125, "14")
+    d.e.append(f'<rect x="{x+130:.1f}" y="111" width="40" height="14" rx="7" class="o k"/>')
+    d.hdim(x + 130, x + 170, 60, "40"); d.vdim(x - 30, 111, 125, "14")
     d.text(x, 330, "SLOT IN PURLIN BOTTOM FLANGE", 2.6, "tb")
-    d.text(x, 370, "14 x 30 slots, long way along the purlin,", 2.2); d.text(x, 400, "at every PFC crossing except C2.", 2.2); d.text(x, 430, "Round 14 hole at C2. Nuts snug, not tight.", 2.2)
-    # noggin cleat
-    x = 1040
-    d.rect(x, 0, x + 3, 203, "steel"); d.poly([(x + 3, 12), (x + 53, 12), (x + 53, 15), (x + 6, 15), (x + 6, 191), (x + 3, 191)], "rail"); d.rect(x + 3, 12, x + 53, 191, "o n")
-    d.vdim(x - 30, 12, 191, "180")
-    d.text(x - 40, 330, "NOGGIN CLEAT - 48 off", 2.6, "tb")
-    d.text(x - 40, 370, "50 x 50 x 3 angle, 180 long.", 2.2); d.text(x - 40, 400, "4 screws to the purlin web,", 2.2); d.text(x - 40, 430, "4 screws to the noggin web.", 2.2)
+    d.text(x, 370, "14 x 40 slots, long way along the purlin,", 2.2); d.text(x, 400, "at every PFC crossing except C2.", 2.2); d.text(x, 430, "Round 14 hole at C2. 30 OD washers, nut snug.", 2.2)
+    # noggin end cope (side view of noggin end meeting the open side of a purlin)
+    x = 1000
+    d.rect(x, 0, x + 3, 203, "steel")
+    d.rect(x + 3, 0, x + 79, 2.4, "steel"); d.rect(x + 3, 200.6, x + 79, 203, "steel")
+    d.rect(x + 76.6, 2.4, x + 79, 20, "steel"); d.rect(x + 76.6, 183, x + 79, 200.6, "steel")
+    d.poly([(x + 5, 24), (x + 85, 24), (x + 85, 0), (x + 330, 0), (x + 330, 203), (x + 85, 203), (x + 85, 179), (x + 5, 179)], "pur")
+    d.line(x + 85, 0, x + 85, 203, "hid")
+    d.hdim(x + 5, x + 85, -30, "80 COPE"); d.vdim(x + 360, 24, 179, "155")
+    d.text(x + 140, 110, "NOGGIN", 2.2, "tb")
+    d.text(x - 20, 330, "NOGGIN END COPE", 2.6, "tb")
+    d.text(x - 20, 370, "Where a noggin meets the open side of a", 2.2); d.text(x - 20, 400, "purlin, cut its flanges off 80 back and trim", 2.2); d.text(x - 20, 430, "the web to 155 high so it slides past the lips.", 2.2)
+    d.text(x - 20, 460, "Fix with a 50x50x3 cleat, 4 screws each leg.", 2.2)
     # rail joint plan
     x = 1500
     d.poly([(x, 0), (x + 150, 0), (x + 250, 100), (x, 100)], "steel"); d.poly([(x + 171, 0), (x + 420, 0), (x + 420, 100), (x + 271, 100)], "steel")
@@ -421,11 +430,11 @@ CUT = [
     ("A3", "150 x 90 x 8 angle", 100, 42, "PFC end cleats", "1 x 6 m"),
     ("A4", "C200-24 purlin", 12000, 4, "Rail purlins L3-L6", "4 x 12 m"),
     ("A5", "C200-19 purlin", 11500, 4, "Wall purlins L2, L7 and edge purlins L1, L8", "4 x 11.5 m"),
-] + [(f"A6{chr(97+i)}", "C200-19 purlin", L, q, "Noggins between purlin webs (check on site)", "") for i, (L, q) in enumerate(sorted(NL.items(), reverse=True))] + [
-    ("A7", "50 x 50 x 3 angle", 180, 48, "Noggin cleats", "2 x 6 m"),
-    ("A8a", "100 x 10 flat", 6000, 4, "Hot rail base plate, door end", "8 x 6 m"),
-    ("A8b", "100 x 10 flat", 4888, 4, "Hot rail base plate, rear end", ""),
-    ("A8c", "100 x 10 flat", 697, 4, "Cold rail base plate", ""),
+] + [(f"A6{chr(97+i)}", "C200-19 purlin", L, q, "Noggins, web to web less 6. Cope the ends that meet an open C", "") for i, (L, q) in enumerate(sorted(NL.items(), reverse=True))] + [
+    ("A7", "50 x 50 x 3 angle", 150, 60, "Noggin cleats, 2 per noggin", "2 x 6 m"),
+    ("A8a", "120 x 10 flat", 6000, 4, "Hot rail base plate, door end", "8 x 6 m"),
+    ("A8b", "120 x 10 flat", 4888, 4, "Hot rail base plate, rear end", ""),
+    ("A8c", "120 x 10 flat", 697, 4, "Cold rail base plate", ""),
     ("A9a", "50 x 50 x 6 angle", 6000, 4, "Hot V rail, door end", "8 x 6 m"),
     ("A9b", "50 x 50 x 6 angle", 4888, 4, "Hot V rail, rear end", ""),
     ("A9c", "50 x 50 x 6 angle", 697, 4, "Cold V rail", ""),
@@ -441,6 +450,7 @@ SHEET = [
     ("S6", "3.0 mm galv sheet", "915 x 2296", 2, "Middle floor pans, rear end"),
     ("S7", "3.0 mm galv sheet", "315 x 3000", 3, "Centre floor pans"),
     ("S8", "3.0 mm galv sheet", "315 x 2296", 1, "Centre floor pan, rear end"),
+    ("S9", "6 mm chequer plate", "880 x 495 (2 off), 280 x 495 (1 off)", 3, "Apron infill between the rail purlins, drops onto the apron noggins"),
 ]
 INSUL = [
     ("N1", "Rockwool slab 100 mm, 140 kg/m3 or denser", "100 m2", "Two layers over about 49 m2, joints staggered. Cut square to fit between purlins: web to web on the closed side, lip to web on the open side"),
@@ -448,6 +458,8 @@ INSUL = [
 ]
 FIX = [
     ("F1", "M12 x 40 bolt, grade 8.8 galv, nut, 2 washers", 300, "PFC end cleats (168), rail and wall purlins to PFCs (124). 14 mm holes"),
+    ("F1a", "M12 heavy flat washer, 30 OD x 3", 130, "Under every purlin-to-PFC bolt head, over the slot"),
+    ("F1b", "M12 all-metal lock nut (prevailing torque)", 130, "Every purlin-to-PFC bolt: snug, back off a quarter turn, lock"),
     ("F2", "M12 x 160 chemical anchor stud, nut, washer + resin", 36, "7 per I-beam, 1 per PFC at mid-length"),
     ("F3", "12g-14 x 20 hex self-drilling screw, class 4", 1000, "Sheet to PFCs at 300 c/c, sheet laps, noggin cleats"),
     ("F4", "12-24 x 32 Series 500 self-drilling screw", 50, "Edge purlins to I-beam top flange at 600 c/c"),
@@ -456,9 +468,9 @@ FIX = [
     ("F7", "Steel shim packs 75 x 75 (1, 2, 5 mm) + non-shrink grout", "as needed", "Under beams and PFCs at anchors"),
     ("F8", "High-temp silicone, 260 C+", "8 tubes", "Pan upstands, sheet joints at the platform edge"),
 ]
-ORDER = [("125 PFC, cut 4090", 21), ("150 x 90 x 8 angle x 6 m", 1), ("C200-24 purlin x 12 m", 4), ("C200-19 purlin x 11.5 m", 4), ("C200-19 purlin x 6 m (noggins)", 3),
-         ("50 x 50 x 3 angle x 6 m", 2), ("100 x 10 flat x 6 m", 8), ("50 x 50 x 6 angle x 6 m", 8),
-         ("1.2 galv sheet 1250 x 3000", 16), ("3.0 galv sheet 1500 x 3000", 8), ("3.0 galv sheet 1200 x 3000", 4), ("Rockwool 100 mm slab, m2", 100), ("Soft stone-wool roll 50 mm, unfaced, m2", 35)]
+ORDER = [("125 PFC, cut 4090", 21), ("150 x 90 x 8 angle x 6 m", 1), ("C200-24 purlin x 12 m", 4), ("C200-19 purlin x 11.5 m", 4), ("C200-19 purlin x 6 m (noggins)", 4),
+         ("50 x 50 x 3 angle x 6 m", 2), ("120 x 10 flat x 6 m", 8), ("50 x 50 x 6 angle x 6 m", 8),
+         ("1.2 galv sheet 1250 x 3000", 16), ("3.0 galv sheet 1500 x 3000", 8), ("3.0 galv sheet 1200 x 3000", 4), ("6 mm chequer plate 1200 x 2400", 1), ("Rockwool 100 mm slab, m2", 100), ("Soft stone-wool roll 50 mm, unfaced, m2", 35)]
 LEVELS = [("Top of I-beams and PFC cross members", Z_B), ("Top of 1.2 sheet", "126"), ("Top of purlins and rockwool", Z_P), ("Floor (top of pans)", Z_PAN),
           ("Top of V rails", Z_V)]
 NOTES = [
@@ -467,13 +479,16 @@ NOTES = [
     "HOLD POINT - door posts. RDM's door posts land on the front wall noggin. Confirm their positions and the door weight with RDM, then add a short C200 stiffener under each post.",
     "Datum for levels is the underside of the I-beams and PFCs after shimming. Everything sits on the slab. Shim the whole frame level to +/-2 mm before fixing the sheet.",
     "x is measured from the door line: the outside face of the oven's front wall panel. The beams start 700 in front of it. y is measured from the oven centreline.",
-    "Heat: the purlins cross the insulation, so this build loses about 3 to 4 kW more than a floor on insulating blocks. The bottom of each purlin stays cool and the top runs hot.",
-    "Expansion: each rail purlin has one tight bolt, at C2 next to the door line. Every other purlin-to-PFC bolt goes through a 14 x 30 slot with the nut snug, so the purlins can grow toward the rear.",
+    "Heat: the purlins cross the insulation, so this build loses roughly 4 to 6 kW more than a floor on insulating blocks. The bottom of each purlin runs warm and so will the slab under the frame. That is fine for concrete.",
+    "Expansion: each rail purlin has one tight bolt, at C2 next to the door line. Every other purlin-to-PFC bolt goes through a 14 x 40 slot with a 30 OD washer and the nut snug, so the purlins can grow toward the rear. Hot on top and cooler underneath, the purlins also try to bow upward: these bolts hold them flat, the end two bolts on each purlin hardest. Use bolts everywhere on the purlins, never screws.",
     "Rails: all four are V rails, two per rack, as instructed. A hot rack grows about 2 mm across a 1 m wheel spacing while the rails stay put, so give the V wheels on one side of each rack 3 mm of side float on their axles.",
     "Insulation: the rigid slab will not go past the purlin lips. Fill the inside of each C with soft unfaced stone-wool roll first (N2), then cut the rigid slab square to fit up against the lips.",
+    "Noggins: where a noggin meets the open side of a C purlin, its flanges and full-height web will not pass the lips. Cope that end (sheet 07) and cleat it to the purlin web.",
+    "Apron: two rows of noggins and 6 mm chequer plate fill between the rail purlins in front of the doors. Outside the outer rail purlins the apron drops 200 to the sheet: your runway or a guard goes there.",
+    "Do not walk on the 1.2 sheet between PFCs. It dents. Walk on the PFC lines or lay boards.",
     "The floor pans are loose. Do not screw them down. Their long edges sit in the 4 mm slot under the rail base plates.",
     "Weld rails to base plates in the shop: 50 mm stitch welds at 200 centres, both sides, staggered. Touch up cut and welded galvanising with zinc-rich paint.",
-    "Fit the M10 rivnuts in the rail purlin top flanges before the rockwool goes in. Measure and cut the noggins on site after the long purlins are bolted down.",
+    "Drill the rail base plates first, then use them as templates to fit the M10 rivnuts in the purlin top flanges. Measure and cut the noggins on site after the long purlins are bolted down.",
 ]
 
 

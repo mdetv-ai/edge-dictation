@@ -21,7 +21,7 @@
   var mats=[];
   function mat(token,o){var m=new THREE.MeshStandardMaterial(Object.assign({roughness:.7,metalness:.15,clippingPlanes:[cut],side:THREE.DoubleSide},o||{}));m.userData.token=token;mats.push(m);return m;}
   var mSteel=mat('--steel',{metalness:.35,roughness:.5}), mPur=mat('--steel2',{metalness:.3,roughness:.5}),
-      mGalv=mat('--galv',{metalness:.35,roughness:.45}), mWool=mat('--wool',{roughness:.95}),
+      mGalv=mat('--galv',{metalness:.35,roughness:.45}), mWool=mat('--wool',{roughness:.95}), mSoft=mat('--woolline',{roughness:1}),
       mBlk=mat('--board',{roughness:.9}), mRail=mat('--accent',{roughness:.5}),
       mPanel=mat('--galv',{transparent:true,opacity:.26,depthWrite:false}),
       mDuct=mat('--steel2',{transparent:true,opacity:.3,depthWrite:false}),
@@ -61,10 +61,12 @@
     fan:['Fan (approx.)','Motors must stay outside the new insulation.'],
     outer:['Outer insulation, 200 mm','Your added rockwool and cladding. Stands on the edge of the floor insulation so the wrap is continuous.'],
     rack:['Example cantilever rack','Not your real rack. V-groove wheels on both rails, with high-temperature bearings and a little side float on one side.'],
+    soft:['Soft stone-wool roll','Unfaced loft-type roll, folded double and pushed inside every purlin and noggin past the lips, before the rigid slab goes down.'],
+    chq:['Apron chequer plate, 6 mm','Infill between the rail purlins in front of the doors. Drops onto two rows of apron noggins.'],
     slab:['Concrete slab','Existing floor.']
   };
-  function reg(layer,mesh,key,edges){mesh.userData={name:N[key][0],note:N[key][1]};layers[layer].add(mesh);
-    if(edges!==false&&!mesh.material.transparent){var e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,30),edgeMat);e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);e.raycast=function(){};layers[layer].add(e);}
+  function reg(layer,mesh,key,edges){mesh.userData={name:N[key][0],note:N[key][1],key:key};layers[layer].add(mesh);
+    if(edges!==false&&!mesh.material.transparent){var e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,30),edgeMat);e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);e.raycast=function(){};e.userData={key:key,edge:true};layers[layer].add(e);}
     return mesh;}
   // box in mm: x along oven (door line = 0), y up, z across
   function B(layer,x0,x1,y0,y1,z0,z1,m,key,edges){
@@ -99,14 +101,17 @@
   var LONG=[[-EDGE,1,XI,'ep'],[-1950,1,XI,'wp'],[-1200,-1,X0,'lp'],[-200,-1,X0,'lp'],[200,1,X0,'lp'],[1200,1,X0,'lp'],[1950,-1,XI,'wp'],[EDGE,-1,XI,'ep']];
   LONG.forEach(function(l){alongX('supports',C200(-l[1]),l[2],X1,zb,l[0],mSteel,l[3]);});
   var WEBS=LONG.map(function(l){return l[0];});
-  [[XI,1,0,7],[0,1,1,6],[11100,-1,1,6],[X1,-1,0,7]].forEach(function(n){
+  [[X0,1,2,5],[-450,1,2,5],[XI,1,0,7],[0,1,1,6],[11100,-1,1,6],[X1,-1,0,7]].forEach(function(n){
     for(var j=n[2];j<n[3];j++){alongZ('supports',C200(n[1]),WEBS[j]+4,WEBS[j+1]-4,zb,n[0],mPur,'nog');}});
   // ---- rockwool between the purlins
-  for(var j=0;j<7;j++){B('wool',XI+6,X1-6,zb,zt-1,WEBS[j]+6,WEBS[j+1]-6,mWool,'wool');}
+  var DIRS=LONG.map(function(l){return l[1];});
+  for(var j=0;j<7;j++){var a=WEBS[j]+(DIRS[j]>0?78:4), b=WEBS[j+1]-(DIRS[j+1]<0?78:4);B('wool',XI+6,X1-6,zb,zt-1,a,b,mWool,'wool');}
+  LONG.forEach(function(l){var a=l[0]+l[1]*4, b=l[0]+l[1]*74;B('wool',XI+6,X1-6,zb+4,zt-4,Math.min(a,b),Math.max(a,b),mSoft,'soft',false);});
   // ---- floor skin: loose pans, rail base plates and V rails (hot, inside only)
   [[-1897,-1242.5],[-1157.5,-242.5],[-157.5,157.5],[242.5,1157.5],[1242.5,1897]].forEach(function(r){B('top',-100,11046,zt,zt+3,r[0],r[1],mGalv,'pan');});
-  RAILS.forEach(function(c){B('top',12,10900,zt+4,zt+14,c-50,c+50,mSteel,'base');B('top',10790,10890,zt+14,zt+89,c-37,c+37,mSteel,'stop');
-    B('top',X0,-3,zt+4,zt+14,c-50,c+50,mSteel,'orail');});
+  RAILS.forEach(function(c){B('top',12,10900,zt+4,zt+14,c-60,c+60,mSteel,'base');B('top',10790,10890,zt+14,zt+89,c-37,c+37,mSteel,'stop');
+    B('top',X0,-3,zt+4,zt+14,c-60,c+60,mSteel,'orail');});
+  [[-1140,-260],[-140,140],[260,1140]].forEach(function(r){B('top',X0,XI,zt,zt+6,r[0],r[1],mPur,'chq');});
   VR.forEach(function(c){alongX('top',TRI(),12,10900,zt+14,c,mRail,'vrail');alongX('top',TRI(),X0,-3,zt+14,c,mRail,'orail');});
   FR.forEach(function(c){B('top',12,10900,zt+14,zt+39,c-25,c+25,mRail,'frail');B('top',X0,-3,zt+14,zt+39,c-25,c+25,mRail,'orail');});
   // ---- oven (translucent): walls in 1 m panels, roof, ducts, doors, burner box
@@ -184,6 +189,17 @@
     if(h)show([h.object.userData.name,h.object.userData.note]);
   });
 
+  window.__v3dStage=function(show,fresh,cam){
+    ex.value=0;exT=0;exC=0;
+    order.forEach(function(k){layers[k].visible=true;});
+    scene.traverse(function(o){var k=o.userData&&o.userData.key;if(!k)return;
+      o.visible=show.indexOf(k)>=0;
+      if(o.isMesh&&!o.userData.edge){if(!o.userData.orig)o.userData.orig=o.material;
+        if(fresh.indexOf(k)>=0){if(!o.userData.hi){var m=o.userData.orig.clone();m.emissive=new THREE.Color(css('--accent'));m.emissiveIntensity=0.16;o.userData.hi=m;}o.material=o.userData.hi;}
+        else o.material=o.userData.orig;}});
+    cut.constant=-((cam.cut!=null?cam.cut:-1500))*S;
+    camera.position.set(cam.p[0],cam.p[1],cam.p[2]);controls.target.set(cam.t[0],cam.t[1],cam.t[2]);controls.update();
+    order.forEach(function(k){layers[k].position.y=0;});renderer.render(scene,camera);return true;};
   function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   new ResizeObserver(resize).observe(stage);resize();
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;

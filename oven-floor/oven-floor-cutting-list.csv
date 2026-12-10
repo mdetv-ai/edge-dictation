@@ -4,14 +4,14 @@ A2,125 PFC (125 x 65),4090,21,Cross members C1-C21,"21 cut to length (or 11 x 9 
 A3,150 x 90 x 8 angle,100,42,PFC end cleats,1 x 6 m
 A4,C200-24 purlin,12000,4,Rail purlins L3-L6,4 x 12 m
 A5,C200-19 purlin,11500,4,"Wall purlins L2, L7 and edge purlins L1, L8",4 x 11.5 m
-A6a,C200-19 purlin,994,8,Noggins between purlin webs (check on site),
-A6b,C200-19 purlin,744,8,Noggins between purlin webs (check on site),
-A6c,C200-19 purlin,394,4,Noggins between purlin webs (check on site),
-A6d,C200-19 purlin,219,4,Noggins between purlin webs (check on site),
-A7,50 x 50 x 3 angle,180,48,Noggin cleats,2 x 6 m
-A8a,100 x 10 flat,6000,4,"Hot rail base plate, door end",8 x 6 m
-A8b,100 x 10 flat,4888,4,"Hot rail base plate, rear end",
-A8c,100 x 10 flat,697,4,Cold rail base plate,
+A6a,C200-19 purlin,994,12,"Noggins, web to web less 6. Cope the ends that meet an open C",
+A6b,C200-19 purlin,744,8,"Noggins, web to web less 6. Cope the ends that meet an open C",
+A6c,C200-19 purlin,394,6,"Noggins, web to web less 6. Cope the ends that meet an open C",
+A6d,C200-19 purlin,219,4,"Noggins, web to web less 6. Cope the ends that meet an open C",
+A7,50 x 50 x 3 angle,150,60,"Noggin cleats, 2 per noggin",2 x 6 m
+A8a,120 x 10 flat,6000,4,"Hot rail base plate, door end",8 x 6 m
+A8b,120 x 10 flat,4888,4,"Hot rail base plate, rear end",
+A8c,120 x 10 flat,697,4,Cold rail base plate,
 A9a,50 x 50 x 6 angle,6000,4,"Hot V rail, door end",8 x 6 m
 A9b,50 x 50 x 6 angle,4888,4,"Hot V rail, rear end",
 A9c,50 x 50 x 6 angle,697,4,Cold V rail,
@@ -24,9 +24,12 @@ S5,3.0 mm galv sheet,915 x 3000,6,Middle floor pans,
 S6,3.0 mm galv sheet,915 x 2296,2,"Middle floor pans, rear end",
 S7,3.0 mm galv sheet,315 x 3000,3,Centre floor pans,
 S8,3.0 mm galv sheet,315 x 2296,1,"Centre floor pan, rear end",
+S9,6 mm chequer plate,"880 x 495 (2 off), 280 x 495 (1 off)",3,"Apron infill between the rail purlins, drops onto the apron noggins",
 N1,"Rockwool slab 100 mm, 140 kg/m3 or denser",,100 m2,"Two layers over about 49 m2, joints staggered. Cut square to fit between purlins: web to web on the closed side, lip to web on the open side",
 N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3",,35 m2,"Fill for inside the C of every purlin and noggin (about 108 m). Cut 200 wide strips, fold double and push in past the lips before the slab goes down",
 F1,"M12 x 40 bolt, grade 8.8 galv, nut, 2 washers",,300,"PFC end cleats (168), rail and wall purlins to PFCs (124). 14 mm holes",
+F1a,"M12 heavy flat washer, 30 OD x 3",,130,"Under every purlin-to-PFC bolt head, over the slot",
+F1b,M12 all-metal lock nut (prevailing torque),,130,"Every purlin-to-PFC bolt: snug, back off a quarter turn, lock",
 F2,"M12 x 160 chemical anchor stud, nut, washer + resin",,36,"7 per I-beam, 1 per PFC at mid-length",
 F3,"12g-14 x 20 hex self-drilling screw, class 4",,1000,"Sheet to PFCs at 300 c/c, sheet laps, noggin cleats",
 F4,12-24 x 32 Series 500 self-drilling screw,,50,Edge purlins to I-beam top flange at 600 c/c,
