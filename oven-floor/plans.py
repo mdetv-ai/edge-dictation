@@ -355,7 +355,7 @@ def detail_door():
     d.lead(-170, Zs(250), -330, Zs(450), "Front closer noggin (dashed, behind)", 2.3, "end")
     d.lead(40, Zs(280), 250, Zs(520), "Noggin under the front wall and doorway", 2.3)
     d.lead(300, Zs(Z_PLT + 10), 420, Zs(450), "Hot rail starts 12 inside the door line", 2.3)
-    return d.svg((xa - d.f(4), Zs(800) - d.f(3), xb - xa + d.f(10), 800 + 140 + d.f(24)), "Detail 4 - door threshold, long section on a rail purlin")
+    return d.svg((xa - d.f(4), Zs(800) - d.f(3), xb - xa + d.f(10), 800 + 140 + d.f(32)), "Detail 4 - door threshold, long section on a rail purlin")
 
 
 def fab():
