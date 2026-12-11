@@ -1324,6 +1324,55 @@ def schedules(db):
                 strip_sheets=strip_sheets, coil_m=coil_m)
 
 
+# ---------------------------------------------------------------- hold points: one wording for the plans, the manual and the page
+REV_G_PAN = 332.2                    # rev G top of pans: tells RDM how much higher the floor is now
+
+
+def _sp(v):
+    """12000 -> '12 000', -1200 -> '−1 200' (spaced thousands, real minus)."""
+    s = f"{v:,.0f}" if abs(v - round(v)) < 1e-9 else f"{v:,.1f}"
+    return s.replace(",", " ").replace("-", "−")
+
+
+def holds(db=None):
+    """The hold points as (number, when, text). Each document formats them its own way; every number comes from the model."""
+    db = db or build()
+    cnt = {T["key"]: T["count"] for T in db.types}
+    rail = " and ".join(f"±{_sp(y)}" for y in sorted({abs(v) for v in VR}))
+    wall = _sp(max(abs(l[0]) for l in LONG if l[4] == "wall"))
+    post = (min(STIFF["y"]) - STIFF["leg"], max(STIFF["y"]) + STIFF["leg"])
+    f3f = sum(1 for p in db.parts if p["l"].startswith("Front track leg screw"))
+    stop_top = Z_PLT + STOP["leg"]
+    fixed = " and ".join(f"C{k + 1}" for k in FIXED_CPS)
+    plates = ", ".join(f"{v:g}" for v in PACK_PLATES[:-1]) + f" and {PACK_PLATES[-1]:g}"
+    return [
+        (1, "before anything is rolled and punched",
+         f"Your rack wheel gauge and wheel loads, the wheel OD and groove-root diameter, the rack mass and push speed, and RDM's side wall line. "
+         f"The punched holes fix the rail purlin webs at y = {rail} and the wall purlin webs at ±{wall}, under the outside face of RDM's side walls "
+         f"(|y| {_sp(WALL['side'][0])} to {_sp(WALL['side'][1])}), so settle these before you punch. My rough checks allow about 1 t per wheel. "
+         f"The wheel size sets the end stops: the stop top ({stop_top:.0f}) must stand at least 10 above the wheel axle."),
+        (2, "RDM doors and walls, before phase 5",
+         f"Each door post must be centred {_sp(post[0])} to {_sp(post[1])} out from the oven centreline, over a stiffener. We need the door weight and RDM's "
+         f"door bottom seal or sill. Did RDM supply their own floor channel? It would replace our track S12. Is it OK to screw the track legs into their panel "
+         f"skins? Check the front and rear wall positions. The front wall is the oven's fixed point: can the front panels take about 5 to 8 kN along the oven "
+         f"through the {f3f} track-leg screws (F3f), or will RDM give the front wall its own restraint? Tell RDM the floor is about "
+         f"{round(Z_PAN - REV_G_PAN)} higher than the last drawings: rail tops about {Z_V:.0f} above the packs."),
+        (3, "RDM, before the first heat-up",
+         "Is the oven rated for 180 °C? RDM's drawing says 30–80 °C, so confirm the seals, fans and controls. And its fume exhaust: ask for the bleed rate and "
+         "whether it can be throttled. At full flow the 70 kW heater may not reach 180 °C."),
+        (4, "when ordering",
+         f"Gasket rated 550 °C or more. Base-plate threadlocker rated 230 °C or more. M16 × {BOLT_L} galv bolts, grade 4.6 or 8.8, with normal nuts. "
+         f"F3c 12-24 × {NS_L} hex with a #5 point. Rockwool slab thickness tolerance −1/+3 (EN 13162 T5) or tighter. Pack plates of {plates} by thickness "
+         "from the slab survey, plus 15 %."),
+        (5, "engineer, before you roll the purlins and before loading racks",
+         f"This is a concept design with rough hand checks, good to about 1 t per wheel. Have it signed off with your real rack loads. The engineer checks: "
+         f"the {PT:g} webs and flanges where each top purlin sits straight on a cross purlin over its pack, with no plate between them; that the floor, which "
+         f"is not anchored, stays put by friction on its packs under rack pushes and end-stop knocks; the fixed point: friction 0.3 × (dead load + all wheel "
+         f"loads on one rail purlin) against the M16s in the {cnt['xcf']} fixed cleats at {fixed}, bearing on the {PT:g} webs, plus the apron noggin's screws "
+         "into C1; and the end stops, at a design force of at least 10 kN per stop at axle height."),
+    ]
+
+
 if __name__ == "__main__":
     db = build()
     print("parts", len(db.parts), "types", len(db.types))

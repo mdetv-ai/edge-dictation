@@ -1,13 +1,16 @@
 Mark,Item,Cut length / size (mm),Qty,Where / notes,Stock to order
-A1,125 x 125 I-beam,12000,2,"Side beams (yours, no cut)",have
-A2,"125 PFC (125 x 65 x 4.7 web, 7.5 flange)",4090,21,Cross members C1-C21; purlin studs welded under the top flange in the shop,11 x 9 m (2 per length) or 21 cut to length
-A3,150 x 90 x 8 angle,80,42,"PFC end cleats, inside the channel; 150 leg drilled 14 at 89 and 124 from the heel",1 x 6 m
-A4,C20024 purlin (203 x 76 x 2.4),12000,4,Rail purlins L3-L6; holes and slots marked from the studs,4 x 12 m
-A5,C20019 purlin (203 x 76 x 1.9),11500,4,"Wall purlins L2, L7 and edge purlins L1, L8",4 x 11.5 m
-A6a,C20019 purlin,992,12,"Noggin, coped one end. Measure web to web on site and cut 6 short",5 x 6 m (one spare)
-A6b,C20019 purlin,740,8,"Noggin, coped both ends. Measure web to web on site and cut 6 short",
-A6c,C20019 purlin,394,6,"Noggin, square ends. Measure web to web on site and cut 6 short",
-A6d,C20019 purlin,217,4,"Noggin, coped one end. Measure web to web on site and cut 6 short",
+A1,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",4206,21,"Cross purlins C1-C21, all the same. Punch 18 hole pairs (43 in from top and bottom, 134 apart) at y = +-155, +-1155, +-1995, +-2060 (from the middle), i.e. 43, 108, 948, 1948, 2258, 3258, 4098, 4163 from one end",from the coil
+A14,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",12000,2,"Base edge purlins, one each side. Punch hole pairs at 120, 645, 1280, 1880, 2480, 3080, 3680, 4280, 4880, 5480, 6080, 6680, 7280, 7880, 8480, 9080, 9680, 10280, 10880, 11480, 11885 from the front end (both holes used: the edge brackets)",from the coil
+A15,75 x 75 x 6 angle,210,42,"Edge brackets, cross purlin to base edge purlin: two round 18 holes in each leg, 45 from the heel, 38 and 172 up",from the A2 bars
+A2,75 x 75 x 6 angle,160,10,"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes 45 from the heel, leg A 32 up, leg B 119 up","2 x 6 m, with A15"
+A3,125 x 75 x 6 angle,160,108,"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole 45 from the heel 32 up; 125 leg: 28 slot 119 up, centres 50 to 82 from the heel",3 x 6 m
+A4,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",12000,4,"Rail purlins L3-L6. Punch hole pairs at 120, 645, 1289, 1889, 2489, 3089, 3689, 4289, 4889, 5489, 6089, 6689, 7289, 7889, 8489, 9089, 9689, 10289, 10889, 11489 from the front end",from the coil
+A5,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",11500,2,"Wall purlins L2, L7. Punch hole pairs at 145, 789, 1389, 1989, 2589, 3189, 3789, 4389, 4989, 5589, 6189, 6789, 7389, 7989, 8589, 9189, 9789, 10389, 10989 from the front end",from the coil
+A16,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",11500,2,"Edge purlins L1, L8, no holes: they sit on the base edge purlins, screwed down at 600",from the coil
+A6a,C220 x 70 x 20 x 2.5 (no holes),992,12,"Noggin, coped one end. Measure web to web on site and cut 6 short","from the coil, plus one 6 m spare"
+A6b,C220 x 70 x 20 x 2.5 (no holes),739,8,"Noggin, coped both ends. Measure web to web on site and cut 6 short",
+A6c,C220 x 70 x 20 x 2.5 (no holes),394,6,"Noggin, square ends. Measure web to web on site and cut 6 short",
+A6d,C220 x 70 x 20 x 2.5 (no holes),149,4,"Noggin, square ends. Measure web to web on site and cut 6 short",
 A7,50 x 50 x 3 angle,150,58,"Noggin cleats, one each end (none at the edge purlins on the rear closer)","2 x 6 m, with A12"
 A8a,180 x 10 flat,5988,4,"Hot rail base plate, door end, x 12 to 6 000 (needs a full 6 000 bar, or have it cut to length). Middle hole round 13, the rest 17 x 30 slots","8 x 6 m, with A8c"
 A8b,180 x 10 flat,4888,4,"Hot rail base plate, rear end, x 6 012 to 10 900. Middle hole round 13, the rest 17 x 30 slots",
@@ -16,18 +19,18 @@ A9a,50 x 50 x 6 angle,5988,4,"Hot V rail, square ends, door end","8 x 6 m, with 
 A9b,50 x 50 x 6 angle,4778,4,"Hot V rail, square ends, rear end (stops 110 short of the plate for the end stop)",
 A9c,50 x 50 x 6 angle,697,4,"Cold V rail, apron",
 A10,100 x 100 x 10 angle,140,4,"Rail end stops, shop welded across the base plate",1 x 0.6 m
-A11,100 x 80 x 10 plate,100,14,"Anchor tabs, butt welded to the inner bottom-flange tip of the beams. Hole 16",1 x 1.5 m of 80 x 10 flat
-A12,50 x 50 x 3 angle,199,6,"Door-post stiffeners inside the x = 0 noggins; cut to the measured clear height, heel sniped 8 x 8",from the A7 bars
+A12,50 x 50 x 3 angle,214,6,"Door-post stiffeners inside the x = 0 noggins; cut to the measured clear height, heel sniped 8 x 8",from the A7 bars
 A13a,30 x 8 flat,5968,4,"Runner under the hot base plate, door end","9 x 6 m incl. one spare, with A13c"
 A13b,30 x 8 flat,4868,4,"Runner under the hot base plate, rear end",
 A13c,30 x 8 flat,677,4,Runner under the cold base plate,
-S1,1.2 mm galv sheet,1250 x 3000,6,Over the base frame,
-S2,1.2 mm galv sheet,1250 x 2967.5 (cut from 1250 x 3000),2,"Cut sheet, over the base frame",
-S2,1.2 mm galv sheet,1115 x 3000 (cut from 1250 x 3000),3,"Cut sheet, over the base frame",
-S2,1.2 mm galv sheet,1115 x 2967.5 (cut from 1250 x 3000),1,"Cut sheet, over the base frame",
-S2,1.2 mm galv sheet,855 x 3000 (cut from 1250 x 3000),3,"Cut sheet, over the base frame",
-S2,1.2 mm galv sheet,855 x 2967.5 (cut from 1250 x 3000),1,"Cut sheet, over the base frame",
-S2a,1.2 mm galv filler strip,"1250 x 32.5 (2 off), 1115 x 32.5, 855 x 32.5",4,On the C1 flange in front of the first sheets: the rear-sheet offcuts,
+S1,1.2 mm galv strip,920 x 3000,6,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,920 x 2428,2,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,606 x 3000,6,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,606 x 2428,2,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,384 x 3000,3,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,384 x 2428,1,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,145 x 3000,6,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
+S1,1.2 mm galv strip,145 x 2428,2,"In the bays between the top purlins, on the cross purlins; cut from 1250 x 3000 sheets",
 S3,3.0 mm galv sheet,852 wide x 2990,6,Floor pan,
 S4,3.0 mm galv sheet,852 wide x 2355,2,"Floor pan, rear piece",
 S5,3.0 mm galv sheet,616 wide + 80 upstand (blank about 691) x 2990; rear corner of the blank notched 50 x 85 at the upstand edge (lap),4,"Floor pan, outer run",
@@ -36,60 +39,67 @@ S6,3.0 mm galv sheet,616 wide + 80 upstand (blank about 691) x 2355,2,"Floor pan
 S7,3.0 mm galv sheet,256 wide x 2990,3,Floor pan,
 S8,3.0 mm galv sheet,256 wide x 2355,1,"Floor pan, rear piece",
 S9,6 mm chequer plate,"814 x 542 (2 off), 214 x 542 (1 off)",3,Apron infill between the rail base plates,
-S10,"0.55 galv flashing, girth 200","5800 long: 100 up, 25 across, 55 down, 10 hem",4,"Side edge flashing, lapped 100, screwed to the edge purlin web only",
-S11,"0.55 galv flashing, girth 320","4500 long incl. 2 x 75 returns: 100 up, 200 down, 10 hem",1,"Rear edge flashing, screwed to the rear closer only",
+S10,"0.55 galv flashing, girth 577","5800 long: 100 up, 25 across, 442 down, 10 hem",4,"Side edge flashing over the open sides of the edge purlin and the base edge purlin, to 2 below the base frame, lapped 100, screwed to the edge purlin's top and bottom lips and the base edge purlin's bottom lip",
+S10a,"0.55 galv flashing, girth 257","500 long: 25 across, 222 down, 10 hem",2,"Apron edge flashing over the base edge purlin in front of the box, screwed to its top and bottom lips",
+S11,"0.55 galv flashing, girth 552","4500 long incl. 2 x 75 returns: 100 up, 442 down, 10 hem",1,"Rear edge flashing, down over C21 to 2 below the base frame, screwed to the rear closer only",
 S12,"1.2 galv folded U, 52 inside x 40 legs (girth about 135)","side wall track 5575 (4 off), rear wall track 3796 (1 off), front wall track 398 (2 off)",7,"Wall base track, 26.9 m. Side tracks: inner leg cut away for x < 55 and x > 11 020",
-N1,"Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600, thickness tolerance -1/+3 (EN 13162 T5) or tighter",,128 slabs,"208 pieces, 83.6 m2 over two layers, plus 10% cutting waste. On delivery two slabs stacked under a flat board measure 198 to 206 (send back anything outside that); over 203 the top layer stands proud and is shaved back after laying. Cut square: tight to the web on the closed side, tight to the lips on the open side. Never proud of the purlin tops (0 to 5 below is fine)",
-N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3",,47 m2,"Fill inside every purlin and noggin: 105 m of C, cut 200 wide, folded double, cut round the nuts and stiffeners",
+N1,"Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600",,130 slabs,"256 pieces, 84.8 m2 over two layers, plus 10% cutting waste. Cut square: tight to the web on the closed side, tight to the lips on the open side; notch layer 1 round each cleat. Two layers leave about 19 of still air under the pans. Never proud of the purlin tops",
+N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3",,51 m2,"Fill inside every purlin and noggin: 105 m of C, cut 220 wide, folded double, cut round the nuts and stiffeners",
 N3,"Glass-fibre gasket tape 50 x 3, rated 550 C or more",,30 m,"Under every wall panel, inside the track: 26.9 m",
-F1,"M12 x 40 bolt, grade 8.8 galv, nut, 2 x 24 OD washer",,168,PFC end cleats: 4 per cleat. 14 holes,
-F1s,"M12 x 35 hex set screw ISO 4017 / AS 1111.2, class 4.6, PLAIN, cold-forged low-carbon steel: certificate C 0.25 % max, S 0.05 % max, no lead (no free-cutting stock)",,124,"Purlin studs, welded under the PFC top flanges in the shop: 13 holes, the two flats facing along the PFC welded (4 fillet wrapped round the corners, about 15 each), cold galv head and weld only, each torque-tested to 30 Nm",
-F1a,M12 heavy washer 30 OD x 3,,138,On the purlin studs (124) and the anchors (14),
-F1b,M12 all-metal lock nut (prevailing torque),,124,"Purlin studs: tight at C1 and C2, elsewhere snug and back off a quarter turn",
-F2,"M12 x 160 chemical anchor stud, nut + resin",,14,"Through the 16 tab holes, 110 into the concrete: depth stop 120 + pack below the tab top (washer in F1a)",
-F3a,"12-24 x 25 wafer-head self-drilling screw, #5 point",,398,"Sheet to PFC and beam flanges (330), chequer plate (12), cleat screws driven from outside (56)",
-F3b,10g-16 x 16 wafer-head self-drilling screw,,170,"Sheet side laps (120), wall track to the floor (50)",
-F3c,"12-24 x 22 hex self-drilling screw, #4 point, drills 5.5 mm or more (not a 12-14 x 20 #3 Metal Tek)",,98,"Noggin cleats (2 per leg, 32 from the heel) and door-post stiffeners (3 each); stacks 4.9 and 5.4. If no 12-24 x 20-22 #4 is stocked, use F3e for these too",
-F3d,"12-24 x 32 wafer-head self-drilling screw, #5 point",,9,"Apron front noggin to C1, through the sheet",
+F1,"M16 x 35 bolt, galv (grade 4.6 or 8.8), normal nut",,404,"Cleats to the cross purlins (118), top purlins to their cleats (118), edge brackets (168). All done up tight",
+F1a,M16 flat washer 34 OD x 3,,700,"Under every head and nut, except under the heads of the sliding bolts",
+F1w,M16 oversize washer 50 OD x 3,,108,"Under the head of each sliding bolt, on the sleeve: spans the 28 slot",
+F1t,"Sleeve 26.9 OD x 3.2 wall (DN20 CHS), 6.5 long, ends square and deburred",,108,"In the slot of each sliding cleat, standing on the purlin web",
+F3a,"12-24 x 25 wafer-head self-drilling screw, #5 point",,73,"Chequer plate (12), cleat screws driven from outside (52), apron front noggin to C1 (9)",
+F3b,"10g-16 x 16 wafer-head self-drilling screw, #3 point",,468,"Strips to the cross purlins (418), wall track to the floor (50); stacks 3.7",
+F3c,"12-24 x 25 hex self-drilling screw, #5 point",,142,"Noggin cleats (2 per leg, 32 from the heel) and door-post stiffeners (3 each), 102; edge purlins down to the base edge purlins at 600, 40",
 F3e,"12-24 x 32 hex self-drilling screw, #5 point",,48,"Back-to-back cleats: through cleat, purlin web and cleat, from one side",
-F3f,10g-16 x 16 hex self-drilling screw,,66,"Wall track legs into the panels, edge flashings to the edge purlin and rear closer webs",
-F4,"M10 x 30 bolt, grade 8.8, nut, 2 washers",,38,"Edge purlins to the beam top flange, one per bay",
-F5,"M10 x 40 bolt 8.8 + 30 OD x 3 washer + 24 OD x 6 spacer + M10 steel rivnut (knurled, open end)",,108,"Rail base plates, 58 off the rail line on the flange side (A8b: the last at x = 10 770, clear of the end stop); high-temperature threadlocker (230 C or more), about 25 Nm",
+F3f,10g-16 x 16 hex self-drilling screw,,162,"Wall track legs into the panels, edge flashings to the purlin lips, rear flashing to the rear closer web",
+F5,"M10 x 40 bolt 8.8 + 30 OD x 3 washer + 24 OD x 6 spacer + M10 steel rivnut (knurled, open end)",,108,"Rail base plates, 50 off the rail line on the flange side (A8b: the last at x = 10 770, clear of the end stop); high-temperature threadlocker (230 C or more), about 25 Nm",
 F5s,Sleeve 16 OD x 11 ID x 11 long (steel tube),,88,"In the 17 x 30 slots of the hot base plates, standing on the spacer",
-F7,"Steel pack 75 x 75 (plates 1, 2, 5, 10 mm)",,168,"Under the beams at every PFC (5 past the outer flange tip) and under each PFC at every purlin stud line. At most 3 plates per pack, tacked once level. Plate quantities from the phase 1 slab survey, plus 15 %",
-F7a,"Steel pack 75 x 150, slotted 18 (plates 1, 2, 5, 10 mm)",,14,"Under the anchor tabs and the beam flange beside them; clamped by the anchor nut, not tacked",
+F7,"Steel pack 75 x 75 (plates 1, 2, 5, 10 mm)",,168,"Under each cross purlin at every top purlin line inside the edges, and under the base edge purlins at every cross purlin. At most 3 plates per pack. Plate quantities from the phase 1 slab survey, plus 15 %",
 F8,"High-temp silicone, 260 C+",,4 tubes,"Only where nothing moves: front track to the front panels, side flashing laps. Never inside the oven or between the pans and the walls",
 
 ,Stock to order,,Qty,,
-,125 PFC x 9 m (cut 2 x 4090 per length),,11,,
-,150 x 90 x 8 angle x 6 m,,1,,
-,C20024 purlin x 12 m,,4,,
-,C20019 purlin x 11.5 m,,4,,
-,"C20019 purlin x 6 m (noggins, one spare)",,5,,
-,50 x 50 x 3 angle x 6 m (cleats and stiffeners),,2,,
+,"C220 x 70 x 2.5 off your 400 x 2.5 coil (cross purlins, base edge purlins, top purlins, noggins and a 6 m spare), m",,233,,
+,"  that is about this much coil, kg (7.85 kg/m)",,1830,,
+,75 x 75 x 6 angle x 6 m (fixed cleats and edge brackets),,2,,
+,125 x 75 x 6 angle x 6 m (sliding cleats),,3,,
+,"26.9 x 3.2 CHS (DN20), one 1.5 m length (sleeves, 108 x 6.5 plus cuts)",,1,,
+,50 x 50 x 3 angle x 6 m (noggin cleats and stiffeners),,2,,
 ,180 x 10 flat x 6 m,,8,,
 ,50 x 50 x 6 angle x 6 m,,8,,
 ,30 x 8 flat x 6 m (runners),,9,,
 ,100 x 100 x 10 angle x 0.6 m,,1,,
-,80 x 10 flat x 1.5 m (anchor tabs),,1,,
-,"Pack plates 75 x 75 and 75 x 150 slotted, 1, 2, 5 and 10 mm",,from the slab survey,,
-,1.2 galv sheet 1250 x 3000,,16,,
+,"Pack plates 75 x 75, 1, 2, 5 and 10 mm",,from the slab survey,,
+,1.2 galv sheet 1250 x 3000 (strips),,14,,
 ,3.0 galv sheet 1250 x 3000 (pans),,16,,
 ,or 3.0 galv sheet 1500 x 3000 (pans),,12,,
 ,6 mm chequer plate 1200 x 2400,,1,,
-,Rockwool slab 1200 x 600 x 100,,128,,
-,"Soft stone-wool roll 50 mm, m2",,47,,
+,Rockwool slab 1200 x 600 x 100,,130,,
+,"Soft stone-wool roll 50 mm, m2",,51,,
 ,"Wall base track S12, 1.2 galv U, folded in 6 m lengths",,6,,
 ,"Side flashing S10, 0.55 galv, folded 6 m lengths",,4,,
+,"Apron flashing S10a, 0.55 galv, folded 0.5 m lengths",,2,,
 ,"Rear flashing S11, 0.55 galv, folded 4.5 m length",,1,,
 ,"Glass-fibre gasket tape 50 x 3, m",,30,,
 
-Purlin,Web at y,Flange points,Section,Length,x range,Role
-L1,-2175,toward +y,C20019,11500,-200 to 11300,edge of platform
-L2,-1950,toward +y,C20019,11500,-200 to 11300,under side wall
-L3,-1200,toward -y,C20024,12000,-700 to 11300,under V rail
-L4,-200,toward -y,C20024,12000,-700 to 11300,under V rail
-L5,200,toward +y,C20024,12000,-700 to 11300,under V rail
-L6,1200,toward +y,C20024,12000,-700 to 11300,under V rail
-L7,1950,toward -y,C20019,11500,-200 to 11300,under side wall
-L8,2175,toward -y,C20019,11500,-200 to 11300,edge of platform
+Line,Web at y (outer face),Flanges toward,Section,Length,x range,Role,Mark
+L1,−2 105,−y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"edge purlin, on B1",A16
+L2,−1 950,+y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"wall purlin, under the side wall",A5
+L3,−1 200,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
+L4,−200,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
+L5,200,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
+L6,1 200,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
+L7,1 950,−y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"wall purlin, under the side wall",A5
+L8,2 105,+y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"edge purlin, on B2",A16
+B1,−2 105,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"base edge purlin, z 0 to 220, under L1",A14
+B2,2 105,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"base edge purlin, z 0 to 220, under L8",A14
+
+Mark,Part,Length,Qty,Hole pairs at (mm from the end named),Holes used
+A1,Cross purlin C1 to C21,4 206,21,"From either end (8 pairs, the same both ways): 43, 108, 948, 1 948, 2 258, 3 258, 4 098, 4 163",Both holes at 43 and 4 163 (edge brackets); the rest the upper hole (43 from the top) only (crossing cleat leg A)
+A14,"Base edge purlin B1, B2",12 000,2,"From the front end, x = −700 (21 pairs): 120, 645, 1 280, 1 880, 2 480, 3 080, 3 680, 4 280, 4 880, 5 480, 6 080, 6 680, 7 280, 7 880, 8 480, 9 080, 9 680, 10 280, 10 880, 11 480, 11 885",Both holes (edge brackets)
+A4,Rail purlin L3 to L6,12 000,4,"From the front end, x = −700 (20 pairs): 120, 645, 1 289, 1 889, 2 489, 3 089, 3 689, 4 289, 4 889, 5 489, 6 089, 6 689, 7 289, 7 889, 8 489, 9 089, 9 689, 10 289, 10 889, 11 489",The lower hole (43 from the bottom) only (crossing cleat leg B)
+A5,Wall purlin L2 and L7,11 500,2,"From the front end, x = −200 (19 pairs): 145, 789, 1 389, 1 989, 2 589, 3 189, 3 789, 4 389, 4 989, 5 589, 6 189, 6 789, 7 389, 7 989, 8 589, 9 189, 9 789, 10 389, 10 989",The lower hole (43 from the bottom) only (crossing cleat leg B)
+A16,Edge purlin L1 and L8,11 500,2,No holes,Screwed down to the base edge purlins
+A6,Noggins (all rows),to suit,30,No holes,Cleats are screwed (F3c)
