@@ -16,7 +16,9 @@ X0, X1 = -700, 11300                 # rail purlin ends (12 000); the frame's fr
 XT = -200                            # front edge of the insulated box (wall and edge purlins start here)
 EDGE = 2175                          # half platform width (4350)
 SHIM = 6                             # nominal steel pack under the cross purlins (no grout)
-PACK_PLATES = (1, 2, 5, 10)          # at most 3 plates a pack: every size from 2 to 17
+PACK_PLATES = (1, 2, 5, 10)          # plate thicknesses in stock
+PACK_MAX_PLATES = 3                  # at most 3 plates a pack, thickest on top
+PACK_MIN, PACK_MAX = 2, 17           # every pack size from 2 to 17 can be made up
 
 # ---------------------------------------------------------------- cross purlins (bottom layer), z = 0 on the packs
 # All 21 identical: 4 206 long, punched at the same places (the pattern is symmetric, so C21 is just turned round).
@@ -58,13 +60,16 @@ STRIP_X0 = XT + PB + STRIP_GAP       # strips start 2 behind the front closer, o
 
 # ---------------------------------------------------------------- crossing cleats (one per crossing, C1 to C20)
 # Angle in the corner between the cross purlin web (leg A) and the top purlin web (leg B), on the outer faces.
-# Leg A is cut away above Z_C - 2 so the bay strip passes over it; the strip stops 1.5 clear of leg B.
+# Leg A is cut away above Z_C - 2 so the bay strip passes over it; the strip stops 2 clear of leg B.
 CL = dict(t=6, a=75, H=160, z0=Z_C - 75, a_top=Z_C - 2, g=45)       # g: bolt gauge from the heel
 CL_FIX = dict(b=75)                                                   # fixed: 75 x 75 x 6, round 18 holes
-CL_SLIDE = dict(b=125, slot_w=28, c0=50, c1=82, cold=54)              # sliding: 125 x 75 x 6, 28 slot, bolt centres 50 to 82
+CL_SLIDE = dict(b=125, slot_w=28, c0=40, c1=90, cold=54)              # sliding: 125 x 75 x 6, 28 slot, bolt centres 40 to 90: 14 spare
+                                                                      # toward the heel and 14 past the hot end at C20 for punching error
+                                                                      # over 12 m (leg A is cut away below the washer, so 40 is clear)
 Z_HA = Z_C - HOLE_IN                  # cleat to cross purlin: the cross purlin's upper hole
 Z_HB = Z_S + HOLE_IN                  # cleat to top purlin: the top purlin's lower hole
-SLEEVE_X = dict(od=26.9, id=20.5, L=6.5)   # 26.9 x 3.2 CHS, 0.5 longer than the cleat: the nut goes up tight, the cleat slides
+SLEEVE_X = dict(od=26.9, id=20.5, L=7.5)   # 26.9 x 3.2 CHS, 1.5 longer than the 6 cleat leg: room for zinc and rolling tolerance,
+                                           # so the nut goes up tight on the sleeve and the cleat still slides
 M16 = dict(r=8, head_r=13.86, head_h=10, nut_h=13, w_r=17, w_t=3, hw_r=25, hw_t=3)
 BOLT_L = 35
 
@@ -74,6 +79,9 @@ def cross_hole_y(w, d):
 
 # No anchors: the floor and the oven on it stay put by their weight (friction on the packs).
 
+ALPHA = 12e-6                        # steel, per degree
+T_RUN, T_SET = 180, 10               # oven running temperature; the coldest bolting temperature (bolt up between 10 and 25 C)
+
 # noggins: (web x = outer face, flange direction in x, first web index, last web index, name)
 NOG = [(X0, 1, 2, 5, "apron front"), (-450, 1, 2, 5, "apron middle"), (XT, 1, 0, 7, "front closer"),
        (0, 1, 1, 6, "under front wall"), (11100, -1, 1, 6, "under rear wall"), (X1, -1, 0, 7, "rear closer")]
@@ -82,17 +90,23 @@ NOG_PRESS = (0, 11100)               # these hang flush between cross purlins an
 COPE = dict(back=80, web=170)
 NOG_CLEAT = dict(leg=50, t=3, L=150, gauge=32, zn=(35, 115), zp=(55, 95))   # one screw line per leg, 32 from the heel
 STIFF = dict(leg=50, t=3, L=PD - 2 * PT - 1, y=(1400, 1500, 1600))  # door-post stiffeners inside the x = 0 noggins, both sides
-REAR_FREE = 25                       # keep clear behind x = 11 300: the purlin ends and rear closer move out up to ~22 when hot
+BEAR = dict(leg=25, t=3, L=PD - 2 * PT - 1, zs=(330, 375, 420), zc=(60, 110, 160))   # bearing stiffeners at the front end: in each rail purlin over C1's web, in C1 under each rail web
+SQUARE_TOL = 5                       # the two frame diagonals equal within this
+LEVEL_TOL = 2                        # cross purlin tops: within +/- this over the 12 m
+RAIL_LEVEL_TOL = 1.5                 # rail purlin tops: within +/- this of the level line at every crossing
+REAR_FREE = 35                       # keep clear behind x = 11 300: the purlin ends, closer and rear flashing (its screw heads stand
+                                     # 7 behind x = 11 300 cold) move out up to about 23 when hot
 
 # ---------------------------------------------------------------- rails and floor
 RIVNUT_HEAD = 1.5
+RIVNUT_HOLE = 13                     # M10 steel rivnut: drill 13 (check the maker's figure)
 SPACER = 6                           # spacer on each rivnut: 1.5 + 6 = 7.5, 0.5 under the runner so the runner always bears
 RUNNER = dict(w=30, t=8, end=10)     # 30 x 8 flat welded under each base plate, rail line to 30 toward the purlin flange
 BASE_W, BASE_T = 180, 10             # rail base plate
 BASE_BOLT_Y = 50                     # M10 bolt in from the rail line, on the purlin-flange side only (rivnut flange clear of the 70 flange lip)
 HOT_SLOT = (30, 17)                  # hot plates: slots along x round a 16 OD sleeve, except the middle bolt of each plate (fixed)
 FIX_HOLE = 13                        # round holes: the middle (fixed) bolt of each hot plate and every cold plate bolt
-SLEEVE = dict(od=16, id=11, L=11.0)  # stands on the spacer: plate 10 + 0.5 under + 0.5 float, so the bolt clamps tight and the plate slides
+SLEEVE = dict(od=16, id=11, L=11.5)  # stands on the spacer: plate 10 + 0.5 under + 1.0 float (zinc), so the bolt clamps tight and the plate slides
 Z_PLB = Z_P + RUNNER["t"]            # underside of base plate (on its runner)
 Z_PLT = Z_PLB + BASE_T               # top of base plate
 VLEG = 50                            # 50 x 50 x 6 angle, apex up
@@ -107,8 +121,8 @@ STOP = dict(leg=100, t=10, L=140, x=10800)
 PAN_T = 3
 Z_PAN = Z_P + PAN_T
 PAN_GAP = 72                         # pan edge distance from each rail line on the web side (tucks 18 under the plate)
-PAN_GAP_B = 76                       # on the bolt side: 6 clear of the 24 OD spacers (tucks 14)
-PANX0, PANX1 = -145, 11030           # front: 14 on the front closer's flat, 10 to the chequer plate; rear: 18 to the rear wall track
+PAN_GAP_B = 76                       # on the bolt side: 14 clear of the 24 OD spacers (tucks 14)
+PANX0, PANX1 = -145, 11030           # front: 15 on the front closer's top flange, 10 to the chequer plate; rear: 18 to the rear wall track
 PAN_L, PAN_LAP = 2990, 50            # 2 990 pieces leave 10 trim on a 3 000 sheet
 PAN_OUT = 1892                       # outer pan edge: upstand 1 889-1 892, 6 clear of the wall track leg
 PANS = [(-PAN_OUT, -1200 - PAN_GAP_B), (-1200 + PAN_GAP, -200 - PAN_GAP_B), (-200 + PAN_GAP, 200 - PAN_GAP),
@@ -116,9 +130,15 @@ PANS = [(-PAN_OUT, -1200 - PAN_GAP_B), (-1200 + PAN_GAP, -200 - PAN_GAP_B), (-20
 PAN_LAP_TRIM = 10                    # outer runs: the upper piece's last 50 is notched 10 in from the upstand face, so it clears the bend below
 PAN_UP = 80
 PAN_NOTCH = dict(x=60, y=1490)       # door-end outer pans: no pan at x < 60 for |y| > 1 490, clear of the front wall beside the doors
+TCOVER = dict(x0=-195, x1=-5, y0=PAN_NOTCH["y"] + 2, y1=1946, t=6, sx=-165, sy=(1520, 1640, 1760, 1845), sa=(-165, -40), ya=1914)
+                                     # threshold covers: 6 chequer over the wool in front of the wall beside the doors, level with
+                                     # the apron, on the front closer's and the wall purlin's top flanges; 4 + 2 screws each
 CHQ = [(-1200 + BASE_W / 2 + 3, -200 - BASE_W / 2 - 3), (-200 + BASE_W / 2 + 3, 200 - BASE_W / 2 - 3), (200 + BASE_W / 2 + 3, 1200 - BASE_W / 2 - 3)]
 CHQ_X = (X0 + 3, -155)
 CHQ_SCREW_X = (X0 + 40, -180)
+CORNER = dict(x0=X0 + 5, x1=XT - 5, y0=1272, y1=2145, t=6,          # apron corner covers: 6 chequer at cross purlin level, both sides
+              ledge=dict(y0=1290, y1=2100, leg=50, t=3, z_screw=245, y_screw=(1400, 1750, 2030)),   # 50 x 50 x 3 on the front closer
+              sx=(X0 + 40, -480, -228), sy=(1450, 1950), sx_bep=(-550, -300))                   # plate screws: C1, middle (none), ledge
 
 # ---------------------------------------------------------------- oven wall base (the floor's side of the interface)
 TRACK = dict(t=1.2, inside=52, leg=40, cut0=55, cut1=11020, side_x1=11150, joint=5575)
@@ -129,15 +149,22 @@ TRACK = dict(t=1.2, inside=52, leg=40, cut0=55, cut1=11020, side_x1=11150, joint
 # Front tracks: screwed to the x = 0 noggin and to the front panels (the oven's fixed point).
 # Rear track: screwed to the rear panel only, loose on the x = 11 100 noggin flange (the floor slides under it).
 GASKET = 3                           # 50 x 3 glass-fibre tape under every panel, inside the track
+TRACK_F = dict(t=2.5, sy=(1550, 1700, 1840))  # front wall tracks S12f: 2.5 galv U, so their legs hold the walls' drag by bearing
+DOOR_CLR = 10                        # door bottoms at least this above the rail apex
+RISER_MAX = 190                      # step onto the apron: risers no higher
+MOVE_MAX = 5                         # witness marks: more movement than this, stop and call the engineer
 WALL = dict(side=(1900, 1950), side_x=(0, 11100), front=(0, 50), front_y=(1500, 1900), rear=(11050, 11100), H=2500)
 Z_WALL = None                        # set below: underside of the wall panels
-FLASH = dict(t=0.55, up=100, top=25, down=Z_P + 2, hem=10, ret=75, lap=100)   # 0.55 galv edge flashings, from the floor top down to
-                                     # 2 below the base frame (4 above the slab at its highest pack spot), over both open sides
+FLASH = dict(t=0.55, up=100, top=25, down=Z_P + 2, hem=10, ret=75, lap=100, down_r=Z_P - 6)   # 0.55 galv edge flashings, from the floor top
+                                     # down to 2 below the base frame over both open sides (they never move); the rear one moves with the
+                                     # hot purlins, so it stops 6 above the frame bottom: at least 8 clear of the slab on the thinnest pack
 
 # ---------------------------------------------------------------- insulation
-SLAB = dict(L=1200, W=600, T=100)
-Z_W0, Z_W1 = Z_ST, Z_ST + 200
+SLAB = dict(L=1200, W=600, T=100)    # layer 1
+SLAB2 = dict(L=1200, W=600, T=120)   # layer 2: 120 thick, rasped flush with the purlin tops, so the pans lie on the wool
+Z_W0, Z_W1 = Z_ST, Z_P               # insulation from the strips right up to the pans
 Z_WALL = Z_P + TRACK["t"] + GASKET   # wall panels stand on the gasket in the track
+Z_WALL_F = Z_P + TRACK_F["t"] + GASKET   # the front wall beside the doors stands in its 2.5 track, 1.3 higher
 
 
 def nog_z(xw):

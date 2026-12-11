@@ -33,7 +33,7 @@
  },
  {
   "id": "p3",
-  "name": "Stage 3: Top purlins",
+  "name": "Stage 3: Top purlins on",
   "stage": 3,
   "p": [
    -5.597,
@@ -49,7 +49,7 @@
  },
  {
   "id": "p4",
-  "name": "Stage 4: Strips between the purlins",
+  "name": "Stage 4: Strips, then bolt the top purlins down",
   "stage": 4,
   "p": [
    -5.597,
@@ -162,7 +162,7 @@
  },
  {
   "id": "p1c",
-  "name": "Cross purlins hidden: the packs (red) along each cross purlin line and under the base edge purlin.",
+  "name": "Cross purlins hidden: the packs (red), centred where the web lines cross, and under the base edge purlin on the same web lines.",
   "stage": 1,
   "close": true,
   "p": [
@@ -199,8 +199,26 @@
   "tint": 0.4
  },
  {
+  "id": "p2c",
+  "name": "C1 from the front at the y = 200 rail line: a bearing stiffener (A18, red) standing inside it, under the rail purlin web line.",
+  "stage": 2,
+  "close": true,
+  "p": [
+   -1.1851,
+   0.2759,
+   0.0369
+  ],
+  "t": [
+   -0.645,
+   0.105,
+   -0.215
+  ],
+  "tint": 0.4,
+  "hi": "bsc"
+ },
+ {
   "id": "p3b",
-  "name": "Fixed crossing at C2: the rail purlin on the cross purlin, bolted tight.",
+  "name": "C2 at the y = −200 rail line: the rail purlin straight on the cross purlin, its web against leg B. No bolt and no clamp yet.",
   "stage": 3,
   "close": true,
   "p": [
@@ -217,25 +235,6 @@
  },
  {
   "id": "p3c",
-  "name": "Sliding crossing at C4, cut through the bolt: the sleeve (red) in the slot.",
-  "stage": 3,
-  "close": true,
-  "p": [
-   0.7844,
-   0.3503,
-   0.1387
-  ],
-  "t": [
-   1.189,
-   0.263,
-   0.21
-  ],
-  "tint": 0.4,
-  "cx": 1189,
-  "hi": "slv"
- },
- {
-  "id": "p3d",
   "name": "The edge purlin from outside, its top half cut away: a screw (red) down through its bottom flange into the base edge purlin.",
   "stage": 3,
   "close": true,
@@ -252,6 +251,25 @@
   "tint": 0.3,
   "cz": 330,
   "hi": "eps"
+ },
+ {
+  "id": "p3d",
+  "name": "The front end of a rail purlin over C1: its bearing stiffener (A18, red) right over C1's web, and the one inside C1 under it.",
+  "stage": 3,
+  "close": true,
+  "p": [
+   -1.1583,
+   0.4763,
+   -0.6649
+  ],
+  "t": [
+   -0.64,
+   0.23,
+   -0.23
+  ],
+  "tint": 0,
+  "cy": 290,
+  "hi": "bsl"
  },
  {
   "id": "p4b",
@@ -292,6 +310,44 @@
   "hi": "ss"
  },
  {
+  "id": "p4d",
+  "name": "Fixed crossing at C2, the top purlin cut off above its bolt: the bolt through leg B and the two screws (red) down through both flanges.",
+  "stage": 4,
+  "close": true,
+  "p": [
+   -0.1929,
+   0.5947,
+   0.4516
+  ],
+  "t": [
+   -0.115,
+   0.23,
+   0.2375
+  ],
+  "tint": 0.4,
+  "cz": 300,
+  "hi": "fxs"
+ },
+ {
+  "id": "p4e",
+  "name": "Sliding crossing at C4, cut through the bolt: the sleeve (red) in the slot, standing on the purlin web.",
+  "stage": 4,
+  "close": true,
+  "p": [
+   0.7844,
+   0.3503,
+   0.1387
+  ],
+  "t": [
+   1.189,
+   0.263,
+   0.21
+  ],
+  "tint": 0.4,
+  "cx": 1189,
+  "hi": "slv"
+ },
+ {
   "id": "p5b",
   "name": "Top flanges cut away: the x = 0 noggin coped past the lips of L3, and its cleat.",
   "stage": 5,
@@ -329,7 +385,7 @@
  },
  {
   "id": "p6b",
-  "name": "Cut across the floor: soft roll inside each C, two layers of slab on the strips.",
+  "name": "Cut across the floor: soft roll inside each C; slab 100 then 120 on the strips, flush with the purlin tops.",
   "stage": 6,
   "close": true,
   "p": [
@@ -383,8 +439,26 @@
   "cx": 307.35
  },
  {
+  "id": "p7d",
+  "name": "Beside the doors: the threshold cover (S9b, red), chequer plate level with the apron, on the front closer and the wall purlin, over the wool.",
+  "stage": 7,
+  "close": true,
+  "p": [
+   -0.853,
+   1.3592,
+   2.2463
+  ],
+  "t": [
+   -0.1,
+   0.44,
+   1.719
+  ],
+  "tint": 0.4,
+  "hi": "tcv"
+ },
+ {
   "id": "p8b",
-  "name": "The apron: cold rails, and chequer plate between the base plates.",
+  "name": "The apron: its rails on their base plates, and chequer plate between them.",
   "stage": 8,
   "close": true,
   "p": [
@@ -401,7 +475,7 @@
  },
  {
   "id": "p8c",
-  "name": "Door line: the square gap between the cold and the hot rail.",
+  "name": "Door line: the square gap between the apron rail and the oven's rail.",
   "stage": 8,
   "close": true,
   "p": [
@@ -415,6 +489,24 @@
    -0.2
   ],
   "tint": 0.4
+ },
+ {
+  "id": "p8d",
+  "name": "Beside the apron: the corner cover (S9a, red), a step down at cross purlin level, on C1, the base edge purlin and its ledge.",
+  "stage": 8,
+  "close": true,
+  "p": [
+   -1.5778,
+   1.3127,
+   -1.0574
+  ],
+  "t": [
+   -0.45,
+   0.22,
+   -1.7085
+  ],
+  "tint": 0.4,
+  "hi": "cpc"
  },
  {
   "id": "p9b",
@@ -454,6 +546,25 @@
    -1.64
   ],
   "tint": 0.05
+ },
+ {
+  "id": "p9d",
+  "name": "Cut along the front wall at a base screw: the 2.5 track (S12f) on the x = 0 noggin, a wafer screw (red) into the noggin flange, the panel on its gasket.",
+  "stage": 9,
+  "close": true,
+  "p": [
+   0.1126,
+   0.5758,
+   -2.0469
+  ],
+  "t": [
+   0.025,
+   0.45,
+   -1.55
+  ],
+  "tint": 0.05,
+  "cy": 1550,
+  "hi": "tsfa"
  },
  {
   "id": "dcs",
