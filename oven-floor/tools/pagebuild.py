@@ -75,6 +75,15 @@ dl = f'''<dl>
 sub(r'<dl>.*?</dl>', dl)
 
 
+# ------------------------------------------------------------------ draft banner (DRAFT=1 python3 tools/pagebuild.py)
+t = re.sub(r"\n?<!-- draft -->.*?<!-- /draft -->", "", t, flags=re.S)
+if os.environ.get("DRAFT"):
+    banner = ('<!-- draft --><p class="draft"><b>Draft for a first look.</b> This is rev F as it stands while the final review runs. '
+              'Counts and details may still change. The checked version will replace this page at the same link.</p><!-- /draft -->')
+    i = t.index("</header>") + len("</header>")
+    t = t[:i] + "\n" + banner + t[i:]
+
+
 # ------------------------------------------------------------------ the build (summary + what changed)
 def card(tag, h, p):
     return f'''    <div class="finding">
@@ -251,7 +260,7 @@ for rule in P["style"].split("}"):
         continue
     sel, body = rule.split("{", 1)
     css.append(",".join("svg.pl " + x.strip() for x in sel.split(",") if x.strip()) + "{" + body.strip() + "}")
-gen = ("\n\nol.plain{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px;max-width:80ch}\nfigure.wide{grid-column:1/-1}\n"
+gen = ("\n\n.draft{border:1.5px solid var(--accent);padding:12px 16px;font-size:15px;max-width:none}\nol.plain{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px;max-width:80ch}\nfigure.wide{grid-column:1/-1}\n"
        + "\n".join(css) + "\n" + open(os.path.join(ROOT, "viewer", "viewer.css")).read().strip() + "\n\n")
 between("@media (prefers-reduced-motion:reduce){*{transition:none!important}}", "/* drawing classes */",
         "@media (prefers-reduced-motion:reduce){*{transition:none!important}}" + gen)
