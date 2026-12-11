@@ -179,7 +179,7 @@
   stageIn.addEventListener('input',function(){stageN=+stageIn.value;refresh();});
   exIn.addEventListener('input',function(){explode=+exIn.value;});
   var flipX=1, flipY=1;
-  function setCuts(){var x=-1100+(+cxIn.value)*(11700+1100), y=2500-(+cyIn.value)*5000, z=460-(+czIn.value)*460;
+  function setCuts(){var x=-1100+(+cxIn.value)*(11700+1100), y=2500-(+cyIn.value)*5000, z=560-(+czIn.value)*560;
     cutX.normal.set(flipX,0,0);cutX.constant=+cxIn.value>0?-flipX*x*S:100;
     cutY.normal.set(0,0,flipY);cutY.constant=+cyIn.value>0?flipY*y*S:100;
     cutZ.constant=+czIn.value>0?z*S:100;
@@ -194,7 +194,7 @@
   document.getElementById('v3d-iso').addEventListener('click',function(){isolate=!isolate;this.setAttribute('aria-pressed',String(isolate));refresh();});
   function cutAtX(x){return (x+1100)/(11700+1100);}
   function cutAtY(y){return (2500-y)/5000;}
-  function cutAtZ(z){return (460-z)/460;}
+  function cutAtZ(z){return (560-z)/560;}
   var VIEWS=DATA.views;
   function go(v){if(v.stage!=null){stageN=v.stage;stageIn.value=v.stage;}else{stageN=NPH;stageIn.value=NPH;}
     tintK=v.tint!=null?v.tint:.12;exIn.value=v.ex||0;explode=v.ex||0;cxIn.value=v.cx!=null?cutAtX(v.cx):0;cyIn.value=v.cy!=null?cutAtY(v.cy):0;czIn.value=v.cz!=null?cutAtZ(v.cz):0;

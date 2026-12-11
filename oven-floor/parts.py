@@ -230,7 +230,7 @@ def build():
     db.T("ecb", "F1", "M16 × 35 bolt, galv, 2 washers, nut (edge cleat)",
          "Edge cleat to the cross purlin web (nut inside the C) and to the base edge purlin web (nut on its open side, outside the platform). Tight: the base frame stays cold.", 1, "bolt")
     db.T("shim", "F7", "Steel pack 75 × 75",
-         "Under each cross purlin's bottom flange at every top purlin line, 8 per cross purlin. Permanent: at most 3 plates of 1, 2, 5 and 10, thickest on top. No grout.", 1, "shim")
+         "Under each cross purlin's bottom flange at every top purlin line inside the edges (6 per cross purlin), and under the base edge purlin at every cross purlin (2 more). Permanent: at most 3 plates of 1, 2, 5 and 10, thickest on top. No grout.", 1, "shim")
     db.T("acl", "A11", "Anchor cleat 75 × 75 × 6 angle, 100 long",
          f"On the outer face of the cross purlin web at y = ±{th(ANCHOR_Y)}, foot down on its own pack. M16 bolt through the cross purlin's lower punched hole; 16 hole in the foot, {ANCHOR_CL['g']} from the heel, for the anchor.", 1, "cleat")
     db.T("apack", "F7a", "Slotted steel pack 75 × 100",
@@ -849,7 +849,7 @@ def conns():
       [("pack (nominal)", SHIM)],
       f"21 cross purlins, all the same: C220 × 70 × 2.5, {th(2 * CP_HALF)} long, ends 2 short of the base edge purlins" +
       f". Webs (outer face) at x = {th(CPX[0])}, {th(CPX[1])}, then {th(CPX[2])} to {th(CPX[19])} at 600, and {th(CPX[20])}. C1 to C20 open toward the door; C21 is turned round, flush with the rear end. "
-      "8 packs under each, under the bottom flange on every top purlin line. Survey all 168 pack spots on the slab first; the 6 pack goes on the highest spot, and any spot more than 4 above it is ground down. "
+      "6 packs under each, under the bottom flange on every top purlin line inside the edges, plus one under each base edge purlin at every cross purlin. Survey all 168 pack spots on the slab first; the 6 pack goes on the highest spot, and any spot more than 4 above it is ground down. "
       "Level the cross purlin tops to ±2 over 12 m. At most 3 plates per pack (1, 2, 5, 10 make every size from 2 to 17), thickest on top. A 6 gap is too thin to grout, so the packs are the permanent bearing. "
       "Nothing is welded: a dab of construction adhesive holds each pack while you level, and the anchors and the bolted top purlins hold the frame after that.",
       "Packs go in from the side as each cross purlin is levelled.",
@@ -866,7 +866,7 @@ def conns():
     C("anchor", "Anchor cleat to slab and cross purlin", ["acl", "acb", "anc", "apack"], "M16 × 35 bolt, 2 washers, nut; M12 × 160 chemical anchor, 110 embedded, 30 OD washer, nut",
       [("anchor cleat", ANCHOR_CL["t"]), ("cross purlin web", PT)],
       f"14 anchors: C1, C2, C5, C9, C13, C17 and C20, at y = ±{th(ANCHOR_Y)}. The cleat stands on the outer face of the web, foot on a slotted pack the same thickness as the packs beside it, bolted through the cross purlin's lower punched hole (43 up). "
-      "Drill 14 through the foot's 16 hole and the pack slot until the hole is 110 into the concrete: depth stop at 120 + pack below the foot top (126 on a 6 pack). Blow, brush, blow; inject; set the stud. Torque about 40 Nm after the resin has cured, against a tight pack. The cross purlins stay cold, so they never move: the anchors just stop the frame walking.",
+      "Drill 14 through the foot's 16 hole and the pack slot until the hole is 110 into the concrete: depth stop at 116 + pack below the foot top (122 on a 6 pack). Blow, brush, blow; inject; set the stud. Torque about 40 Nm after the resin has cured, against a tight pack. The cross purlins stay cold, so they never move: the anchors just stop the frame walking.",
       "Straight down from above, before the strips. Bolt head on the cleat, nut inside the C from the bay in front.",
       V("Anchor cleat", 1, (CPX[4] + 40, ANCHOR_Y, 30), 35, 26, 420, "C5 at y = 1 575: the anchor cleat bolted through the lower punched hole, its foot on a slotted pack, the chemical anchor through it."),
       under_head=[W16], under_nut=[W16], nut=NUT16, L=BOLT_L, qty="{acl} A11 + {acb} F1 + {anc} F2 + {apack} F7a")
@@ -883,7 +883,7 @@ def conns():
     jx = CPX[STRIP_JOINT_CPS[0]] + CP_DIR[STRIP_JOINT_CPS[0]] * PB / 2
     C("strip", "1.2 strips on the cross purlins", ["strip", "ss"], "10g-16 × 16 wafer-head self-drilling screw, #3 point",
       [("1.2 strip", SHEET_T), ("cross purlin top flange", PT)],
-      f"{len(rows_)} strips across the floor, {', '.join(f'{w:g}' for w in widths)} wide, laid after the cleats and before the top purlins. Each stops 1.5 short of the cleat on one side and 0.5 under the next purlin's web on the other, so leg B stands in a 9 gap and nothing needs a hole. "
+      f"{len(rows_)} strips across the floor, {', '.join(f'{w:g}' for w in widths)} wide, laid after the cleats and before the top purlins. Each stops 1.5 short of the cleat on one side and 0.5 under the next purlin's web on the other, so leg B stands in an 8 gap and nothing needs a hole. "
       f"Strips under and between the rail purlins start at x = {th(X0)}; the outer ones at {th(XT)}. End joints butt on the middle of the C6, C11 and C16 flanges (x = {th(jx)}, {th(jx + 3000)}, {th(jx + 6000)}): every strip is 3 000 long except the first outer ones (2 500). "
       f"Screws 3.7 of steel, at most 300 apart across each strip on every cross purlin, 12 clear of every purlin footprint (the purlins slide on the strips), one row 16 each side of a joint, none under the noggins.",
       "From above, before the top purlins.",
@@ -1248,7 +1248,7 @@ def schedules(db):
            ("F1a", "M16 flat washer 34 OD x 3", 2 * m16 - n("slv"), "Under every head and nut, except under the heads of the sliding bolts"),
            ("F1w", "M16 oversize washer 50 OD x 3", n("slv"), "Under the head of each sliding bolt, on the sleeve: spans the 28 slot"),
            ("F1t", f"Sleeve {SLEEVE_X['od']} OD x 3.2 wall (DN20 CHS), {SLEEVE_X['L']} long, ends square and deburred", n("slv"), "In the slot of each sliding cleat, standing on the purlin web"),
-           ("F2", "M12 x 160 chemical anchor stud, nut, 30 OD x 3 washer + resin", n("anc"), "Through the 16 holes in the anchor cleat feet, 110 into the concrete: depth stop 120 + pack below the foot top"),
+           ("F2", "M12 x 160 chemical anchor stud, nut, 30 OD x 3 washer + resin", n("anc"), "Through the 16 holes in the anchor cleat feet, 110 into the concrete: depth stop 116 + pack below the foot top"),
            ("F3a", "12-24 x 25 wafer-head self-drilling screw, #5 point", n("cs") + n("nso"), f"Chequer plate ({n('cs')}), cleat screws driven from outside ({n('nso')})"),
            ("F3b", "10g-16 x 16 wafer-head self-drilling screw, #3 point", n("ss") + n("tsf"), f"Strips to the cross purlins ({n('ss')}), wall track to the floor ({n('tsf')}); stacks 3.7"),
            ("F3c", "12-24 x 25 hex self-drilling screw, #5 point", n("ns"), "Noggin cleats (2 per leg, 32 from the heel) and door-post stiffeners (3 each); stack 5.5"),

@@ -55,7 +55,7 @@ VR = [-1200, -200, 200, 1200]        # four V rails, two per rack
 
 # ---------------------------------------------------------------- crossing cleats (one per crossing, C1 to C20)
 # Angle in the corner between the cross purlin web (leg A) and the top purlin web (leg B), on the outer faces.
-# Leg A is cut away above Z_C - 2 so the strips pass over it; leg B stands up through the 9 gap between strips.
+# Leg A is cut away above Z_C - 2 so the strips pass over it; leg B stands up through the 8 gap between strips.
 CL = dict(t=6, a=75, H=160, z0=Z_C - 75, a_top=Z_C - 2, g=45)       # g: bolt gauge from the heel
 CL_FIX = dict(b=75)                                                   # fixed: 75 x 75 x 6, round 18 holes
 CL_SLIDE = dict(b=125, slot_w=28, c0=50, c1=82, cold=54)              # sliding: 125 x 75 x 6, 28 slot, bolt centres 50 to 82
