@@ -220,7 +220,7 @@
   new MutationObserver(function(){readColors();refresh();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   // ---------------------------------------------------------------- connection catalogue
   var cl=document.getElementById('v3d-conns');
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function esc(s){return String(s).replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function mm(n){return (Math.round(n*10)/10).toString();}
   if(cl&&DATA.conns){var h='';
     DATA.conns.forEach(function(c,i){
@@ -231,7 +231,7 @@
         rows+='<tr class="'+(c.past>=3?'ok':'bad')+'"><td>Thread past the nut</td><td>'+mm(c.past)+'</td></tr>';}
       else{c.plies.forEach(function(r){rows+='<tr class="ply"><td>'+esc(r[0])+'</td><td>'+mm(r[1])+'</td></tr>';});
         if(c.plies.length>1)rows+='<tr class="tot"><td>Total</td><td>'+mm(c.grip)+'</td></tr>';}
-      var q=(c.qty||[]).map(function(r){return (r[0]?r[0]+' ':'')+esc(r[1])+': '+r[2];}).join(' · ');
+      var q=c.qs?esc(c.qs):(c.qty||[]).map(function(r){return (r[0]?r[0]+' ':'')+esc(r[1])+': '+r[2];}).join(' · ');
       h+='<li class="v3d-conn"><div class="v3d-conn-h"><b>'+esc(c.name)+'</b><button type="button" class="v3d-btn v3d-mini" data-c="'+i+'">Show in 3D</button></div>'+
         '<p class="v3d-f">'+esc(c.fastener)+'</p><table class="v3d-stack">'+rows+'</table><p>'+esc(c.check)+'</p>'+
         (c.access&&c.access!=='—'?'<p class="v3d-acc"><b>Access:</b> '+esc(c.access)+'</p>':'')+(q?'<p class="v3d-cq">In the model: '+q+'</p>':'')+'</li>';});

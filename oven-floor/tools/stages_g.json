@@ -1,0 +1,333 @@
+[
+ {
+  "id": "p1",
+  "name": "p1",
+  "stage": 1,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Anchor tab, cut",
+  "stage": 1,
+  "close": true,
+  "p": [
+   -0.7288,
+   0.1711,
+   -1.8415
+  ],
+  "t": [
+   -0.3675,
+   0.01,
+   -2.01
+  ],
+  "note": "Cut through the anchor: the tab on its slotted pack, the stud in the slab, the beam flange on the same pack.",
+  "cx": -367.5,
+  "id": "p1b",
+  "tint": 0.4
+ },
+ {
+  "id": "p2",
+  "name": "p2",
+  "stage": 2,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Purlin stud, shop welded",
+  "stage": 2,
+  "close": true,
+  "p": [
+   0.0798,
+   0.227,
+   -0.0391
+  ],
+  "t": [
+   -0.0675,
+   0.125,
+   0.238
+  ],
+  "note": "Cut through the C2 stud: the head tacked under the PFC top flange, the thread standing 27.5 above it.",
+  "cy": -238,
+  "id": "p2b",
+  "tint": 0.4
+ },
+ {
+  "name": "PFC end cleat",
+  "stage": 2,
+  "close": true,
+  "p": [
+   0.2892,
+   0.2496,
+   -1.7982
+  ],
+  "t": [
+   -0.055,
+   0.0625,
+   -2.0393
+  ],
+  "note": "C2, right-hand end. The 80 long cleat sits inside the channel: 2 bolts through the PFC web, 2 through the beam web.",
+  "id": "p2c",
+  "tint": 0.4
+ },
+ {
+  "id": "p3",
+  "name": "p3",
+  "stage": 3,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Sheet end joint",
+  "stage": 3,
+  "close": true,
+  "p": [
+   2.375,
+   0.1672,
+   0.3399
+  ],
+  "t": [
+   2.3325,
+   0.12,
+   0.54
+  ],
+  "note": "Cut along the floor through a screw row: two sheet ends meet on the middle of the C6 flange, one screw row each side.",
+  "cy": -540,
+  "id": "p3b",
+  "tint": 0.4
+ },
+ {
+  "id": "p4",
+  "name": "p4",
+  "stage": 4,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Purlin stud and nut, cut",
+  "stage": 4,
+  "close": true,
+  "p": [
+   -0.3525,
+   0.2036,
+   0.3895
+  ],
+  "t": [
+   -0.0675,
+   0.135,
+   0.238
+  ],
+  "note": "Cut through the fixed stud at C2: the head welded under the PFC flange, the sheet, the purlin flange, the 30 OD washer and the lock nut on top.",
+  "cx": -67.5,
+  "id": "p4b",
+  "tint": 0.4
+ },
+ {
+  "id": "p5",
+  "name": "p5",
+  "stage": 5,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Noggin cope and cleat",
+  "stage": 5,
+  "close": true,
+  "p": [
+   -0.1999,
+   0.5688,
+   1.3669
+  ],
+  "t": [
+   0.04,
+   0.23,
+   1.255
+  ],
+  "note": "Top flanges cut away: a front-wall noggin coped past the lips of the rail purlin, with its cleat and screws on one line.",
+  "cz": 300,
+  "id": "p5b",
+  "tint": 0.4
+ },
+ {
+  "id": "p6",
+  "name": "p6",
+  "stage": 6,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Insulation, cut",
+  "stage": 6,
+  "close": true,
+  "p": [
+   1.7372,
+   0.695,
+   -0.5918
+  ],
+  "t": [
+   2.5,
+   0.22,
+   -0.9
+  ],
+  "note": "Cut across the floor: soft roll packed inside each C; two layers of rigid slab between the purlins, joints staggered.",
+  "cx": 2500,
+  "id": "p6b",
+  "tint": 0.4
+ },
+ {
+  "id": "p7",
+  "name": "p7",
+  "stage": 7,
+  "tint": 0.6,
+  "p": [
+   -6.0,
+   6.2,
+   -10.4
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Sliding bolt, cut",
+  "stage": 7,
+  "close": true,
+  "p": [
+   0.2558,
+   0.4248,
+   -1.3599
+  ],
+  "t": [
+   0.5527,
+   0.345,
+   -1.24
+  ],
+  "note": "Cut through a slotted base-plate bolt: rivnut, 6 mm spacer, sleeve through the plate's slot, 30 OD washer, the runner on the web beside it.",
+  "cx": 552.7,
+  "id": "p7b",
+  "tint": 0.4
+ },
+ {
+  "name": "Apron",
+  "stage": 8,
+  "close": true,
+  "p": [
+   -1.4651,
+   1.3488,
+   -0.7458
+  ],
+  "t": [
+   -0.4,
+   0.333,
+   0.0
+  ],
+  "note": "Chequer plate between the rail base plates in front of the doors, on the apron noggins.",
+  "id": "p8",
+  "tint": 0.5
+ },
+ {
+  "id": "p9",
+  "name": "p9",
+  "stage": 9,
+  "p": [
+   -6.6,
+   5.4,
+   -10.9
+  ],
+  "t": [
+   5.2,
+   1.0,
+   0
+  ],
+  "tint": 0
+ },
+ {
+  "name": "Pan notch at the front wall",
+  "stage": 9,
+  "close": true,
+  "p": [
+   0.7713,
+   0.79,
+   -1.8809
+  ],
+  "t": [
+   0.03,
+   0.34,
+   -1.64
+  ],
+  "note": "Inside the oven at the front corner: the notched pan, the front wall track and the side wall track.",
+  "tint": 0.05,
+  "id": "p9b"
+ },
+ {
+  "id": "cover",
+  "name": "cover",
+  "stage": 8,
+  "p": [
+   -6.2,
+   6.4,
+   -10.8
+  ],
+  "t": [
+   5.2,
+   0,
+   0
+  ],
+  "tint": 0
+ }
+]
