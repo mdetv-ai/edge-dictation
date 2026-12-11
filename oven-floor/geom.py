@@ -29,20 +29,16 @@ CP_DIR = [-1] * 20 + [1]
 BEP_W = EDGE - PB                     # base edge purlins: web outer face at y = -2105 / +2105, open side OUT,
 BEP = [(-BEP_W, -1), (BEP_W, 1)]      # straight under the top edge purlins L1 / L8; x = X0 to X1 (12 000)
 CP_HALF = BEP_W - 2                   # cross purlin ends stop 2 short of the base edge purlin webs (4 206 long)
-EDGE_CL = dict(t=6, a=75, L=100, z0=5, g=45)   # edge cleat 75 x 75 x 6 x 100 tall, one M16 each leg at the lower punched holes
+EDGE_CL = dict(t=6, a=75, L=PD - 10, z0=5, g=45, zh=(HOLE_IN, PD - HOLE_IN))   # full-height edge bracket 75 x 75 x 6 x 210 (5 clear top and
+                                      # bottom): two M16 each leg, through both punched holes of each purlin
 Z_C = PD                              # top of the cross purlins
 Z_B = Z_C                             # (old name, same level)
 FIXED_CPS = (0, 1)                    # C1 and C2: the fixed point (both cold, in front of the door line)
 CLEATED_CPS = range(20)               # C1 to C20 carry crossing cleats; C21 none
 STRIP_JOINT_CPS = (5, 10, 15)         # strip end joints on the middle of the C6, C11 and C16 flanges
 
-# ---------------------------------------------------------------- 1.2 deck strips (laid on the cross purlins, before the top purlins)
-SHEET_T = 1.2
-Z_S = Z_C + SHEET_T                  # top of the strips: everything above sits on them
-STRIP_SHEET = (1250, 3000)
-STRIP_GAP_P, STRIP_GAP_B = 0.5, 1.5  # strip edge to the web (purlin side) and to the cleat (bay side)
-
-# ---------------------------------------------------------------- top purlins
+# ---------------------------------------------------------------- top purlins: straight on the cross purlins, no plate between
+Z_S = Z_C                            # underside of the top purlins (and of the noggins that hang flush with them)
 Z_P = Z_S + PD                       # top of purlins
 # (web y = outer face of the web, flange direction, x0, x1, role, thickness).  The edge purlins are turned (open side out)
 # so every purlin has its web's outer face to a bay and takes the same cleat.
@@ -53,9 +49,16 @@ LONG = [(-2105, -1, XT, X1, "edge", PT), (-1950, 1, XT, X1, "wall", PT),
 WEBS = [l[0] for l in LONG]
 VR = [-1200, -200, 200, 1200]        # four V rails, two per rack
 
+# ---------------------------------------------------------------- 1.2 strips: in the bays between the top purlins, on the cross purlins
+SHEET_T = 1.2
+Z_ST = Z_C + SHEET_T                 # top of the strips: the insulation sits on them
+STRIP_SHEET = (1250, 3000)
+STRIP_GAP = 2                        # strip edge to a purlin's lips, to a crossing cleat's leg B and to the front closer
+STRIP_X0 = XT + PB + STRIP_GAP       # strips start 2 behind the front closer, on the C2 flange (x = -128), and run to X1
+
 # ---------------------------------------------------------------- crossing cleats (one per crossing, C1 to C20)
 # Angle in the corner between the cross purlin web (leg A) and the top purlin web (leg B), on the outer faces.
-# Leg A is cut away above Z_C - 2 so the strips pass over it; leg B stands up through the 8 gap between strips.
+# Leg A is cut away above Z_C - 2 so the bay strip passes over it; the strip stops 1.5 clear of leg B.
 CL = dict(t=6, a=75, H=160, z0=Z_C - 75, a_top=Z_C - 2, g=45)       # g: bolt gauge from the heel
 CL_FIX = dict(b=75)                                                   # fixed: 75 x 75 x 6, round 18 holes
 CL_SLIDE = dict(b=125, slot_w=28, c0=50, c1=82, cold=54)              # sliding: 125 x 75 x 6, 28 slot, bolt centres 50 to 82
@@ -69,16 +72,13 @@ def cross_hole_y(w, d):
     """y of the punched hole pair in the cross purlin web for the top purlin with web at w, flange direction d."""
     return w - d * CL["g"]
 
-# anchor cleats: 75 x 75 x 6, 100 long, on the outer face of the web at the bottom, bolted through the cross purlin's
-# lower hole at y = +/-ANCHOR_Y; M12 chemical anchor through the foot
-ANCHOR_CPS = [0, 1, 4, 8, 12, 16, 19]          # C1, C2, C5, C9, C13, C17, C20
-ANCHOR_Y = 1575
-ANCHOR_CL = dict(a=75, t=6, L=100, g=45, hole=16)
-ANCHOR_PACK = dict(x=75, y=100, slot=18)
+# No anchors: the floor and the oven on it stay put by their weight (friction on the packs).
 
 # noggins: (web x = outer face, flange direction in x, first web index, last web index, name)
 NOG = [(X0, 1, 2, 5, "apron front"), (-450, 1, 2, 5, "apron middle"), (XT, 1, 0, 7, "front closer"),
        (0, 1, 1, 6, "under front wall"), (11100, -1, 1, 6, "under rear wall"), (X1, -1, 0, 7, "rear closer")]
+NOG_ON_STRIP = (X1,)                 # the rear closer sits on the strips over C21, 1.2 above the purlin tops
+NOG_PRESS = (0, 11100)               # these hang flush between cross purlins and push the strip under them down 1.2
 COPE = dict(back=80, web=170)
 NOG_CLEAT = dict(leg=50, t=3, L=150, gauge=32, zn=(35, 115), zp=(55, 95))   # one screw line per leg, 32 from the heel
 STIFF = dict(leg=50, t=3, L=PD - 2 * PT - 1, y=(1400, 1500, 1600))  # door-post stiffeners inside the x = 0 noggins, both sides
@@ -131,9 +131,15 @@ TRACK = dict(t=1.2, inside=52, leg=40, cut0=55, cut1=11020, side_x1=11150, joint
 GASKET = 3                           # 50 x 3 glass-fibre tape under every panel, inside the track
 WALL = dict(side=(1900, 1950), side_x=(0, 11100), front=(0, 50), front_y=(1500, 1900), rear=(11050, 11100), H=2500)
 Z_WALL = None                        # set below: underside of the wall panels
-FLASH = dict(t=0.55, up=100, top=25, down=PD + SHEET_T + 4, hem=10, ret=75, lap=100)   # 0.55 galv edge flashings, down over the whole open side
+FLASH = dict(t=0.55, up=100, top=25, down=Z_P + 2, hem=10, ret=75, lap=100)   # 0.55 galv edge flashings, from the floor top down to
+                                     # 2 below the base frame (4 above the slab at its highest pack spot), over both open sides
 
 # ---------------------------------------------------------------- insulation
 SLAB = dict(L=1200, W=600, T=100)
-Z_W0, Z_W1 = Z_S, Z_S + 200
+Z_W0, Z_W1 = Z_ST, Z_ST + 200
 Z_WALL = Z_P + TRACK["t"] + GASKET   # wall panels stand on the gasket in the track
+
+
+def nog_z(xw):
+    """Underside of a noggin row: flush with the purlins, except the rear closer, which sits on the strips."""
+    return Z_ST if xw in NOG_ON_STRIP else Z_S
