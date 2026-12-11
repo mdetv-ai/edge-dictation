@@ -1,73 +1,87 @@
 """Single source of design geometry for the oven floor platform (all mm).
 x = along the oven from the door line (outside face of the front wall panel), positive into the oven.
-y = across from the oven centreline.  z = up from the underside of the beams after shimming.
+y = across from the oven centreline.  z = up from the underside of the cross purlins (on their packs).
 Every other script (drawings, parts database, model, cutting list, manual) reads from here.
 """
-REV = "G"
+REV = "H"
 
-# ---------------------------------------------------------------- base frame
-X0, X1 = -700, 11300                 # I-beam ends
-XT = -200                            # front edge of the insulated box
+# ---------------------------------------------------------------- the one section: C220 x 70 x 20 x 2.5 off the 400 x 2.5 coil
+PD, PB, PL, PT = 220, 70, 20, 2.5     # depth, flange, lip, thickness (girth 220 + 2 x 70 + 2 x 20 = 400)
+T_RAIL = T_STD = PT
+HOLE, HOLE_IN = 18, 43                # punched web holes for M16: 18 diameter, 43 in from the top and the bottom
+HOLE_CC = PD - 2 * HOLE_IN            # 134 between the pair
+
+# ---------------------------------------------------------------- frame extents
+X0, X1 = -700, 11300                 # rail purlin ends (12 000); the frame's front and rear
+XT = -200                            # front edge of the insulated box (wall and edge purlins start here)
 EDGE = 2175                          # half platform width (4350)
-BEAM_C = 2112.5                      # I-beam centres (4225 apart), outer flange edges flush with y = +/-2175
-HB = dict(b=125, h=125, tw=6.5, tf=9, r=10)          # 125 x 125 I-beam (existing)
-PFC = dict(b=65, h=125, tw=4.7, tf=7.5, r=8)         # 125 PFC
-PFC_HALF = 2045                      # PFC cut 4090
-PFCX = [X0 + 600 * k for k in range(21)]             # back of web, C1..C21; C21 is turned (toes -x, back at X1)
-PFC_DIR = [1] * 20 + [-1]
-Z_B = 125                            # top of beams and PFCs
-
-# PFC end cleat: angle 150 x 90 x 8, cut 80 long, inside the PFC channel
-CLEAT = dict(a=150, b=90, t=8, L=80, z0=22.5)        # z0 = bottom of cleat (centred at 62.5)
-CLEAT_PFC_BOLTS = [89, 124]          # from the inner face of the beam web, along y, through the PFC web
-CLEAT_BEAM_GAUGE = 50                # from the heel, along x, through the beam web
-CLEAT_BEAM_Z = [42.5, 82.5]
-
-# anchor tabs: 100 x 80 x 10 plate welded to the inner bottom-flange tip of each beam, between PFCs
-ANCHOR_BAYS = [0, 3, 6, 10, 13, 16, 19]              # bay i lies between C(i+1) and C(i+2)
-ANCHOR_TAB = dict(x=100, y=80, t=10, hole_in=40, hole=16)   # 16 hole: the 14 masonry bit passes through it (through-setting)
-ANCHOR_PACK = dict(x=75, y=150, slot=18)            # slotted steel pack under each tab and flange tip, open toward the bay
-SHIM = 6                                             # nominal pack under beams and PFCs (permanent steel packs, no grout)
-BEAM_PACK_Y = (2105, 2180)           # beam packs: under the web (2 109-2 116), outer edge 5 past the outer flange tip so it can be tacked
+SHIM = 6                             # nominal steel pack under the cross purlins (no grout)
 PACK_PLATES = (1, 2, 5, 10)          # at most 3 plates a pack: every size from 2 to 17
 
-# ---------------------------------------------------------------- 1.2 sheet (1250 x 3000)
-SHEET_T = 1.2
-Z_S = Z_B + SHEET_T                  # 126.2 top of sheet
-SHEET_X0 = X0 + 32.5                 # first sheet starts on the C1 flange centre
-SHEET_COLS = [(SHEET_X0 + 3000 * k, min(SHEET_X0 + 3000 * (k + 1), X1)) for k in range(4)]
-SHEET_ROWS = [(-2175, -925), (-965, 150), (110, 1360), (1320, 2175)]   # 1250, 1115 cut, 1250, 855 cut; laps 40
-LAP_STITCH = (210, 460)              # side-lap stitches: two per bay, PFC back + 210 and + 460 (clear of PFC flanges and noggins)
-SHEET_FILL = (X0, SHEET_X0)          # 32.5 strips in front of the first sheets, cut from the rear-sheet offcuts: C1 becomes a normal joint
-SHEET_HOLE = 24                      # hole in the sheet over each purlin stud, drilled from the measured stud positions (R12 half notches at the joint studs)
+# ---------------------------------------------------------------- cross purlins (bottom layer), z = 0 on the packs
+# All 21 identical: 4 206 long, punched at the same places (the pattern is symmetric, so C21 is just turned round).
+# Their ends stop 2 short of the two base edge purlins (BEP), which run the full length down the outer edges.
+# (web outer face x, flange direction in x).  C1 to C20 open toward the door, so every crossing cleat sits on the
+# rear face of the web and the sliding bolts move away from the cleat's heel as the purlins grow.  C21 is turned,
+# flush with the rear end, under the rear closer: the top purlins just rest on it (no cleats).
+CPX = [-625, -100] + [535 + 600 * k for k in range(18)] + [11230]
+CP_DIR = [-1] * 20 + [1]
+BEP_W = EDGE - PB                     # base edge purlins: web outer face at y = -2105 / +2105, open side OUT,
+BEP = [(-BEP_W, -1), (BEP_W, 1)]      # straight under the top edge purlins L1 / L8; x = X0 to X1 (12 000)
+CP_HALF = BEP_W - 2                   # cross purlin ends stop 2 short of the base edge purlin webs (4 206 long)
+EDGE_CL = dict(t=6, a=75, L=100, z0=5, g=45)   # edge cleat 75 x 75 x 6 x 100 tall, one M16 each leg at the lower punched holes
+Z_C = PD                              # top of the cross purlins
+Z_B = Z_C                             # (old name, same level)
+FIXED_CPS = (0, 1)                    # C1 and C2: the fixed point (both cold, in front of the door line)
+CLEATED_CPS = range(20)               # C1 to C20 carry crossing cleats; C21 none
+STRIP_JOINT_CPS = (5, 10, 15)         # strip end joints on the middle of the C6, C11 and C16 flanges
 
-# ---------------------------------------------------------------- purlin frame (C200)
-PD, PB, PL = 203, 76, 20             # C200 depth, flange, lip
-T_RAIL, T_STD = 2.4, 1.9
+# ---------------------------------------------------------------- 1.2 deck strips (laid on the cross purlins, before the top purlins)
+SHEET_T = 1.2
+Z_S = Z_C + SHEET_T                  # top of the strips: everything above sits on them
+STRIP_SHEET = (1250, 3000)
+STRIP_GAP_P, STRIP_GAP_B = 0.5, 1.5  # strip edge to the web (purlin side) and to the cleat (bay side)
+
+# ---------------------------------------------------------------- top purlins
 Z_P = Z_S + PD                       # top of purlins
-# (web y = outer face of the web, flange direction, x0, x1, role, thickness)
-LONG = [(-EDGE, 1, XT, X1, "edge", T_STD), (-1950, 1, XT, X1, "wall", T_STD),
-        (-1200, -1, X0, X1, "rail", T_RAIL), (-200, -1, X0, X1, "rail", T_RAIL),
-        (200, 1, X0, X1, "rail", T_RAIL), (1200, 1, X0, X1, "rail", T_RAIL),
-        (1950, -1, XT, X1, "wall", T_STD), (EDGE, -1, XT, X1, "edge", T_STD)]
+# (web y = outer face of the web, flange direction, x0, x1, role, thickness).  The edge purlins are turned (open side out)
+# so every purlin has its web's outer face to a bay and takes the same cleat.
+LONG = [(-2105, -1, XT, X1, "edge", PT), (-1950, 1, XT, X1, "wall", PT),
+        (-1200, -1, X0, X1, "rail", PT), (-200, -1, X0, X1, "rail", PT),
+        (200, 1, X0, X1, "rail", PT), (1200, 1, X0, X1, "rail", PT),
+        (1950, -1, XT, X1, "wall", PT), (2105, 1, XT, X1, "edge", PT)]
 WEBS = [l[0] for l in LONG]
 VR = [-1200, -200, 200, 1200]        # four V rails, two per rack
-PB_BOLT_Y = 38                       # purlin stud: in from the purlin web, on the PFC flange centre
-STUD = dict(L=35, hole=13, weld=(4, 15))   # M12 x 35 set screw, class 4.6 plain (low-carbon, certificate), head welded under the PFC top flange before the sheet
-# hole in the purlin bottom flange over each stud: round 16 at C1 and C2 (the fixed point, both cold, in front of the door
-# line), and behind C2 a slot running 36 toward the door and 10 toward the rear of the stud, because the purlin only grows rearward
-SLOT = dict(w=16, front=36, rear=10, c2=16)
-FIXED_PFCS = (0, 1)                  # C1 and C2 carry the tight nuts and the round holes (wall purlins start behind C1: C2 only)
-FIXED_PFC = 1                        # C2: the purlins grow toward the rear from here
-EDGE_BOLT_Y = 38                     # edge purlin to beam flange bolt: in from the web
-EDGE_BOLT_L = 30                     # M10 x 30: holes drilled through the sheet and beam before the edge purlin goes on
+
+# ---------------------------------------------------------------- crossing cleats (one per crossing, C1 to C20)
+# Angle in the corner between the cross purlin web (leg A) and the top purlin web (leg B), on the outer faces.
+# Leg A is cut away above Z_C - 2 so the strips pass over it; leg B stands up through the 9 gap between strips.
+CL = dict(t=6, a=75, H=160, z0=Z_C - 75, a_top=Z_C - 2, g=45)       # g: bolt gauge from the heel
+CL_FIX = dict(b=75)                                                   # fixed: 75 x 75 x 6, round 18 holes
+CL_SLIDE = dict(b=125, slot_w=28, c0=50, c1=82, cold=54)              # sliding: 125 x 75 x 6, 28 slot, bolt centres 50 to 82
+Z_HA = Z_C - HOLE_IN                  # cleat to cross purlin: the cross purlin's upper hole
+Z_HB = Z_S + HOLE_IN                  # cleat to top purlin: the top purlin's lower hole
+SLEEVE_X = dict(od=26.9, id=20.5, L=6.5)   # 26.9 x 3.2 CHS, 0.5 longer than the cleat: the nut goes up tight, the cleat slides
+M16 = dict(r=8, head_r=13.86, head_h=10, nut_h=13, w_r=17, w_t=3, hw_r=25, hw_t=3)
+BOLT_L = 35
+
+def cross_hole_y(w, d):
+    """y of the punched hole pair in the cross purlin web for the top purlin with web at w, flange direction d."""
+    return w - d * CL["g"]
+
+# anchor cleats: 75 x 75 x 6, 100 long, on the outer face of the web at the bottom, bolted through the cross purlin's
+# lower hole at y = +/-ANCHOR_Y; M12 chemical anchor through the foot
+ANCHOR_CPS = [0, 1, 4, 8, 12, 16, 19]          # C1, C2, C5, C9, C13, C17, C20
+ANCHOR_Y = 1575
+ANCHOR_CL = dict(a=75, t=6, L=100, g=45, hole=16)
+ANCHOR_PACK = dict(x=75, y=100, slot=18)
 
 # noggins: (web x = outer face, flange direction in x, first web index, last web index, name)
 NOG = [(X0, 1, 2, 5, "apron front"), (-450, 1, 2, 5, "apron middle"), (XT, 1, 0, 7, "front closer"),
        (0, 1, 1, 6, "under front wall"), (11100, -1, 1, 6, "under rear wall"), (X1, -1, 0, 7, "rear closer")]
-COPE = dict(back=80, web=155)
+COPE = dict(back=80, web=170)
 NOG_CLEAT = dict(leg=50, t=3, L=150, gauge=32, zn=(35, 115), zp=(55, 95))   # one screw line per leg, 32 from the heel
-STIFF = dict(leg=50, t=3, L=198, y=(1400, 1500, 1600))  # door-post stiffeners inside the x = 0 noggins, both sides
+STIFF = dict(leg=50, t=3, L=PD - 2 * PT - 1, y=(1400, 1500, 1600))  # door-post stiffeners inside the x = 0 noggins, both sides
 REAR_FREE = 25                       # keep clear behind x = 11 300: the purlin ends and rear closer move out up to ~22 when hot
 
 # ---------------------------------------------------------------- rails and floor
@@ -75,7 +89,7 @@ RIVNUT_HEAD = 1.5
 SPACER = 6                           # spacer on each rivnut: 1.5 + 6 = 7.5, 0.5 under the runner so the runner always bears
 RUNNER = dict(w=30, t=8, end=10)     # 30 x 8 flat welded under each base plate, rail line to 30 toward the purlin flange
 BASE_W, BASE_T = 180, 10             # rail base plate
-BASE_BOLT_Y = 58                     # M10 bolt in from the rail line, on the purlin-flange side only
+BASE_BOLT_Y = 50                     # M10 bolt in from the rail line, on the purlin-flange side only (rivnut flange clear of the 70 flange lip)
 HOT_SLOT = (30, 17)                  # hot plates: slots along x round a 16 OD sleeve, except the middle bolt of each plate (fixed)
 FIX_HOLE = 13                        # round holes: the middle (fixed) bolt of each hot plate and every cold plate bolt
 SLEEVE = dict(od=16, id=11, L=11.0)  # stands on the spacer: plate 10 + 0.5 under + 0.5 float, so the bolt clamps tight and the plate slides
@@ -117,7 +131,7 @@ TRACK = dict(t=1.2, inside=52, leg=40, cut0=55, cut1=11020, side_x1=11150, joint
 GASKET = 3                           # 50 x 3 glass-fibre tape under every panel, inside the track
 WALL = dict(side=(1900, 1950), side_x=(0, 11100), front=(0, 50), front_y=(1500, 1900), rear=(11050, 11100), H=2500)
 Z_WALL = None                        # set below: underside of the wall panels
-FLASH = dict(t=0.55, up=100, top=25, down=55, hem=10, rear_h=300, ret=75, lap=100)   # 0.55 galv edge flashings
+FLASH = dict(t=0.55, up=100, top=25, down=PD + SHEET_T + 4, hem=10, ret=75, lap=100)   # 0.55 galv edge flashings, down over the whole open side
 
 # ---------------------------------------------------------------- insulation
 SLAB = dict(L=1200, W=600, T=100)
