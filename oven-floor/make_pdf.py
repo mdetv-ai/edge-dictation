@@ -12,7 +12,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(here, "plans.json")))
 D = P["drawings"]
 C = P["captions"]
-DATE = "11 Dec 2026"
+DATE = "12 Dec 2026"
 
 def dwg(key, label=None):
     d = D[key]

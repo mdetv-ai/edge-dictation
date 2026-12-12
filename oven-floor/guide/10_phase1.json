@@ -1,0 +1,875 @@
+{
+ "section": "stage",
+ "stage": 1,
+ "name": "Base frame on packs",
+ "steps": [
+  {
+   "id": "1.1",
+   "title": "Build the steel packs on their spots",
+   "where": "site",
+   "people": "2 people",
+   "stop": [
+    2
+   ],
+   "adds": [
+    "shim"
+   ],
+   "need_extra": [
+    [
+     "—",
+     "Construction adhesive, cartridges",
+     3
+    ],
+    [
+     "—",
+     "Angle grinder, diamond cup wheel, level",
+     1
+    ]
+   ],
+   "do": [
+    "Grind the spots marked at step 0.2 (check with the level): pack spots down to 4 above the datum, flashing-line spots to 2 above it.",
+    "Chalk again any line worn off since phase 0.",
+    "Build each pack on its spot, the size on your survey table (step 0.2): at most 3 plates, <b>thickest on top</b>, a dab of adhesive under it.",
+    "Under a cross purlin: centred where the two web lines cross, half of it past the cross purlin web.",
+    "Under a base edge purlin: centred on the cross purlin's web line, flush with the platform edge."
+   ],
+   "check": [
+    "All 168 packs on their spots, each the size on the survey table: 3 plates or fewer, thickest on top, glued."
+   ],
+   "watch": [
+    "No grout, nothing drilled into the slab: the packs are the permanent bearing."
+   ],
+   "pic": {
+    "diagram": "packs"
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -250,
+       -1500,
+       0
+      ],
+      "az": 218,
+      "el": 48,
+      "d": 2100
+     },
+     "w": 1.2,
+     "lines": [
+      {
+       "a": [
+        -625,
+        -2175,
+        0
+       ],
+       "b": [
+        -625,
+        2175,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -100,
+        -2175,
+        0
+       ],
+       "b": [
+        -100,
+        2175,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        535,
+        -2175,
+        0
+       ],
+       "b": [
+        535,
+        2175,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        1135,
+        -2175,
+        0
+       ],
+       "b": [
+        1135,
+        2175,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -1950,
+        0
+       ],
+       "b": [
+        2500,
+        -1950,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -1200,
+        0
+       ],
+       "b": [
+        2500,
+        -1200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -200,
+        0
+       ],
+       "b": [
+        2500,
+        -200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        200,
+        0
+       ],
+       "b": [
+        2500,
+        200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        1200,
+        0
+       ],
+       "b": [
+        2500,
+        1200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -2175,
+        0
+       ],
+       "b": [
+        2500,
+        -2175,
+        0
+       ],
+       "style": "edge"
+      },
+      {
+       "a": [
+        -700,
+        -2175,
+        0
+       ],
+       "b": [
+        -700,
+        2175,
+        0
+       ],
+       "style": "edge"
+      }
+     ],
+     "labels": [
+      {
+       "text": "F7 where two web lines cross",
+       "keys": [
+        "shim:^Pack under C2 at y = −1 201"
+       ]
+      },
+      {
+       "text": "F7 at the edge, flush",
+       "keys": [
+        "shim:base edge purlin at C2, y = −2"
+       ]
+      }
+     ],
+     "caption": "The front corner: 8 packs on every cross purlin line."
+    },
+    {
+     "cam": {
+      "target": [
+       535,
+       -1200,
+       0
+      ],
+      "az": 215,
+      "el": 55,
+      "d": 900
+     },
+     "w": 0.8,
+     "lines": [
+      {
+       "a": [
+        535,
+        -1440,
+        0
+       ],
+       "b": [
+        535,
+        -960,
+        0
+       ],
+       "text": "C3 web",
+       "style": "chalk",
+       "at": "a"
+      },
+      {
+       "a": [
+        330,
+        -1200,
+        0
+       ],
+       "b": [
+        760,
+        -1200,
+        0
+       ],
+       "text": "L3 web",
+       "style": "chalk",
+       "at": "b"
+      }
+     ],
+     "caption": "A pack centred where the two web lines cross."
+    }
+   ],
+   "ins_h": 45,
+   "ref": {
+    "manual": "phase 1",
+    "sheets": [
+     "02"
+    ]
+   }
+  },
+  {
+   "id": "1.2",
+   "title": "Lay the two base edge purlins",
+   "where": "site",
+   "people": "3 people a purlin (12 m, about 94 kg)",
+   "adds": [
+    "bep"
+   ],
+   "do": [
+    "Carry each one on edge, so it doesn't twist.",
+    "Lay it on its packs, <b>FRONT</b> to the front.",
+    "<b>Open side out</b>, web back at y = ±2 105, flange tips on the platform edge.",
+    "Ends at x = −700 and 11 300."
+   ],
+   "check": [
+    "Flange tips on the outline chalk line; web backs 4 210 apart."
+   ],
+   "watch": [
+    "B2 is the same part as B1 turned upside down, never end for end: FRONT always goes to the front."
+   ],
+   "pic": {
+    "cam": {
+     "fit": [
+      "bep"
+     ],
+     "az": 210,
+     "el": 32,
+     "pad": 1.02
+    },
+    "labels": [
+     {
+      "text": "A14 base edge purlin B1",
+      "keys": [
+       "bep:−2\\s?105$"
+      ],
+      "pref": [
+       0.75,
+       0.25
+      ]
+     },
+     {
+      "text": "B2",
+      "keys": [
+       "bep:^Base edge purlin at y = 2\\s?105$"
+      ]
+     },
+     {
+      "text": "FRONT end",
+      "at": [
+       -700,
+       -2140,
+       220
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -700,
+       -2080,
+       100
+      ],
+      "az": 180,
+      "el": 1,
+      "d": 2500,
+      "fov": 10
+     },
+     "lab_near": true,
+     "labels": [
+      {
+       "text": "Open side out",
+       "at": [
+        -701,
+        -2150,
+        110
+       ]
+      },
+      {
+       "text": "Web back at y = −2 105",
+       "at": [
+        -701,
+        -2104,
+        175
+       ]
+      },
+      {
+       "text": "Flange tips on the platform edge",
+       "at": [
+        -701,
+        -2175,
+        214
+       ]
+      },
+      {
+       "text": "F7 pack, flush with the edge",
+       "at": [
+        -701,
+        -2160,
+        -3
+       ]
+      }
+     ],
+     "caption": "B1 end on, from the front.",
+     "cut": {
+      "cx": -650,
+      "cxf": true
+     }
+    },
+    {
+     "cam": {
+      "target": [
+       -700,
+       2080,
+       100
+      ],
+      "az": 180,
+      "el": 1,
+      "d": 2500,
+      "fov": 10
+     },
+     "lab_near": true,
+     "labels": [
+      {
+       "text": "Open side out",
+       "at": [
+        -701,
+        2150,
+        110
+       ]
+      },
+      {
+       "text": "Web back at y = 2 105",
+       "at": [
+        -701,
+        2104,
+        175
+       ]
+      },
+      {
+       "text": "Flange tips on the platform edge",
+       "at": [
+        -701,
+        2175,
+        214
+       ]
+      }
+     ],
+     "caption": "B2 end on, from the front: the same part, turned upside down.",
+     "cut": {
+      "cx": -650,
+      "cxf": true
+     }
+    }
+   ],
+   "ins_h": 44,
+   "ref": {
+    "manual": "phase 1",
+    "sheets": [
+     "02"
+    ]
+   }
+  },
+  {
+   "id": "1.3",
+   "title": "Set the 21 cross purlins between them",
+   "where": "site",
+   "people": "2 people (a cross purlin is about 33 kg)",
+   "adds": [
+    "cp"
+   ],
+   "do": [
+    "Set each cross purlin on its packs, the back of its web on its chalk mark.",
+    "Punched holes level with the base edge purlin's holes.",
+    "<b>C1 to C20 open toward the door end</b> (the front, −x).",
+    "C21 is turned round: it opens to the rear, its flanges flush with the rear end.",
+    "Each end stops 2 short of the base edge purlin web."
+   ],
+   "check": [
+    "Every web back within ±2 of its mark, measured from x = −700 with one tape.",
+    "C21 flush with the rear end."
+   ],
+   "watch": [
+    "Never force a cross purlin in: it is 2 short of the base edge purlin web at each end."
+   ],
+   "pic": {
+    "cam": {
+     "fit": [
+      "cp",
+      "bep"
+     ],
+     "az": 212,
+     "el": 34,
+     "pad": 1.02
+    },
+    "labels": [
+     {
+      "text": "A1 C1 at the front",
+      "keys": [
+       "cp:^C1,"
+      ]
+     },
+     {
+      "text": "C2",
+      "keys": [
+       "cp:^C2,"
+      ]
+     },
+     {
+      "text": "C21 turned round",
+      "keys": [
+       "cp:^C21,"
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -400,
+       1450,
+       100
+      ],
+      "az": 270,
+      "el": 1,
+      "d": 40000,
+      "fov": 0.63
+     },
+     "cut": {
+      "cy": 1450,
+      "cyf": true
+     },
+     "labels": [
+      {
+       "text": "C1 opens to the front",
+       "at": [
+        -660,
+        1451,
+        60
+       ]
+      },
+      {
+       "text": "C2 opens to the front",
+       "at": [
+        -135,
+        1451,
+        60
+       ]
+      }
+     ],
+     "caption": "Cut across, seen from the B1 side: the front is on the left."
+    },
+    {
+     "cam": {
+      "target": [
+       10990,
+       1450,
+       100
+      ],
+      "az": 270,
+      "el": 1,
+      "d": 40000,
+      "fov": 0.63
+     },
+     "cut": {
+      "cy": 1450,
+      "cyf": true
+     },
+     "labels": [
+      {
+       "text": "C20 opens to the front",
+       "at": [
+        10700,
+        1451,
+        60
+       ]
+      },
+      {
+       "text": "C21 turned round, flush",
+       "at": [
+        11265,
+        1451,
+        60
+       ]
+      }
+     ],
+     "caption": "Rear end, from the B1 side: C21 turned round, flush with the end of B2."
+    }
+   ],
+   "ref": {
+    "manual": "phase 1",
+    "sheets": [
+     "02"
+    ]
+   }
+  },
+  {
+   "id": "1.4",
+   "title": "Bolt on the edge brackets, snug",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "ecl",
+    "ecb"
+   ],
+   "do": [
+    "One bracket at each end of every cross purlin, in the corner behind its web (C21: in front).",
+    "Heel in the corner, 5 clear top and bottom.",
+    "Four M16 × 35 through the punched holes, a 34 OD washer under every head and nut.",
+    "At the cross purlin the nut goes <b>inside the C</b> (a 24 ring spanner between the lips).",
+    "At the base edge purlin the nut goes on its open side, outside the platform.",
+    "<b>Snug, not tight yet.</b>"
+   ],
+   "check": [
+    "42 brackets, 168 bolts, a washer under every head and nut."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      1175,
+      -2060,
+      110
+     ],
+     "az": 50,
+     "el": 32,
+     "d": 950
+    },
+    "fade": 0.35,
+    "labels": [
+     {
+      "text": "A15 edge bracket",
+      "keys": [
+       "ecl:^Edge bracket, C4, left"
+      ]
+     },
+     {
+      "text": "F1 bolt head on the bracket",
+      "keys": [
+       "ecb:to C4, left"
+      ]
+     },
+     {
+      "text": "A1 C4",
+      "keys": [
+       "cp:^C4,"
+      ]
+     },
+     {
+      "text": "A14 base edge purlin",
+      "keys": [
+       "bep"
+      ]
+     }
+    ],
+    "caption": "C4 at the B1 side, from the bay behind it: the bracket in the corner, two bolts in each leg."
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       1260,
+       -2060,
+       110
+      ],
+      "az": 270,
+      "el": 0,
+      "d": 40000,
+      "fov": 0.47
+     },
+     "cut": {
+      "cy": -2060,
+      "cyf": true
+     },
+     "hide": [
+      "bep",
+      "ecl:right",
+      "ecb:right"
+     ],
+     "w": 1.0,
+     "labels": [
+      {
+       "text": "F1 nut inside C4",
+       "at": [
+        1127,
+        -2059,
+        177
+       ]
+      },
+      {
+       "text": "Head on the bracket",
+       "at": [
+        1146,
+        -2059,
+        43
+       ]
+      }
+     ],
+     "caption": "Cut through the bolts: nuts inside the C."
+    },
+    {
+     "cam": {
+      "target": [
+       1180,
+       -2150,
+       110
+      ],
+      "az": 255,
+      "el": 18,
+      "d": 800
+     },
+     "w": 1.0,
+     "labels": [
+      {
+       "text": "F1 nut",
+       "keys": [
+        "ecb:base edge purlin at C4, left"
+       ]
+      }
+     ],
+     "caption": "From outside: nuts on the open side."
+    },
+    {
+     "cam": {
+      "target": [
+       1800,
+       -1700,
+       110
+      ],
+      "az": 30,
+      "el": 45,
+      "d": 3600
+     },
+     "w": 1.0,
+     "caption": "One at each end of every cross purlin."
+    }
+   ],
+   "ref": {
+    "manual": "phase 1",
+    "sheets": [
+     "02",
+     "08"
+    ]
+   },
+   "need": [
+    [
+     "A15",
+     "Edge bracket, 75 × 75 × 6 angle, 210 long",
+     42
+    ],
+    [
+     "F1",
+     "M16 × 35 bolt, galv, normal nut",
+     168
+    ],
+    [
+     "F1a",
+     "Washer 34 OD × 3: 2 on each bolt",
+     336
+    ],
+    [
+     "—",
+     "24 ring spanner and 1/2 drive 24 socket",
+     "2 each"
+    ]
+   ]
+  },
+  {
+   "id": "1.5",
+   "title": "Square and level, then tighten",
+   "where": "site",
+   "people": "2 people",
+   "need": [
+    [
+     "—",
+     "Ratchet strap, 12 m or more",
+     1
+    ],
+    [
+     "—",
+     "Laser or water level",
+     1
+    ],
+    [
+     "—",
+     "Paint marker",
+     1
+    ]
+   ],
+   "do": [
+    "Measure the diagonals between the web backs of the base edge purlins at their ends (y = ±2 105): <b>equal within 5</b>, about 12 717 each.",
+    "Pull it square with a ratchet strap corner to corner.",
+    "Level the cross purlin tops on the packs, <b>±2 over the 12 m</b>.",
+    "Tighten every bracket bolt and paint-mark it.",
+    "Check the diagonals again."
+   ],
+   "check": [
+    "Cross purlin tops level ±2 over the full 12 m, and level across.",
+    "4 350 out to out at both ends and the middle, ±3; diagonals within 5 of each other.",
+    "All 168 bracket bolts tight and paint-marked, a washer under every head and nut."
+   ],
+   "tip": "Nothing is fixed to the slab: the floor stays put by its weight on the packs.",
+   "pic": {
+    "cam": {
+     "fit": [
+      "cp",
+      "bep"
+     ],
+     "az": 245,
+     "el": 50,
+     "pad": 1.04
+    },
+    "new": [],
+    "fade": 0,
+    "labels": [],
+    "lines": [
+     {
+      "a": [
+       -700,
+       -2105,
+       220
+      ],
+      "b": [
+       11300,
+       2105,
+       220
+      ],
+      "text": "about 12 717",
+      "style": "diag",
+      "t": 0.3
+     },
+     {
+      "a": [
+       -700,
+       2105,
+       220
+      ],
+      "b": [
+       11300,
+       -2105,
+       220
+      ],
+      "text": "about 12 717",
+      "style": "diag",
+      "t": 0.7
+     },
+     {
+      "a": [
+       -700,
+       -2175,
+       235
+      ],
+      "b": [
+       -700,
+       2175,
+       235
+      ],
+      "text": "4 350",
+      "style": "dim"
+     },
+     {
+      "a": [
+       5300,
+       -2175,
+       235
+      ],
+      "b": [
+       5300,
+       2175,
+       235
+      ],
+      "text": "4 350",
+      "style": "dim",
+      "t": 0.25
+     },
+     {
+      "a": [
+       11300,
+       -2175,
+       235
+      ],
+      "b": [
+       11300,
+       2175,
+       235
+      ],
+      "text": "4 350",
+      "style": "dim"
+     }
+    ],
+    "caption": "Diagonals between the base edge purlin web backs, and the width out to out at both ends and the middle."
+   },
+   "ref": {
+    "manual": "phase 1",
+    "sheets": [
+     "02"
+    ]
+   }
+  }
+ ]
+}

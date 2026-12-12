@@ -265,10 +265,10 @@ GROW_END = round(parts.GROW_END)                                         # the p
 RDM_T = found(r"RDM's drawing says ([\d–-]+) °C", next(h[2] for h in HOLDS if "heat-up" in h[1]), 1)   # what RDM's drawing rates the oven for
 LEVEL_TXT = found(rf"Level the cross purlin tops to (±{LEVEL_TOL} over \d+ m)", CONN["cross"]["check"], 1)   # geom's LEVEL_TOL, as the model says it
 SS_PITCH = found(r"at most \d+ apart across each strip \(\d+ on C\d+\)", NOTE["ss"])     # 300, and closer on C2
-SS_C2 = found(r"at most \d+ apart across each strip on every cross purlin \(\d+ on C\d+, where the strips also hold C\d+ back as the floor cools\)",
+SS_C2 = found(r"at most \d+ apart across each strip on every cross purlin \(\d+ on C\d+, where the strips also hold C\d+ back as the floor heats up\)",
               CONN["strip"]["check"])
 SS_JOINT = found(r"one row \d+ each side of a joint", CONN["strip"]["check"])
-SLIDE_DO = found(r"Drop the sleeve into the slot, roughly central, then the bolt through it from the bay side, and do the nut up tight on the sleeve",
+SLIDE_DO = found(r"Drop the sleeve into the slot at the hole, then the bolt through it from the bay side, and do the nut up tight on the sleeve",
                  CONN["slide"]["access"])                                # setting a sliding bolt, phase 4
 PLUG = found(r"File any zinc runs off leg B within \d+ of the slot: a [\d.]+ plug must pass the whole slot", CONN["slide"]["check"])
 BTB_HOLD = found(r"hold both cleats tight to the web \(a helper pushes the far one with a block\)", CONN["nog-btb"]["check"])
@@ -399,7 +399,7 @@ def hold_text(ks):
 
 
 HP_OWNER = hp1("rolled and punched")                                     # your rack data, before anything is rolled
-HP_PUNCH = hp("rolled and punched", "roll the purlins")                  # everything to settle before anything is rolled: yours and the engineer's
+HP_PUNCH = hp("rolled and punched", "roll the rest of the purlins")                  # everything to settle before anything is rolled: yours and the engineer's
 HP_FIRST = hp1("first pieces")                                           # the first pieces off the roll-former
 HP_SQUARE = hp1("square")                                                # frame square and level
 HP_CLOSE = hp1("closing up")                                             # bolts, screws and rivnuts checked before the wool
@@ -560,7 +560,7 @@ cards = [
          'the cross purlin under it, and down that web to the pack under the crossing. There is no plate between them, so the thin webs and flanges at the '
          f'crossings are the limit. {BEAR_WHY} Bearing stiffeners ({MK["bsc"]}, {w(N_BSC + N_BSL)} in all) stop that. {BEAR_HOW} The continuous '
          f'{BASE_W} × {BASE_T} base plate spreads the load between cross purlins. My rough check allows {WHEEL}; the engineer checks it with your real rack '
-         f'loads before you roll the purlins ({hps(HP_ENG)}). Rack wheels need high-temperature bearings or bronze bushes.'),
+         f'loads before you roll the rest of the purlins ({hps(HP_ENG)}). Rack wheels need high-temperature bearings or bronze bushes.'),
     card("Finish", "Steel parts hot-dip galvanised after they are made",
          f'Every cut, holed or welded steel part is {GALV_HP}: {GALV_PARTS} ({hps(HP_ORDER)}). The purlins and noggins ({COIL_MARKS}) are rolled from your '
          f'coil, so they are not on that list. Zinc runs can bind a sliding cleat, so {PLUG[0].lower() + PLUG[1:]}. No silicone inside the oven or between '
@@ -774,7 +774,7 @@ RIVNUTS = (f'Then the rivnuts, {RIVNUT_WHEN}: sit each finished base plate on it
            f'{FIX_HOLE} and set the {RIVNUT}s. A spare bolt or a plastic cap in each keeps wool out of the thread until the plates go on.')
 shop = ('Before you start: hold points, then the shop work.',
         f'Survey the slab first ({hps(HP_SLAB)}): the engineer needs it, and the pack plates are ordered from it. Settle {hps(HP_PUNCH)} before '
-        f'anything is rolled and punched: the punched holes fix the purlin lines, the wheel size sets the end stops, and the engineer signs off the '
+        f'the purlins are rolled and punched (only the first pieces come sooner: the engineer needs their bend radius): the punched holes fix the purlin lines, the wheel size sets the end stops, and the engineer signs off the '
         f'frame and the slab. Order to {hps(HP_ORDER)}, and get the tools listed under the cutting list. Roll and punch on your machine, '
         f'and check the first pieces off the roll-former before you run the rest ({hps(HP_FIRST)}): {n("cp")} cross purlins ({MK["cp"]}) {sp(CP_L)} long, '
         f'all the same, with hole pairs at y = {HOLES_Y}; {w(N_BEP)} base edge purlins ({MK["bep"]}) {sp(X1 - X0)} long, with hole pairs at every cross '

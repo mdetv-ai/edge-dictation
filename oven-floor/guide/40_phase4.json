@@ -1,0 +1,824 @@
+{
+  "section": "stage",
+  "stage": 4,
+  "name": "Strips, then bolt the top purlins down",
+  "steps": [
+    {
+      "id": "4.1",
+      "title": "Lay the strips, middle bay first",
+      "where": "site",
+      "people": "2 people",
+      "stop": [
+        5
+      ],
+      "adds": [
+        "strip"
+      ],
+      "need_extra": [
+        [
+          "—",
+          "Crawl boards: 19 ply 2 400 × 600, or 2.4 m planks",
+          4
+        ]
+      ],
+      "do": [
+        "Lay them in the seven bays between the top purlins: middle bay (L4 to L5) first, then outward.",
+        "Each strip on the cross purlins, <b>2 clear of the purlin lips and of each cleat's leg B</b>.",
+        "From x = −128 on the C2 flange to x = 11 300.",
+        "Short strips (2 428) at the front. <b>End joints on the middle of the C6, C11, C16 flanges</b>: x = 2 300, 5 300, 8 300."
+      ],
+      "check": [
+        "Every strip flat on every cross purlin, clear of the lips and leg B.",
+        "End joints on the C6, C11, C16 flange centres."
+      ],
+      "watch": [
+        "From here on, kneel or stand only on crawl boards spanning at least two top purlins. A strip, the wool or a single purlin flange will not take a person: the drop is about 220 onto steel edges.",
+        "No holes and no notches in the strips."
+      ],
+      "pic": {
+        "cam": {
+          "fit": [
+            "strip"
+          ],
+          "az": 238,
+          "el": 62,
+          "pad": 1.04
+        },
+        "labels": [
+          {
+            "text": "S1 strip 384, middle bay: 1st",
+            "keys": [
+              "strip:between L4 and L5: 384 wide × 3000$"
+            ],
+            "pref": [
+              0.55,
+              0.3
+            ]
+          },
+          {
+            "text": "S1 strip 920: 2nd",
+            "keys": [
+              "strip:between L5 and L6: 920 wide × 3000$"
+            ],
+            "pref": [
+              0.75,
+              0.25
+            ]
+          },
+          {
+            "text": "S1 strip 606: 3rd",
+            "keys": [
+              "strip:between L6 and L7: 606 wide × 3000$"
+            ],
+            "pref": [
+              0.85,
+              0.35
+            ]
+          },
+          {
+            "text": "S1 strip 145: last",
+            "keys": [
+              "strip:between L1 and L2"
+            ],
+            "pref": [
+              0.5,
+              0.9
+            ]
+          },
+          {
+            "text": "S1 strips 2 428 at the front",
+            "keys": [
+              "strip:between L3 and L4: 920 wide × 2428"
+            ],
+            "pref": [
+              0.1,
+              0.75
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "a": [
+              2300,
+              -2105,
+              222.5
+            ],
+            "b": [
+              2300,
+              2105,
+              222.5
+            ],
+            "text": "joints on C6",
+            "style": "chalk",
+            "at": "b"
+          },
+          {
+            "a": [
+              5300,
+              -2105,
+              222.5
+            ],
+            "b": [
+              5300,
+              2105,
+              222.5
+            ],
+            "text": "C11",
+            "style": "chalk",
+            "at": "b"
+          },
+          {
+            "a": [
+              8300,
+              -2105,
+              222.5
+            ],
+            "b": [
+              8300,
+              2105,
+              222.5
+            ],
+            "text": "C16",
+            "style": "chalk",
+            "at": "b"
+          }
+        ],
+        "caption": "The seven bays, from the B1 side: 145 / 606 / 920 / 384 / 920 / 606 / 145 wide. Blue lines: the end joints."
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              1200,
+              -232,
+              222
+            ],
+            "az": 180,
+            "el": 70,
+            "d": 240
+          },
+          "cut": {
+            "cz": 236
+          },
+          "fade": 0.1,
+          "new": [
+            "strip:between L3 and L4: 920 wide × 2428",
+            "strip:between L4 and L5: 384 wide × 2428"
+          ],
+          "new2": [
+            "xcs:C4 under L4"
+          ],
+          "caption": "L4 at C4 from above, cut off low: each strip edge 2 clear of the lips and of leg B (blue).",
+          "labels": [
+            {
+              "text": "L4 lips",
+              "at": [
+                1230,
+                -268.75,
+                235.9
+              ]
+            },
+            {
+              "text": "A3 leg B",
+              "at": [
+                1230,
+                -197,
+                235.9
+              ]
+            }
+          ],
+          "lab_near": true
+        },
+        {
+          "cam": {
+            "target": [
+              -110,
+              20,
+              221
+            ],
+            "az": 200,
+            "el": 48,
+            "d": 620
+          },
+          "fade": 0.2,
+          "new": [
+            "strip:between L4 and L5: 384 wide × 2428"
+          ],
+          "caption": "Front end on the C2 flange, x = −128: 2 clear of where the front closer's lips will be.",
+          "labels": [
+            {
+              "text": "S1 front end",
+              "at": [
+                -127,
+                20,
+                221.1
+              ]
+            },
+            {
+              "text": "A2 leg B at C2",
+              "at": [
+                -60,
+                194,
+                280
+              ]
+            }
+          ],
+          "lab_near": true
+        }
+      ],
+      "ref": {
+        "manual": "phase 4",
+        "sheets": [
+          "03",
+          "04",
+          "08"
+        ]
+      }
+    },
+    {
+      "id": "4.2",
+      "title": "Screw the strips down",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "ss"
+      ],
+      "need_extra": [
+        [
+          "—",
+          "Hex extensions 150 and 250, for the narrow bays",
+          ""
+        ]
+      ],
+      "do": [
+        "Screw each strip to every cross purlin flange with F3b, on the flange centre line.",
+        "Across a strip: at most 300 apart, 20 in from the strip edges.",
+        "Each 145 strip: one screw in the middle.",
+        "<b>On C2: 150 apart or closer.</b> There the strips also hold C2 back as the floor heats up.",
+        "A row 16 each side of every end joint. At the front: one row at x = −114.",
+        "<b>No screw on C21</b>: the rear closer sits on the strips there."
+      ],
+      "check": [
+        "A screw row each side of every end joint.",
+        "Screws seated, none stripped, all heads low (wafer).",
+        "429 in all: 19 a cross purlin, 30 on C2, 38 at a joint."
+      ],
+      "watch": [
+        "No screw where a noggin will sit (x = 0 and 11 100): those noggins press the strip down 1.2 between the cross purlins."
+      ],
+      "pic": {
+        "cam": {
+          "box": [
+            -180,
+            -2480,
+            215,
+            2420,
+            -120,
+            228
+          ],
+          "az": 270,
+          "el": 74,
+          "pad": 1.02
+        },
+        "fade": 0.15,
+        "labels": [
+          {
+            "text": "F3b on C2: 150 apart or closer",
+            "keys": [
+              "ss:on C2$"
+            ],
+            "pref": [
+              0.12,
+              0.25
+            ]
+          },
+          {
+            "text": "F3b on C4: at most 300 apart",
+            "keys": [
+              "ss:on C4$"
+            ],
+            "pref": [
+              0.42,
+              0.1
+            ]
+          },
+          {
+            "text": "145 strip: one in the middle",
+            "at": [
+              1700,
+              -2030.5,
+              222.6
+            ],
+            "pref": [
+              0.6,
+              0.93
+            ]
+          },
+          {
+            "text": "C6: a row each side of the joint",
+            "keys": [
+              "ss:on C6$"
+            ],
+            "pref": [
+              0.88,
+              0.2
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "a": [
+              -114,
+              -2420,
+              222
+            ],
+            "b": [
+              -114,
+              -2190,
+              222
+            ],
+            "text": "C2",
+            "style": "chalk",
+            "at": "a"
+          },
+          {
+            "a": [
+              500,
+              -2420,
+              222
+            ],
+            "b": [
+              500,
+              -2190,
+              222
+            ],
+            "text": "C3",
+            "style": "chalk",
+            "at": "a"
+          },
+          {
+            "a": [
+              1100,
+              -2420,
+              222
+            ],
+            "b": [
+              1100,
+              -2190,
+              222
+            ],
+            "text": "C4",
+            "style": "chalk",
+            "at": "a"
+          },
+          {
+            "a": [
+              1700,
+              -2420,
+              222
+            ],
+            "b": [
+              1700,
+              -2190,
+              222
+            ],
+            "text": "C5",
+            "style": "chalk",
+            "at": "a"
+          },
+          {
+            "a": [
+              2300,
+              -2420,
+              222
+            ],
+            "b": [
+              2300,
+              -2190,
+              222
+            ],
+            "text": "C6",
+            "style": "chalk",
+            "at": "a"
+          }
+        ],
+        "caption": "The front of the floor, B1 half, from above: a row of screws on every cross purlin, closer on C2."
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              2300,
+              -700,
+              222
+            ],
+            "az": 140,
+            "el": 42,
+            "d": 520
+          },
+          "cut": {
+            "cy": -560
+          },
+          "fade": 0.15,
+          "new": [
+            "ss:on C6$"
+          ],
+          "new2": [
+            "strip:between L3 and L4"
+          ],
+          "caption": "End joint on C6, cut across the bay: a screw row each side of the joint.",
+          "labels": [
+            {
+              "text": "S1 strips butt here",
+              "at": [
+                2300,
+                -800,
+                221.1
+              ]
+            }
+          ],
+          "lab_near": true
+        },
+        {
+          "cam": {
+            "target": [
+              1100,
+              -2030,
+              226
+            ],
+            "az": 200,
+            "el": 32,
+            "d": 430
+          },
+          "cut": {
+            "cx": 1050
+          },
+          "fade": 0.2,
+          "new": [
+            "ss:on C4$"
+          ],
+          "new2": [
+            "strip:between L1 and L2"
+          ],
+          "caption": "The 145 strip (blue) on C4: one screw, in the middle.",
+          "labels": [
+            {
+              "text": "S1 strip 145",
+              "keys": [
+                "strip:between L1 and L2: 145 wide × 2428"
+              ]
+            }
+          ],
+          "lab_near": true
+        }
+      ],
+      "ref": {
+        "manual": "phase 4",
+        "sheets": [
+          "03",
+          "04",
+          "08"
+        ]
+      }
+    },
+    {
+      "id": "4.3",
+      "title": "Bolt the fixed crossings tight at C1 and C2",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "pb:fixed",
+        "pbw:fixed",
+        "fxs"
+      ],
+      "need_extra": [
+        [
+          "F1a",
+          "Washer 34 OD × 3",
+          20
+        ],
+        [
+          "—",
+          "Right-angle drill",
+          1
+        ]
+      ],
+      "do": [
+        "At each fixed cleat (A2): M16 × 35 through leg B and the purlin's lower punched hole.",
+        "A 34 OD washer under the head and under the nut. The nut goes inside the C.",
+        "<b>Do it up tight</b>: it pulls the purlin web onto leg B.",
+        "Then two F3c down through both flanges: 15 from the cross purlin web, 25 and 50 from the purlin web.",
+        "Drive them with a right-angle drill from the open side."
+      ],
+      "check": [
+        "10 fixed bolts tight: C1 under L3 to L6, C2 under L2 to L7.",
+        "20 fixed-crossing screws in."
+      ],
+      "tip": "Reach the nuts inside the C with a 24 ring spanner between the lips.",
+      "pic": {
+        "cam": {
+          "target": [
+            -115,
+            -237.5,
+            232
+          ],
+          "az": 250,
+          "el": 58,
+          "d": 430
+        },
+        "cut": {
+          "cz": 300
+        },
+        "fade": 0.25,
+        "new2": [
+          "xcf:C2 under L4"
+        ],
+        "labels": [
+          {
+            "text": "F1 nut and 34 OD washer, tight",
+            "keys": [
+              "pb:L4 to its cleat at C2 "
+            ]
+          },
+          {
+            "text": "F3c two screws, both flanges",
+            "keys": [
+              "fxs:L4 screwed down to C2"
+            ]
+          },
+          {
+            "text": "A2 fixed cleat (blue)",
+            "keys": [
+              "xcf:C2 under L4"
+            ]
+          }
+        ],
+        "caption": "C2 under L4 from the open side, the purlin cut off above its bolt."
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              -62,
+              -194,
+              255
+            ],
+            "az": 55,
+            "el": 20,
+            "d": 430
+          },
+          "fade": 0.2,
+          "new2": [
+            "xcf:C2 under L4"
+          ],
+          "caption": "From the bay side: the head on leg B.",
+          "labels": [
+            {
+              "text": "F1 head, 34 OD washer",
+              "keys": [
+                "pb:L4 to its cleat at C2 "
+              ]
+            },
+            {
+              "text": "A2 leg B",
+              "at": [
+                -40,
+                -195,
+                295
+              ]
+            }
+          ],
+          "lab_near": true
+        },
+        {
+          "cam": {
+            "box": [
+              -720,
+              -2180,
+              140,
+              120,
+              2180,
+              440
+            ],
+            "az": 205,
+            "el": 60,
+            "pad": 1.02
+          },
+          "fade": 0.5,
+          "caption": "Where the 10 fixed crossings are (orange lines): C1 under L3 to L6, C2 under L2 to L7.",
+          "lines": [
+            {
+              "a": [
+                -580,
+                -1200,
+                263
+              ],
+              "b": [
+                -580,
+                1200,
+                263
+              ],
+              "text": "C1: L3 to L6",
+              "style": "rail",
+              "at": "b"
+            },
+            {
+              "a": [
+                -55,
+                -1950,
+                263
+              ],
+              "b": [
+                -55,
+                1950,
+                263
+              ],
+              "text": "C2: L2 to L7",
+              "style": "rail",
+              "at": "a"
+            }
+          ]
+        }
+      ],
+      "ref": {
+        "manual": "phase 4",
+        "sheets": [
+          "03",
+          "04",
+          "08"
+        ]
+      }
+    },
+    {
+      "id": "4.4",
+      "title": "Bolt the sliding crossings, C3 to C20",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "pb:sliding",
+        "pbw:sliding",
+        "slv"
+      ],
+      "need_extra": [
+        [
+          "F1w",
+          "Washer 50 OD × 3",
+          108
+        ],
+        [
+          "F1a",
+          "Washer 34 OD × 3",
+          108
+        ]
+      ],
+      "do": [
+        "Every crossing under L2 to L7 at C3 to C20: 108 in all.",
+        "Drop the sleeve into the slot over the purlin's hole, so it stands on the purlin web.",
+        "Bolt through the sleeve from the bay side, a 50 OD washer under the head (the cleat side).",
+        "A 34 OD washer and the nut inside the C.",
+        "<b>Do the nut up tight on the sleeve.</b> The bolt pulls the web onto leg B; the sleeve takes the clamp, so the cleat still slides."
+      ],
+      "check": [
+        "Every sliding bolt on its sleeve, its nut tight.",
+        "At 10 to 25 °C each bolt sits about 14 from the heel end of its slot."
+      ],
+      "watch": [
+        "Never leave out a sleeve or swap the 50 OD washer for a small one. Without them the bolt clamps the cleat and the purlin can't grow: about 23 at the rear end at 180 °C."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            1195,
+            -190,
+            262
+          ],
+          "az": 55,
+          "el": 22,
+          "d": 360
+        },
+        "fade": 0.15,
+        "labels": [
+          {
+            "text": "F1w 50 OD washer under the head",
+            "keys": [
+              "pb:L4 to its cleat at C4 "
+            ]
+          },
+          {
+            "text": "A3 sliding cleat, leg B",
+            "at": [
+              1245,
+              -195,
+              240
+            ]
+          }
+        ],
+        "caption": "C4 under L4, from the bay side."
+      },
+      "insets": [
+        {
+          "cam": {
+            "conn": "slide",
+            "zoom": 0.35
+          },
+          "fade": 0.15,
+          "new": [
+            "slv:L4 at C4$"
+          ],
+          "new2": [
+            "xcs:C4 under L4"
+          ],
+          "caption": "Cut through the bolt: the sleeve in the slot, on the purlin web.",
+          "labels": [
+            {
+              "text": "F1t sleeve",
+              "at": [
+                1190,
+                -196,
+                276
+              ]
+            }
+          ]
+        },
+        {
+          "cam": {
+            "target": [
+              2390,
+              -1965,
+              263
+            ],
+            "az": 245,
+            "el": 35,
+            "d": 700
+          },
+          "cut": {
+            "cy": -2040,
+            "cyf": true
+          },
+          "fade": 0.25,
+          "new2": [
+            "xcs:C6 under L2"
+          ],
+          "caption": "Wall purlin L2 at C6 (edge purlin cut away): the head in the 145 bay.",
+          "labels": [
+            {
+              "text": "F1 wall purlin bolt",
+              "keys": [
+                "pbw:L2 to its cleat at C6 "
+              ]
+            }
+          ]
+        }
+      ],
+      "ref": {
+        "manual": "phase 4",
+        "sheets": [
+          "03",
+          "04",
+          "08"
+        ]
+      }
+    },
+    {
+      "id": "4.5",
+      "title": "Check every crossing and write it down",
+      "where": "site",
+      "people": "2 people",
+      "need": [
+        [
+          "—",
+          "Feeler gauge 0.3",
+          1
+        ],
+        [
+          "—",
+          "Paint marker",
+          1
+        ]
+      ],
+      "do": [
+        "At every sliding crossing, nut tight: a <b>0.3 feeler passes</b> between the cleat and the 50 OD washer.",
+        "Paint-mark every leg B nut.",
+        "Measure each sliding bolt's centre from the heel of its cleat.",
+        "Write each one down: hold point 6 needs them."
+      ],
+      "check": [
+        "All 118 leg B bolts tight and paint-marked; 20 fixed-crossing screws in.",
+        "Every sliding bolt on its sleeve, a 0.3 feeler free under its 50 OD washer, its position written down.",
+        "Bolt centres 42 to 65 from the heel. Outside that, stop and ask."
+      ],
+      "pic": {
+        "diagram": "dwg:slide",
+        "caption": "Sheet 08, detail 3: the sliding crossing bolt."
+      },
+      "ref": {
+        "manual": "phase 4",
+        "sheets": [
+          "03",
+          "04",
+          "08"
+        ]
+      }
+    }
+  ]
+}

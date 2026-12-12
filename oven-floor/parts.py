@@ -341,9 +341,9 @@ def build():
 
     # ------------------------------------------------------------ phase 2: crossing cleats bolted to the cross purlins
     db.T("xcf", "A2", "Crossing cleat, fixed: 75 × 75 × 6 angle, 160 long",
-         f"At C1 and C2, the fixed point. Leg A on the cross purlin web, cut away above 73 so the strips pass over it; leg B on the top purlin web. Round 18 holes {CL['g']} from the heel: leg A {Z_HA - CL['z0']:.0f} up, leg B {Z_HB - CL['z0']:.0f} up.", 2, "cleat")
+         f"At C1 and C2, the fixed point. Leg A on the cross purlin web, cut away above 73 so the strips pass over it; leg B on the top purlin web. Round 18 holes {CL['g']} from the heel: leg A {Z_HA - CL['z0']:.0f} up, leg B {Z_HB - CL['z0']:.0f} up. Handed: make half of them the mirror image of the rest.", 2, "cleat")
     db.T("xcs", "A3", "Crossing cleat, sliding: 125 × 75 × 6 angle, 160 long",
-         f"At C3 to C20. The 75 leg (A) on the cross purlin web, cut away above 73, round 18 hole {CL['g']} from the heel, {Z_HA - CL['z0']:.0f} up. The 125 leg (B) on the top purlin web: {CL_SLIDE['slot_w']} slot along it, {Z_HB - CL['z0']:.0f} up, bolt centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel.", 2, "cleat")
+         f"At C3 to C20. The 75 leg (A) on the cross purlin web, cut away above 73, round 18 hole {CL['g']} from the heel, {Z_HA - CL['z0']:.0f} up. The 125 leg (B) on the top purlin web: {CL_SLIDE['slot_w']} slot along it, {Z_HB - CL['z0']:.0f} up, bolt centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel. Handed: make half of them the mirror image of the rest.", 2, "cleat")
     db.T("cb", "F1", "M16 × 35 bolt, galv, 2 washers, nut (cleat to cross purlin)",
          "Through leg A and the cross purlin's upper punched hole. Head on the cleat, nut inside the C. Tight.", 2, "bolt")
     for k in CLEATED_CPS:
@@ -457,7 +457,7 @@ def build():
          f"Laid on the cross purlins in the bays between the top purlins, after the purlins: {STRIP_GAP} clear of a purlin's lips and of the crossing cleats on a web side. "
          f"No holes, no notches. From {STRIP_GAP} behind the front closer (x = {th(STRIP_X0)}) to the rear end; end joints on the middle of the {', '.join(f'C{k + 1}' for k in STRIP_JOINT_CPS[:-1])} and C{STRIP_JOINT_CPS[-1] + 1} flanges. "
          f"The x = {th(NOG_PRESS[0])} and x = {th(NOG_PRESS[1])} noggins push it down {SHEET_T:g} where they cross it; the rear closer sits on it over C{len(CPX)}. "
-         f"It carries the insulation and, on C{FIXED_CPS[-1] + 1}, holds C{FIXED_CPS[-1] + 1} back as the floor cools: screws 150 apart or closer there.", 4, "sheet", unit="strip")
+         f"It carries the insulation and, on C{FIXED_CPS[-1] + 1}, holds C{FIXED_CPS[-1] + 1} back as the floor heats up (strips can only pull): screws 150 apart or closer there.", 4, "sheet", unit="strip")
     db.T("ss", "F3b", "10g-16 × 16 wafer-head self-drilling screw (strip to cross purlin)",
          f"Strips to the cross purlin top flanges, at most 300 apart across each strip (150 on C{FIXED_CPS[-1] + 1}), clear of the noggins. A row 16 each side of every end joint.", 4, "screw")
     joints = [CPX[k] + CP_DIR[k] * PB / 2 for k in STRIP_JOINT_CPS]
@@ -694,7 +694,7 @@ def build():
             for edge, off in ((w, 0), (w + d * RUNNER["w"], 125)):
                 y0_, y1_ = (w - d * 4, w) if edge == w else (edge, edge + d * 4)
                 for (sa, sb) in stitch(r0, r1_, 40, 250, off, 0):
-                    db.add("rweld", f"Runner weld, L{li + 1}", boxes=[bx(sa, sb, y0_, y1_, Z_PLB - 4, Z_PLB, "weld")])
+                    db.add("rweld", f"Runner weld, L{li + 1}" + ("" if hot else ", apron"), boxes=[bx(sa, sb, y0_, y1_, Z_PLB - 4, Z_PLB, "weld")])
             r1 = min(p1, HOT_RAIL1) if hot and p1 == HOT1 else p1
             hv = Z_V - Z_PLT                                    # square-cut toes: stands on the inner toe corners
             poly = [(w - V_TOE_OUT, Z_PLT + hv - V_TOE_OUT), (w, Z_V), (w + V_TOE_OUT, Z_PLT + hv - V_TOE_OUT), (w + V_TOE_IN, Z_PLT),
@@ -702,7 +702,7 @@ def build():
             db.add(kv, f"V rail on L{li + 1}, x {p0:g} to {r1:g}", prisms=[dict(x0=p0, x1=r1, poly=poly)], length=r1 - p0)
             for s in (-1, 1):
                 for (sa, sb) in stitch(p0, r1, 50, 200, 0 if s < 0 else 100, 10):
-                    db.add("weld", f"Rail weld, L{li + 1}", boxes=[bx(sa, sb, w + s * (V_TOE_IN + 3), w + s * (V_TOE_IN + 8.5), Z_PLT, Z_PLT + 5, "weld")])
+                    db.add("weld", f"Rail weld, L{li + 1}" + ("" if hot else ", apron"), boxes=[bx(sa, sb, w + s * (V_TOE_IN + 3), w + s * (V_TOE_IN + 8.5), Z_PLT, Z_PLT + 5, "weld")])
             yb = w + d * BASE_BOLT_Y
             xb_ = plate_bolts(p0, p1)
             mid = len(xb_) // 2
@@ -1054,7 +1054,7 @@ def conns():
       f"They start {STRIP_GAP} behind the front closer (x = {th(STRIP_X0)}, on the C2 flange) and run to the rear end. End joints butt on the middle of the C6, C11 and C16 flanges "
       f"(x = {th(jx)}, {th(jx + 3000)}, {th(jx + 6000)}): every strip is 3 000 long except the front ones ({th(jx - STRIP_X0)}). "
       f"The x = 0 and x = 11 100 noggins hang flush with the purlins and push the strip under them down {SHEET_T:g}: it bends that easily between the cross purlins. The rear closer sits on the strips over C21. "
-      f"Screws 3.7 of steel, at most 300 apart across each strip on every cross purlin (150 on C{FIXED_CPS[-1] + 1}, where the strips also hold C{FIXED_CPS[-1] + 1} back as the floor cools), one row 16 each side of a joint, none under the noggins. "
+      f"Screws 3.7 of steel, at most 300 apart across each strip on every cross purlin (150 on C{FIXED_CPS[-1] + 1}, where the strips also hold C{FIXED_CPS[-1] + 1} back as the floor heats up), one row 16 each side of a joint, none under the noggins. "
       "Lay them from the middle bay outward, kneeling on crawl boards that span at least two top purlins: a strip or a single purlin flange will not take a person.",
       "From above, down the bay, before the top purlin bolts go in (their heads overhang the strip edges) and before the noggins: a 150 bit extension reaches the narrow bays.",
       V("Strip end joint, cut", 4, (jx, -700, Z_ST - 41), 90, 22, 600, "Cut along the floor: two strips butt on the middle of the C6 flange, one screw row each side.", cy=-700),
@@ -1071,7 +1071,7 @@ def conns():
       f"Leg B has a {CL_SLIDE['slot_w']} slot along it, bolt centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel. The sleeve stands on the purlin web through the slot and is {SLEEVE_X['L'] - CL['t']:g} longer than the cleat leg is thick, so the nut goes up tight against the sleeve while the cleat stays free between web and washer, even with zinc on both and the angle on the thick side of its tolerance. File any zinc runs off leg B within 30 of the slot: a 27.5 plug must pass the whole slot. With the nut tight, a 0.3 feeler passes between the cleat and the 50 OD washer at every sliding crossing. "
       f"At 10 to 25 °C the bolt sits {CL_SLIDE['cold'] - CL_SLIDE['c0']} from the heel end of the slot (the purlin's holes are punched {CL_SLIDE['cold']} past the cross purlin web); it moves away from the heel as the purlin grows, about {GROW_C20:.0f} at C20 at {T_RUN} °C, with {CL_SLIDE['c1'] - CL_SLIDE['cold']} available. "
       "The 50 OD washer spans the slot, so the cleat also holds the purlin sideways and down. Normal nuts: done up tight on the sleeve, they have nothing to work loose against.",
-      "After the strips and the fixed crossings. Drop the sleeve into the slot, roughly central, then the bolt through it from the bay side, and do the nut up tight on the sleeve.",
+      "After the strips and the fixed crossings. Drop the sleeve into the slot at the hole, then the bolt through it from the bay side, and do the nut up tight on the sleeve.",
       V("Sliding crossing, cut", 4, (xs4, w4 + 12, Z_HB), 150, 14, 380, "Cut through the bolt at C4: the sleeve through the cleat's slot standing on the purlin web, the 50 OD washer over it, the nut inside the C.", cx=xs4),
       under_head=[W16H], under_nut=[W16], nut=NUT16, L=BOLT_L, qty="{pb} rail + {pbw} wall F1 bolts, of which {slv} sliding (F1t sleeves, F1w washers)")
     C("wall-cp", "Wall purlins", ["wp", "pbw"], "As the rail purlins",
@@ -1401,8 +1401,8 @@ def schedules(db):
     ehx = ", ".join(str(round(xw - d * EDGE_CL["g"] - X0)) for xw, d in zip(CPX, CP_DIR))
     CUT.append(("A14", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - X0, n("bep"), "Base edge purlins, one each side. Punch hole pairs at " + ehx + " from the front end (both holes used: the edge brackets)", "from the coil"))
     CUT.append(("A15", "75 x 75 x 6 angle", EDGE_CL["L"], n("ecl"), f"Edge brackets, cross purlin to base edge purlin: two round 18 holes in each leg, {EDGE_CL['g']} from the heel, {HOLE_IN - EDGE_CL['z0']} and {PD - HOLE_IN - EDGE_CL['z0']} up", "from the A2 bars"))
-    CUT.append(("A2", "75 x 75 x 6 angle", CL["H"], n("xcf"), f"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes {CL['g']} from the heel, leg A {Z_HA - CL['z0']:.0f} up, leg B {Z_HB - CL['z0']:.0f} up", f"{nb['A2']} x 6 m, with A15"))
-    CUT.append(("A3", "125 x 75 x 6 angle", CL["H"], n("xcs"), f"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole {CL['g']} from the heel {Z_HA - CL['z0']:.0f} up; 125 leg: {CL_SLIDE['slot_w']} slot {Z_HB - CL['z0']:.0f} up, centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel", f"{nb['A3']} x 6 m"))
+    CUT.append(("A2", "75 x 75 x 6 angle", CL["H"], n("xcf"), f"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes {CL['g']} from the heel, leg A {Z_HA - CL['z0']:.0f} up, leg B {Z_HB - CL['z0']:.0f} up; handed: {n('xcf') // 2} as drawn, {n('xcf') // 2} mirror image", f"{nb['A2']} x 6 m, with A15"))
+    CUT.append(("A3", "125 x 75 x 6 angle", CL["H"], n("xcs"), f"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole {CL['g']} from the heel {Z_HA - CL['z0']:.0f} up; 125 leg: {CL_SLIDE['slot_w']} slot {Z_HB - CL['z0']:.0f} up, centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel; handed: {n('xcs') // 2} as drawn, {n('xcs') // 2} mirror image", f"{nb['A3']} x 6 m"))
     hx = lambda w, d: ", ".join(str(round(cl + CP_DIR[k] * 0 + (-CP_DIR[k]) * (CL["g"] if k in FIXED_CPS else CL_SLIDE["cold"]) - w)) for k, cl in enumerate(CPX) if k in CLEATED_CPS and w <= cl - 1)
     CUT.append(("A4", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - X0, n("lp"), "Rail purlins L3-L6. Punch hole pairs at " + hx(X0, 0) + " from the front end", "from the coil"))
     CUT.append(("A5", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - XT, n("wp"), "Wall purlins L2, L7. Punch hole pairs at " + hx(XT, 0) + " from the front end", "from the coil"))
@@ -1416,7 +1416,7 @@ def schedules(db):
     for L, q in cold_bp.items():
         CUT.append(("A8c", f"{BASE_W} x {BASE_T} flat", L, q, "Apron rail base plate. Round 13 holes", ""))
     for i, (L, q) in enumerate(sorted(vr.items(), reverse=True)):
-        CUT.append((f"A9{chr(97 + i)}", "50 x 50 x 6 angle", L, q, "Hot V rail, square ends, " + ("door end" if i == 0 else f"rear end (stops {HOT1 - HOT_RAIL1:g} short of the plate for the end stop)"), f"{nb['A9']} x 6 m, with A9c" if i == 0 else ""))
+        CUT.append((f"A9{chr(97 + i)}", "50 x 50 x 6 angle", L, q, "Hot V rail, square ends, " + ("door end (needs a full 6 000 bar, or have it cut to length)" if i == 0 else f"rear end (stops {HOT1 - HOT_RAIL1:g} short of the plate for the end stop)"), f"{nb['A9']} x 6 m, with A9c" if i == 0 else ""))
     for L, q in cold_vr.items():
         CUT.append(("A9c", "50 x 50 x 6 angle", L, q, "Apron V rail", ""))
     CUT.append(("A10", f"{STOP['leg']} x {STOP['leg']} x {STOP['t']} angle", STOP["L"], n("stop"), "Rail end stops, shop welded across the base plate", "1 x 0.6 m"))
@@ -1516,7 +1516,7 @@ def schedules(db):
            ("F3f", "10g-16 x 16 hex self-drilling screw", n("tsl"), "Wall track legs into the panels, edge flashings to the purlin lips, rear flashing to the rear closer web"),
            ("F5", "M10 x 40 bolt 8.8 + 30 OD x 3 washer + 24 OD x 6 spacer + M10 steel rivnut (knurled, open end)", n("rn") + n("rns") + n("rnc"), f"Rail base plates, {BASE_BOLT_Y} off the rail line on the flange side (A8b: the last at x = {th(STOP['x'] - 30)}, clear of the end stop); high-temperature threadlocker (230 C or more), about 25 Nm"),
            ("F5s", f"Sleeve 16 OD x 11 ID x {SLEEVE['L']:g} long (steel tube), ends square", n("rns"), "In the 17 x 30 slots of the hot base plates, standing on the spacer"),
-           ("F7", "Steel pack 75 x 75 (plates 1, 2, 5, 10 mm)", n("shim"), "Under each cross purlin at every top purlin line inside the edges, and under the base edge purlins at every cross purlin. At most 3 plates per pack. Plate quantities from the phase 1 slab survey, plus 15 %"),
+           ("F7", "Steel pack 75 x 75 (plates 1, 2, 5, 10 mm)", n("shim"), "Under each cross purlin at every top purlin line inside the edges, and under the base edge purlins at every cross purlin. At most 3 plates per pack. Plate quantities from the slab survey, plus 15 %"),
            ("F8", "High-temp silicone, 260 C+", "4 tubes", "Only where nothing moves, and only outside: the front tracks' outer legs to the front panels, the side flashing laps. Never inside the oven or between the pans and the walls: silicone craters powder coat")]
     n_outer = sum(q for (w, L, up, notch), q in pans.items() if up)
     chq_pieces = [(round(b[0][3] - b[0][2]), round(b[0][1] - b[0][0])) for k in ("chq", "cpc", "tcv") for p in by.get(k, []) for b in [p["b"]]]
@@ -1535,18 +1535,18 @@ def schedules(db):
              ("3.0 galv sheet 1250 x 3000 (pans)", pan_nest["1250 x 3000"]), ("or 3.0 galv sheet 1500 x 3000 (pans)", pan_nest["1500 x 3000"]),
              ("6 mm chequer plate 1200 x 2400", chq_sheets), (f"Rockwool slab {SLAB['L']} x {SLAB['W']} x {SLAB['T']} (layer 1)", slabs1),
              (f"Rockwool slab {SLAB2['L']} x {SLAB2['W']} x {SLAB2['T']} (layer 2)", slabs2), ("Soft stone-wool roll 50 mm, m2", math.ceil(soft_m * 0.44 * 1.1)),
-             ("Wall base track S12, 1.2 galv U, folded in 6 m lengths", math.ceil(trk_total / 5800) + 1),
-             (f"Front wall tracks S12f, 2.5 galv U, 52 inside, 40 legs, {trkf_L} long, folded", n("trkf")),
+             (f"Wall base track S12, 1.2 galv U, folded in 6 m lengths: order once RDM answers hold point {HP['rdm']}", math.ceil(trk_total / 5800) + 1),
+             (f"Front wall tracks S12f, 2.5 galv U, 52 inside, 40 legs, {trkf_L} long, folded: order once RDM answers hold point {HP['rdm']}", n("trkf")),
              ("Side flashing S10, 0.55 galv, folded 6 m lengths", n("fls")), ("Apron flashing S10a, 0.55 galv, folded 0.5 m lengths", n("fla")),
              ("Rear flashing S11, 0.55 galv, folded 4.5 m length", n("flr")),
              ("Glass-fibre gasket tape 50 x 3, m", math.ceil(gsk_m * 1.1 / 5) * 5),
-             (f"Fold the {n_outer} outer pans (S5, S5a, S6) at the supplier: an {PAN_UP} upstand on 2 990 x 3 needs a 3 m press brake", n_outer),
+             (f"Fold the {n_outer} outer pans (S5, S5a, S6) at the supplier: an {PAN_UP} upstand on 2 990 x 3 needs a 3 m press brake; notch and book them once RDM answers hold point {HP['rdm']}", n_outer),
              ("Construction adhesive, cartridges (a dab under every pack)", 3),
              ("High-temperature threadlocker, 230 C or more, bottles (base-plate bolts)", 1),
              ("HOT SURFACE labels (front closer, both sides of the doors, and each apron rail)", 2 + len(VR)),
              ("Spare self-drilling screws: 10 % of each of F3a to F3f, rounded up to whole boxes", "10 %"),
              ("Spare M16 sets (bolt, two washers, nut)", 20), ("Spare sleeves F1t and 50 OD washers", 10), ("Spare M10 rivnuts", 10)]
-    TOOLS = [("Right-angle drill, or a right-angle head no more than 75 long, 1/4 hex", "edge purlin screws inside the C, noggin cleat screws in the narrow bays"),
+    TOOLS = [("Right-angle drill, or a right-angle head no more than 75 long, 1/4 hex", "edge purlin screws inside the C, noggin cleat screws in the narrow bays, apron front noggin screws into C1, fixed-crossing screws at C1 and C2"),
              ("Stubby magnetic 5/16 setters, no more than 30 long", "3"),
              ("Hex extensions 150 and 250", "strip screws in the narrow bays, from above"),
              ("24 ring spanners and 1/2 drive 24 sockets", "2 of each: M16 nuts inside the C, reached between the lips"),
@@ -1576,7 +1576,8 @@ def site_rules():
             f"a person, and the drop is about {round(Z_P - Z_ST, -1):.0f} onto steel edges. Lay the strips from the middle bay outward."),
         (5, f"The two x = 0 noggins between the wall purlins and the outer rail purlins (coped both ends) go in without their cleats: lower each at about 40° "
             f"between x = {_sp(xs_nog[0])} and {_sp(xs_nog[1])}, clear of the leg B nuts, swing it square, then slide the cleats in through the open sides "
-            "of the purlins and screw them. The door-post stiffeners can go in first."),
+            "of the purlins. Screw their noggin legs, and their purlin legs at the wall purlins. At the outer rail purlins the purlin legs take the "
+            "back-to-back screws, driven from the wider bay once the middle noggins are in. The door-post stiffeners can go in first."),
         (len(PHASES), "HOT SURFACE at the door threshold: while the oven runs, and for about an hour after, the apron rails and plates run at about 60 to 150 °C and the pan edges "
             "inside the door at about 50 to 140 °C. Put the HOT labels on the front closer and on each apron rail, and wear gloves there."),
         (len(PHASES), "Running rule: preheat the oven empty and roll the racks out before you switch off, so no racks sit on the rails while the floor "
@@ -1594,6 +1595,9 @@ def _sp(v):
     return s.replace(",", " ").replace("-", "−")
 
 
+HP = dict(owner=1, slab=2, punch=3, rdm=4, square=5, close=6, heat=7, order=8, rack=9, eng=10)     # hold point numbers
+
+
 def holds(db=None):
     """The hold points as (number, when, text). Each document formats them its own way; every number comes from the model.
     The engineer's is always the last one."""
@@ -1609,7 +1613,7 @@ def holds(db=None):
     diag = math.hypot(X1 - X0, 2 * BEP_W)
     acc = (CL_SLIDE["c0"] + 2, math.floor(CL_SLIDE["c1"] - GROW_C20 - 2))
     n_rn = cnt["rn"] + cnt["rns"] + cnt["rnc"]
-    H = dict(owner=1, slab=2, punch=3, rdm=4, square=5, close=6, heat=7, order=8, rack=9, eng=10)
+    H = HP
     post_s = [s for s in STIFF["y"] if s >= WALL["front_y"][0]]           # stiffeners under the front wall line
     post_in = min(STIFF["y"]) - STIFF["leg"]                             # how far in a post can stand if the pan notch moves
     apron = max(b[5] for p in db.parts if p["t"] == db.tix["chq"] for b in p["b"]) + SHIM   # apron top above the slab
@@ -1627,13 +1631,13 @@ def holds(db=None):
          f"edge, and whether there is a damp-proof membrane; a plan of every joint, saw cut and crack with the pack spots on it; levels at every pack "
          f"spot, and at 300 centres along the flashing lines (grind any bump that would come within 2 of a hem). "
          f"Pick a datum spot for a {SHIM:g} pack: a spot up to {SHIM - PACK_MIN:g} higher takes a thinner pack (down to {PACK_MIN:g}) and anything "
-         f"higher is ground; a spot up to {PACK_MAX - SHIM:g} lower takes a thicker one (up to {PACK_MAX:g}); any lower, stop and ask. Send the survey to the engineer (hold point {H['eng']}) before the floor goes down."),
+         f"higher is ground; a spot up to {PACK_MAX - SHIM:g} lower takes a thicker one (up to {PACK_MAX:g}); any lower, stop and ask. Write each pack size in the pack table on the plans and order the plates from it. Send the survey and your rack data (hold point {H['owner']}) to the engineer (hold point {H['eng']}): they need them before you roll the rest of the purlins."),
         (H["punch"], "first pieces off the roll-former, before you roll the rest",
          f"Roll and punch one rail purlin (A4) and one base edge purlin (A14). Lay them side by side, webs up, front ends flush. At {fixed} their hole pairs "
          f"line up within 1; at C3 to C20 the A4 pair sits {CL_SLIDE['cold'] - CL['g']} further back, within 3. Check a wall purlin (A5) the same way, its "
          f"front end {XT - X0} back. Out? Fix the length setting and try again. Paint FRONT on the front end of every A4, A5 and A14 as it comes off: a "
          f"right-hand piece is the same part turned upside down, never end for end. Measure the clear height between the flanges inside the A4 and write it down: the A12 and A18 stiffeners are cut to it (about {BEAR['L']:.0f}), then galvanised. Measure the inside radius of a web-to-flange bend on an offcut and "
-         f"send it to the engineer (hold point {H['eng']})."),
+         f"send it to the engineer (hold point {H['eng']}): they sign off before you roll the rest."),
         (H["rdm"], "RDM doors and walls, before phase 5",
          f"Door posts: each stands on the front wall line (|y| {_sp(WALL['front_y'][0])} to {_sp(WALL['front_y'][1])}) over a stiffener ("
          f"{' or '.join(_sp(s) for s in post_s)} out from the centreline); one further in (down to {_sp(post_in)}) moves the pan notch and the front track, so say "
@@ -1669,7 +1673,7 @@ def holds(db=None):
          f"{apron / 3:.0f}, at most {RISER_MAX}; treads 280 or more), stands outside the door swing. The buffers are on the end stops. Paint "
          f"witness marks on the slab at the four corners of the base frame and read them monthly for the first year: more than {MOVE_MAX} of movement, stop "
          f"and call the engineer."),
-        (H["eng"], "engineer, before you roll the purlins and before loading racks",
+        (H["eng"], "engineer, before you roll the rest of the purlins and before loading racks",
          f"This is a concept design with rough hand checks, good to about 1 t per wheel. Have it signed off with your real rack data (hold point {H['owner']}). "
          f"The engineer checks: (1) the {PT:g} webs and flanges where each top purlin sits straight on a cross purlin, with no plate between: one wheel, and "
          f"two wheels within about 450 of one crossing (racks back to back), using the bend radius from hold point {H['punch']}. A rough guide: it passes "
@@ -1679,7 +1683,9 @@ def holds(db=None):
          f"stiffeners; where a crossing falls short (C21, under the rear ends, is the next closest), the engineer details stiffeners like them for it (a top purlin slides up to {GROW_C20:.0f} over its cross purlin when hot). (2) The fixed point, {c_fix} ({fixed.split(' and ')[0]} adds little along the oven): the {cnt['xcf']} fixed cleats and "
          f"{cnt['fxs']} fixed-crossing screws hold 0.3 to 0.5 × the sum of every support force on a purlin, not just its weight. A hot purlin bows and "
          "presses hard on its end crossings: about 10 kN a rail purlin with no racks, 15 kN at the first heat-up, plus the wheel loads. Check both ways: "
-         f"heating pushes the purlins toward the door; cooling pulls them back, and then only the strips and {c_fix}'s own packs hold it. Check the wall purlins "
+         f"as the floor heats, the top purlins push {c_fix} toward the door and the strips pull it back; as it cools, they pull {c_fix} toward the rear and "
+         f"the strips can't push, so only {c_fix}'s own packs and the base edge purlins hold it (through the cross purlins bending sideways, which is soft at "
+         f"the rail lines). Check the wall purlins "
          f"too, with the gasket drag and the front wall (hold point {H['rdm']}). The simplest fix if it is short is the running rule: preheat the oven "
          f"empty and roll the racks out before you switch off. If that rule can't be kept, the engineer designs a horizontal brace in the "
          f"{fixed.split(' and ')[0]}–{c_fix} bay. (3) The end stops: a buffer on each stop face or on each rack (a steel spring, or a rubber rated "
@@ -1690,7 +1696,13 @@ def holds(db=None):
          f"the site needs it, four seismic stops at the base edge purlin ends with 10 clear, that never touch in normal use, designed after the slab "
          f"survey and clear of the flashings. (5) The slab, from the survey (hold point {H['slab']}): the engineer accepts it, "
          "limits the wheel loads, or orders pads. Where the slab is under 125 thick or under 25 MPa, or a rail-line pack spot is within 150 of a joint or crack: "
-         "saw-cut 500 × 500, break out, recompact and cast a 200 thick pad flush with the slab. Where a pack lands on a working crack, repair the slab."),
+         "saw-cut 500 × 500, break out, recompact and cast a 200 thick pad flush with the slab. Where a pack lands on a working crack, repair the slab. "
+         f"(6) The ends of the floor when hot: a rail purlin runs hotter at its top than at its bottom, so it bows and tries to lift off C{FIXED_CPS[-1] + 2} "
+         f"and C{len(CPX) - 1}. Nothing holds the cross purlins down, so the last few at each end lift with it, from a few tenths to a few mm depending on how "
+         f"much hotter the top flange runs (more at the first heat-up). Check the rail level (±{RAIL_LEVEL_TOL:g}) when hot, and that the packs there don't walk. "
+         f"(7) C{len(CPX)}, which has no cleats, takes the biggest press from that bow and the full slide: check the drag and the roll on it both ways "
+         f"(its edge brackets hold it, and the strips only while the floor heats). (8) The wall purlins sit under the wall base, not the pans, so they run "
+         f"cooler and grow less than the rail purlins: check the x = {_sp(next(r[0] for r in NOG if r[4] == 'under rear wall'))} noggin and the rear closer's cleats for the difference at the rear (a few mm)."),
     ]
 
 

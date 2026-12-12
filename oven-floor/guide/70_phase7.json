@@ -1,0 +1,1043 @@
+{
+ "section": "stage",
+ "stage": 7,
+ "name": "Floor pans and V rails",
+ "steps": [
+  {
+   "id": "7.1",
+   "title": "Lay the pans in the three middle runs",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "pan:^Run [234],"
+   ],
+   "need": [
+    [
+     "S3",
+     "Floor pan 852 wide, 2 990 long",
+     6
+    ],
+    [
+     "S4",
+     "Floor pan 852 wide, 2 355 long (rear piece)",
+     2
+    ],
+    [
+     "S7",
+     "Floor pan 256 wide, 2 990 long",
+     3
+    ],
+    [
+     "S8",
+     "Floor pan 256 wide, 2 355 long (rear piece)",
+     1
+    ],
+    [
+     "—",
+     "String line",
+     1
+    ]
+   ],
+   "do": [
+    "Stretch a string line across at <b>x = −145</b>.",
+    "Lay each run's front piece to the line: it goes 15 onto the front closer's top flange.",
+    "Lay each run loose on the wool in four pieces: −145 → 2 845, 2 795 → 5 785, 5 735 → 8 725, 8 675 → 11 030.",
+    "Lap the ends 50, <b>door-end piece on top</b>."
+   ],
+   "check": [
+    "S3 and S4 (852 wide) in the two runs either side of the middle run of S7 and S8 (256 wide).",
+    "Each run: three 2 990 pieces and a 2 355 rear piece.",
+    "Every piece lies on the wool; every lap 50."
+   ],
+   "watch": [
+    "Don't screw or seal the pans down. They must be free to grow, about 23 over the full length when hot."
+   ],
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -2175,
+      220,
+      11300,
+      2175,
+      446
+     ],
+     "fit": [],
+     "az": 222,
+     "el": 38,
+     "pad": 1.0
+    },
+    "labels": [
+     {
+      "text": "S3 pan, 852 wide",
+      "at": [
+       1400,
+       -700,
+       443
+      ]
+     },
+     {
+      "text": "S7 pan, 256 wide",
+      "at": [
+       1900,
+       0,
+       443
+      ]
+     },
+     {
+      "text": "S4 rear piece, 2 355",
+      "at": [
+       9800,
+       -700,
+       443
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "a": [
+       -145,
+       -1350,
+       443
+      ],
+      "b": [
+       -145,
+       1350,
+       443
+      ],
+      "style": "chalk",
+      "text": "string line x = −145",
+      "at": "a"
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -160,
+       -750,
+       440
+      ],
+      "az": 210,
+      "el": 38,
+      "d": 650
+     },
+     "lines": [
+      {
+       "a": [
+        -145,
+        -960,
+        452
+       ],
+       "b": [
+        -130,
+        -960,
+        452
+       ],
+       "style": "dim",
+       "text": "15",
+       "at": "a"
+      },
+      {
+       "a": [
+        -145,
+        -1000,
+        443.5
+       ],
+       "b": [
+        -145,
+        -350,
+        443.5
+       ],
+       "style": "chalk",
+       "text": "line x = −145",
+       "at": "a"
+      }
+     ],
+     "labels": [
+      {
+       "text": "A6 front closer, top flange",
+       "at": [
+        -175,
+        -500,
+        440
+       ],
+       "pref": [
+        0.25,
+        0.85
+       ]
+      },
+      {
+       "text": "S3 front piece",
+       "at": [
+        -40,
+        -600,
+        443
+       ],
+       "pref": [
+        0.7,
+        0.2
+       ]
+      }
+     ],
+     "caption": "The front piece on the line, 15 onto the front closer's top flange."
+    },
+    {
+     "cam": {
+      "target": [
+       2820,
+       -700,
+       446
+      ],
+      "az": 270,
+      "el": 6,
+      "d": 120
+     },
+     "cut": {
+      "cy": -700,
+      "cyf": true
+     },
+     "lines": [
+      {
+       "a": [
+        2795,
+        -700,
+        435
+       ],
+       "b": [
+        2845,
+        -700,
+        435
+       ],
+       "style": "dim",
+       "text": "50"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Door-end piece on top",
+       "at": [
+        2830,
+        -699,
+        444.5
+       ]
+      },
+      {
+       "text": "Next piece, under it",
+       "at": [
+        2870,
+        -699,
+        441.5
+       ]
+      }
+     ],
+     "caption": "Cut at a lap: lapped 50, the door-end piece on top.",
+     "new": [
+      "pan:^Run 2, piece 1"
+     ],
+     "new2": [
+      "pan:^Run 2, piece 2"
+     ]
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "05"
+    ]
+   }
+  },
+  {
+   "id": "7.2",
+   "title": "Lay the outer pans, notched pieces first",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "pann",
+    "pan:^Run [15],"
+   ],
+   "need": [
+    [
+     "S5a",
+     "Outer pan, notched at the front wall (one a side)",
+     2
+    ],
+    [
+     "S5",
+     "Outer pan 616 + 80 upstand, 2 990 long",
+     4
+    ],
+    [
+     "S6",
+     "Outer pan 616 + 80 upstand, 2 355 long (rear piece)",
+     2
+    ]
+   ],
+   "do": [
+    "Lay the notched S5a first, one on the B1 side and one on the B2 side, to the line at x = −145.",
+    "Set the upstand at the wall: it starts at x = 60, and the 214 tongue runs out through the door opening.",
+    "Lay S5, S5 and the S6 rear piece behind it, lapped 50, door-end piece on top.",
+    "At each lap, set the notched rear corner <b>inside the upstand of the piece below</b>."
+   ],
+   "check": [
+    "No pan at x < 60 beyond |y| 1 490: the front wall stands on the noggin.",
+    "Outer runs 616 wide + 80 upstand at the wall."
+   ],
+   "watch": [
+    "Nothing between the pans and the walls: the pans must be free to grow."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      100,
+      1600,
+      440
+     ],
+     "az": 225,
+     "el": 40,
+     "d": 2500
+    },
+    "labels": [
+     {
+      "text": "S5a notched pan",
+      "at": [
+       700,
+       1600,
+       443
+      ]
+     },
+     {
+      "text": "214 tongue, out through the door",
+      "at": [
+       -70,
+       1380,
+       443
+      ]
+     },
+     {
+      "text": "Upstand starts at x = 60",
+      "at": [
+       75,
+       1891,
+       510
+      ]
+     },
+     {
+      "text": "A6 noggin x = 0: front wall here",
+      "at": [
+       35,
+       1720,
+       440
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "fit": [
+       "pann",
+       "pan:^Run [15],"
+      ],
+      "az": 235,
+      "el": 40,
+      "pad": 1.04
+     },
+     "labels": [
+      {
+       "text": "S5a",
+       "keys": [
+        "pann:^Run 5"
+       ]
+      },
+      {
+       "text": "S6 rear piece",
+       "keys": [
+        "pan:^Run 5, piece 4"
+       ]
+      }
+     ],
+     "caption": "The two outer runs: S5a, S5, S5, S6."
+    },
+    {
+     "cam": {
+      "target": [
+       2821,
+       -1875,
+       470
+      ],
+      "az": 195,
+      "el": 22,
+      "d": 200
+     },
+     "cut": {
+      "cx": 2820
+     },
+     "lines": [
+      {
+       "a": [
+        2821,
+        -1892,
+        452
+       ],
+       "b": [
+        2821,
+        -1882,
+        452
+       ],
+       "style": "dim",
+       "text": "10",
+       "at": "b"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Upper piece, notched",
+       "at": [
+        2821,
+        -1860,
+        444.5
+       ]
+      },
+      {
+       "text": "Upstand of the piece below",
+       "at": [
+        2821,
+        -1890.5,
+        495
+       ]
+      }
+     ],
+     "caption": "Cut at a lap: the notched corner inside the upstand below."
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "05"
+    ]
+   }
+  },
+  {
+   "id": "7.3",
+   "title": "Set the rails on their purlins",
+   "where": "site",
+   "people": "4 people (5 988 long)",
+   "adds": [
+    "bp",
+    "run",
+    "vr",
+    "weld:L\\d$",
+    "rweld:L\\d$",
+    "pslot",
+    "stop"
+   ],
+   "need": [
+    [
+     "A8a",
+     "Door-end rail: plate A8a, runner A13a, rail A9a, 5 988",
+     4
+    ],
+    [
+     "A8b",
+     "Rear rail: plate A8b, runner A13b, rail A9b, end stop A10, 4 888",
+     4
+    ],
+    [
+     "—",
+     "24 OD × 6 spacers, from the F5 sets",
+     96
+    ],
+    [
+     "—",
+     "12 packer",
+     1
+    ]
+   ],
+   "do": [
+    "Put a 24 OD × 6 spacer on every rivnut.",
+    "Check each spacer sits <b>flat on its rivnut head</b> and every pan edge is at least 2 clear of it.",
+    "Set each rail back on the line written on it (3.5), runner over the web, door end at x = 12.",
+    "Leave a <b>12 gap at x = 6 000</b>: set it with a 12 packer.",
+    "Tuck the pan edges under the plates beside the runner: 18 on the web side, 14 on the bolt side."
+   ],
+   "check": [
+    "Every spacer flat on its rivnut head; every pan edge at least 2 clear of it.",
+    "End stop faces at x = 10 800."
+   ],
+   "watch": [
+    "Rivnut head and spacer stand 7.5, 0.5 under the 8 runner, so the runner always bears.",
+    "A plate rocks? Look for a spacer not flat on its rivnut head, or a pan edge under a spacer."
+   ],
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -2175,
+      220,
+      11300,
+      2175,
+      446
+     ],
+     "fit": [],
+     "az": 222,
+     "el": 38,
+     "pad": 1.0
+    },
+    "labels": [
+     {
+      "text": "A8a plate and A9a rail, door end",
+      "keys": [
+       "vr:L3, x 12 to"
+      ]
+     },
+     {
+      "text": "A8b plate and A9b rail, rear",
+      "keys": [
+       "vr:L3, x 6012"
+      ]
+     },
+     {
+      "text": "A10 end stop",
+      "keys": [
+       "stop:L4"
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "w": 1.4,
+     "cam": {
+      "conn": "runner",
+      "zoom": 0.85
+     },
+     "labels": [
+      {
+       "text": "A13a runner over the web",
+       "at": [
+        308,
+        1215,
+        444
+       ]
+      },
+      {
+       "text": "S3 pan, 18 under",
+       "at": [
+        308,
+        1121,
+        441.5
+       ]
+      },
+      {
+       "text": "S5a pan, 14 under",
+       "at": [
+        308,
+        1283,
+        441.5
+       ]
+      }
+     ],
+     "caption": "Cut: runner over the web, pans tucked under."
+    },
+    {
+     "cam": {
+      "conn": "splice"
+     },
+     "lines": [
+      {
+       "a": [
+        6000,
+        290,
+        458
+       ],
+       "b": [
+        6012,
+        290,
+        458
+       ],
+       "style": "dim",
+       "text": "12"
+      }
+     ],
+     "caption": "The 12 gap at x = 6 000."
+    },
+    {
+     "cam": {
+      "conn": "stop"
+     },
+     "labels": [
+      {
+       "text": "A10 end stop",
+       "keys": [
+        "stop:L6"
+       ]
+      }
+     ],
+     "caption": "The end stop on each rear plate."
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "05",
+     "07",
+     "08"
+    ]
+   }
+  },
+  {
+   "id": "7.4",
+   "title": "Bolt each plate at its fixed point",
+   "where": "site",
+   "adds": [
+    "rn"
+   ],
+   "need": [
+    [
+     "F5",
+     "M10 × 40 bolt 8.8, 30 OD × 3 washer (spacers on from 7.3)",
+     8
+    ],
+    [
+     "—",
+     "High-temperature threadlocker, 230 °C or more",
+     1
+    ],
+    [
+     "—",
+     "Torque wrench 0 to 60 Nm, M10 socket",
+     1
+    ]
+   ],
+   "do": [
+    "Find the <b>round 13 hole</b> in the middle of each hot plate: the plate's fixed point. A8a at x = 3 006, A8b at 8 416.",
+    "At 10 to 25 °C, centre the plate on this hole.",
+    "Fit the 30 OD washer and the M10 × 40 bolt with high-temperature threadlocker (hold point 8). No sleeve here: sleeves go in the slots only.",
+    "Run it down <b>finger tight only</b>. Go straight on to 7.5 on this plate: you tighten it there, once the sleeves are checked."
+   ],
+   "check": [
+    "The fixed bolt in the round hole, middle of the plate: 8 in all."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      3006,
+      1240,
+      456
+     ],
+     "az": 158,
+     "el": 14,
+     "d": 300
+    },
+    "cut": {
+     "cx": 3006
+    },
+    "labels": [
+     {
+      "text": "F5 fixed bolt, round hole",
+      "at": [
+       3006,
+       1250,
+       465
+      ]
+     },
+     {
+      "text": "A8a base plate",
+      "at": [
+       3006,
+       1275,
+       456
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       3006,
+       1235,
+       458
+      ],
+      "az": 90,
+      "el": 70,
+      "d": 520
+     },
+     "labels": [
+      {
+       "text": "F5 fixed bolt, round hole",
+       "keys": [
+        "rn:L6 at x = 3006"
+       ]
+      },
+      {
+       "text": "Slot (next step)",
+       "keys": [
+        "pslot:L6 at x = 3496"
+       ]
+      }
+     ],
+     "caption": "One fixed bolt in the middle of every hot plate; slots either side."
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "07"
+    ]
+   }
+  },
+  {
+   "id": "7.5",
+   "title": "Bolt the slotted holes on sleeves",
+   "where": "site",
+   "adds": [
+    "rns"
+   ],
+   "need": [
+    [
+     "F5",
+     "M10 × 40 bolt 8.8, 30 OD × 3 washer (spacers on from 7.3)",
+     88
+    ],
+    [
+     "F5s",
+     "Sleeve 16 OD × 11 ID × 11.5 long",
+     88
+    ],
+    [
+     "—",
+     "Threadlocker and torque wrench (from 7.4)",
+     ""
+    ],
+    [
+     "—",
+     "Feeler gauge 0.3",
+     1
+    ]
+   ],
+   "do": [
+    "Drop a sleeve into every slot: it <b>stands on the spacer</b>.",
+    "Fit the 30 OD washer and the M10 × 40 bolt with high-temperature threadlocker (hold point 8).",
+    "Tighten to about 25 Nm.",
+    "At 10 to 25 °C, check every sleeve is within ±1 of its slot centre. Out? Tap the plate along.",
+    "Then tighten the fixed bolt (7.4) to about 25 Nm.",
+    "Try a 0.3 feeler between the washer and the plate: it must pass."
+   ],
+   "check": [
+    "A sleeve in every slot, within ±1 of its centre.",
+    "Every slotted bolt tight, a <b>0.3 feeler</b> free between its washer and the plate.",
+    "Every fixed bolt tight, about 25 Nm.",
+    "Each pan edge slides by hand under the plates. No bolt goes through a pan."
+   ],
+   "tip": "The sleeve lets the bolt clamp tight while the plate slides under the washer, 1 to spare.",
+   "pic": {
+    "cam": {
+     "target": [
+      552.7,
+      1250,
+      452
+     ],
+     "az": 150,
+     "el": 16,
+     "d": 200
+    },
+    "cut": {
+     "cx": 552.7
+    },
+    "labels": [
+     {
+      "text": "F5 M10 × 40, 30 OD washer",
+      "at": [
+       552.7,
+       1262,
+       460.5
+      ]
+     },
+     {
+      "text": "F5s sleeve",
+      "at": [
+       552.7,
+       1243,
+       452
+      ]
+     },
+     {
+      "text": "F5 spacer on the rivnut",
+      "at": [
+       552.7,
+       1260,
+       444.5
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       3250,
+       1240,
+       458
+      ],
+      "az": 150,
+      "el": 40,
+      "d": 700
+     },
+     "labels": [
+      {
+       "text": "F5 bolt on a sleeve, in a slot",
+       "keys": [
+        "rns:L6 at x = 3496"
+       ]
+      },
+      {
+       "text": "F5 fixed bolt (7.4)",
+       "keys": [
+        "rn:L6 at x = 3006"
+       ]
+      }
+     ],
+     "caption": "A sleeve and a bolt in every slot either side of the fixed bolt."
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "07"
+    ]
+   }
+  },
+  {
+   "id": "7.6",
+   "title": "Check the rails and string-line them",
+   "where": "site",
+   "need": [
+    [
+     "—",
+     "Laser or water level, 20 m steel tape, string line",
+     ""
+    ]
+   ],
+   "do": [
+    "Check the rail apexes line up and are level across the 12 gap at x = 6 000.",
+    "Break the rail-head edges at the gap 2 × 45°.",
+    "String-line every rail and check it is level.",
+    "Measure the first rail top: about 498.",
+    "Send the figure to RDM."
+   ],
+   "check": [
+    "Rails straight ±1 in any 3 m.",
+    "Gauge 1 000 ±2; level across each pair ±1.",
+    "12 gap at x = 6 000 in plate and rail; apexes level across it.",
+    "First rail top measured and the figure sent to RDM."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      6006,
+      200,
+      480
+     ],
+     "az": 250,
+     "el": 14,
+     "d": 330
+    },
+    "cut": {
+     "cy": 150,
+     "cyf": true
+    },
+    "new": [],
+    "lines": [
+     {
+      "a": [
+       6000,
+       149,
+       453
+      ],
+      "b": [
+       6012,
+       149,
+       453
+      ],
+      "style": "dim",
+      "text": "12"
+     }
+    ],
+    "labels": [
+     {
+      "text": "A9a rail, door end",
+      "at": [
+       5940,
+       179.5,
+       477.6
+      ]
+     },
+     {
+      "text": "A9b rail, rear",
+      "at": [
+       6080,
+       179.5,
+       477.6
+      ]
+     },
+     {
+      "text": "Rail-head edges: break 2 × 45°",
+      "at": [
+       6013,
+       200,
+       496
+      ],
+      "pref": [
+       0.4,
+       0.08
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       3000,
+       0,
+       470
+      ],
+      "az": 180,
+      "el": 6,
+      "d": 1700
+     },
+     "cut": {
+      "cx": 3000
+     },
+     "new": [],
+     "lines": [
+      {
+       "a": [
+        3000,
+        -1200,
+        540
+       ],
+       "b": [
+        3000,
+        -200,
+        540
+       ],
+       "style": "dim",
+       "text": "1 000"
+      },
+      {
+       "a": [
+        3000,
+        200,
+        540
+       ],
+       "b": [
+        3000,
+        1200,
+        540
+       ],
+       "style": "dim",
+       "text": "1 000"
+      }
+     ],
+     "caption": "Gauge 1 000 on each pair (cut across)."
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "07"
+    ]
+   }
+  },
+  {
+   "id": "7.7",
+   "title": "Screw the threshold covers down",
+   "where": "site",
+   "adds": [
+    "tcv",
+    "tcs"
+   ],
+   "do": [
+    "Lay one cover each side of the doors, in front of the wall, on the front closer's top flange and the wall purlin's.",
+    "Set it at x = −195 to −5, |y| 1 492 to 1 946: 1.5 clear of where the front track goes.",
+    "Screw 4 F3a into the front closer at x = −165, |y| 1 520, 1 640, 1 760, 1 845.",
+    "Screw 2 F3a into the wall purlin at |y| 1 914, x = −165 and −40."
+   ],
+   "check": [
+    "Both covers flat on the front closer and the wall purlin, 12 screws in.",
+    "Back edges at x = −5, clear of the front track's place."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      -100,
+      1720,
+      446
+     ],
+     "az": 160,
+     "el": 40,
+     "d": 1300
+    },
+    "labels": [
+     {
+      "text": "S9b threshold cover",
+      "keys": [
+       "tcv:right"
+      ]
+     },
+     {
+      "text": "F3a into the front closer",
+      "keys": [
+       "tcs:^Threshold cover screw$"
+      ]
+     },
+     {
+      "text": "F3a into the wall purlin",
+      "keys": [
+       "tcs:wall purlin"
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -100,
+       0,
+       440
+      ],
+      "az": 200,
+      "el": 42,
+      "d": 5200
+     },
+     "labels": [
+      {
+       "text": "S9b, B1 side",
+       "keys": [
+        "tcv:left"
+       ]
+      },
+      {
+       "text": "S9b, B2 side",
+       "keys": [
+        "tcv:right"
+       ]
+      }
+     ],
+     "caption": "One cover each side of the doors."
+    }
+   ],
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "09"
+    ]
+   }
+  }
+ ]
+}

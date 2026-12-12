@@ -1,0 +1,922 @@
+{
+ "section": "stage",
+ "stage": 8,
+ "name": "Apron, rail joint and roll test",
+ "steps": [
+  {
+   "id": "8.1",
+   "title": "Bolt the apron rails down, tight",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "bpc",
+    "runc",
+    "vrc",
+    "rnc",
+    "weld:apron",
+    "rweld:apron"
+   ],
+   "need": [
+    [
+     "A8c",
+     "Apron rail: plate A8c, runner A13c, rail A9c, 697",
+     4
+    ],
+    [
+     "F5",
+     "M10 × 40 bolt, 30 OD washer, 24 OD × 6 spacer (rivnuts set in phase 3)",
+     12
+    ],
+    [
+     "—",
+     "High-temperature threadlocker, torque wrench (from 7.4)",
+     ""
+    ]
+   ],
+   "do": [
+    "Put a 24 OD × 6 spacer on each of the 12 apron rivnuts, flat on its head.",
+    "Set the four apron rails on the rail purlins in front of the doors, x = −700 to −3, runner over the web, each on the line written on it.",
+    "Bolt them through the round 13 holes: 30 OD washer, M10 × 40 bolt with high-temperature threadlocker.",
+    "<b>Before you tighten</b>, set the apron rail ends at x = −3, a 15 gap to the oven's rails, each in line with the oven's rail.",
+    "Then tighten to about 25 Nm. <b>Nothing slides here</b>: the apron hardly grows."
+   ],
+   "check": [
+    "12 bolts tight, at x = −650, −351.5 and −53 on each rail."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      -330,
+      0,
+      450
+     ],
+     "az": 205,
+     "el": 38,
+     "d": 3300
+    },
+    "labels": [
+     {
+      "text": "A9c apron rail on its A8c plate",
+      "keys": [
+       "vrc:L4"
+      ]
+     },
+     {
+      "text": "F5 bolt, round hole, tight",
+      "keys": [
+       "rnc:L5 at x = -351.5"
+      ]
+     },
+     {
+      "text": "Door line, x = 0",
+      "at": [
+       0,
+       700,
+       443
+      ]
+     }
+    ],
+    "lines": [
+     {
+      "a": [
+       0,
+       1500,
+       446
+      ],
+      "b": [
+       0,
+       -1700,
+       446
+      ],
+      "style": "door"
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -351.5,
+       1240,
+       456
+      ],
+      "az": 158,
+      "el": 14,
+      "d": 300
+     },
+     "cut": {
+      "cx": -351.5
+     },
+     "labels": [
+      {
+       "text": "F5 bolt, tight: no sleeve",
+       "at": [
+        -351.5,
+        1250,
+        465
+       ]
+      }
+     ],
+     "caption": "Apron bolt (cut): bolted tight, no sleeve."
+    },
+    {
+     "cam": {
+      "box": [
+       -700,
+       -2175,
+       220,
+       11300,
+       2175,
+       446
+      ],
+      "fit": [],
+      "az": 222,
+      "el": 38,
+      "pad": 1.0
+     },
+     "labels": [
+      {
+       "text": "Apron, x = −700 to −3",
+       "keys": [
+        "vrc:L4"
+       ]
+      }
+     ],
+     "caption": "The apron rails, in front of the doors."
+    }
+   ],
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "05",
+     "09"
+    ]
+   }
+  },
+  {
+   "id": "8.2",
+   "title": "Check the door joint, break the edges",
+   "where": "site",
+   "do": [
+    "Check the gap at the door line: the oven's rails start at x = 12, the apron rails end at −3. That is a <b>15 gap</b>, square cut.",
+    "Check each apron rail is in line with the oven's rail and level across the gap.",
+    "Break the rail-head edges 2 × 45°."
+   ],
+   "check": [
+    "Door gap 15 ±1, square.",
+    "Oven and apron rail tops level across the joint ±1."
+   ],
+   "pic": {
+    "cam": {
+     "conn": "door"
+    },
+    "new": [],
+    "lines": [
+     {
+      "a": [
+       -3,
+       200,
+       506
+      ],
+      "b": [
+       12,
+       200,
+       506
+      ],
+      "style": "dim",
+      "text": "15"
+     }
+    ],
+    "labels": [
+     {
+      "text": "A9c apron rail",
+      "keys": [
+       "vrc:L5"
+      ]
+     },
+     {
+      "text": "A9a oven rail",
+      "keys": [
+       "vr:L5, x 12 to"
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       4.5,
+       200,
+       488
+      ],
+      "az": 270,
+      "el": 6,
+      "d": 170
+     },
+     "cut": {
+      "cy": 150,
+      "cyf": true
+     },
+     "new": [],
+     "lines": [
+      {
+       "a": [
+        -3,
+        200,
+        506
+       ],
+       "b": [
+        12,
+        200,
+        506
+       ],
+       "style": "dim",
+       "text": "15"
+      }
+     ],
+     "labels": [
+      {
+       "text": "A9c apron rail, ends at x = −3",
+       "at": [
+        -40,
+        179.5,
+        477.6
+       ]
+      },
+      {
+       "text": "A9a rail, starts at x = 12",
+       "at": [
+        95,
+        179.5,
+        477.6
+       ]
+      }
+     ],
+     "caption": "From the side: tops level across the 15 gap."
+    }
+   ],
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "09"
+    ]
+   }
+  },
+  {
+   "id": "8.3",
+   "title": "Screw the chequer plate in between the apron rails",
+   "where": "site",
+   "adds": [
+    "chq",
+    "cs"
+   ],
+   "do": [
+    "Drop the chequer plates (S9) between the apron base plates, x = −697 to −155.",
+    "Rest them on the apron noggins and the front closer: 814 × 542 (2 off) and 214 × 542 (1 off, in the middle).",
+    "Screw each down with 4 F3a into the noggin flanges, at x = −660 and −180."
+   ],
+   "check": [
+    "10 gap to the pans.",
+    "12 screws in.",
+    "Chequer plates level with the threshold covers: tops at 446."
+   ],
+   "pic": {
+    "cam": {
+     "conn": "chq"
+    },
+    "labels": [
+     {
+      "text": "S9 chequer plate 814 × 542",
+      "keys": [
+       "chq:814"
+      ]
+     },
+     {
+      "text": "S9 chequer plate 214 × 542",
+      "keys": [
+       "chq:214"
+      ]
+     },
+     {
+      "text": "F3a into the noggin flange",
+      "keys": [
+       "cs"
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -150,
+       -700,
+       440
+      ],
+      "az": 250,
+      "el": 25,
+      "d": 200
+     },
+     "cut": {
+      "cy": -700,
+      "cyf": true
+     },
+     "hide": [
+      "wool1",
+      "wool2",
+      "soft"
+     ],
+     "lines": [
+      {
+       "a": [
+        -155,
+        -700,
+        452
+       ],
+       "b": [
+        -145,
+        -700,
+        452
+       ],
+       "style": "dim",
+       "text": "10",
+       "at": "b"
+      }
+     ],
+     "labels": [
+      {
+       "text": "S9 chequer plate",
+       "at": [
+        -185,
+        -699,
+        443
+       ]
+      },
+      {
+       "text": "S3 pan",
+       "at": [
+        -110,
+        -699,
+        441.5
+       ]
+      }
+     ],
+     "caption": "Cut: a 10 gap from the chequer plate to the pans."
+    }
+   ],
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "05",
+     "09"
+    ]
+   }
+  },
+  {
+   "id": "8.4",
+   "title": "Screw the corner cover ledges to the front closer",
+   "where": "site",
+   "adds": [
+    "cpl",
+    "cpls"
+   ],
+   "do": [
+    "Hold an A17 ledge on the outside face of the front closer, |y| 1 290 to 2 100, heel down.",
+    "Set its flat leg square and <b>level with the cross purlin tops</b>.",
+    "Screw it with three F3c into the closer web, 25 up from the closer's underside, at |y| 1 400, 1 750, 2 030.",
+    "Do the same on the other side of the apron."
+   ],
+   "check": [
+    "Both ledges level with the cross purlin tops, 3 screws each."
+   ],
+   "tip": "The ledge carries the corner cover (next step), where the frame is open down to the slab beside the apron.",
+   "pic": {
+    "cam": {
+     "target": [
+      -225,
+      1700,
+      240
+     ],
+     "az": 160,
+     "el": 30,
+     "d": 1300
+    },
+    "labels": [
+     {
+      "text": "A17 ledge, heel down",
+      "keys": [
+       "cpl:right"
+      ]
+     },
+     {
+      "text": "F3c into the closer web",
+      "keys": [
+       "cpls"
+      ]
+     },
+     {
+      "text": "A6 front closer",
+      "at": [
+       -200,
+       1500,
+       400
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "conn": "covers"
+     },
+     "labels": [
+      {
+       "text": "A17 ledge",
+       "keys": [
+        "cpl:right"
+       ]
+      }
+     ],
+     "caption": "Where: beside the apron, outside the outer rails."
+    }
+   ],
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "09"
+    ]
+   }
+  },
+  {
+   "id": "8.5",
+   "title": "Screw the corner covers down",
+   "where": "site",
+   "adds": [
+    "cpc",
+    "cpcs"
+   ],
+   "do": [
+    "Lay each cover (S9a, 490 × 873) on C1's top flange, the base edge purlin's and the ledge.",
+    "Set it at x = −695 to −205, |y| 1 272 to 2 145: <b>220 below the apron</b>.",
+    "Screw 2 F3a into C1 at x = −660, |y| 1 450 and 1 950.",
+    "Screw 2 F3a into the ledge at x = −228, |y| 1 450 and 1 950.",
+    "Screw 2 F3a into the base edge purlin at |y| 2 126, x = −550 and −300."
+   ],
+   "check": [
+    "Both corner covers down on their ledges, 6 F3a each: 12 screws in."
+   ],
+   "watch": [
+    "The corner covers lie 220 below the apron: a step down beside the rails."
+   ],
+   "tip": "Paint the edges yellow where the apron and the threshold covers drop to the corner covers.",
+   "pic": {
+    "cam": {
+     "conn": "covers"
+    },
+    "labels": [
+     {
+      "text": "S9a corner cover",
+      "keys": [
+       "cpc:right"
+      ]
+     },
+     {
+      "text": "F3a into C1",
+      "at": [
+       -660,
+       1450,
+       228
+      ]
+     },
+     {
+      "text": "F3a into the ledge",
+      "at": [
+       -228,
+       1950,
+       228
+      ]
+     },
+     {
+      "text": "F3a into the base edge purlin",
+      "at": [
+       -550,
+       2126,
+       228
+      ]
+     }
+    ]
+   },
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "09"
+    ]
+   }
+  },
+  {
+   "id": "8.6",
+   "title": "Get the floor ready for the first rack",
+   "where": "site",
+   "need": [
+    [
+     "—",
+     "End stop buffers, as the engineer sized them",
+     4
+    ],
+    [
+     "—",
+     "Barrier for the apron front",
+     1
+    ],
+    [
+     "—",
+     "Step onto the apron, 3 risers",
+     1
+    ]
+   ],
+   "do": [
+    "Until your runway is joined and has its end stop, <b>bar off the apron front</b>. A temporary rail stop needs the engineer.",
+    "Fit the buffers the engineer sized on the end stops (hold point 10).",
+    "Put a step onto the apron, about 452 above the slab, outside the door swing: 3 risers of about 151 (at most 190), treads 280 or more.",
+    "Paint witness marks on the slab at the four corners of the base frame."
+   ],
+   "check": [
+    "Apron front barred off.",
+    "Corner covers on, buffers on, step in place.",
+    "Witness marks painted at all four corners."
+   ],
+   "watch": [
+    "Buffers: a steel spring, or a rubber rated for 200 °C that is not silicone, such as FKM. No silicone anywhere inside the oven: it craters powder coat.",
+    "Read the witness marks monthly for the first year: more than 5 of movement, stop and call the engineer."
+   ],
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -2175,
+      0,
+      11300,
+      2175,
+      560
+     ],
+     "fit": [],
+     "az": 222,
+     "el": 50,
+     "pad": 1.04
+    },
+    "new": [],
+    "lines": [
+     {
+      "a": [
+       -700,
+       -1500,
+       560
+      ],
+      "b": [
+       -700,
+       1500,
+       560
+      ],
+      "style": "door",
+      "text": "bar off the apron front",
+      "at": "mid"
+     },
+     {
+      "a": [
+       -950,
+       -2175,
+       0
+      ],
+      "b": [
+       -700,
+       -2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       -700,
+       -2425,
+       0
+      ],
+      "b": [
+       -700,
+       -2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       -950,
+       2175,
+       0
+      ],
+      "b": [
+       -700,
+       2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       -700,
+       2425,
+       0
+      ],
+      "b": [
+       -700,
+       2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       11550,
+       -2175,
+       0
+      ],
+      "b": [
+       11300,
+       -2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       11300,
+       -2425,
+       0
+      ],
+      "b": [
+       11300,
+       -2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       11550,
+       2175,
+       0
+      ],
+      "b": [
+       11300,
+       2175,
+       0
+      ],
+      "style": "rail"
+     },
+     {
+      "a": [
+       11300,
+       2425,
+       0
+      ],
+      "b": [
+       11300,
+       2175,
+       0
+      ],
+      "style": "rail"
+     }
+    ],
+    "labels": [
+     {
+      "text": "Buffer on each end stop",
+      "keys": [
+       "stop:L4"
+      ]
+     },
+     {
+      "text": "Witness mark, each corner",
+      "at": [
+       11300,
+       -2175,
+       0
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "conn": "stop"
+     },
+     "new": [],
+     "labels": [
+      {
+       "text": "A10 end stop: buffer on its face",
+       "keys": [
+        "stop:L6"
+       ]
+      }
+     ],
+     "caption": "The buffers go on the end stop faces."
+    },
+    {
+     "cam": {
+      "target": [
+       -700,
+       -2175,
+       60
+      ],
+      "az": 215,
+      "el": 35,
+      "d": 1100
+     },
+     "new": [],
+     "lines": [
+      {
+       "a": [
+        -950,
+        -2175,
+        0
+       ],
+       "b": [
+        -700,
+        -2175,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -700,
+        -2425,
+        0
+       ],
+       "b": [
+        -700,
+        -2175,
+        0
+       ],
+       "style": "rail"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Witness mark on the slab",
+       "at": [
+        -820,
+        -2175,
+        0
+       ]
+      }
+     ],
+     "caption": "A witness mark at each corner of the base frame."
+    }
+   ],
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "05"
+    ]
+   }
+  },
+  {
+   "id": "8.7",
+   "title": "Roll an empty rack the full length",
+   "where": "site",
+   "stop": [
+    9
+   ],
+   "do": [
+    "Give the V wheels on one side of each rack a little side float: a hot rack grows about 2 across its 1 000 wheel spacing.",
+    "Push an empty rack the full length and back, on both lanes.",
+    "Look for tight spots.",
+    "Check the V wheels sit on the apex all the way."
+   ],
+   "check": [
+    "Rack rolls the full length without binding."
+   ],
+   "watch": [
+    "Until your runway is joined, bar off the apron front: no rack on the rails (hold point 9)."
+   ],
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -2175,
+      0,
+      11300,
+      2175,
+      560
+     ],
+     "fit": [],
+     "az": 222,
+     "el": 38,
+     "pad": 1.03
+    },
+    "new": [],
+    "lines": [
+     {
+      "a": [
+       -700,
+       -700,
+       520
+      ],
+      "b": [
+       10800,
+       -700,
+       520
+      ],
+      "style": "dim",
+      "text": "full length and back",
+      "t": 0.5
+     },
+     {
+      "a": [
+       -700,
+       700,
+       520
+      ],
+      "b": [
+       10800,
+       700,
+       520
+      ],
+      "style": "dim",
+      "text": "full length and back",
+      "t": 0.5
+     }
+    ],
+    "labels": [
+     {
+      "text": "Lane on rails L3 and L4",
+      "at": [
+       7000,
+       -700,
+       498
+      ]
+     },
+     {
+      "text": "Lane on rails L5 and L6",
+      "at": [
+       1500,
+       700,
+       498
+      ]
+     }
+    ]
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       3000,
+       -700,
+       470
+      ],
+      "az": 180,
+      "el": 8,
+      "d": 1500
+     },
+     "cut": {
+      "cx": 3000
+     },
+     "new": [],
+     "lines": [
+      {
+       "a": [
+        3000,
+        -1200,
+        530
+       ],
+       "b": [
+        3000,
+        -200,
+        530
+       ],
+       "style": "dim",
+       "text": "1 000"
+      }
+     ],
+     "labels": [
+      {
+       "text": "V wheels run on the apex",
+       "at": [
+        3001,
+        -200,
+        497
+       ]
+      }
+     ],
+     "caption": "Cut across a lane: the V wheels sit on the rail apexes."
+    }
+   ],
+   "ref": {
+    "manual": "phase 8",
+    "sheets": [
+     "05"
+    ]
+   }
+  }
+ ]
+}

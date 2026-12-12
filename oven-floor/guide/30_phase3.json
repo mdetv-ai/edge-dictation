@@ -1,0 +1,1932 @@
+{
+  "section": "stage",
+  "stage": 3,
+  "name": "Top purlins on",
+  "steps": [
+    {
+      "id": "3.1",
+      "title": "Fit the bearing stiffeners in the rail purlin ends",
+      "where": "site",
+      "people": "1 person, on the bench",
+      "adds": [
+        "bsl",
+        "bsls"
+      ],
+      "do": [
+        "On the bench, before the rail purlins go down: one in the <b>front end</b> of each rail purlin (A4).",
+        "Lay it on edge as it will lie, FRONT end toward you: for L3 or L4 open to your right, for L5 or L6 to your left. Write its line by FRONT.",
+        "Slide it in: the standing leg's back face 75 from the front end, the flat leg on the web running back toward C2.",
+        "Tap it tight between the flanges.",
+        "Three F3c from outside through the web into the flat leg: 86 from the front end, 110 / 155 / 200 up from the <b>flange on the bench</b>."
+      ],
+      "check": [
+        "4 stiffeners in, tight, 12 screws in.",
+        "Screws 110 / 155 / 200 up from the underside: above where the fixed cleat comes.",
+        "Its line written by FRONT on each one."
+      ],
+      "watch": [
+        "The front end only (FRONT is painted on it): the stiffener has to land right over C1's web."
+      ],
+      "pic": {
+        "iso": [
+          "lp:^L4 ",
+          "bsl:in L4 ",
+          "bsls:L4 over"
+        ],
+        "new": [
+          "bsl:in L4 ",
+          "bsls:L4 over"
+        ],
+        "cam": {
+          "target": [
+            -660,
+            -235,
+            330
+          ],
+          "az": 235,
+          "el": 30,
+          "d": 520
+        },
+        "lines": [
+          {
+            "a": [
+              -700,
+              -235,
+              441
+            ],
+            "b": [
+              -625,
+              -235,
+              441
+            ],
+            "text": "75",
+            "style": "dim"
+          }
+        ],
+        "labels": [
+          {
+            "text": "A18 bearing stiffener",
+            "keys": [
+              "bsl:in L4 "
+            ]
+          },
+          {
+            "text": "A4 rail purlin, FRONT end",
+            "keys": [
+              "lp:^L4 "
+            ]
+          }
+        ],
+        "caption": "On the bench: the front end of a rail purlin from its open side, the stiffener inside, 75 back."
+      },
+      "insets": [
+        {
+          "iso": [
+            "lp:^L4 ",
+            "bsl:in L4 ",
+            "bsls:L4 over"
+          ],
+          "new": [
+            "bsl:in L4 ",
+            "bsls:L4 over"
+          ],
+          "w": 1.4,
+          "cam": {
+            "target": [
+              -590,
+              -195,
+              350
+            ],
+            "az": 120,
+            "el": 12,
+            "d": 480
+          },
+          "lines": [
+            {
+              "a": [
+                -700,
+                -197,
+                290
+              ],
+              "b": [
+                -614,
+                -197,
+                290
+              ],
+              "text": "86",
+              "style": "dim"
+            }
+          ],
+          "labels": [
+            {
+              "text": "F3c × 3",
+              "keys": [
+                "bsls:L4 over"
+              ]
+            }
+          ],
+          "caption": "From outside: three F3c through the web, 86 from the end."
+        },
+        {
+          "iso": [
+            "lp:^L4 ",
+            "bsl:in L4 ",
+            "bsls:L4 over"
+          ],
+          "new": [
+            "bsl:in L4 ",
+            "bsls:L4 over"
+          ],
+          "w": 0.6,
+          "cam": {
+            "target": [
+              -700,
+              -235,
+              330
+            ],
+            "az": 185,
+            "el": 8,
+            "d": 650
+          },
+          "labels": [
+            {
+              "text": "A18",
+              "keys": [
+                "bsl:in L4 "
+              ]
+            }
+          ],
+          "caption": "L4 from the front end: opens to your right."
+        }
+      ],
+      "ins_h": 45,
+      "ref": {
+        "manual": "phase 3",
+        "sheets": [
+          "08",
+          "09"
+        ]
+      },
+      "need": [
+        [
+          "A18",
+          "Bearing stiffener in a rail purlin, 25 × 25 × 3 angle, about 214",
+          4
+        ],
+        [
+          "F3c",
+          "12-24 × 25 hex, #5 point (stiffeners in the rail purlins)",
+          12
+        ]
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "Lay the four rail purlins",
+      "where": "site",
+      "people": "3 people a purlin (12 m, about 94 kg)",
+      "adds": [
+        "lp"
+      ],
+      "do": [
+        "Carry each one on edge, so it doesn't twist.",
+        "Lay each on the line written on it, straight on the cross purlins, <b>FRONT</b> to the front, x = −700 to 11 300.",
+        "Web backs on the rail lines, y = −1 200, −200, 200, 1 200, hard against leg B of every cleat.",
+        "L3 and L4 open toward B1 (−y); L5 and L6 open toward B2 (+y).",
+        "Punched holes lined up with the holes and slots in leg B. <b>No bolts and no clamps yet.</b>"
+      ],
+      "check": [
+        "Webs on their lines ±2 over 12 m; rail pairs 1 000 apart ±2.",
+        "Down on every cross purlin; tops within ±1.5 of the level line at every crossing.",
+        "4 bearing stiffeners in the rail purlin ends, right over C1's web."
+      ],
+      "watch": [
+        "No bolt yet: a bolt head in a bay would stop a strip going in. The leg B bolts go in after the strips (phase 4) and pull the webs onto leg B.",
+        "No clamps: a clamp can't grip round a purlin web.",
+        "L5 and L6 are L3 and L4 turned upside down, never end for end."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            -700,
+            0,
+            300
+          ],
+          "az": 190,
+          "el": 12,
+          "d": 3400
+        },
+        "labels": [
+          {
+            "text": "A4 L3, open toward B1",
+            "at": [
+              -702,
+              -1235,
+              330
+            ]
+          },
+          {
+            "text": "L4, open toward B1",
+            "at": [
+              -702,
+              -235,
+              330
+            ]
+          },
+          {
+            "text": "L5, open toward B2",
+            "at": [
+              -702,
+              235,
+              330
+            ]
+          },
+          {
+            "text": "L6, open toward B2",
+            "at": [
+              -702,
+              1235,
+              330
+            ]
+          },
+          {
+            "text": "A14 B2",
+            "keys": [
+              "bep:^Base edge purlin at y = 2\\s?105$"
+            ]
+          }
+        ],
+        "caption": "From the front, B1 on the right: all four open away from the centreline."
+      },
+      "insets": [
+        {
+          "cam": {
+            "fit": [
+              "lp",
+              "cp",
+              "bep"
+            ],
+            "az": 235,
+            "el": 36,
+            "pad": 1.02
+          },
+          "w": 0.9,
+          "labels": [
+            {
+              "text": "L3",
+              "keys": [
+                "lp:^L3 "
+              ]
+            },
+            {
+              "text": "L6",
+              "keys": [
+                "lp:^L6 "
+              ]
+            }
+          ],
+          "caption": "x = −700 to 11 300, on every cross purlin."
+        },
+        {
+          "cam": {
+            "conn": "rail-cp"
+          },
+          "w": 1.0,
+          "labels": [
+            {
+              "text": "Leg B",
+              "at": [
+                -60,
+                -194,
+                285
+              ]
+            }
+          ],
+          "caption": "At C2: the web against leg B. No leg B bolt yet."
+        },
+        {
+          "cam": {
+            "conn": "bearing"
+          },
+          "w": 1.0,
+          "labels": [
+            {
+              "text": "A18 in the rail purlin",
+              "keys": [
+                "bsl:in L5 "
+              ]
+            },
+            {
+              "text": "A18 in C1",
+              "keys": [
+                "bsc:under L5$"
+              ]
+            }
+          ],
+          "caption": "Its stiffener right over C1's web.",
+          "lab_near": true
+        }
+      ],
+      "ins_h": 42,
+      "ref": {
+        "manual": "phase 3",
+        "sheets": [
+          "04",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "3.3",
+      "title": "Lay the two wall purlins",
+      "where": "site",
+      "people": "3 people a purlin, carried on edge",
+      "adds": [
+        "wp"
+      ],
+      "do": [
+        "Lay L2 and L7 the same way: straight on the cross purlins, <b>FRONT</b> to the front.",
+        "Web backs at y = ±1 950, hard against leg B of every cleat, <b>open toward the middle</b>.",
+        "They run x = −200 to 11 300: their first crossing is C2.",
+        "Punched holes lined up with leg B. No bolts and no clamps yet."
+      ],
+      "check": [
+        "Webs on their lines ±2 over 12 m.",
+        "Every top purlin down on every cross purlin.",
+        "Every rail and wall purlin web against leg B, its holes lined up; no leg B bolt in yet."
+      ],
+      "watch": [
+        "L7 is L2 turned upside down, never end for end: FRONT always goes to the front."
+      ],
+      "pic": {
+        "cam": {
+          "conn": "wall-cp"
+        },
+        "labels": [
+          {
+            "text": "A5 wall purlin L2",
+            "keys": [
+              "wp:^L2 "
+            ]
+          },
+          {
+            "text": "A3 cleat, leg B against the web",
+            "keys": [
+              "xcs:^Cleat at C6 under L2 "
+            ]
+          },
+          {
+            "text": "A1 C6",
+            "keys": [
+              "cp:^C6,"
+            ]
+          }
+        ],
+        "caption": "C6 on the B1 side: the wall purlin straight on the cross purlin, its web against leg B."
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              -200,
+              0,
+              320
+            ],
+            "az": 196,
+            "el": 18,
+            "d": 3600
+          },
+          "w": 1.2,
+          "labels": [
+            {
+              "text": "L2, open toward the middle",
+              "at": [
+                -202,
+                -1915,
+                330
+              ]
+            },
+            {
+              "text": "L7, open toward the middle",
+              "at": [
+                -202,
+                1915,
+                330
+              ]
+            }
+          ],
+          "caption": "From the front: L2 and L7 open toward the middle."
+        },
+        {
+          "cam": {
+            "target": [
+              -150,
+              -1930,
+              300
+            ],
+            "az": 215,
+            "el": 26,
+            "d": 1300
+          },
+          "w": 0.8,
+          "labels": [
+            {
+              "text": "C1",
+              "keys": [
+                "cp:^C1,"
+              ]
+            },
+            {
+              "text": "C2",
+              "keys": [
+                "cp:^C2,"
+              ]
+            }
+          ],
+          "caption": "Front end at x = −200: its first crossing is C2."
+        }
+      ],
+      "ins_h": 42,
+      "ref": {
+        "manual": "phase 3",
+        "sheets": [
+          "04",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "3.4",
+      "title": "Lay the edge purlins and screw them down",
+      "where": "site",
+      "people": "3 people a purlin, carried on edge",
+      "adds": [
+        "ep",
+        "eps"
+      ],
+      "need_extra": [
+        [
+          "—",
+          "Right-angle drill, or a right-angle head no more than 75 long",
+          1
+        ],
+        [
+          "—",
+          "Stubby magnetic 5/16 setter, no more than 30 long",
+          3
+        ]
+      ],
+      "do": [
+        "Lay L1 and L8 straight on the base edge purlins, web over web, x = −200 to 11 300.",
+        "<b>Open side out</b>, flange tips flush with the platform edge.",
+        "Screw the bottom flange down to the base edge purlin's top flange: F3c at y = ±2 140, every 600 from x = −150 to 11 250.",
+        "Drive them from outside, through the open side: 20 a side."
+      ],
+      "check": [
+        "All 40 edge purlin screws in.",
+        "Edge purlin flange tips flush with the platform edge."
+      ],
+      "watch": [
+        "No cleats here: none under the edge purlins."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            350,
+            -2100,
+            220
+          ],
+          "az": 218,
+          "el": 28,
+          "d": 2700
+        },
+        "lab_near": true,
+        "labels": [
+          {
+            "text": "A16 edge purlin L1, open side out",
+            "keys": [
+              "ep:^L1 "
+            ],
+            "pref": [
+              0.75,
+              0.1
+            ]
+          },
+          {
+            "text": "A14 base edge purlin",
+            "keys": [
+              "bep:−2"
+            ],
+            "pref": [
+              0.85,
+              0.7
+            ]
+          },
+          {
+            "text": "Front end at x = −200",
+            "at": [
+              -200,
+              -2140,
+              330
+            ]
+          }
+        ],
+        "caption": "The front corner on the B1 side: L1 on the base edge purlin, web over web, open side out."
+      },
+      "insets": [
+        {
+          "cam": {
+            "fit": [
+              "ep",
+              "bep",
+              "cp"
+            ],
+            "az": 235,
+            "el": 38,
+            "pad": 1.02
+          },
+          "labels": [
+            {
+              "text": "L1",
+              "keys": [
+                "ep:^L1 "
+              ]
+            },
+            {
+              "text": "L8",
+              "keys": [
+                "ep:^L8 "
+              ]
+            }
+          ],
+          "caption": "L1 and L8 on the two base edge purlins."
+        },
+        {
+          "cam": {
+            "target": [
+              2850,
+              -2140,
+              228
+            ],
+            "az": 205,
+            "el": 16,
+            "d": 260
+          },
+          "cut": {
+            "cx": 2850
+          },
+          "new": [
+            "eps"
+          ],
+          "new2": [
+            "ep"
+          ],
+          "lab_near": true,
+          "labels": [
+            {
+              "text": "F3c",
+              "keys": [
+                "eps:^L1 .*x = 2 850$"
+              ]
+            }
+          ],
+          "caption": "Cut at a screw: F3c through both flanges. Edge purlin blue."
+        }
+      ],
+      "ins_h": 42,
+      "ref": {
+        "manual": "phase 3",
+        "sheets": [
+          "04",
+          "10"
+        ]
+      }
+    },
+    {
+      "id": "3.5",
+      "title": "Set the rivnuts from the finished base plates",
+      "where": "site",
+      "people": "4 people (5 988 long)",
+      "need": [
+        [
+          "A8a",
+          "Hot rail base plate, x 12 to 6 000, finished",
+          4
+        ],
+        [
+          "A8b",
+          "Hot rail base plate, x 6 012 to 10 900, finished",
+          4
+        ],
+        [
+          "A8c",
+          "Apron rail base plate, x −700 to −3, finished",
+          4
+        ],
+        [
+          "F5",
+          "M10 steel rivnut, knurled, open end",
+          108
+        ],
+        [
+          "—",
+          "Quick-grip clamps, packers 8 thick (offcuts)",
+          ""
+        ],
+        [
+          "—",
+          "13 transfer punch, centring slugs, rivnut tool",
+          ""
+        ]
+      ],
+      "do": [
+        "<b>Now</b>, before the strips and the soft roll, with the base plates <b>finished</b>: welded, then galvanised.",
+        "Sit each plate on its runner, runner right over the web, where it goes for good: A8a's door end at x = 12, a 12 packer in the gap at 6 000, A8c from −700.",
+        "Packers 8 thick under its outer edge at both ends and the middle. Clamp it level to the purlin.",
+        "Mark each round hole with the 13 transfer punch, each slot through a centring slug that fills it.",
+        "Write its line and end on the plate (say L4 door end), then lift it off. Pilot, drill 13 and set the M10 steel rivnuts in the top flange: 108 in all."
+      ],
+      "check": [
+        "Marked from the finished plates, clamped level; every rivnut set square and tight."
+      ],
+      "watch": [
+        "Weld nothing to the purlins, nor to a plate that has marked its rivnuts: it can sweep the hole line."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            -200,
+            -50,
+            440
+          ],
+          "az": 205,
+          "el": 48,
+          "d": 2400
+        },
+        "new": [],
+        "lines": [
+          {
+            "a": [
+              -700,
+              -290,
+              448
+            ],
+            "b": [
+              -3,
+              -290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -3,
+              -290,
+              448
+            ],
+            "b": [
+              -3,
+              -110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -3,
+              -110,
+              448
+            ],
+            "b": [
+              -700,
+              -110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -700,
+              -110,
+              448
+            ],
+            "b": [
+              -700,
+              -290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              12,
+              -290,
+              448
+            ],
+            "b": [
+              6000,
+              -290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              6000,
+              -290,
+              448
+            ],
+            "b": [
+              6000,
+              -110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              6000,
+              -110,
+              448
+            ],
+            "b": [
+              12,
+              -110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              12,
+              -110,
+              448
+            ],
+            "b": [
+              12,
+              -290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -665,
+              -250,
+              440
+            ],
+            "b": [
+              -635,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -650,
+              -265,
+              440
+            ],
+            "b": [
+              -650,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -366.5,
+              -250,
+              440
+            ],
+            "b": [
+              -336.5,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -351.5,
+              -265,
+              440
+            ],
+            "b": [
+              -351.5,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -68,
+              -250,
+              440
+            ],
+            "b": [
+              -38,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -53,
+              -265,
+              440
+            ],
+            "b": [
+              -53,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              47,
+              -250,
+              440
+            ],
+            "b": [
+              77,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              62,
+              -265,
+              440
+            ],
+            "b": [
+              62,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              537.7,
+              -250,
+              440
+            ],
+            "b": [
+              567.7,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              552.7,
+              -265,
+              440
+            ],
+            "b": [
+              552.7,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1028.3,
+              -250,
+              440
+            ],
+            "b": [
+              1058.3,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1043.3,
+              -265,
+              440
+            ],
+            "b": [
+              1043.3,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1519,
+              -250,
+              440
+            ],
+            "b": [
+              1549,
+              -250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1534,
+              -265,
+              440
+            ],
+            "b": [
+              1534,
+              -235,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -700,
+              110,
+              448
+            ],
+            "b": [
+              -3,
+              110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -3,
+              110,
+              448
+            ],
+            "b": [
+              -3,
+              290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -3,
+              290,
+              448
+            ],
+            "b": [
+              -700,
+              290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -700,
+              290,
+              448
+            ],
+            "b": [
+              -700,
+              110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              12,
+              110,
+              448
+            ],
+            "b": [
+              6000,
+              110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              6000,
+              110,
+              448
+            ],
+            "b": [
+              6000,
+              290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              6000,
+              290,
+              448
+            ],
+            "b": [
+              12,
+              290,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              12,
+              290,
+              448
+            ],
+            "b": [
+              12,
+              110,
+              448
+            ],
+            "style": "diag"
+          },
+          {
+            "a": [
+              -665,
+              250,
+              440
+            ],
+            "b": [
+              -635,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -650,
+              235,
+              440
+            ],
+            "b": [
+              -650,
+              265,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -366.5,
+              250,
+              440
+            ],
+            "b": [
+              -336.5,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -351.5,
+              235,
+              440
+            ],
+            "b": [
+              -351.5,
+              265,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -68,
+              250,
+              440
+            ],
+            "b": [
+              -38,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              -53,
+              235,
+              440
+            ],
+            "b": [
+              -53,
+              265,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              47,
+              250,
+              440
+            ],
+            "b": [
+              77,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              62,
+              235,
+              440
+            ],
+            "b": [
+              62,
+              265,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              537.7,
+              250,
+              440
+            ],
+            "b": [
+              567.7,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              552.7,
+              235,
+              440
+            ],
+            "b": [
+              552.7,
+              265,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1028.3,
+              250,
+              440
+            ],
+            "b": [
+              1058.3,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1043.3,
+              235,
+              440
+            ],
+            "b": [
+              1043.3,
+              265,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1519,
+              250,
+              440
+            ],
+            "b": [
+              1549,
+              250,
+              440
+            ],
+            "style": "rail"
+          },
+          {
+            "a": [
+              1534,
+              235,
+              440
+            ],
+            "b": [
+              1534,
+              265,
+              440
+            ],
+            "style": "rail"
+          }
+        ],
+        "labels": [
+          {
+            "text": "F5 rivnut, 50 off the rail line",
+            "at": [
+              -351.5,
+              -266,
+              440
+            ]
+          },
+          {
+            "text": "A8c apron plate: round holes",
+            "at": [
+              -351.5,
+              290,
+              448
+            ]
+          },
+          {
+            "text": "A8a hot plate, from x = 12",
+            "at": [
+              700,
+              -290,
+              448
+            ]
+          },
+          {
+            "text": "A4 rail purlin L4",
+            "keys": [
+              "lp:^L4 "
+            ]
+          }
+        ],
+        "caption": "The door end of L4 and L5: where the plates sit (dashed) and a rivnut under each of their holes (orange crosses)."
+      },
+      "insets": [
+        {
+          "cam": {
+            "box": [
+              -700,
+              -1300,
+              220,
+              11300,
+              1300,
+              440
+            ],
+            "fit": [],
+            "az": 250,
+            "el": 42,
+            "pad": 1.16,
+            "fov": 20
+          },
+          "new": [],
+          "lines": [
+            {
+              "a": [
+                -700,
+                -1290,
+                448
+              ],
+              "b": [
+                -3,
+                -1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                -1290,
+                448
+              ],
+              "b": [
+                -3,
+                -1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                -1110,
+                448
+              ],
+              "b": [
+                -700,
+                -1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                -1110,
+                448
+              ],
+              "b": [
+                -700,
+                -1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                -1290,
+                448
+              ],
+              "b": [
+                6000,
+                -1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                -1290,
+                448
+              ],
+              "b": [
+                6000,
+                -1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                -1110,
+                448
+              ],
+              "b": [
+                12,
+                -1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                -1110,
+                448
+              ],
+              "b": [
+                12,
+                -1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                -1290,
+                448
+              ],
+              "b": [
+                10900,
+                -1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                -1290,
+                448
+              ],
+              "b": [
+                10900,
+                -1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                -1110,
+                448
+              ],
+              "b": [
+                6012,
+                -1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                -1110,
+                448
+              ],
+              "b": [
+                6012,
+                -1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                -290,
+                448
+              ],
+              "b": [
+                -3,
+                -290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                -290,
+                448
+              ],
+              "b": [
+                -3,
+                -110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                -110,
+                448
+              ],
+              "b": [
+                -700,
+                -110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                -110,
+                448
+              ],
+              "b": [
+                -700,
+                -290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                -290,
+                448
+              ],
+              "b": [
+                6000,
+                -290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                -290,
+                448
+              ],
+              "b": [
+                6000,
+                -110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                -110,
+                448
+              ],
+              "b": [
+                12,
+                -110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                -110,
+                448
+              ],
+              "b": [
+                12,
+                -290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                -290,
+                448
+              ],
+              "b": [
+                10900,
+                -290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                -290,
+                448
+              ],
+              "b": [
+                10900,
+                -110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                -110,
+                448
+              ],
+              "b": [
+                6012,
+                -110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                -110,
+                448
+              ],
+              "b": [
+                6012,
+                -290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                110,
+                448
+              ],
+              "b": [
+                -3,
+                110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                110,
+                448
+              ],
+              "b": [
+                -3,
+                290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                290,
+                448
+              ],
+              "b": [
+                -700,
+                290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                290,
+                448
+              ],
+              "b": [
+                -700,
+                110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                110,
+                448
+              ],
+              "b": [
+                6000,
+                110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                110,
+                448
+              ],
+              "b": [
+                6000,
+                290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                290,
+                448
+              ],
+              "b": [
+                12,
+                290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                290,
+                448
+              ],
+              "b": [
+                12,
+                110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                110,
+                448
+              ],
+              "b": [
+                10900,
+                110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                110,
+                448
+              ],
+              "b": [
+                10900,
+                290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                290,
+                448
+              ],
+              "b": [
+                6012,
+                290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                290,
+                448
+              ],
+              "b": [
+                6012,
+                110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                1110,
+                448
+              ],
+              "b": [
+                -3,
+                1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                1110,
+                448
+              ],
+              "b": [
+                -3,
+                1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -3,
+                1290,
+                448
+              ],
+              "b": [
+                -700,
+                1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                -700,
+                1290,
+                448
+              ],
+              "b": [
+                -700,
+                1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                1110,
+                448
+              ],
+              "b": [
+                6000,
+                1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                1110,
+                448
+              ],
+              "b": [
+                6000,
+                1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6000,
+                1290,
+                448
+              ],
+              "b": [
+                12,
+                1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                12,
+                1290,
+                448
+              ],
+              "b": [
+                12,
+                1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                1110,
+                448
+              ],
+              "b": [
+                10900,
+                1110,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                1110,
+                448
+              ],
+              "b": [
+                10900,
+                1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                10900,
+                1290,
+                448
+              ],
+              "b": [
+                6012,
+                1290,
+                448
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                6012,
+                1290,
+                448
+              ],
+              "b": [
+                6012,
+                1110,
+                448
+              ],
+              "style": "diag"
+            }
+          ],
+          "caption": "All 12 plates on the four rail purlins, 108 rivnuts."
+        }
+      ],
+      "ins_h": 40,
+      "ref": {
+        "manual": "phase 3",
+        "sheets": [
+          "07",
+          "08"
+        ]
+      }
+    }
+  ]
+}

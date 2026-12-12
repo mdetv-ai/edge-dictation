@@ -1,0 +1,1781 @@
+{
+ "section": "stage",
+ "stage": 0,
+ "name": "Mark out and survey the slab",
+ "intro": [
+  "Do this before you order or make anything: the engineer needs the slab survey to sign the design off (hold point 10). You send it at make step M1.",
+  "You size every pack from the survey's levels, then order the plates to suit (make step M2).",
+  "The chalk lines find the 168 pack spots for the survey. Phase 1 builds on the same lines: keep them, or chalk them again."
+ ],
+ "steps": [
+  {
+   "id": "0.1",
+   "title": "Chalk the set-out lines on the slab",
+   "where": "site",
+   "people": "2 people",
+   "need": [
+    [
+     "—",
+     "Broom, chalk line, 20 m steel tape, straightedge, square",
+     ""
+    ]
+   ],
+   "do": [
+    "Clean the slab.",
+    "Mark the oven <b>centreline</b> (y = 0) and the <b>door line</b> (x = 0), where the outside face of RDM's front wall panel will stand.",
+    "Chalk the frame outline: 12 000 long from 700 in front of the door line, 4 350 wide (x = −700 to 11 300, y = −2 175 to 2 175).",
+    "Chalk the backs of the cross purlin webs, all with <b>one tape from x = −700</b>: C1 at −625, C2 at −100, C3 to C20 at 535 to 10 735 every 600, C21 at 11 230.",
+    "Chalk the top purlin web lines: L3 to L6 (the rail lines) at y = ±200 and ±1 200, L2 and L7 at ±1 950."
+   ],
+   "check": [
+    "Outline 12 000 × 4 350; diagonals about 12 764, equal within 5.",
+    "Every web line marked and named: C1 to C21, L2 to L7.",
+    "168 pack spots found: 126 where the web lines cross, 42 on the cross purlin lines at the two edges."
+   ],
+   "watch": [
+    "One tape from x = −700 for every cross purlin, not purlin to purlin: it reads 700 more than x."
+   ],
+   "tip": "The steel is squared later on the base edge purlins' web backs: about 12 717.",
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -2175,
+      0,
+      11300,
+      2175,
+      0
+     ],
+     "fit": [],
+     "az": 258,
+     "el": 62,
+     "pad": 1.14
+    },
+    "lines": [
+     "outline",
+     "door",
+     {
+      "a": [
+       -1000,
+       0,
+       0
+      ],
+      "b": [
+       11600,
+       0,
+       0
+      ],
+      "text": "centreline",
+      "style": "centre",
+      "at": "b"
+     },
+     {
+      "a": [
+       -625,
+       -2175,
+       0
+      ],
+      "b": [
+       -625,
+       2175,
+       0
+      ],
+      "text": "C1  −625",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       -100,
+       -2175,
+       0
+      ],
+      "b": [
+       -100,
+       2175,
+       0
+      ],
+      "text": "C2  −100",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       535,
+       -2175,
+       0
+      ],
+      "b": [
+       535,
+       2175,
+       0
+      ],
+      "text": "C3  535",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       1135,
+       -2175,
+       0
+      ],
+      "b": [
+       1135,
+       2175,
+       0
+      ],
+      "text": "C4  1135",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       1735,
+       -2175,
+       0
+      ],
+      "b": [
+       1735,
+       2175,
+       0
+      ],
+      "text": "C5  1735",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       2335,
+       -2175,
+       0
+      ],
+      "b": [
+       2335,
+       2175,
+       0
+      ],
+      "text": "C6  2335",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       2935,
+       -2175,
+       0
+      ],
+      "b": [
+       2935,
+       2175,
+       0
+      ],
+      "text": "C7  2935",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       3535,
+       -2175,
+       0
+      ],
+      "b": [
+       3535,
+       2175,
+       0
+      ],
+      "text": "C8  3535",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       4135,
+       -2175,
+       0
+      ],
+      "b": [
+       4135,
+       2175,
+       0
+      ],
+      "text": "C9  4135",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       4735,
+       -2175,
+       0
+      ],
+      "b": [
+       4735,
+       2175,
+       0
+      ],
+      "text": "C10  4735",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       5335,
+       -2175,
+       0
+      ],
+      "b": [
+       5335,
+       2175,
+       0
+      ],
+      "text": "C11  5335",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       5935,
+       -2175,
+       0
+      ],
+      "b": [
+       5935,
+       2175,
+       0
+      ],
+      "text": "C12  5935",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       6535,
+       -2175,
+       0
+      ],
+      "b": [
+       6535,
+       2175,
+       0
+      ],
+      "text": "C13  6535",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       7135,
+       -2175,
+       0
+      ],
+      "b": [
+       7135,
+       2175,
+       0
+      ],
+      "text": "C14  7135",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       7735,
+       -2175,
+       0
+      ],
+      "b": [
+       7735,
+       2175,
+       0
+      ],
+      "text": "C15  7735",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       8335,
+       -2175,
+       0
+      ],
+      "b": [
+       8335,
+       2175,
+       0
+      ],
+      "text": "C16  8335",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       8935,
+       -2175,
+       0
+      ],
+      "b": [
+       8935,
+       2175,
+       0
+      ],
+      "text": "C17  8935",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       9535,
+       -2175,
+       0
+      ],
+      "b": [
+       9535,
+       2175,
+       0
+      ],
+      "text": "C18  9535",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       10135,
+       -2175,
+       0
+      ],
+      "b": [
+       10135,
+       2175,
+       0
+      ],
+      "text": "C19  10 135",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       10735,
+       -2175,
+       0
+      ],
+      "b": [
+       10735,
+       2175,
+       0
+      ],
+      "text": "C20  10 735",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       11230,
+       -2175,
+       0
+      ],
+      "b": [
+       11230,
+       2175,
+       0
+      ],
+      "text": "C21  11 230",
+      "style": "chalk",
+      "along": true
+     },
+     {
+      "a": [
+       -700,
+       -1950,
+       0
+      ],
+      "b": [
+       11300,
+       -1950,
+       0
+      ],
+      "text": "L2  −1950",
+      "style": "chalk",
+      "at": "a"
+     },
+     {
+      "a": [
+       -700,
+       -1200,
+       0
+      ],
+      "b": [
+       11300,
+       -1200,
+       0
+      ],
+      "text": "L3  −1200",
+      "style": "rail",
+      "at": "a"
+     },
+     {
+      "a": [
+       -700,
+       -200,
+       0
+      ],
+      "b": [
+       11300,
+       -200,
+       0
+      ],
+      "text": "L4  −200",
+      "style": "rail",
+      "at": "a"
+     },
+     {
+      "a": [
+       -700,
+       200,
+       0
+      ],
+      "b": [
+       11300,
+       200,
+       0
+      ],
+      "text": "L5  200",
+      "style": "rail",
+      "at": "a"
+     },
+     {
+      "a": [
+       -700,
+       1200,
+       0
+      ],
+      "b": [
+       11300,
+       1200,
+       0
+      ],
+      "text": "L6  1200",
+      "style": "rail",
+      "at": "a"
+     },
+     {
+      "a": [
+       -700,
+       1950,
+       0
+      ],
+      "b": [
+       11300,
+       1950,
+       0
+      ],
+      "text": "L7  1950",
+      "style": "chalk",
+      "at": "a"
+     }
+    ],
+    "caption": "Chalk lines on the slab: the outline, the cross purlin web backs (C1 to C21) and the top purlin web lines (L2 to L7). Orange: the rail lines, L3 to L6."
+   },
+   "ref": {
+    "manual": "phase 1 and slab survey",
+    "sheets": [
+     "02"
+    ]
+   }
+  },
+  {
+   "id": "0.2",
+   "title": "Survey the slab at every pack spot",
+   "where": "site",
+   "people": "2 people",
+   "need": [
+    [
+     "—",
+     "Laser or water level, 20 m steel tape",
+     ""
+    ]
+   ],
+   "do": [
+    "Take 2 cores, one mid-slab and one at a joint or edge: thickness, strength, any damp-proof membrane.",
+    "Draw a plan of every joint, saw cut and crack, with the pack spots on it.",
+    "Take a level at all 168 pack spots (the table on sheet 02) and at 300 centres along the flashing lines (the platform edges).",
+    "Pick a <b>datum spot</b> for a 6 pack. Size every other pack from its level (see the chart), at most 3 plates of 1, 2, 5 and 10. Write them on the table."
+   ],
+   "check": [
+    "Cores, the joint and crack plan, all 168 levels and every pack size on the survey, for the engineer (step M1).",
+    "Spots more than 4 above the datum marked to grind down to 4 (a 2 pack). More than 11 lower: stop and ask."
+   ],
+   "watch": [
+    "Flashing lines: mark to grind any spot more than 2 above the datum (it would come within 2 of a hem).",
+    "Slab under 125 thick or 25 MPa, or a rail-line pack spot within 150 of a joint or crack: saw-cut 500 × 500, break out, recompact and cast a 200 thick pad flush with the slab, before the packs (hold point 10).",
+    "A pack on a working crack: the slab is repaired first."
+   ],
+   "pic": {
+    "diagram": "packs",
+    "caption": "Pack size from the level: the datum spot takes a 6 pack."
+   },
+   "insets": [
+    {
+     "cam": {
+      "box": [
+       -1000,
+       -2550,
+       0,
+       1900,
+       -150,
+       0
+      ],
+      "fit": [],
+      "az": 290,
+      "el": 50,
+      "pad": 1.02
+     },
+     "lines": [
+      "outline",
+      {
+       "a": [
+        -625,
+        -2175,
+        0
+       ],
+       "b": [
+        -625,
+        2175,
+        0
+       ],
+       "text": "C1  −625",
+       "style": "chalk",
+       "along": true
+      },
+      {
+       "a": [
+        -100,
+        -2175,
+        0
+       ],
+       "b": [
+        -100,
+        2175,
+        0
+       ],
+       "text": "C2  −100",
+       "style": "chalk",
+       "along": true
+      },
+      {
+       "a": [
+        535,
+        -2175,
+        0
+       ],
+       "b": [
+        535,
+        2175,
+        0
+       ],
+       "text": "C3  535",
+       "style": "chalk",
+       "along": true
+      },
+      {
+       "a": [
+        1135,
+        -2175,
+        0
+       ],
+       "b": [
+        1135,
+        2175,
+        0
+       ],
+       "text": "C4  1135",
+       "style": "chalk",
+       "along": true
+      },
+      {
+       "a": [
+        1735,
+        -2175,
+        0
+       ],
+       "b": [
+        1735,
+        2175,
+        0
+       ],
+       "text": "C5  1735",
+       "style": "chalk",
+       "along": true
+      },
+      {
+       "a": [
+        2335,
+        -2175,
+        0
+       ],
+       "b": [
+        2335,
+        2175,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -1950,
+        0
+       ],
+       "b": [
+        11300,
+        -1950,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -1200,
+        0
+       ],
+       "b": [
+        11300,
+        -1200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        -200,
+        0
+       ],
+       "b": [
+        11300,
+        -200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        200,
+        0
+       ],
+       "b": [
+        11300,
+        200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        1200,
+        0
+       ],
+       "b": [
+        11300,
+        1200,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -700,
+        1950,
+        0
+       ],
+       "b": [
+        11300,
+        1950,
+        0
+       ],
+       "style": "chalk"
+      },
+      {
+       "a": [
+        -662.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        -587.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -587.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -662.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        -662.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        -62.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -62.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        -137.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        -137.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        572.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        572.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        497.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        497.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        1172.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1172.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1097.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        1097.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -2175.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -2100.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -2100.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -2175.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -1987.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -1912.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -1912.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -1987.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -1237.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -1162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -1162.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -1237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -237.5,
+        0
+       ],
+       "b": [
+        1772.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1772.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -162.5,
+        0
+       ],
+       "style": "rail"
+      },
+      {
+       "a": [
+        1697.5,
+        -162.5,
+        0
+       ],
+       "b": [
+        1697.5,
+        -237.5,
+        0
+       ],
+       "style": "rail"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Flashing line: a level every 300",
+       "at": [
+        1435,
+        -2175,
+        0
+       ]
+      },
+      {
+       "text": "Pack spot where two web lines cross",
+       "at": [
+        535,
+        -1200,
+        0
+       ]
+      },
+      {
+       "text": "Pack spot on the edge",
+       "at": [
+        -100,
+        -2138,
+        0
+       ]
+      }
+     ],
+     "caption": "The front corner: pack spots (orange) where the web lines cross and at the edge, 8 on every cross purlin line, 168 in all."
+    }
+   ],
+   "ins_h": 68,
+   "ref": {
+    "manual": "slab survey and hold point 2",
+    "sheets": [
+     "02"
+    ]
+   }
+  }
+ ]
+}

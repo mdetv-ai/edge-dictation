@@ -1,0 +1,2185 @@
+{
+ "section": "make",
+ "name": "Make the parts",
+ "steps": [
+  {
+   "id": "M1",
+   "title": "Settle your rack data and send it to the engineer",
+   "where": "shop",
+   "stop": [
+    1
+   ],
+   "layout": "wide",
+   "pic_h": 48,
+   "need": [
+    [
+     "—",
+     "Your rack data",
+     ""
+    ],
+    [
+     "—",
+     "RDM's side wall line",
+     ""
+    ],
+    [
+     "—",
+     "Your runway plan (not in this design)",
+     ""
+    ],
+    [
+     "—",
+     "Your slab survey (phase 0)",
+     ""
+    ]
+   ],
+   "do": [
+    "Write down your racks: wheel gauge and loads, wheel OD and groove-root diameter, rack mass, push speed.",
+    "Find how close two wheels on one rail can come. Two racks back to back count.",
+    "Get RDM's side wall line: the wall purlin webs (y = ±1 950) go under the walls' outside face (|y| 1 900 to 1 950).",
+    "Plan your runway: its rails meet the apron rails at x = −700, about 504 above the slab, level with their apex and in line, both within 1, with a 12 gap.",
+    "Send it all to the engineer, with the slab survey from phase 0: they accept the slab, limit the wheel loads, or order pads. <b>Roll and punch nothing but the first pieces (step M5) until they sign off.</b>"
+   ],
+   "check": [
+    "Your runway has its own buffered end stop.",
+    "No runway rail in the door swing stands higher than the apron apex.",
+    "End stop top (558) at least 10 above your wheel axle."
+   ],
+   "watch": [
+    "Rough checks only: about 1 t a wheel, racks up to 4 t, pushed at 0.3 m/s at most. A powered tug must be speed-limited.",
+    "The engineer may add bumpers on the racks, stiffeners, a brace in the C1–C2 bay, seismic stops or a proof-load test. Build what they specify."
+   ],
+   "tip": "The engineer finishes with the bend radius from your first pieces (step M5). Roll the rest only once they sign off (step M6).",
+   "pic": {
+    "extra": [
+     "cp",
+     "bep",
+     "lp",
+     "wp",
+     "ep",
+     "shim",
+     "bp",
+     "run",
+     "vr",
+     "stop",
+     "bpc",
+     "runc",
+     "vrc",
+     "xcf",
+     "xcs"
+    ],
+    "new": [
+     "lp"
+    ],
+    "new2": [
+     "wp"
+    ],
+    "cam": {
+     "fit": [
+      "cp",
+      "bep",
+      "lp",
+      "wp",
+      "ep"
+     ],
+     "az": 245,
+     "el": 30,
+     "pad": 1.02
+    },
+    "labels": [
+     {
+      "text": "A4 rail purlins: y = ±200, ±1 200",
+      "keys": [
+       "lp:^L3 "
+      ]
+     },
+     {
+      "text": "A5 wall purlins: y = ±1 950",
+      "keys": [
+       "wp:^L2 "
+      ]
+     },
+     {
+      "text": "A10 end stops: top 558",
+      "keys": [
+       "stop"
+      ]
+     },
+     {
+      "text": "Your runway meets the apron rails",
+      "at": [
+       -700,
+       -1200,
+       497
+      ]
+     }
+    ],
+    "caption": "Your racks and RDM's walls set where the rail purlins (orange) and wall purlins (blue) go. The punched holes fix them for good."
+   },
+   "ref": {
+    "manual": "hold points 1 and 10",
+    "sheets": [
+     "01"
+    ]
+   }
+  },
+  {
+   "id": "M2",
+   "title": "Order the steel and plate",
+   "where": "shop",
+   "stop": [
+    8
+   ],
+   "layout": "wide",
+   "pic_h": 47,
+   "need": [
+    [
+     "—",
+     "C220 × 70 × 20 × 2.5 off your 400 × 2.5 coil, m",
+     233
+    ],
+    [
+     "—",
+     "75 × 75 × 6 angle × 6 m: A2, A15",
+     2
+    ],
+    [
+     "—",
+     "125 × 75 × 6 angle × 6 m: A3",
+     3
+    ],
+    [
+     "—",
+     "26.9 × 3.2 CHS (DN20) × 1.5 m: F1t",
+     1
+    ],
+    [
+     "—",
+     "50 × 50 × 3 angle × 6 m: A7, A12, A17",
+     2
+    ],
+    [
+     "—",
+     "25 × 25 × 3 angle × 6 m: A18",
+     1
+    ],
+    [
+     "—",
+     "180 × 10 flat × 6 m: A8",
+     8
+    ],
+    [
+     "—",
+     "50 × 50 × 6 angle × 6 m: A9",
+     8
+    ],
+    [
+     "—",
+     "30 × 8 flat × 6 m: A13",
+     9
+    ],
+    [
+     "—",
+     "100 × 100 × 10 angle × 0.6 m: A10",
+     1
+    ],
+    [
+     "—",
+     "6 mm chequer plate 1 200 × 2 400: S9",
+     1
+    ],
+    [
+     "F7",
+     "Pack plates 75 × 75: 1, 2, 5 and 10",
+     "survey"
+    ],
+    [
+     "—",
+     "Hot-dip galvanising, AS/NZS 4680",
+     "all"
+    ]
+   ],
+   "do": [
+    "Order the stock in the list, to the spec in hold point 8. The cutting list (sheet 12) gives every piece.",
+    "A8a (180 × 10 flat) and A9a (50 × 50 × 6 angle), 5 988 each: each needs a full 6 000 bar, or have them cut to length.",
+    "Pack plates: count each thickness from the pack sizes on your survey table (step 0.2), then add 15 %.",
+    "End stops: wheel groove-root radius over about 50 (step M1)? Order 150 × 100 × 10 angle instead (step M11).",
+    "Book the hot-dip galvanising for every cut, holed or welded steel part, after it is cut, holed and welded."
+   ],
+   "check": [
+    "233 m of coil (about 1 830 kg) covers every purlin and noggin, plus a 6 m spare.",
+    "Galvanising: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates."
+   ],
+   "watch": [
+    "The purlins and noggins (A1, A4, A5, A6, A14, A16) come off your coil: no galvanising."
+   ],
+   "pic": {
+    "iso": [
+     "cp",
+     "bep",
+     "lp",
+     "wp",
+     "ep",
+     "ecl",
+     "xcf",
+     "xcs",
+     "nog",
+     "ncl",
+     "stf",
+     "bsc",
+     "bsl",
+     "bp",
+     "run",
+     "vr",
+     "stop",
+     "bpc",
+     "runc",
+     "vrc",
+     "chq",
+     "cpc",
+     "cpl",
+     "tcv",
+     "shim"
+    ],
+    "new": [
+     "ecl",
+     "xcf",
+     "xcs",
+     "ncl",
+     "stf",
+     "bsc",
+     "bsl",
+     "bp",
+     "run",
+     "vr",
+     "stop",
+     "bpc",
+     "runc",
+     "vrc",
+     "chq",
+     "cpc",
+     "cpl",
+     "tcv",
+     "shim"
+    ],
+    "cam": {
+     "fit": [
+      "cp",
+      "bep",
+      "lp",
+      "wp",
+      "ep"
+     ],
+     "az": 245,
+     "el": 30,
+     "pad": 1.02
+    },
+    "labels": [
+     {
+      "text": "A1 cross purlins: off your coil",
+      "at": [
+       4700,
+       -450,
+       220
+      ]
+     },
+     {
+      "text": "A4 rail purlins: off your coil",
+      "at": [
+       4000,
+       1199,
+       260
+      ]
+     },
+     {
+      "text": "A8 base plates, A9 V rails",
+      "keys": [
+       "vr:on L3, x 12 "
+      ]
+     },
+     {
+      "text": "A10 end stops",
+      "keys": [
+       "stop"
+      ]
+     },
+     {
+      "text": "S9 chequer plate",
+      "keys": [
+       "chq"
+      ]
+     }
+    ],
+    "caption": "Orange: cut from bought steel and plate, then galvanised. Grey: rolled from your coil."
+   },
+   "ref": {
+    "manual": "what to order",
+    "sheets": [
+     "12",
+     "13"
+    ]
+   }
+  },
+  {
+   "id": "M3",
+   "title": "Order the sheet, wool, tracks and flashing",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "1.2 galv sheet 1 250 × 3 000: strips",
+     14
+    ],
+    [
+     "—",
+     "3.0 galv sheet 1 250 × 3 000: pans",
+     16
+    ],
+    [
+     "—",
+     "or 3.0 galv sheet 1 500 × 3 000",
+     12
+    ],
+    [
+     "N1",
+     "Rockwool slab 1 200 × 600 × 100",
+     69
+    ],
+    [
+     "N1b",
+     "Rockwool slab 1 200 × 600 × 120",
+     69
+    ],
+    [
+     "N2",
+     "Soft stone-wool roll 50, unfaced, m²",
+     51
+    ],
+    [
+     "S12",
+     "Wall base track, 1.2 galv U, 6 m",
+     6
+    ],
+    [
+     "S12f",
+     "Front wall track, 2.5 galv U, 398",
+     2
+    ],
+    [
+     "S10",
+     "Side flashing, 0.55 galv, 6 m",
+     4
+    ],
+    [
+     "S10a",
+     "Apron flashing, 0.55 galv, 0.5 m",
+     2
+    ],
+    [
+     "S11",
+     "Rear flashing, 0.55 galv, 4.5 m",
+     1
+    ],
+    [
+     "N3",
+     "Glass-fibre gasket tape 50 × 3, m",
+     30
+    ]
+   ],
+   "do": [
+    "Order everything in the list but the tracks (S12, S12f): order them once RDM answers hold point 4 (step M13).",
+    "Tracks: a galv U, 52 inside, 40 legs. Tracks and flashing come folded.",
+    "Book the 8 outer pans (S5, S5a, S6) in for folding at the supplier, once notched (step M13): an 80 upstand on 2 990 × 3 needs a 3 m press brake."
+   ],
+   "check": [
+    "Rockwool 140 kg/m³ or denser, thickness −1/+3 (EN 13162 T5) or tighter.",
+    "Gasket rated 550 °C or more."
+   ],
+   "pic": {
+    "iso": [
+     "cp",
+     "bep",
+     "lp",
+     "wp",
+     "ep",
+     "shim",
+     "ecl",
+     "ecb",
+     "strip",
+     "soft",
+     "wool1",
+     "wool2",
+     "pan",
+     "pann",
+     "trk",
+     "gsk",
+     "fls"
+    ],
+    "new": [
+     "strip",
+     "pan",
+     "pann"
+    ],
+    "new2": [
+     "trk",
+     "fls"
+    ],
+    "hide": [
+     "wool1:gap 2:",
+     "wool2:gap 2:"
+    ],
+    "cut": {
+     "cx": 4000
+    },
+    "cam": {
+     "target": [
+      4000,
+      -1840,
+      350
+     ],
+     "az": 194,
+     "el": 15,
+     "d": 2000
+    },
+    "labels": [
+     {
+      "text": "S1 strip: 1.2 sheet",
+      "at": [
+       4250,
+       -1560,
+       221.2
+      ]
+     },
+     {
+      "text": "N1, N1b rockwool slabs",
+      "at": [
+       4800,
+       -2030,
+       441.5
+      ]
+     },
+     {
+      "text": "N2 soft roll inside the C",
+      "at": [
+       4001,
+       -1915,
+       330
+      ]
+     },
+     {
+      "text": "S3 to S8 floor pans: 3.0 sheet",
+      "at": [
+       4400,
+       -1500,
+       443
+      ]
+     },
+     {
+      "text": "S12 wall track",
+      "at": [
+       4001,
+       -1951.6,
+       466
+      ]
+     },
+     {
+      "text": "S10 side flashing",
+      "at": [
+       4600,
+       -2176.2,
+       300
+      ]
+     }
+    ],
+    "lab_near": true,
+    "caption": "Cut across the floor near its edge, wool left out of one bay: strips and pans (orange), track and flashing (blue), wool (yellow)."
+   },
+   "ref": {
+    "manual": "what to order",
+    "sheets": [
+     "13"
+    ]
+   }
+  },
+  {
+   "id": "M4",
+   "title": "Order the fixings and spares",
+   "where": "shop",
+   "layout": "wide",
+   "pic_h": 63,
+   "need": [
+    [
+     "F1",
+     "M16 × 35 bolt, galv, normal nut",
+     404
+    ],
+    [
+     "F1a",
+     "M16 washer 34 OD × 3",
+     700
+    ],
+    [
+     "F1w",
+     "M16 washer 50 OD × 3",
+     108
+    ],
+    [
+     "F3a",
+     "12-24 × 25 wafer-head screw, #5 point",
+     103
+    ],
+    [
+     "F3b",
+     "10g-16 × 16 wafer-head screw, #3 point",
+     473
+    ],
+    [
+     "F3c",
+     "12-24 × 25 hex screw, #5 point",
+     192
+    ],
+    [
+     "F3e",
+     "12-24 × 32 hex screw, #5 point",
+     48
+    ],
+    [
+     "F3f",
+     "10g-16 × 16 hex screw",
+     162
+    ],
+    [
+     "F5",
+     "M10 × 40 bolt 8.8 set with rivnut",
+     108
+    ],
+    [
+     "F5s",
+     "Sleeve 16 OD × 11 ID × 11.5, steel tube, ends square",
+     88
+    ],
+    [
+     "F8",
+     "High-temp silicone 260 °C+, tubes",
+     4
+    ],
+    [
+     "—",
+     "Threadlocker 230 °C or more, bottles",
+     1
+    ],
+    [
+     "—",
+     "Construction adhesive, cartridges",
+     3
+    ],
+    [
+     "—",
+     "HOT SURFACE labels",
+     6
+    ]
+   ],
+   "do": [
+    "Order the fixings in the list. F5 is a set: bolt, 30 OD × 3 washer, 24 OD × 6 spacer, M10 steel rivnut.",
+    "Spares: 10 % of each of F3a to F3f, in whole boxes.",
+    "Spares: 20 M16 sets (bolt, two washers, nut), 10 more 50 OD washers, 10 M10 rivnuts."
+   ],
+   "check": [
+    "F1 galv, grade 4.6 or 8.8, normal nuts.",
+    "F3c: 12-24 × 25 hex with a #5 point. Threadlocker rated 230 °C or more.",
+    "Rivnuts steel, knurled, open end."
+   ],
+   "watch": [
+    "Silicone (F8) only outside, where nothing moves. Never inside the oven: it craters powder coat."
+   ],
+   "pic": {
+    "diagram": "dwg:slide@146,-310,226,100",
+    "caption": "A sliding crossing bolt: F1 bolt, F1w washer under the head, F1t sleeve, F1a washer and nut (sheet 08)."
+   },
+   "ref": {
+    "manual": "what to order",
+    "sheets": [
+     "08",
+     "13"
+    ]
+   }
+  },
+  {
+   "id": "M5",
+   "title": "Roll and check the first pieces",
+   "where": "shop",
+   "people": "3 to carry a 12 m purlin",
+   "need": [
+    [
+     "A4",
+     "Rail purlin, 12 000, punched: the first",
+     1
+    ],
+    [
+     "A14",
+     "Base edge purlin, 12 000, punched: the first",
+     1
+    ],
+    [
+     "A5",
+     "Wall purlin, 11 500, punched: the first",
+     1
+    ],
+    [
+     "—",
+     "Roll-former and punch, paint marker, 20 m steel tape",
+     ""
+    ]
+   ],
+   "do": [
+    "Roll and punch an A4 and an A14, 12 000 long, and an A5, 11 500: its pairs at 145, then 789 to 10 989 every 600. Paint FRONT on each front end.",
+    "Lay the A4 and the A14 side by side, webs up, <b>front ends flush</b>. Check the hole pairs.",
+    "Lay the A5 by the A14, front end 500 back: its first pair meets the A14's C2 pair.",
+    "Measure the clear height inside the A4, flange to flange. Write it down (about 214).",
+    "On an offcut, measure the inside radius of a web-to-flange bend. Send it to the engineer."
+   ],
+   "check": [
+    "At C1 and C2 the holes line up within 1.",
+    "At C3 to C20 each A4 and A5 pair sits 9 further back, within 3. Out? Fix the length setting and try again."
+   ],
+   "watch": [
+    "A right-hand piece is the same part turned upside down, never end for end.",
+    "A 12 000 purlin is about 94 kg: three people, carried on edge so it doesn't twist."
+   ],
+   "pic": {
+    "diagram": "punch:A14",
+    "caption": "A14 base edge purlin, hole pairs from its front end. On the A4, every pair from C3 on is 9 further back."
+   },
+   "insets": [
+    {
+     "iso": [
+      "lp:^L3 "
+     ],
+     "cut": {
+      "cx": 3000
+     },
+     "cam": {
+      "target": [
+       3000,
+       -1235,
+       330
+      ],
+      "az": 180,
+      "el": 0,
+      "d": 80000,
+      "fov": 0.27
+     },
+     "lines": [
+      {
+       "a": [
+        3001,
+        -1250,
+        222.5
+       ],
+       "b": [
+        3001,
+        -1250,
+        437.5
+       ],
+       "text": "about 214",
+       "style": "dim"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Web-to-flange bend",
+       "at": [
+        3001,
+        -1203,
+        224
+       ]
+      }
+     ],
+     "caption": "Inside the A4: the clear height, and the bend radius."
+    },
+    {
+     "iso": [
+      "lp:^L4 ",
+      "lp:^L5 "
+     ],
+     "new": [
+      "lp:^L4 "
+     ],
+     "new2": [
+      "lp:^L5 "
+     ],
+     "cut": {
+      "cx": 3000
+     },
+     "cam": {
+      "target": [
+       3000,
+       0,
+       330
+      ],
+      "az": 180,
+      "el": 0,
+      "d": 80000,
+      "fov": 0.56
+     },
+     "labels": [
+      {
+       "text": "L4: an A4",
+       "at": [
+        3001,
+        -201,
+        330
+       ]
+      },
+      {
+       "text": "L5: an A4 upside down",
+       "at": [
+        3001,
+        201,
+        330
+       ]
+      }
+     ],
+     "caption": "From the front: L5 is the same part, turned upside down."
+    }
+   ],
+   "ins_h": 80,
+   "ref": {
+    "manual": "hold point 3",
+    "sheets": [
+     "12"
+    ]
+   }
+  },
+  {
+   "id": "M6",
+   "title": "Roll and punch the rest",
+   "where": "shop",
+   "stop": [
+    3,
+    10
+   ],
+   "people": "3 to carry a 12 m purlin",
+   "layout": "wide",
+   "pic_h": 45,
+   "need": [
+    [
+     "A1",
+     "Cross purlin, 4 206, punched",
+     21
+    ],
+    [
+     "A14",
+     "Base edge purlin, 12 000: the second",
+     1
+    ],
+    [
+     "A4",
+     "Rail purlin, 12 000: three more",
+     3
+    ],
+    [
+     "A5",
+     "Wall purlin, 11 500: the second",
+     1
+    ],
+    [
+     "A16",
+     "Edge purlin, 11 500, no holes",
+     2
+    ],
+    [
+     "A6",
+     "Noggin stock, no holes, for 12 × 992, 8 × 739, 6 × 394 and 4 × 149 (sheet 12), and a 6 m spare",
+     30
+    ]
+   ],
+   "do": [
+    "Punch both holes of every pair: 18 round, 43 in from the top and the bottom (134 apart). Paint FRONT on each A4, A5 and A14 front end.",
+    "21 cross purlins (A1), 4 206, all the same: pairs at 43, 108, 948, 1 948, 2 258, 3 258, 4 098, 4 163.",
+    "The second A14, from the front end: 120, 645, 1 280 to 11 480 every 600, 11 885.",
+    "Three more A4, from the front end: 120, 645, 1 289 to 11 489 every 600.",
+    "The second A5, from the front end: 145, 789 to 10 989 every 600.",
+    "Two edge purlins (A16), 11 500, and the noggin stock: <b>no holes</b>."
+   ],
+   "check": [
+    "21 A1, 2 A14, 4 A4, 2 A5, 2 A16, noggin stock for 30 and a 6 m spare.",
+    "FRONT painted on the front end of every A4, A5 and A14."
+   ],
+   "watch": [
+    "A right-hand piece is the same part turned upside down: it uses the other hole of each pair.",
+    "Every M16 hole in the purlins is punched here: none is drilled on site."
+   ],
+   "tip": "The noggins are measured and cut on site (step 5.1).",
+   "pic": {
+    "iso": [
+     "cp",
+     "bep",
+     "lp",
+     "wp",
+     "ep",
+     "nog"
+    ],
+    "new": [
+     "cp",
+     "bep"
+    ],
+    "new2": [
+     "lp",
+     "wp",
+     "ep"
+    ],
+    "cam": {
+     "fit": [
+      "cp",
+      "bep",
+      "lp",
+      "wp",
+      "ep"
+     ],
+     "az": 243,
+     "el": 32,
+     "pad": 1.02
+    },
+    "labels": [
+     {
+      "text": "A1 cross purlins: 21",
+      "at": [
+       4700,
+       -700,
+       220
+      ]
+     },
+     {
+      "text": "A14 base edge purlins: 2",
+      "keys": [
+       "bep:−2 105"
+      ]
+     },
+     {
+      "text": "A16 edge purlins: 2",
+      "keys": [
+       "ep:^L1 "
+      ]
+     },
+     {
+      "text": "A5 wall purlins: 2",
+      "keys": [
+       "wp:^L2 "
+      ]
+     },
+     {
+      "text": "A4 rail purlins: 4",
+      "keys": [
+       "lp:^L6 "
+      ]
+     },
+     {
+      "text": "A6 noggins: cut on site",
+      "keys": [
+       "nog"
+      ]
+     }
+    ],
+    "caption": "Orange: the base frame (A1, A14). Blue: the top purlins (A4, A5, A16). Grey: the noggins."
+   },
+   "ref": {
+    "manual": "phases 1 and 3",
+    "sheets": [
+     "02",
+     "04",
+     "12"
+    ]
+   }
+  },
+  {
+   "id": "M7",
+   "title": "Cut the edge brackets, stiffeners and noggin cleats",
+   "where": "shop",
+   "layout": "wide",
+   "pic_h": 94,
+   "need": [
+    [
+     "—",
+     "Drill press or mag drill, cut-off saw",
+     ""
+    ],
+    [
+     "—",
+     "75 × 75 × 6 angle × 6 m (with A2)",
+     2
+    ],
+    [
+     "—",
+     "50 × 50 × 3 angle × 6 m",
+     2
+    ],
+    [
+     "—",
+     "25 × 25 × 3 angle × 6 m",
+     1
+    ],
+    [
+     "A15",
+     "Edge bracket, 75 × 75 × 6, 210 long",
+     42
+    ],
+    [
+     "A18",
+     "Bearing stiffener, 25 × 25 × 3",
+     8
+    ],
+    [
+     "A12",
+     "Door-post stiffener, 50 × 50 × 3",
+     6
+    ],
+    [
+     "A7",
+     "Noggin cleat, 50 × 50 × 3, 150 long",
+     58
+    ],
+    [
+     "A17",
+     "Corner cover ledge, 50 × 50 × 3, 810 long",
+     2
+    ]
+   ],
+   "do": [
+    "Edge brackets (A15): cut 42 from the 75 × 75 × 6, 210 long.",
+    "Drill each bracket leg 18 round, 45 from the heel, 38 and 172 up from the bottom end.",
+    "Stiffeners: cut 8 A18 and 6 A12 to the clear height from step M5. Snipe the heel 8 × 8 at both ends.",
+    "Noggin cleats (A7): cut 58, 150 long. Corner cover ledges (A17): cut 2, 810 long.",
+    "Deburr every cut and hole."
+   ],
+   "check": [
+    "42 brackets, two 18 holes in each leg, 134 apart.",
+    "Every stiffener cut to the clear height you measured (about 214)."
+   ],
+   "watch": [
+    "No holes in A7, A12, A17 or A18: F3c self-drilling screws go through them on site."
+   ],
+   "pic": {
+    "diagram": "dwg:fab@720,20,916,496",
+    "caption": "Edge bracket A15, noggin cleat A7, door-post stiffener A12 and bearing stiffener A18 (sheet 08)."
+   },
+   "ref": {
+    "manual": "phases 1, 2, 5 and 8",
+    "sheets": [
+     "08"
+    ]
+   }
+  },
+  {
+   "id": "M8",
+   "title": "Cut and drill the crossing cleats and sleeves",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "125 × 75 × 6 angle × 6 m",
+     3
+    ],
+    [
+     "—",
+     "75 × 75 × 6 angle, left from the A15",
+     ""
+    ],
+    [
+     "—",
+     "26.9 × 3.2 CHS (DN20) × 1.5 m",
+     1
+    ],
+    [
+     "A2",
+     "Fixed crossing cleat, 160 long: 5 of each hand",
+     10
+    ],
+    [
+     "A3",
+     "Sliding crossing cleat, 160 long: 54 of each hand",
+     108
+    ],
+    [
+     "F1t",
+     "Sleeve, 7.5 long, and 10 spares",
+     108
+    ]
+   ],
+   "do": [
+    "Cut them 160 long: 10 A2 from the 75 × 75 × 6, 108 A3 from the 125 × 75 × 6.",
+    "<b>They are handed.</b> On half of each, cut leg A (a 75 leg) away above 73 from one end; on the rest, from the other end. Mark every hole up from the kept end.",
+    "Leg A: drill 18, 45 from the heel, 32 up. Leg B of A2: drill 18 round, 45 from the heel, 118 up.",
+    "Leg B of A3 (the 125 leg): a 28 slot along it, 118 up, centres 40 to 90 from the heel. Drill 28 at both ends, cut out between.",
+    "Sleeves (F1t): 108 and 10 spares from the CHS, 7.5 long, ends square. Deburr every hole, slot and sleeve."
+   ],
+   "check": [
+    "10 A2 with round holes, 108 A3 with slots: 5 + 5 and 54 + 54 mirror pairs.",
+    "Round holes only on the A2 (C1 and C2, the fixed point): one further back stops the purlins growing."
+   ],
+   "pic": {
+    "diagram": "dwg:fab@-24,-22,748,432",
+    "caption": "A2 fixed and A3 sliding crossing cleats, opened out (sheet 08)."
+   },
+   "insets": [
+    {
+     "iso": [
+      "xcs:^Cleat at C4 under L4 ",
+      "slv:L4 at C4",
+      "cslot:L4 at C4"
+     ],
+     "new": [
+      "xcs:^Cleat at C4 under L4 "
+     ],
+     "new2": [
+      "slv:L4 at C4"
+     ],
+     "cam": {
+      "fit": [
+       "xcs:^Cleat at C4 under L4 "
+      ],
+      "az": 60,
+      "el": 20,
+      "pad": 1.2
+     },
+     "labels": [
+      {
+       "text": "A3 leg B: the 28 slot",
+       "at": [
+        1200,
+        -194,
+        284
+       ]
+      },
+      {
+       "text": "F1t sleeve",
+       "keys": [
+        "slv:L4 at C4"
+       ]
+      },
+      {
+       "text": "Leg A",
+       "at": [
+        1141,
+        -150,
+        180
+       ]
+      }
+     ],
+     "caption": "An A3 with its sleeve in the slot."
+    },
+    {
+     "cam": {
+      "conn": "cleat-cp"
+     },
+     "extra": [
+      "cp",
+      "bep",
+      "ecl",
+      "ecb",
+      "xcs",
+      "xcf",
+      "cb",
+      "shim"
+     ],
+     "new": [
+      "xcs"
+     ],
+     "labels": [
+      {
+       "text": "Leg A on the cross purlin web",
+       "at": [
+        1141,
+        -132,
+        205
+       ]
+      },
+      {
+       "text": "Leg B stands up",
+       "at": [
+        1200,
+        -194,
+        290
+       ]
+      }
+     ],
+     "caption": "On site (phase 2): leg A bolts to the cross purlin, leg B stands up."
+    }
+   ],
+   "ins_h": 46,
+   "ref": {
+    "manual": "phases 2 and 4",
+    "sheets": [
+     "08"
+    ]
+   }
+  },
+  {
+   "id": "M9",
+   "title": "Cut and drill the rail base plates",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "180 × 10 flat × 6 m",
+     8
+    ],
+    [
+     "A8a",
+     "Hot base plate, door end, 5 988",
+     4
+    ],
+    [
+     "A8b",
+     "Hot base plate, rear end, 4 888",
+     4
+    ],
+    [
+     "A8c",
+     "Apron base plate, 697",
+     4
+    ]
+   ],
+   "do": [
+    "Cut the plates: A8a 5 988 (x = 12 to 6 000), A8b 4 888 (6 012 to 10 900), A8c 697 (−700 to −3).",
+    "Bolt holes 50 off the rail line on the purlin-flange side, 50 from each plate end (A8b: the last at x = 10 770, 30 in front of the end stop), no more than 500 apart.",
+    "Hot plates: the middle hole round 13 (the plate's fixed point), the rest 17 × 30 slots along the rail.",
+    "A8a: 13 holes, the fixed one at x = 3 006. A8b: 11, fixed at 8 416. Paint REAR on its 10 900 end.",
+    "Apron plates (A8c): round 13 holes at x = −650, −351.5 and −53.",
+    "Make two centring slugs that fill the 17 × 30 slots, for marking the rivnuts."
+   ],
+   "check": [
+    "Every hot plate: one round hole in the middle, slots along the rail."
+   ],
+   "watch": [
+    "The finished plates are the templates for the rivnuts on site (phase 3). Weld and galvanise them before then."
+   ],
+   "pic": {
+    "diagram": "fab:A8+",
+    "caption": "A8 rail base plate (sheet 08)."
+   },
+   "insets": [
+    {
+     "iso": [
+      "bp:on L3, x 6012",
+      "pslot:on L3",
+      "stop:on L3"
+     ],
+     "new": [
+      "bp:on L3, x 6012"
+     ],
+     "new2": [
+      "pslot:on L3"
+     ],
+     "cut": {
+      "cx": 10450
+     },
+     "cam": {
+      "target": [
+       10790,
+       -1225,
+       470
+      ],
+      "az": 205,
+      "el": 62,
+      "d": 430
+     },
+     "lines": [
+      {
+       "a": [
+        10770,
+        -1250,
+        459
+       ],
+       "b": [
+        10800,
+        -1250,
+        459
+       ],
+       "text": "30",
+       "style": "dim"
+      }
+     ],
+     "labels": [
+      {
+       "text": "Last slot: x = 10 770",
+       "at": [
+        10770,
+        -1250,
+        458.3
+       ]
+      },
+      {
+       "text": "End stop face (step M11)",
+       "at": [
+        10800,
+        -1200,
+        530
+       ]
+      }
+     ],
+     "caption": "The rear end of an A8b: the last hole 30 in front of the end stop face."
+    }
+   ],
+   "ins_h": 46,
+   "ref": {
+    "manual": "phases 7 and 8",
+    "sheets": [
+     "07",
+     "08"
+    ]
+   }
+  },
+  {
+   "id": "M10",
+   "title": "Weld the runners and rails onto the plates",
+   "where": "shop",
+   "need": [
+    [
+     "A13",
+     "Runners 30 × 8: 5 968, 4 868, 677",
+     "4 each"
+    ],
+    [
+     "A9",
+     "V rails 50 × 50 × 6: 5 988, 4 778, 697",
+     "4 each"
+    ],
+    [
+     "A8",
+     "The drilled plates (step M9)",
+     12
+    ],
+    [
+     "—",
+     "Welder (base plates only)",
+     1
+    ]
+   ],
+   "do": [
+    "<b>The A8b are handed.</b> Lay all four alike (REAR the same end, holes the same side), then turn two over: two for L3 and L4, two for L5 and L6.",
+    "Runner (A13) under every plate: from the rail line 30 toward the holes, 10 short of each end.",
+    "Weld it: 40 long fillets on both edges at 250, staggered. Check the plate is straight.",
+    "Rail (A9) on top, apex up, centred on the plate. A9b stops 110 short of the REAR end, for the end stop.",
+    "Weld it: 50 long, filling the 45° groove at both toes (5 leg on the plate), at 200 staggered, one within 10 of each rail end.",
+    "Apron plates (A8c): the same, runner then rail."
+   ],
+   "check": [
+    "Measure the first rail: apex about 39.6 above the plate, rail top about 498.",
+    "A8b in mirror pairs: two for L3 and L4, two for L5 and L6."
+   ],
+   "watch": [
+    "Never weld to a purlin, a cleat or a bolt."
+   ],
+   "pic": {
+    "iso": [
+     "bp:on L3, x 6012",
+     "run:on L3, x 6022",
+     "vr:on L3, x 6012",
+     "weld:L3$",
+     "rweld:L3$",
+     "pslot:on L3"
+    ],
+    "new": [
+     "run:on L3, x 6022",
+     "vr:on L3, x 6012",
+     "weld:L3$",
+     "rweld:L3$"
+    ],
+    "new2": [
+     "bp:on L3, x 6012"
+    ],
+    "cut": {
+     "cx": 10200
+    },
+    "cam": {
+     "target": [
+      10640,
+      -1200,
+      470
+     ],
+     "az": 320,
+     "el": 30,
+     "d": 820
+    },
+    "lines": [
+     {
+      "a": [
+       10790,
+       -1200,
+       458.5
+      ],
+      "b": [
+       10900,
+       -1200,
+       458.5
+      ],
+      "text": "110",
+      "style": "dim"
+     }
+    ],
+    "labels": [
+     {
+      "text": "A9 V rail, apex up",
+      "at": [
+       10560,
+       -1200,
+       497.6
+      ]
+     },
+     {
+      "text": "Rail welds: 50 long at 200",
+      "at": [
+       10447,
+       -1239.7,
+       460
+      ]
+     },
+     {
+      "text": "A8b base plate",
+      "at": [
+       10350,
+       -1282,
+       458
+      ]
+     }
+    ],
+    "caption": "The rear end of an A8b (blue): runner, rail and welds (orange). The rail stops 110 short, for the end stop."
+   },
+   "insets": [
+    {
+     "iso": [
+      "run:on L3, x 6022",
+      "rweld:L3$"
+     ],
+     "new": [
+      "rweld:L3$"
+     ],
+     "new2": [
+      "run:on L3, x 6022"
+     ],
+     "cut": {
+      "cx": 10200
+     },
+     "cam": {
+      "target": [
+       10640,
+       -1215,
+       444
+      ],
+      "az": 295,
+      "el": 32,
+      "d": 340
+     },
+     "labels": [
+      {
+       "text": "Runner welds: 40 long at 250",
+       "at": [
+        10667,
+        -1234.1,
+        446
+       ]
+      },
+      {
+       "text": "A13 runner",
+       "at": [
+        10600,
+        -1230.1,
+        443
+       ]
+      }
+     ],
+     "caption": "The runner, plate lifted off: welded on both edges, staggered."
+    },
+    {
+     "diagram": "dwg:fab@988,565,325,120",
+     "caption": "Rail and runner, cut across (sheet 08)."
+    }
+   ],
+   "ins_h": 48,
+   "ref": {
+    "manual": "phases 7 and 8",
+    "sheets": [
+     "07",
+     "08"
+    ]
+   }
+  },
+  {
+   "id": "M11",
+   "title": "Weld the end stops onto the rear plates",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "100 × 100 × 10 angle × 0.6 m",
+     1
+    ],
+    [
+     "A10",
+     "End stop, 140 long",
+     4
+    ],
+    [
+     "A8b",
+     "Rear plates, runner and rail on (step M10)",
+     4
+    ],
+    [
+     "—",
+     "Welder (base plates only)",
+     1
+    ]
+   ],
+   "do": [
+    "Cut 4 end stops (A10), 140 long, from the 100 × 100 × 10 angle.",
+    "Set one across the rear end of each A8b, face toward the door at x = 10 800: 30 behind the last hole.",
+    "Weld it: a 6 fillet across the front heel (140) and along both sides of the foot (2 × 100).",
+    "Buffers: the engineer sizes one for each stop face, or for each rack: a steel spring, or a rubber rated for 200 °C that is not silicone, such as FKM (hold point 10)."
+   ],
+   "check": [
+    "Stop top 558: at least 10 above the wheel axle (rail top + the wheel's groove-root radius)."
+   ],
+   "watch": [
+    "Groove-root radius over about 50? Use 150 × 100 × 10, 150 leg up (top 608), and check the rack frame clears it.",
+    "No silicone anywhere inside the oven, the end stop buffers included: it craters powder coat."
+   ],
+   "pic": {
+    "iso": [
+     "bp:on L3, x 6012",
+     "run:on L3, x 6022",
+     "vr:on L3, x 6012",
+     "stop:on L3",
+     "weld:L3$",
+     "rweld:L3$",
+     "pslot:on L3"
+    ],
+    "new": [
+     "stop:on L3"
+    ],
+    "new2": [
+     "bp:on L3, x 6012"
+    ],
+    "cam": {
+     "target": [
+      10700,
+      -1200,
+      480
+     ],
+     "az": 222,
+     "el": 24,
+     "d": 900
+    },
+    "lines": [
+     {
+      "a": [
+       10799,
+       -1270,
+       458
+      ],
+      "b": [
+       10799,
+       -1130,
+       458
+      ],
+      "text": "fillet 140",
+      "style": "chalk"
+     }
+    ],
+    "labels": [
+     {
+      "text": "A10 end stop: top 558",
+      "keys": [
+       "stop:on L3"
+      ]
+     },
+     {
+      "text": "A9b rail stops 110 short",
+      "at": [
+       10790,
+       -1200,
+       497.6
+      ]
+     },
+     {
+      "text": "A8b base plate",
+      "at": [
+       10500,
+       -1285,
+       458
+      ]
+     }
+    ],
+    "caption": "The rear end of an A8b (blue) with its end stop (orange)."
+   },
+   "insets": [
+    {
+     "diagram": "dwg:fab@1312,522,324,200",
+     "caption": "A10 end stop (sheet 08)."
+    },
+    {
+     "iso": [
+      "bp:on L3, x 6012",
+      "run:on L3, x 6022",
+      "vr:on L3, x 6012",
+      "stop:on L3"
+     ],
+     "new": [
+      "stop:on L3"
+     ],
+     "new2": [
+      "bp:on L3, x 6012"
+     ],
+     "cam": {
+      "target": [
+       10840,
+       -1200,
+       480
+      ],
+      "az": 15,
+      "el": 55,
+      "d": 620
+     },
+     "lines": [
+      {
+       "a": [
+        10812,
+        -1271,
+        458
+       ],
+       "b": [
+        10900,
+        -1271,
+        458
+       ],
+       "text": "fillet 100",
+       "style": "chalk"
+      },
+      {
+       "a": [
+        10812,
+        -1129,
+        458
+       ],
+       "b": [
+        10900,
+        -1129,
+        458
+       ],
+       "text": "fillet 100",
+       "style": "chalk"
+      }
+     ],
+     "labels": [
+      {
+       "text": "The foot",
+       "at": [
+        10860,
+        -1200,
+        468
+       ]
+      }
+     ],
+     "caption": "From the rear: the foot, welded along both sides."
+    }
+   ],
+   "ins_h": 50,
+   "ref": {
+    "manual": "phase 7, hold point 10",
+    "sheets": [
+     "07",
+     "08"
+    ]
+   }
+  },
+  {
+   "id": "M12",
+   "title": "Cut the strips",
+   "where": "shop",
+   "layout": "wide",
+   "pic_h": 72,
+   "need": [
+    [
+     "—",
+     "1.2 galv sheet 1 250 × 3 000",
+     14
+    ],
+    [
+     "S1",
+     "Strip 920 × 3 000",
+     6
+    ],
+    [
+     "S1",
+     "Strip 920 × 2 428",
+     2
+    ],
+    [
+     "S1",
+     "Strip 606 × 3 000",
+     6
+    ],
+    [
+     "S1",
+     "Strip 606 × 2 428",
+     2
+    ],
+    [
+     "S1",
+     "Strip 384 × 3 000",
+     3
+    ],
+    [
+     "S1",
+     "Strip 384 × 2 428",
+     1
+    ],
+    [
+     "S1",
+     "Strip 145 × 3 000",
+     6
+    ],
+    [
+     "S1",
+     "Strip 145 × 2 428",
+     2
+    ]
+   ],
+   "do": [
+    "Sheets 1 to 3: one 920 × 3 000 and two 145 × 3 000 from each.",
+    "Sheet 4: one 920 × 3 000 and two 145 × 2 428.",
+    "Sheets 5 and 6: one 920 × 3 000 each. Sheets 7 and 8: one 920 × 2 428 each.",
+    "Sheets 9 to 11: two 606 × 3 000 each. Sheet 12: two 606 × 2 428.",
+    "Sheet 13: three 384 × 3 000. Sheet 14: one 384 × 2 428.",
+    "<b>No holes and no notches.</b> Deburr the cut edges."
+   ],
+   "check": [
+    "28 strips: 8 at 920, 8 at 606, 4 at 384, 8 at 145 wide."
+   ],
+   "watch": [
+    "Cut edges are sharp."
+   ],
+   "tip": "On site the 2 428 strips go at the front. Bays from the B1 side: 145 / 606 / 920 / 384 / 920 / 606 / 145.",
+   "pic": {
+    "diagram": "dwg:nest",
+    "caption": "Strip cutting plan: 14 sheets of 1 250 × 3 000 (sheet 03)."
+   },
+   "ref": {
+    "manual": "phase 4",
+    "sheets": [
+     "03"
+    ]
+   }
+  },
+  {
+   "id": "M13",
+   "title": "Cut and notch the floor pans",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "3.0 galv sheet 1 250 × 3 000",
+     16
+    ],
+    [
+     "—",
+     "or 3.0 galv sheet 1 500 × 3 000",
+     12
+    ],
+    [
+     "S3",
+     "Pan 852 × 2 990",
+     6
+    ],
+    [
+     "S4",
+     "Pan 852 × 2 355 (rear)",
+     2
+    ],
+    [
+     "S5",
+     "Outer pan 616 + 80 upstand × 2 990",
+     4
+    ],
+    [
+     "S5a",
+     "The same, notched at the front wall",
+     2
+    ],
+    [
+     "S6",
+     "Outer pan 616 + 80 upstand × 2 355",
+     2
+    ],
+    [
+     "S7",
+     "Pan 256 × 2 990",
+     3
+    ],
+    [
+     "S8",
+     "Pan 256 × 2 355 (rear)",
+     1
+    ]
+   ],
+   "do": [
+    "Cut the pans. Outer pan blanks: about 691 wide.",
+    "S5 and S5a: notch the rear corner of the blank 50 × 85 at the upstand edge, for the lap.",
+    "S5a: notch the door end 205 along, 477 in from the upstand edge, R10 inside corner.",
+    "<b>Cut every notch before folding.</b> Then have the 8 outer pans folded: an 80 upstand."
+   ],
+   "check": [
+    "Mirror pairs: each side one S5a, two S5 and one S6.",
+    "Folded: the rear corner notch 50 along, 10 in from the upstand face."
+   ],
+   "pic": {
+    "iso": [
+     "pann:Run 1,"
+    ],
+    "new": [
+     "pann:Run 1,"
+    ],
+    "cam": {
+     "target": [
+      0,
+      -1600,
+      470
+     ],
+     "az": 215,
+     "el": 40,
+     "d": 1300
+    },
+    "lines": [
+     {
+      "a": [
+       -145,
+       -1700,
+       443
+      ],
+      "b": [
+       60,
+       -1700,
+       443
+      ],
+      "text": "205",
+      "style": "dim"
+     },
+     {
+      "a": [
+       -145,
+       -1490,
+       444
+      ],
+      "b": [
+       -145,
+       -1276,
+       444
+      ],
+      "text": "214 tongue",
+      "style": "dim"
+     },
+     {
+      "a": [
+       600,
+       -1893,
+       440
+      ],
+      "b": [
+       600,
+       -1893,
+       520
+      ],
+      "text": "80",
+      "style": "dim"
+     }
+    ],
+    "labels": [
+     {
+      "text": "S5a, B1 side: the door end",
+      "keys": [
+       "pann:Run 1,"
+      ]
+     }
+    ],
+    "caption": "S5a folded, door end: the notch leaves a 214 tongue; the upstand starts 205 back."
+   },
+   "insets": [
+    {
+     "iso": [
+      "pann:Run 1,",
+      "pann:Run 5,"
+     ],
+     "new": [
+      "pann:Run 1,"
+     ],
+     "new2": [
+      "pann:Run 5,"
+     ],
+     "cam": {
+      "fit": [
+       "pann:Run 1,",
+       "pann:Run 5,"
+      ],
+      "az": 200,
+      "el": 55,
+      "pad": 1.1
+     },
+     "labels": [
+      {
+       "text": "S5a, B1 side",
+       "keys": [
+        "pann:Run 1,"
+       ]
+      },
+      {
+       "text": "S5a, B2 side",
+       "keys": [
+        "pann:Run 5,"
+       ]
+      }
+     ],
+     "caption": "The two S5a: a mirror pair, 2 990 long."
+    },
+    {
+     "iso": [
+      "pann:Run 1,",
+      "pan:Run 1, piece 2"
+     ],
+     "new": [
+      "pann:Run 1,"
+     ],
+     "new2": [
+      "pan:Run 1, piece 2"
+     ],
+     "cam": {
+      "target": [
+       2810,
+       -1840,
+       470
+      ],
+      "az": 60,
+      "el": 42,
+      "d": 520
+     },
+     "lines": [
+      {
+       "a": [
+        2795,
+        -1882,
+        446.5
+       ],
+       "b": [
+        2845,
+        -1882,
+        446.5
+       ],
+       "text": "50",
+       "style": "dim"
+      }
+     ],
+     "labels": [
+      {
+       "text": "S5a",
+       "at": [
+        2700,
+        -1730,
+        443
+       ]
+      },
+      {
+       "text": "Next pan's upstand",
+       "at": [
+        2930,
+        -1888.9,
+        505
+       ]
+      }
+     ],
+     "caption": "Rear corner: the S5a end (orange) sits inside the next upstand."
+    }
+   ],
+   "ins_h": 46,
+   "ref": {
+    "manual": "phase 7",
+    "sheets": [
+     "05"
+    ]
+   },
+   "stop": [
+    4
+   ]
+  },
+  {
+   "id": "M14",
+   "title": "Cut the chequer plates, tracks and flashing",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "6 mm chequer plate 1 200 × 2 400",
+     1
+    ],
+    [
+     "S9",
+     "Apron infill 814 × 542 (2), 214 × 542 (1)",
+     3
+    ],
+    [
+     "S9a",
+     "Corner cover 873 × 490",
+     2
+    ],
+    [
+     "S9b",
+     "Threshold cover 454 × 190",
+     2
+    ],
+    [
+     "S12",
+     "Wall track: side 5 575 (4), rear 3 796 (1)",
+     5
+    ],
+    [
+     "S10",
+     "Side flashing, 5 800 long",
+     4
+    ]
+   ],
+   "do": [
+    "Cut the chequer plates from the 6 mm plate. S9: 814 × 542 (2) and 214 × 542 (1). S9a: 873 × 490 (2). S9b: 454 × 190 (2).",
+    "Drill them 6.5 to the drill plan: 4 holes in each S9, 6 in each S9a and S9b.",
+    "Order the tracks now RDM has answered hold point 4 (M13), not before: a door post moved in, or RDM's own floor channel, changes them. S12 in 6 m lengths (6); S12f cut to 398 (2).",
+    "When they come, cut four S12 side lengths of 5 575 (two a side) and the rear one, 3 796.",
+    "Side tracks run x = 0 to 11 150, butted at 5 575. Cut the inner leg away for x < 55 (front lengths) and x > 11 020 (rear lengths).",
+    "Cut the four side flashings (S10) to 5 800 long."
+   ],
+   "check": [
+    "Every chequer plate hole drilled before the plates go to the galvaniser."
+   ],
+   "pic": {
+    "diagram": "drill:chq",
+    "caption": "Drill plan for the chequer plates, from the 3D model. Each plate seen from above, front edge at the top."
+   },
+   "insets": [
+    {
+     "iso": [
+      "cp",
+      "bep",
+      "lp",
+      "wp",
+      "ep",
+      "nog",
+      "chq",
+      "cpc",
+      "cpl",
+      "tcv",
+      "bpc",
+      "runc",
+      "vrc",
+      "trk",
+      "trkf",
+      "pann",
+      "pan",
+      "cs",
+      "cpcs",
+      "tcs"
+     ],
+     "new": [
+      "chq",
+      "cpc",
+      "tcv",
+      "trk"
+     ],
+     "new2": [
+      "cs",
+      "cpcs",
+      "tcs"
+     ],
+     "cam": {
+      "target": [
+       -300,
+       -1250,
+       300
+      ],
+      "az": 215,
+      "el": 48,
+      "d": 2900
+     },
+     "labels": [
+      {
+       "text": "S9b threshold cover",
+       "keys": [
+        "tcv:left"
+       ]
+      },
+      {
+       "text": "S9a corner cover",
+       "keys": [
+        "cpc:left"
+       ]
+      },
+      {
+       "text": "S9 apron infill",
+       "keys": [
+        "chq"
+       ]
+      },
+      {
+       "text": "S12f front track",
+       "keys": [
+        "trkf:left"
+       ]
+      },
+      {
+       "text": "S12 side track",
+       "keys": [
+        "trk:left, x 0 "
+       ]
+      }
+     ],
+     "caption": "Beside the doors, B1 side: the plates as they go on site, the screws blue.",
+     "w": 1.25
+    },
+    {
+     "iso": [
+      "trk:left, x 0 ",
+      "wp:^L2 "
+     ],
+     "new": [
+      "trk:left, x 0 "
+     ],
+     "cam": {
+      "target": [
+       45,
+       -1925,
+       462
+      ],
+      "az": 145,
+      "el": 30,
+      "d": 420
+     },
+     "lines": [
+      {
+       "a": [
+        0,
+        -1898.4,
+        482
+       ],
+       "b": [
+        55,
+        -1898.4,
+        482
+       ],
+       "text": "55",
+       "style": "dim"
+      }
+     ],
+     "labels": [
+      {
+       "text": "S12: inner leg cut away",
+       "at": [
+        25,
+        -1925,
+        441.2
+       ]
+      }
+     ],
+     "caption": "Front end of a side track: inner leg cut away for x < 55."
+    }
+   ],
+   "ins_h": 46,
+   "ref": {
+    "manual": "phases 7, 8 and 9",
+    "sheets": [
+     "05",
+     "06",
+     "09"
+    ]
+   }
+  },
+  {
+   "id": "M15",
+   "title": "Galvanise, then check the slots",
+   "where": "shop",
+   "need": [
+    [
+     "—",
+     "A 27.5 plug (a short turned bar)",
+     1
+    ],
+    [
+     "—",
+     "File",
+     1
+    ]
+   ],
+   "do": [
+    "Deburr everything before it goes.",
+    "Hot-dip galvanise to AS/NZS 4680: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates.",
+    "Send the plates with their runners, rails and stops welded on.",
+    "When the cleats come back, file any zinc runs off leg B within 30 of the slot."
+   ],
+   "check": [
+    "A 27.5 plug passes the whole slot of every A3."
+   ],
+   "watch": [
+    "Weld before galvanising. Welding or grinding galvanised steel gives off zinc fume.",
+    "If you ever must: grind the coating back first, weld with extraction, touch up with zinc-rich paint."
+   ],
+   "pic": {
+    "iso": [
+     "xcs:^Cleat at C4 under L4 ",
+     "cslot:L4 at C4"
+    ],
+    "new": [
+     "xcs:^Cleat at C4 under L4 "
+    ],
+    "cam": {
+     "fit": [
+      "xcs:^Cleat at C4 under L4 "
+     ],
+     "az": 70,
+     "el": 15,
+     "pad": 1.3
+    },
+    "lines": [
+     {
+      "a": [
+       1250,
+       -193.5,
+       249
+      ],
+      "b": [
+       1250,
+       -193.5,
+       277
+      ],
+      "text": "28",
+      "style": "dim"
+     }
+    ],
+    "labels": [
+     {
+      "text": "A3 leg B: file zinc runs off",
+      "keys": [
+       "xcs:^Cleat at C4 under L4 "
+      ]
+     },
+     {
+      "text": "28 slot: a 27.5 plug passes",
+      "keys": [
+       "cslot:L4 at C4"
+      ]
+     }
+    ],
+    "caption": "Check every A3 slot after galvanising: the sleeve must slide in it."
+   },
+   "ref": {
+    "manual": "what to order, phase 2",
+    "sheets": [
+     "08"
+    ]
+   }
+  }
+ ]
+}

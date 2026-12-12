@@ -1264,7 +1264,7 @@ def fab():
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + CL_FIX["b"] / 2, B1 - CL["H"] - d.f(1.2), "B", 2.2, "tb", "middle")
     _item(d, 0, T1, f"A2 FIXED CROSSING CLEAT · {n('xcf')} off",
           f"{CL['a']} × {CL_FIX['b']} × {CL['t']} angle, {CL['H']} long, opened out (outside faces). Leg A goes on the cross purlin web: "
-          f"cut it away above {ha}. Round {HOLE} holes {CL['g']} from the heel: leg A {za} up, leg B {zb} up. {FIXED} only: bolts tight.", 52)
+          f"cut it away above {ha}. Round {HOLE} holes {CL['g']} from the heel: leg A {za} up, leg B {zb} up. {FIXED} only: bolts tight. Handed: {n('xcf') // 2} as drawn, {n('xcf') // 2} mirror image.", 52)
     # A3 sliding crossing cleat
     x = 420
     hx = _ang(d, x, B1, CL["a"], cs["b"], CL["H"], ha)
@@ -1283,7 +1283,7 @@ def fab():
     _item(d, 354, T1, f"A3 SLIDING CROSSING CLEAT · {n('xcs')} off",
           f"{CL['a']} × {cs['b']} × {CL['t']} angle, {CL['H']} long. Leg A as A2. Leg B ({cs['b']}): a {cs['slot_w']} slot {zb} up, bolt centres "
           f"{cs['c0']} to {cs['c1']} from the heel. The sleeve (dashed) is set {cs['cold']} from the heel when cold and moves away from the heel "
-          f"as the purlin grows. {SLIDE}.", 52)
+          f"as the purlin grows. {SLIDE}. Handed: {n('xcs') // 2} as drawn, {n('xcs') // 2} mirror image.", 52)
     # A15 edge bracket
     e = EDGE_CL
     x = 790

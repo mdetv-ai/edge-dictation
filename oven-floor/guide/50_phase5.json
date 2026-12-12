@@ -1,0 +1,884 @@
+{
+ "section": "stage",
+ "stage": 5,
+ "name": "Noggins",
+ "steps": [
+  {
+   "id": "5.1",
+   "title": "Measure, cut and cope the noggins",
+   "where": "site",
+   "people": "2 people",
+   "need": [
+    [
+     "A6a",
+     "Noggin, coped one end, about 992",
+     12
+    ],
+    [
+     "A6b",
+     "Noggin, coped both ends, about 739",
+     8
+    ],
+    [
+     "A6c",
+     "Noggin, square ends, about 394",
+     6
+    ],
+    [
+     "A6d",
+     "Noggin, square ends, about 149",
+     4
+    ],
+    [
+     "—",
+     "Noggin stock, no holes (M6)",
+     ""
+    ],
+    [
+     "—",
+     "Tape, square, marker, cut-off saw, grinder or nibbler, file",
+     ""
+    ]
+   ],
+   "do": [
+    "Measure <b>web to web</b> at each noggin's own spot. Write it on the steel there.",
+    "Cut each noggin <b>6 shorter</b> than its measurement.",
+    "Cope each end that meets the open side of a purlin: flanges and lips cut off <b>80 back</b>, web trimmed to <b>170</b> high.",
+    "Deburr every cut. Mark each noggin with its row and spot."
+   ],
+   "check": [
+    "30 noggins: 12 coped one end, 8 coped both ends, 6 and 4 with square ends.",
+    "A coped end slides past the purlin's lips: 180 clear between them."
+   ],
+   "watch": [
+    "Measure every spot: don't cut a whole row to one length."
+   ],
+   "pic": {
+    "diagram": "fab:A6+",
+    "caption": "The noggin end cope, from plan sheet 08."
+   },
+   "insets": [
+    {
+     "diagram": "nogmap",
+     "caption": "Where the 30 noggins go: six rows, the marks from the cutting list."
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08"
+    ]
+   },
+   "ins_h": 50
+  },
+  {
+   "id": "5.2",
+   "title": "Fit the two apron noggin rows",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "nog:^Noggin apron",
+    "ncl:noggin apron",
+    "ns:apron",
+    "ns3:apron"
+   ],
+   "do": [
+    "Rows at x = −700 (apron front) and −450 (apron middle), between the rail purlins only: L3 to L6.",
+    "A cleat (A7) at each end of every noggin, tops flush with the purlins.",
+    "Cleat screws 32 from the heel: noggin leg at 35 and 115 up the cleat, purlin leg at 55 and 95.",
+    "<b>At x = −700, screw only the purlin legs.</b> Step 5.3 screws the noggin legs there, from outside.",
+    "Back to back on L4 and L5: a helper pushes the far cleat tight with a block.",
+    "Then 2 F3e through cleat, web and cleat, <b>from one side only</b>: the wider bay."
+   ],
+   "check": [
+    "6 noggins in, tops flush ±1, every cleat screwed: the purlin legs only at x = −700."
+   ],
+   "watch": [
+    "Back-to-back cleats: screws from one side only. Screws from both sides meet in the web."
+   ],
+   "pic": {
+    "cam": {
+     "fit": [
+      "nog:^Noggin apron"
+     ],
+     "az": 215,
+     "el": 50,
+     "pad": 1.25
+    },
+    "labels": [
+     {
+      "text": "A6 apron front, x = −700",
+      "keys": [
+       "nog:apron front, x = −700, between y = −1"
+      ]
+     },
+     {
+      "text": "A6 apron middle, x = −450",
+      "keys": [
+       "nog:apron middle, x = −450, between y = 200"
+      ]
+     }
+    ],
+    "caption": "The two apron rows, with their noggins cut in step 5.1."
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -430,
+       -240,
+       320
+      ],
+      "az": 300,
+      "el": 40,
+      "d": 520
+     },
+     "cut": {
+      "cx": -600,
+      "cz": 410
+     },
+     "fade": 0.2,
+     "new": [
+      "ncl:noggin apron middle",
+      "ns:apron middle",
+      "ns3:apron middle"
+     ],
+     "new2": [
+      "nog:^Noggin apron middle"
+     ],
+     "caption": "Coped end at L4, top flanges cut away: the cleat inside the C.",
+     "labels": [
+      {
+       "text": "A7 cleat",
+       "at": [
+        -420,
+        -205.6,
+        380
+       ]
+      },
+      {
+       "text": "A6 coped end",
+       "at": [
+        -447.4,
+        -270,
+        395
+       ]
+      }
+     ],
+     "lab_near": true
+    },
+    {
+     "cam": {
+      "target": [
+       -415.5,
+       -200,
+       330
+      ],
+      "az": 185,
+      "el": 12,
+      "d": 380
+     },
+     "cut": {
+      "cx": -415.5
+     },
+     "fade": 0.2,
+     "new": [
+      "ncl:noggin apron",
+      "ns3:apron"
+     ],
+     "new2": [
+      "nog:^Noggin apron"
+     ],
+     "caption": "Back to back on L4, cut through the screws: 2 F3e from one side.",
+     "labels": [
+      {
+       "text": "F3e through both cleats",
+       "keys": [
+        "ns3:L4, apron middle"
+       ]
+      }
+     ],
+     "lab_near": true
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   }
+  },
+  {
+   "id": "5.3",
+   "title": "Screw the apron front from outside, then down to C1",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "nso:apron front",
+    "nps"
+   ],
+   "do": [
+    "Mark where each cleat is on the outside face of the x = −700 noggin.",
+    "Drive F3a wafer screws from outside, through the web into the cleat: 2 per cleat.",
+    "Then 9 F3a down through its bottom flange into the C1 top flange, at x = −660: from inside the C, through its open side."
+   ],
+   "check": [
+    "12 screws from outside, 9 down into C1."
+   ],
+   "watch": [
+    "Wafer heads from outside, so no points stick out and the flashing lies flat.",
+    "This is the only noggin row screwed down."
+   ],
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -1260,
+      215,
+      -625,
+      1260,
+      300
+     ],
+     "az": 359,
+     "el": 55,
+     "pad": 1.07
+    },
+    "cut": {
+     "cx": -600,
+     "cxf": true,
+     "cz": 410
+    },
+    "fade": 0.2,
+    "labels": [
+     {
+      "text": "F3a down into C1, x = −660",
+      "keys": [
+       "nps"
+      ],
+      "pref": [
+       0.5,
+       0.75
+      ]
+     },
+     {
+      "text": "A6 apron front noggin",
+      "at": [
+       -697.4,
+       -950,
+       380
+      ]
+     }
+    ],
+    "caption": "The x = −700 noggin from behind, cut away above and behind: the 9 screws along its bottom flange."
+   },
+   "insets": [
+    {
+     "cam": {
+      "conn": "nog-cp"
+     },
+     "fade": 0.2,
+     "caption": "Cut through a screw: noggin flange on the C1 flange.",
+     "labels": [
+      {
+       "text": "F3a into C1",
+       "keys": [
+        "nps"
+       ]
+      }
+     ]
+    },
+    {
+     "cam": {
+      "target": [
+       -700,
+       -300,
+       330
+      ],
+      "az": 200,
+      "el": 18,
+      "d": 800
+     },
+     "fade": 0.2,
+     "new": [
+      "nso:apron front"
+     ],
+     "caption": "The outside face: two wafer heads per cleat.",
+     "labels": [
+      {
+       "text": "F3a from outside",
+       "keys": [
+        "nso:apron front"
+       ]
+      }
+     ],
+     "lab_near": true
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   },
+   "need_extra": [
+    [
+     "—",
+     "Right-angle drill, for the screws into C1",
+     1
+    ]
+   ],
+   "layout": "wide",
+   "pic_h": 62
+  },
+  {
+   "id": "5.4",
+   "title": "Fit the front closer row, x = −200",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "nog:front closer",
+    "ncl:front closer",
+    "ns:front closer",
+    "ns3:front closer",
+    "nso:front closer"
+   ],
+   "do": [
+    "Seven noggins edge to edge at x = −200, L1 to L8. A cleat at each end, tops flush.",
+    "Back to back on L2 to L7: 2 F3e from the wider bay.",
+    "Beside the apron (|y| over 1 200): mark each cleat on the outside face. Drive the F3a from outside.",
+    "<b>Screw this whole row before you start the x = 0 row.</b>"
+   ],
+   "check": [
+    "7 noggins in, tops flush ±1, every cleat screwed."
+   ],
+   "watch": [
+    "Its noggin-leg screws in the rail bays face the door, with only 194 to the x = 0 web."
+   ],
+   "tip": "Kneel only on crawl boards across two top purlins or more.",
+   "pic": {
+    "cam": {
+     "fit": [
+      "nog:front closer"
+     ],
+     "az": 205,
+     "el": 35,
+     "pad": 1.05
+    },
+    "labels": [
+     {
+      "text": "A6 front closer, x = −200",
+      "keys": [
+       "nog:front closer, x = −200, between y = 200"
+      ]
+     }
+    ],
+    "caption": "The front closer row (orange) at x = −200, edge to edge from L1 to L8."
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       -200,
+       -1580,
+       330
+      ],
+      "az": 200,
+      "el": 20,
+      "d": 1000
+     },
+     "fade": 0.2,
+     "new": [
+      "nso:front closer"
+     ],
+     "new2": [
+      "nog:front closer"
+     ],
+     "caption": "Beside the apron: F3a from outside, two per cleat.",
+     "labels": [
+      {
+       "text": "F3a from outside",
+       "keys": [
+        "nso:front closer"
+       ]
+      }
+     ],
+     "lab_near": true
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   },
+   "need_extra": [
+    [
+     "—",
+     "Right-angle drill, for the cleat screws in the narrow bays",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "5.5",
+   "title": "Stiffen the two outer x = 0 noggins, then swing them in",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "stf",
+    "ns:^Stiffener",
+    "nog:under front wall.*coped both ends"
+   ],
+   "do": [
+    "These two: the x = 0 noggins from L2 to L3 and from L6 to L7 (coped both ends).",
+    "Lay each on the purlin tops over its place. Mark it 1 400, 1 500 and 1 600 out from the centreline.",
+    "On the bench: slide 3 stiffeners (A12) into each from its coped end, to the marks.",
+    "Tap them tight between the flanges. Fix each with 3 F3c.",
+    "Lower each noggin, <b>without its cleats</b>, at about 40° between x = −41 and 575, clear of the leg B nuts.",
+    "Swing it square, tops flush."
+   ],
+   "check": [
+    "6 stiffeners tight in the x = 0 noggins."
+   ],
+   "pic": {
+    "cam": {
+     "conn": "stiffener"
+    },
+    "new": [
+     "stf",
+     "ns:^Stiffener"
+    ],
+    "new2": [
+     "nog:under front wall.*coped both ends"
+    ],
+    "labels": [
+     {
+      "text": "A12 door-post stiffener",
+      "keys": [
+       "stf:y = 1.500$"
+      ]
+     },
+     {
+      "text": "A6 x = 0 noggin",
+      "at": [
+       2.6,
+       1720,
+       300
+      ]
+     }
+    ],
+    "caption": "Top flange cut away: three stiffeners inside the x = 0 noggin beside the door (noggin blue)."
+   },
+   "insets": [
+    {
+     "cam": {
+      "box": [
+       -250,
+       -2105,
+       220,
+       120,
+       2105,
+       440
+      ],
+      "az": 200,
+      "el": 62,
+      "pad": 1.05
+     },
+     "fade": 0.3,
+     "new": [
+      "nog:under front wall.*coped both ends",
+      "stf"
+     ],
+     "caption": "The two outer x = 0 noggins (orange).",
+     "labels": [
+      {
+       "text": "L2 to L3",
+       "keys": [
+        "nog:under front wall, x = 0, between y = −1 950"
+       ]
+      },
+      {
+       "text": "L6 to L7",
+       "keys": [
+        "nog:under front wall, x = 0, between y = 1 200 and 1 950"
+       ]
+      }
+     ]
+    },
+    {
+     "cam": {
+      "target": [
+       270,
+       -1230,
+       300
+      ],
+      "az": 270,
+      "el": 16,
+      "d": 1300,
+      "fov": 20
+     },
+     "cut": {
+      "cy": -1300,
+      "cyf": true
+     },
+     "fade": 0.2,
+     "new": [
+      "nog:under front wall, x = 0, between y = −1 950"
+     ],
+     "new2": [
+      "pb:L3 to its cleat at C[23] "
+     ],
+     "caption": "Cut along L3: lower it between the leg B nuts at C2 and C3.",
+     "labels": [
+      {
+       "text": "F1 nut at C2",
+       "keys": [
+        "pb:L3 to its cleat at C2 "
+       ]
+      },
+      {
+       "text": "F1 nut at C3",
+       "keys": [
+        "pb:L3 to its cleat at C3 "
+       ]
+      }
+     ],
+     "lines": [
+      {
+       "a": [
+        -41,
+        -1230,
+        330
+       ],
+       "b": [
+        575,
+        -1230,
+        330
+       ],
+       "text": "−41 to 575",
+       "style": "dim"
+      }
+     ],
+     "lab_near": true
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   }
+  },
+  {
+   "id": "5.6",
+   "title": "Cleat the x = 0 row under the front wall",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "nog:under front wall.*(coped one end|394 long)",
+    "ncl:under front wall",
+    "ns:under front wall",
+    "ns3:under front wall"
+   ],
+   "do": [
+    "Slide the two outer noggins' cleats in through the open sides of the purlins.",
+    "Screw their noggin legs, and their purlin legs at L2 and L7. <b>Not their purlin legs at L3 and L6</b>: the F3e go through those.",
+    "Fit the three middle noggins, a cleat at each end, tops flush.",
+    "Back to back on L3 to L6: 2 F3e from the wider bay, through cleat, web and cleat."
+   ],
+   "check": [
+    "5 noggins in at x = 0, tops flush ±1, every cleat screwed."
+   ],
+   "watch": [
+    "Back-to-back cleats: screws from one side only."
+   ],
+   "pic": {
+    "cam": {
+     "fit": [
+      "nog:under front wall"
+     ],
+     "az": 210,
+     "el": 40,
+     "pad": 1.05
+    },
+    "labels": [
+     {
+      "text": "A6 under the front wall, x = 0",
+      "keys": [
+       "nog:under front wall, x = 0, between y = 200"
+      ]
+     }
+    ],
+    "caption": "The three middle noggins (orange) at x = 0, between the two outer ones."
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       30,
+       -1240,
+       320
+      ],
+      "az": 300,
+      "el": 40,
+      "d": 520
+     },
+     "fade": 0.2,
+     "new": [
+      "ncl:under front wall",
+      "ns:under front wall",
+      "ns3:under front wall"
+     ],
+     "new2": [
+      "nog:under front wall"
+     ],
+     "caption": "Coped past the lips of L3, its cleat inside the C.",
+     "labels": [
+      {
+       "text": "A7 cleat",
+       "at": [
+        30,
+        -1205.6,
+        380
+       ]
+      },
+      {
+       "text": "L3 lips",
+       "at": [
+        150,
+        -1268.75,
+        240.1
+       ]
+      }
+     ],
+     "lab_near": true,
+     "cut": {
+      "cz": 410
+     }
+    },
+    {
+     "cam": {
+      "conn": "nog-btb"
+     },
+     "fade": 0.2,
+     "new": [
+      "ncl:under front wall",
+      "ns3:under front wall"
+     ],
+     "new2": [
+      "nog:under front wall"
+     ],
+     "caption": "Back to back on L4: the long screws from one side.",
+     "labels": [
+      {
+       "text": "F3e from one side",
+       "keys": [
+        "ns3:L4, under front wall"
+       ]
+      }
+     ]
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   }
+  },
+  {
+   "id": "5.7",
+   "title": "Fit the rear wall row, x = 11 100",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "nog:under rear wall",
+    "ncl:under rear wall",
+    "ns:under rear wall",
+    "ns3:under rear wall"
+   ],
+   "do": [
+    "Five noggins between the wall purlins at x = 11 100. A cleat at each end, tops flush.",
+    "Back to back on L3 to L6: 2 F3e from the wider bay."
+   ],
+   "check": [
+    "5 noggins in at x = 11 100, tops flush ±1."
+   ],
+   "tip": "Noggin leg at 35 and 115, purlin leg at 55 and 95: so crossing screws never meet.",
+   "pic": {
+    "cam": {
+     "fit": [
+      "nog:under rear wall"
+     ],
+     "az": 30,
+     "el": 40,
+     "pad": 1.05
+    },
+    "labels": [
+     {
+      "text": "A6 under the rear wall",
+      "keys": [
+       "nog:under rear wall, x = 11 100, between y = 200"
+      ]
+     }
+    ],
+    "caption": "The rear wall row (orange) at x = 11 100, between the wall purlins L2 and L7."
+   },
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   },
+   "watch": [
+    "F3c needs a #5 point (hold point 8): it drills the 5.5 stack of cleat and web."
+   ]
+  },
+  {
+   "id": "5.8",
+   "title": "Fit the rear closer, free to move",
+   "where": "site",
+   "people": "2 people",
+   "adds": [
+    "nog:rear closer",
+    "ncl:rear closer",
+    "nso:rear closer",
+    "ns3:rear closer"
+   ],
+   "do": [
+    "Seven noggins edge to edge at x = 11 300, on the strips: 1.2 higher than the purlins.",
+    "Cleats at L2 to L7 only, <b>none at the edge purlins</b>: back to back, 2 F3e at each from the wider bay.",
+    "Mark each cleat on the outside face. Drive the F3a from outside.",
+    "<b>Don't screw it to C21 or the strips.</b> It rides on the strips and moves with the purlins.",
+    "Keep 35 clear behind it."
+   ],
+   "check": [
+    "All 30 noggins in, tops flush ±1 (the rear closer 1.2 higher).",
+    "Every cleat screwed, 211 screws in all; back-to-back screws from one side only.",
+    "Rear closer free: no screw into C21 or the strips, no cleat at the edge purlins, 35 clear behind it."
+   ],
+   "watch": [
+    "Never screw the rear closer down or cleat it to the edge purlins. It moves out up to about 23 when hot."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      11250,
+      -1700,
+      330
+     ],
+     "az": 320,
+     "el": 40,
+     "d": 1700
+    },
+    "labels": [
+     {
+      "text": "A6 rear closer on the strips",
+      "keys": [
+       "nog:rear closer, x = 11 300, between y = −1 950"
+      ]
+     },
+     {
+      "text": "L1: no cleat",
+      "keys": [
+       "ep:L1"
+      ]
+     }
+    ],
+    "caption": "The rear end from the B1 side: the rear closer (orange) on the strips, with no cleat at the edge purlin L1."
+   },
+   "insets": [
+    {
+     "cam": {
+      "conn": "nog-out"
+     },
+     "fade": 0.2,
+     "new": [
+      "nso:rear closer"
+     ],
+     "new2": [
+      "nog:rear closer"
+     ],
+     "caption": "From outside: two wafer heads per cleat.",
+     "labels": [
+      {
+       "text": "F3a from outside",
+       "keys": [
+        "nso:rear closer"
+       ]
+      }
+     ],
+     "lab_near": true
+    },
+    {
+     "cam": {
+      "target": [
+       11262,
+       1500,
+       265
+      ],
+      "az": 90,
+      "el": 12,
+      "d": 430
+     },
+     "cut": {
+      "cy": 1500
+     },
+     "fade": 0.15,
+     "new": [
+      "nog:rear closer"
+     ],
+     "caption": "Cut: the rear closer sits on the strip over C21, no screw into either.",
+     "labels": [
+      {
+       "text": "A6 rear closer",
+       "at": [
+        11298.5,
+        1499,
+        330
+       ]
+      },
+      {
+       "text": "S1 strip",
+       "at": [
+        11240,
+        1499,
+        220.6
+       ]
+      },
+      {
+       "text": "C21",
+       "at": [
+        11231,
+        1499,
+        120
+       ]
+      }
+     ],
+     "lab_near": true
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08",
+     "10"
+    ]
+   }
+  }
+ ]
+}

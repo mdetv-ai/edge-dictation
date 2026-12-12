@@ -1,0 +1,484 @@
+{
+  "section": "stage",
+  "stage": 2,
+  "name": "Bolt the crossing cleats on",
+  "steps": [
+    {
+      "id": "2.1",
+      "title": "Bolt the fixed cleats on C1 and C2",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "xcf",
+        "cb:^Cleat to C[12] at"
+      ],
+      "do": [
+        "C1: 4 cleats, under L3 to L6, bolts at y = ±155 and ±1 155.",
+        "C2: 6 cleats, under L2 to L7, bolts at y = ±155, ±1 155 and ±1 995.",
+        "Leg A low, flat on the <b>back of the cross purlin web</b>. Leg B up, its face on the top purlin's web line, away from its flanges: pick the hand that fits.",
+        "M16 × 35 through the upper hole (177 up): head on the cleat, nut inside the C (reach in from the bay in front), a 34 OD washer under each.",
+        "Leg B plumb (a square off the cross purlin's top flange), its face on a string line down the web line.",
+        "Do it up tight and paint-mark it."
+      ],
+      "check": [
+        "10 fixed cleats: 4 on C1, 6 on C2.",
+        "Leg B faces on their string lines ±1, plumb."
+      ],
+      "watch": [
+        "Round holes only at C1 and C2: they are the fixed point. A slot there loses the fixed point; a round hole further back stops the purlins growing."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            -62,
+            -165,
+            215
+          ],
+          "az": 38,
+          "el": 28,
+          "d": 560
+        },
+        "labels": [
+          {
+            "text": "A2 fixed cleat: leg A on the web",
+            "keys": [
+              "xcf:^Cleat at C2 under L4 "
+            ]
+          },
+          {
+            "text": "Leg B, its face on the web line",
+            "at": [
+              -50,
+              -193,
+              280
+            ]
+          },
+          {
+            "text": "F1 M16 × 35 through the upper hole",
+            "keys": [
+              "cb:^Cleat to C2 at y = −155$"
+            ]
+          },
+          {
+            "text": "A1 C2",
+            "keys": [
+              "cp:^C2,"
+            ]
+          }
+        ],
+        "caption": "C2 at the y = −200 rail line, from behind: leg A bolted to the web, leg B up, its face on the string line.",
+        "lines": [
+          {
+            "a": [
+              -230,
+              -200,
+              300
+            ],
+            "b": [
+              140,
+              -200,
+              300
+            ],
+            "text": "string line",
+            "style": "chalk",
+            "at": "b"
+          }
+        ]
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              -40,
+              0,
+              230
+            ],
+            "az": 360,
+            "el": 50,
+            "d": 700
+          },
+          "w": 1.15,
+          "labels": [
+            {
+              "text": "A2 under L4",
+              "keys": [
+                "xcf:^Cleat at C2 under L4 "
+              ]
+            },
+            {
+              "text": "A2 under L5: the other hand",
+              "keys": [
+                "xcf:^Cleat at C2 under L5 "
+              ]
+            }
+          ],
+          "caption": "C2 from behind: the two hands, mirror images under L4 and L5."
+        },
+        {
+          "cam": {
+            "target": [
+              -105,
+              -155,
+              130
+            ],
+            "az": 270,
+            "el": 0,
+            "d": 40000,
+            "fov": 0.47
+          },
+          "w": 0.85,
+          "labels": [
+            {
+              "text": "F1 nut inside the C",
+              "at": [
+                -109,
+                -154,
+                177
+              ]
+            },
+            {
+              "text": "Head on the cleat",
+              "at": [
+                -89,
+                -154,
+                177
+              ]
+            },
+            {
+              "text": "A1 C2",
+              "at": [
+                -101,
+                -154,
+                40
+              ]
+            }
+          ],
+          "caption": "Cut through the bolt: head on the cleat, nut inside the C.",
+          "cut": {
+            "cy": -155,
+            "cyf": true
+          },
+          "lab_near": true,
+          "hide": [
+            "bep",
+            "ecl",
+            "ecb",
+            "xcf:^Cleat at C1 ",
+            "xcf:^Cleat at C2 under L[23567] ",
+            "cb:^Cleat to C1 ",
+            "cb:^Cleat to C2 at y = (?!−155$)"
+          ]
+        }
+      ],
+      "ref": {
+        "manual": "phase 2",
+        "sheets": [
+          "08",
+          "10"
+        ]
+      },
+      "need": [
+        [
+          "A2",
+          "Fixed cleat, 75 × 75 × 6, 160 long: 5 of each hand",
+          10
+        ],
+        [
+          "F1",
+          "M16 × 35 bolt, galv, normal nut (leg A)",
+          10
+        ],
+        [
+          "F1a",
+          "Washer 34 OD × 3: 2 on each bolt",
+          20
+        ],
+        [
+          "—",
+          "24 ring spanner and 1/2 drive 24 socket",
+          "2 each"
+        ]
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "Bolt the sliding cleats on C3 to C20",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "xcs",
+        "cslot",
+        "cb:^Cleat to C([3-9]|1[0-9]|20) at"
+      ],
+      "do": [
+        "Sliding cleats (A3, a 28 slot in leg B): 6 on each of C3 to C20, placed and handed as on C2.",
+        "Push the 27.5 plug through every slot first.",
+        "Fit them like the fixed ones: leg A on the back of the web, bolted through the upper hole.",
+        "Slot along the floor, leg B plumb, its face on the string line. Then do it up tight and paint-mark it."
+      ],
+      "check": [
+        "108 sliding cleats, C3 to C20. None on C21, none under the edge purlins.",
+        "Leg B faces on their string lines ±1, plumb, slots along the floor.",
+        "Every leg A cut below the cross purlin top: the strips pass over it later.",
+        "All 118 cleat bolts tight and paint-marked, a washer under every head and nut.",
+        "A 27.5 plug passes every slot."
+      ],
+      "watch": [
+        "Drill or punch no M16 bolt hole in the purlins on site: every one is punched."
+      ],
+      "pic": {
+        "cam": {
+          "conn": "cleat-cp",
+          "zoom": 1.15
+        },
+        "new": [
+          "xcs",
+          "cb:^Cleat to C([3-9]|1[0-9]|20) at"
+        ],
+        "labels": [
+          {
+            "text": "A3 sliding cleat",
+            "keys": [
+              "xcs:^Cleat at C4 under L4 "
+            ]
+          },
+          {
+            "text": "28 slot, along the floor",
+            "keys": [
+              "cslot:L4 at C4$"
+            ]
+          },
+          {
+            "text": "F1 M16 × 35, nut inside the C",
+            "keys": [
+              "cb:^Cleat to C4 at y = −155$"
+            ]
+          },
+          {
+            "text": "A1 C4",
+            "keys": [
+              "cp:^C4,"
+            ]
+          }
+        ],
+        "caption": "C4 at the y = −200 rail line: leg A bolted to the cross purlin, leg B up, its slot along the floor."
+      },
+      "insets": [
+        {
+          "cam": {
+            "fit": [
+              "xcs",
+              "cp"
+            ],
+            "az": 240,
+            "el": 44,
+            "pad": 1.02
+          },
+          "new": [
+            "xcs"
+          ],
+          "w": 1.1,
+          "labels": [
+            {
+              "text": "C3",
+              "keys": [
+                "cp:^C3,"
+              ]
+            },
+            {
+              "text": "C21: no cleats",
+              "keys": [
+                "cp:^C21,"
+              ]
+            }
+          ],
+          "caption": "The 108 sliding cleats, C3 to C20. None on C21."
+        },
+        {
+          "cam": {
+            "target": [
+              1500,
+              -200,
+              260
+            ],
+            "az": 15,
+            "el": 20,
+            "d": 2500
+          },
+          "new": [
+            "xcs"
+          ],
+          "w": 0.9,
+          "lines": [
+            {
+              "a": [
+                300,
+                -200,
+                300
+              ],
+              "b": [
+                3300,
+                -200,
+                300
+              ],
+              "text": "string line",
+              "style": "chalk",
+              "at": "b"
+            }
+          ],
+          "caption": "Leg B faces in a row on the string line."
+        }
+      ],
+      "ins_h": 42,
+      "ref": {
+        "manual": "phase 2",
+        "sheets": [
+          "08",
+          "10"
+        ]
+      },
+      "need": [
+        [
+          "A3",
+          "Sliding cleat, 125 × 75 × 6, 160 long: 54 of each hand",
+          108
+        ],
+        [
+          "F1",
+          "M16 × 35 bolt, galv, normal nut (leg A)",
+          108
+        ],
+        [
+          "F1a",
+          "Washer 34 OD × 3: 2 on each bolt",
+          216
+        ],
+        [
+          "—",
+          "A 27.5 plug (a short turned bar)",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "Fit the bearing stiffeners inside C1",
+      "where": "site",
+      "people": "1 person",
+      "adds": [
+        "bsc",
+        "bscs"
+      ],
+      "do": [
+        "One inside C1 under each rail purlin web line: y = −1 200, −200, 200, 1 200.",
+        "Turn it upright inside C1 through its open side.",
+        "Standing leg in line with the cleat's leg B face; flat leg on C1's web, running away from the cleat.",
+        "Tap it tight between the flanges.",
+        "Three F3c from behind C1 (the C1 to C2 bay) through its web into the flat leg: 60 / 110 / 160 up."
+      ],
+      "check": [
+        "4 bearing stiffeners tight in C1 under the rail purlin web lines, 12 screws in."
+      ],
+      "tip": "With the one inside each rail purlin's front end (phase 3), the wheel load goes down steel on steel.",
+      "pic": {
+        "cam": {
+          "conn": "bearing"
+        },
+        "labels": [
+          {
+            "text": "A18 bearing stiffener",
+            "keys": [
+              "bsc:under L5$"
+            ]
+          },
+          {
+            "text": "A2 fixed cleat, leg B",
+            "keys": [
+              "xcf:^Cleat at C1 under L5 "
+            ]
+          },
+          {
+            "text": "A1 C1",
+            "keys": [
+              "cp:^C1,"
+            ]
+          }
+        ],
+        "caption": "C1 from the front at the y = 200 rail line (cut): the stiffener standing inside C1, in line with leg B."
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              -625,
+              214,
+              110
+            ],
+            "az": 10,
+            "el": 14,
+            "d": 380
+          },
+          "labels": [
+            {
+              "text": "F3c × 3",
+              "keys": [
+                "bscs:under L5$"
+              ]
+            }
+          ],
+          "caption": "From behind C1: three F3c through its web into the flat leg."
+        },
+        {
+          "cam": {
+            "target": [
+              -660,
+              0,
+              150
+            ],
+            "az": 180,
+            "el": 6,
+            "d": 1900
+          },
+          "cut": {
+            "cx": -540,
+            "cxf": true
+          },
+          "caption": "C1 from the front: one under each rail purlin line, 4 in all.",
+          "labels": [
+            {
+              "text": "A18 under L4",
+              "keys": [
+                "bsc:under L4$"
+              ]
+            },
+            {
+              "text": "A18 under L6",
+              "keys": [
+                "bsc:under L6$"
+              ]
+            }
+          ]
+        }
+      ],
+      "ref": {
+        "manual": "phase 2",
+        "sheets": [
+          "08",
+          "09"
+        ]
+      },
+      "need": [
+        [
+          "A18",
+          "Bearing stiffener in C1, 25 × 25 × 3 angle, about 214",
+          4
+        ],
+        [
+          "F3c",
+          "12-24 × 25 hex, #5 point (stiffeners in C1)",
+          12
+        ]
+      ]
+    }
+  ]
+}

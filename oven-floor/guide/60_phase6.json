@@ -1,0 +1,544 @@
+{
+  "section": "stage",
+  "stage": 6,
+  "name": "Insulate",
+  "steps": [
+    {
+      "id": "6.1",
+      "title": "Pack soft roll into every C",
+      "where": "site",
+      "people": "2 people",
+      "stop": [
+        6
+      ],
+      "adds": [
+        "soft"
+      ],
+      "need": [
+        [
+          "N2",
+          "Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m³",
+          "51 m²"
+        ]
+      ],
+      "do": [
+        "Cut the roll 220 wide and fold it double.",
+        "Push it inside every top purlin and noggin, past the lips, along the full length.",
+        "Cut round the nuts of the cleat bolts and the door-post stiffeners.",
+        "Only inside the insulated box, x = −200 to 11 300. <b>Not on the apron.</b>"
+      ],
+      "check": [
+        "Purlin and noggin insides fully packed."
+      ],
+      "watch": [
+        "Keep the rockwool dry. Cover it if the building is open to weather."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            2500,
+            -700,
+            300
+          ],
+          "az": 200,
+          "el": 25,
+          "d": 2400
+        },
+        "cut": {
+          "cx": 2500
+        },
+        "fade": 0.1,
+        "labels": [
+          {
+            "text": "N2 soft roll inside each C",
+            "keys": [
+              "soft:Inside L4"
+            ]
+          }
+        ],
+        "caption": "Cut across the floor: soft roll inside each top purlin."
+      },
+      "ref": {
+        "manual": "phase 6",
+        "sheets": [
+          "06"
+        ]
+      },
+      "insets": [
+        {
+          "cam": {
+            "box": [
+              -720,
+              -2200,
+              215,
+              160,
+              0,
+              445
+            ],
+            "az": 212,
+            "el": 58,
+            "pad": 1.02
+          },
+          "cut": {
+            "cz": 425
+          },
+          "fade": 0.2,
+          "caption": "The front end, B1 half, top flanges cut away: soft roll in the purlins and noggins from x = −200 back.",
+          "labels": [
+            {
+              "text": "N2 in the front closer, x = −200",
+              "keys": [
+                "soft:Inside noggin front closer"
+              ]
+            },
+            {
+              "text": "Apron: no soft roll",
+              "at": [
+                -448.75,
+                -700,
+                424.9
+              ]
+            }
+          ],
+          "lab_near": true
+        }
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "Lay layer 1: slab 100 on the strips",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "wool1"
+      ],
+      "need": [
+        [
+          "N1",
+          "Rockwool slab 100 mm, 140 kg/m³ or denser, 1 200 × 600",
+          "69 slabs"
+        ]
+      ],
+      "do": [
+        "On delivery, measure a few slabs of each thickness under a flat board: 100 slabs 99 to 103, 120 slabs 119 to 123. Send back anything outside that.",
+        "Cut lane by lane: bays 155, 400, 610, 930 wide.",
+        "Bays just over 600 from slabs cut across (no slivers), their offcuts for the narrow bays. 2 or 3 slabs for end trims.",
+        "Cut it square: tight to the web on the closed side, tight to the lips on the open side.",
+        "Notch it round each crossing cleat, about 25 × 130: leg B and its bolt stand about 84 above the strips."
+      ],
+      "check": [
+        "Every slab measured on delivery and within tolerance.",
+        "Every cleat notched round, no gaps."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            2001,
+            -1050,
+            300
+          ],
+          "az": 200,
+          "el": 30,
+          "d": 2700
+        },
+        "cut": {
+          "cx": 2000
+        },
+        "fade": 0.15,
+        "labels": [
+          {
+            "text": "N1 slab 100 on the strips",
+            "keys": [
+              "wool1:gap 3"
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "a": [
+              2001,
+              -2102.5,
+              345
+            ],
+            "b": [
+              2001,
+              -1950,
+              345
+            ],
+            "text": "155",
+            "style": "dim"
+          },
+          {
+            "a": [
+              2001,
+              -1880,
+              345
+            ],
+            "b": [
+              2001,
+              -1270,
+              345
+            ],
+            "text": "610",
+            "style": "dim"
+          },
+          {
+            "a": [
+              2001,
+              -1200,
+              345
+            ],
+            "b": [
+              2001,
+              -270,
+              345
+            ],
+            "text": "930",
+            "style": "dim"
+          },
+          {
+            "a": [
+              2001,
+              -200,
+              345
+            ],
+            "b": [
+              2001,
+              200,
+              345
+            ],
+            "text": "400",
+            "style": "dim"
+          }
+        ],
+        "caption": "Cut across the floor between cross purlins: the lane widths, B1 half (the B2 half is the same)."
+      },
+      "ref": {
+        "manual": "phase 6",
+        "sheets": [
+          "06"
+        ]
+      },
+      "watch": [
+        "Cutting and rasping rockwool: gloves, P2 mask, long sleeves and eye protection."
+      ],
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              1198,
+              -195,
+              300
+            ],
+            "az": 200,
+            "el": 72,
+            "d": 340
+          },
+          "cut": {
+            "cz": 300
+          },
+          "fade": 0.1,
+          "new": [
+            "wool1"
+          ],
+          "new2": [
+            "xcs:C4 under L4"
+          ],
+          "caption": "At C4 under L4, wool cut away above leg B (blue): notch the slab round leg B and its bolt.",
+          "lines": [
+            {
+              "a": [
+                1133,
+                -199,
+                300.5
+              ],
+              "b": [
+                1263,
+                -199,
+                300.5
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                1263,
+                -199,
+                300.5
+              ],
+              "b": [
+                1263,
+                -175,
+                300.5
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                1263,
+                -175,
+                300.5
+              ],
+              "b": [
+                1133,
+                -175,
+                300.5
+              ],
+              "style": "diag"
+            },
+            {
+              "a": [
+                1133,
+                -175,
+                300.5
+              ],
+              "b": [
+                1133,
+                -199,
+                300.5
+              ],
+              "style": "diag"
+            }
+          ],
+          "labels": [
+            {
+              "text": "A3 leg B",
+              "at": [
+                1150,
+                -197,
+                299.9
+              ]
+            },
+            {
+              "text": "Notch about 25 × 130",
+              "at": [
+                1262,
+                -176,
+                300.1
+              ]
+            }
+          ],
+          "lab_near": true
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "Lay layer 2: slab 120, joints staggered",
+      "where": "site",
+      "people": "2 people",
+      "adds": [
+        "wool2"
+      ],
+      "need": [
+        [
+          "N1b",
+          "Rockwool slab 120 mm, 140 kg/m³ or denser, 1 200 × 600",
+          "69 slabs"
+        ]
+      ],
+      "do": [
+        "Lay slab 120 on layer 1, in the same lanes.",
+        "<b>Joints staggered 600</b> from layer 1.",
+        "Fill the bays between the wall and edge purlins (L1 to L2, L7 to L8) too: the outer wall insulation stands on them.",
+        "Leave the apron (x = −700 to −200) empty.",
+        "No 120 slabs? Lay two of 100 and a third layer of 25, and rasp that flush."
+      ],
+      "check": [
+        "No gaps or voids visible."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            2001,
+            -1050,
+            300
+          ],
+          "az": 200,
+          "el": 30,
+          "d": 2700
+        },
+        "cut": {
+          "cx": 2000
+        },
+        "fade": 0.15,
+        "labels": [
+          {
+            "text": "N1b slab 120 on layer 1",
+            "keys": [
+              "wool2:gap 3"
+            ]
+          }
+        ],
+        "caption": "The same cut: layer 2 on layer 1, up to the purlin tops."
+      },
+      "ref": {
+        "manual": "phase 6",
+        "sheets": [
+          "06"
+        ]
+      },
+      "insets": [
+        {
+          "cam": {
+            "target": [
+              1270,
+              -735,
+              330
+            ],
+            "az": 90,
+            "el": 8,
+            "d": 1700,
+            "fov": 20
+          },
+          "cut": {
+            "cy": -735
+          },
+          "fade": 0.15,
+          "new": [
+            "wool2"
+          ],
+          "new2": [
+            "wool1"
+          ],
+          "caption": "Cut along the 930 lane: layer 2 joints (orange) 600 from layer 1 joints (blue).",
+          "lines": [
+            {
+              "a": [
+                1270.5,
+                -736,
+                326
+              ],
+              "b": [
+                1870.5,
+                -736,
+                326
+              ],
+              "text": "600",
+              "style": "dim"
+            }
+          ],
+          "labels": [
+            {
+              "text": "Layer 1 joint",
+              "at": [
+                1270,
+                -736,
+                290
+              ]
+            },
+            {
+              "text": "Layer 2 joint",
+              "at": [
+                1870,
+                -736,
+                400
+              ]
+            }
+          ],
+          "lab_near": true
+        }
+      ]
+    },
+    {
+      "id": "6.4",
+      "title": "Rasp the wool flush with the purlin tops",
+      "where": "site",
+      "people": "2 people",
+      "need": [
+        [
+          "—",
+          "Rasp board",
+          1
+        ],
+        [
+          "—",
+          "Straightedge",
+          1
+        ]
+      ],
+      "do": [
+        "Layer 2 starts about 1 proud of the purlin tops.",
+        "Run a rasp board along the purlins until it is flush: 0 to 2 below is fine, <b>never proud</b>.",
+        "The floor pans lie on it."
+      ],
+      "check": [
+        "Wool top 0 to 2 below the purlin tops all over, never proud: a straightedge across each pair of purlins."
+      ],
+      "watch": [
+        "A proud slab lifts the pans and jams them under the base plates. Rasp it down; never pack a slab up.",
+        "Rasping rockwool: gloves, P2 mask, long sleeves and eye protection."
+      ],
+      "pic": {
+        "cam": {
+          "target": [
+            2501,
+            -735,
+            360
+          ],
+          "az": 180,
+          "el": 14,
+          "d": 2100,
+          "fov": 24
+        },
+        "cut": {
+          "cx": 2500
+        },
+        "new": [],
+        "new2": [
+          "wool2"
+        ],
+        "fade": 0.2,
+        "lines": [
+          {
+            "a": [
+              2501,
+              -1300,
+              441
+            ],
+            "b": [
+              2501,
+              -170,
+              441
+            ],
+            "text": "straightedge across two purlin tops",
+            "style": "rail",
+            "at": "mid"
+          }
+        ],
+        "labels": [
+          {
+            "text": "N1b top: 0 to 2 below, never proud",
+            "at": [
+              2501,
+              -600,
+              439.7
+            ]
+          },
+          {
+            "text": "L3 top",
+            "at": [
+              2501,
+              -1235,
+              440.1
+            ]
+          },
+          {
+            "text": "L4 top",
+            "at": [
+              2501,
+              -235,
+              440.1
+            ]
+          }
+        ],
+        "caption": "Cut across the 930 lane between L3 and L4. Blue: the top layer you rasp. Orange: the straightedge."
+      },
+      "ref": {
+        "manual": "phase 6",
+        "sheets": [
+          "06"
+        ]
+      }
+    }
+  ]
+}
