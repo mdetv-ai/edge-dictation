@@ -3,7 +3,8 @@
 
 Reads the step files in guide/ (JSON, in file order), renders every picture from the 3D model with
 tools/guide/gshot.js (new parts orange, finished parts grey), places the labels clear of the steel, lays out
-A4 landscape pages and prints oven-floor-build-guide.pdf.
+A4 landscape pages and prints oven-floor-build-guide.pdf, made easy for home and Wi-Fi printers (tools/printsafe.js),
+and the same pages in parts of whole phases in oven-floor-build-guide-parts/ (for a printer that chokes on one long job).
 
 usage: python3 make_guide.py [--only REGEX] [--out DIR] [--no-pdf] | --parts KEY[:regex] | --parts types | --coverage
   --only      build only the steps whose id matches (a preview; the front pages are left out)
@@ -849,21 +850,21 @@ html,body{margin:0;padding:0;background:#fff;color:#1d2730;font-family:'Barlow',
 b{font-weight:700}
 .pg{width:297mm;height:210mm;padding:8mm 10mm 6mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}
 .pg:last-child{page-break-after:auto}
-.top{display:flex;justify-content:space-between;align-items:center;height:6mm;font:600 7.6pt 'BarlowSC','Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6873}
+.top{display:flex;justify-content:space-between;align-items:center;height:6mm;font:600 7.6pt 'BarlowSC','Barlow','DejaVu Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6873}
 .prog{display:flex;gap:1.2mm}
 .prog span{display:inline-block;min-width:5.6mm;height:5mm;line-height:5mm;padding:0 1.4mm;border-radius:1.2mm;background:#eef1f3;color:#7b8791;text-align:center;font-weight:700;letter-spacing:0}
 .prog span.done{background:#d9dfe3;color:#4a5661}
 .prog span.on{background:#e8590c;color:#fff}
 .prog span.on.mk{background:#1971c2}
 .head{display:flex;align-items:center;gap:4.5mm;height:17mm;margin-top:1.5mm}
-.badge{flex:none;height:15mm;min-width:15mm;padding:0 2.6mm;border-radius:2.6mm;background:#e8590c;color:#fff;font:700 21pt/15mm 'BarlowSC','Barlow',sans-serif;text-align:center}
+.badge{flex:none;height:15mm;min-width:15mm;padding:0 2.6mm;border-radius:2.6mm;background:#e8590c;color:#fff;font:700 21pt/15mm 'BarlowSC','Barlow','DejaVu Sans',sans-serif;text-align:center}
 .badge.mk{background:#1971c2}
-.ttl h1{margin:0;font:600 21pt/1.05 'BarlowSC','Barlow',sans-serif}
+.ttl h1{margin:0;font:600 21pt/1.05 'BarlowSC','Barlow','DejaVu Sans',sans-serif}
 .ttl .sub{margin-top:1mm;font-size:10pt;color:#5b6873}
 .tag{display:inline-block;padding:.2mm 1.6mm;border-radius:1mm;font-weight:700;font-size:8pt;letter-spacing:.05em;text-transform:uppercase;vertical-align:1px}
 .tag.site{background:#fff0e6;color:#b4440a}.tag.shop{background:#e7f1fb;color:#155d9c}
 .stop{margin-top:3mm;display:flex;gap:4mm;align-items:stretch;border-radius:2mm;background:#fff1f1;border:.5mm solid #c92a2a;padding:2mm 3mm;overflow:hidden}
-.stop .sg{flex:none;width:17mm;border-radius:1.5mm;background:#c92a2a;color:#fff;font:700 13pt/1 'BarlowSC','Barlow',sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
+.stop .sg{flex:none;width:17mm;border-radius:1.5mm;background:#c92a2a;color:#fff;font:700 13pt/1 'BarlowSC','Barlow','DejaVu Sans',sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}
 .stop .st{flex:1;font-size:9.2pt;line-height:1.25;overflow:hidden}
 .stop .st b{color:#a51d1d}
 .stop .sn{flex:none;width:52mm;font-size:8pt;color:#5b6873;display:flex;flex-direction:column;justify-content:space-around}
@@ -886,7 +887,7 @@ svg.ov .lb{fill:#fff;stroke:#1d2730;fill-opacity:.94}
 svg.ov .lt{font-family:'Barlow','DejaVu Sans',sans-serif;font-weight:600;fill:#1d2730}
 svg.ov .lm{font-weight:700;fill:#c4470b}
 .box{border-radius:2mm;padding:2mm 2.6mm}
-.box h4{margin:0 0 1.2mm;font:700 9pt 'BarlowSC','Barlow',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#5b6873}
+.box h4{margin:0 0 1.2mm;font:700 9pt 'BarlowSC','Barlow','DejaVu Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#5b6873}
 .need{background:#f3f5f7}
 .need table{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.18}
 .need td{padding:.7mm .8mm;border-top:.25mm solid #dde2e6;vertical-align:top}
@@ -895,7 +896,7 @@ svg.ov .lm{font-weight:700;fill:#c4470b}
 .need td.q{font-weight:700;text-align:right;white-space:nowrap;width:1%;font-size:10pt}
 .do ol{margin:0;padding:0;list-style:none;counter-reset:d}
 .do li{position:relative;padding-left:7.2mm;margin:0 0 1.5mm;font-size:10.4pt;line-height:1.27;counter-increment:d}
-.do li::before{content:counter(d);position:absolute;left:0;top:.2mm;width:5.2mm;height:5.2mm;border-radius:50%;background:#1d2730;color:#fff;font:700 8.6pt/5.2mm 'Barlow',sans-serif;text-align:center}
+.do li::before{content:counter(d);position:absolute;left:0;top:.2mm;width:5.2mm;height:5.2mm;border-radius:50%;background:#1d2730;color:#fff;font:700 8.6pt/5.2mm 'Barlow','DejaVu Sans',sans-serif;text-align:center}
 .check{border:.4mm solid #2b8a3e;background:#f1f9f3}
 .check h4{color:#2b8a3e}
 .check ul,.watch ul{margin:0;padding:0;list-style:none}
@@ -909,34 +910,34 @@ svg.ov .lm{font-weight:700;fill:#c4470b}
 .foot{height:5mm;display:flex;justify-content:space-between;align-items:flex-end;font-size:7.8pt;color:#7b8791;border-top:.25mm solid #e1e6ea;padding-top:1mm;margin-top:2.5mm}
 .foot b{color:#5b6873}
 /* front pages */
-.cover h1{font:700 44pt/1 'BarlowSC','Barlow',sans-serif;margin:0}
-.cover .k{font:600 16pt 'BarlowSC','Barlow',sans-serif;color:#e8590c;margin-top:2mm}
+.cover h1{font:700 44pt/1 'BarlowSC','Barlow','DejaVu Sans',sans-serif;margin:0}
+.cover .k{font:600 16pt 'BarlowSC','Barlow','DejaVu Sans',sans-serif;color:#e8590c;margin-top:2mm}
 .cover .s{font-size:11pt;color:#5b6873;margin-top:2mm;max-width:120mm}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:3mm 6mm;margin-top:4mm}
 .how div{display:flex;gap:3mm;align-items:flex-start;font-size:10.4pt;line-height:1.25}
-.how i{flex:none;width:9mm;height:9mm;border-radius:2mm;display:flex;align-items:center;justify-content:center;font:700 12pt 'BarlowSC',sans-serif;color:#fff;font-style:normal}
+.how i{flex:none;width:9mm;height:9mm;border-radius:2mm;display:flex;align-items:center;justify-content:center;font:700 12pt 'BarlowSC','DejaVu Sans',sans-serif;color:#fff;font-style:normal}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
 .card{border:.3mm solid #d3d9de;border-radius:2mm;overflow:hidden;display:flex;flex-direction:column}
 .card .cap{padding:1.4mm 2.2mm;font-size:9pt;line-height:1.2;display:flex;gap:2mm;align-items:baseline}
-.card .cap b.n{font:700 13pt 'BarlowSC',sans-serif;color:#e8590c}
+.card .cap b.n{font:700 13pt 'BarlowSC','DejaVu Sans',sans-serif;color:#e8590c}
 .card .cap .pp{margin-left:auto;color:#7b8791;white-space:nowrap}
 .card figure.pic .frame{border:0;border-radius:0}
 .flow{display:flex;gap:1.6mm;align-items:stretch;margin:2mm 0 3.5mm}
 .flow div{flex:1;border-radius:1.6mm;background:#eef1f3;padding:1.4mm 1.8mm;font-size:8.4pt;line-height:1.15}
-.flow div b{display:block;font:700 10pt 'BarlowSC',sans-serif}
+.flow div b{display:block;font:700 10pt 'BarlowSC','DejaVu Sans',sans-serif}
 .flow div.mk{background:#e7f1fb}.flow div.st{background:#fff0e6}
 table.t{border-collapse:collapse;width:100%;font-size:9.2pt;line-height:1.22}
-table.t th{text-align:left;font:700 8.4pt 'BarlowSC',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5b6873;border-bottom:.35mm solid #1d2730;padding:1mm}
+table.t th{text-align:left;font:700 8.4pt 'BarlowSC','DejaVu Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5b6873;border-bottom:.35mm solid #1d2730;padding:1mm}
 table.t td{border-bottom:.25mm solid #dde2e6;padding:1.1mm 1mm;vertical-align:top}
 table.t td.n{font-weight:700;white-space:nowrap}
 .hp{display:inline-block;min-width:7mm;padding:.2mm 1.2mm;border-radius:1mm;background:#c92a2a;color:#fff;font-weight:700;text-align:center}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .sl{list-style:none;margin:0;padding:0}
 .sl li{display:flex;gap:2mm;align-items:baseline;padding:1.1mm 0;border-bottom:.25mm solid #e1e6ea;font-size:10pt}
-.sl li b.n{flex:none;width:10mm;font:700 11pt 'BarlowSC',sans-serif;color:#e8590c}
+.sl li b.n{flex:none;width:10mm;font:700 11pt 'BarlowSC','DejaVu Sans',sans-serif;color:#e8590c}
 .sl li .pp{margin-left:auto;color:#7b8791}
 .sl li.hold b.n{color:#c92a2a}
-.big{font:700 64pt/1 'BarlowSC',sans-serif;color:#e8590c}
+.big{font:700 64pt/1 'BarlowSC','DejaVu Sans',sans-serif;color:#e8590c}
 .sign td{height:9.5mm}
 .sign.ph td{height:11mm}
 """
@@ -1424,11 +1425,11 @@ svg.ov .lx{font-family:'Barlow','DejaVu Sans',sans-serif;font-weight:700;paint-o
 .stopx h4{color:#a51d1d}
 .how1{display:flex;flex-direction:column;gap:2.2mm;margin-top:5mm}
 .how1 div{display:flex;gap:3mm;align-items:center;font-size:9.6pt;line-height:1.2}
-.how1 i{flex:none;width:11mm;height:8mm;border-radius:1.6mm;display:flex;align-items:center;justify-content:center;font:700 11pt 'BarlowSC',sans-serif;color:#fff;font-style:normal}
+.how1 i{flex:none;width:11mm;height:8mm;border-radius:1.6mm;display:flex;align-items:center;justify-content:center;font:700 11pt 'BarlowSC','DejaVu Sans',sans-serif;color:#fff;font-style:normal}
 .warnb{margin-top:auto;font-size:9pt;line-height:1.25;background:#fff4e6;border-left:1.2mm solid #e8590c;padding:2mm 2.6mm;border-radius:1mm}
 .kbs{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:4mm}
 .kb{border-top:.6mm solid #1d2730;padding-top:1.4mm;font-size:9.4pt;line-height:1.22}
-.kb b{display:block;font:700 12pt 'BarlowSC',sans-serif;margin-bottom:.6mm}
+.kb b{display:block;font:700 12pt 'BarlowSC','DejaVu Sans',sans-serif;margin-bottom:.6mm}
 .cols3{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:5mm;margin-top:3mm;flex:1;min-height:0}
 .small{font-size:8.2pt;color:#5b6873;margin-top:1.4mm}
 .sl li span:nth-child(2){flex:1}
@@ -1536,8 +1537,11 @@ def main():
         print("  PROBLEM:", p)
     if not NOPDF:
         pdf = os.path.join(OUT, name + ".pdf")
-        r = subprocess.run(["node", os.path.join(TOOLS, "gpdf.js"), hp, pdf], capture_output=True, text=True)
-        print("pdf:", r.stdout.strip()[:1500], r.stderr.strip()[:800])
+        cmd = ["node", os.path.join(TOOLS, "gpdf.js"), hp, pdf]
+        if full:
+            cmd += ["--parts", os.path.join(OUT, "oven-floor-build-guide-parts")]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        print("pdf:", r.stdout.strip()[:3000], r.stderr.strip()[:800])
         if r.returncode:
             probs.append("PDF: pages overflow or printing failed (see above)")
     if probs:
