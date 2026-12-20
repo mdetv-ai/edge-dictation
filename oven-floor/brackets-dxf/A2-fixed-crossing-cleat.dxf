@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8091319446
+2461395.86375
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8091319446
+2461395.86375
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{9111BAB5-B7DD-4D1E-ACAF-FE603A164A9F}
+{92A50261-3EAE-421D-B5A2-60F79057DE57}
   9
 $VERSIONGUID
   2
-{41B9B3E3-0148-4C4A-ACBE-24BE4475F5CC}
+{0D8818E4-B725-409D-A801-B9475770F64A}
   9
 $EXTNAMES
 290
@@ -5027,7 +5027,7 @@ BR
 179
 2
 271
-0
+1
 272
 2
 273
@@ -5041,7 +5041,7 @@ BR
 277
 2
 278
-44
+46
 279
 0
 280
@@ -8037,7 +8037,7 @@ AcDbMText
  71
 5
   1
-139
+138.5
   7
 OpenSansCondensed-Light
   0
@@ -8289,7 +8289,7 @@ AcDbMText
  71
 5
   1
-69
+69.3
   7
 OpenSansCondensed-Light
   0
@@ -8541,7 +8541,7 @@ AcDbMText
  71
 5
   1
-69
+69.3
   7
 OpenSansCondensed-Light
   0
@@ -9049,7 +9049,7 @@ AcDbMText
  71
 5
   1
-39
+39.3
   7
 OpenSansCondensed-Light
   0
@@ -9301,7 +9301,7 @@ AcDbMText
  71
 5
   1
-39
+39.3
   7
 OpenSansCondensed-Light
   0
@@ -10065,7 +10065,7 @@ AcDbMText
  71
 5
   1
-12
+12.3
   7
 OpenSansCondensed-Light
   0
@@ -11701,7 +11701,7 @@ AcDbText
  40
 3.0
   1
-Handed: 5 as drawn, 5 mirror image.
+HANDED: 5 as drawn, 5 mirror image.
  11
 -75.0
  21
@@ -13023,7 +13023,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:25:09.515467+00:00
+1.4.5 @ 2026-12-20T20:43:48.500182+00:00
   0
 VISUALSTYLE
   5
@@ -13735,7 +13735,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:25:09.525427+00:00
+1.4.5 @ 2026-12-20T20:43:48.509724+00:00
   0
 ENDSEC
   0

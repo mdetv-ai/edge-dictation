@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8091319446
+2461395.86375
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8091319446
+2461395.86375
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-185
+186
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{181E1790-EAA4-4195-8782-FBCF1337F261}
+{A4D7357F-0CA9-4A77-979E-698AB1480C20}
   9
 $VERSIONGUID
   2
-{DAC1E101-39CF-4B61-8244-BE42E375C70F}
+{04062173-5A2F-4A17-8A24-6331E9F50F69}
   9
 $EXTNAMES
 290
@@ -3229,7 +3229,7 @@ ACAD
   0
 APPID
   5
-182
+183
 330
 3
 100
@@ -3243,7 +3243,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-183
+184
 330
 3
 100
@@ -5027,7 +5027,7 @@ BR
 179
 2
 271
-0
+1
 272
 2
 273
@@ -5041,7 +5041,7 @@ BR
 277
 2
 278
-44
+46
 279
 0
 280
@@ -8233,7 +8233,7 @@ AcDbMText
  71
 5
   1
-44
+44.3
   7
 OpenSansCondensed-Light
   0
@@ -8485,7 +8485,7 @@ AcDbMText
  71
 5
   1
-22
+22.1
   7
 OpenSansCondensed-Light
   0
@@ -8737,7 +8737,7 @@ AcDbMText
  71
 5
   1
-22
+22.1
   7
 OpenSansCondensed-Light
   0
@@ -9237,7 +9237,7 @@ AcDbMText
  10
 151.5668693359779
  20
-225.875
+224.375
  30
 0.0
  40
@@ -9245,7 +9245,7 @@ AcDbMText
  71
 5
   1
-11
+11.1
   7
 OpenSansCondensed-Light
   0
@@ -10579,7 +10579,7 @@ BR
  11
 151.5668693359779
  21
-225.875
+224.375
  31
 0.0
  70
@@ -10839,17 +10839,17 @@ AcDbText
  10
 -25.0
  20
--99.0
+-95.0
  30
 0.0
  40
 3.0
   1
-FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,
+HANDED: 2 as drawn, 2 mirror image (same blank, folded the other way).
  11
 -25.0
  21
--99.0
+-95.0
  31
 0.0
 100
@@ -10869,17 +10869,17 @@ AcDbText
  10
 -25.0
  20
--105.0
+-106.0
  30
 0.0
  40
 3.0
   1
-outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,
+FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,
  11
 -25.0
  21
--105.0
+-106.0
  31
 0.0
 100
@@ -10899,17 +10899,17 @@ AcDbText
  10
 -25.0
  20
--111.0
+-112.0
  30
 0.0
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.
+outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,
  11
 -25.0
  21
--111.0
+-112.0
  31
 0.0
 100
@@ -10929,17 +10929,17 @@ AcDbText
  10
 -25.0
  20
--117.0
+-118.0
  30
 0.0
  40
 3.0
   1
-Oven floor platform, rev H. Check against plan sheet 08 (fab) before cutting.
+drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.
  11
 -25.0
  21
--117.0
+-118.0
  31
 0.0
 100
@@ -10959,7 +10959,37 @@ AcDbText
  10
 -25.0
  20
--123.0
+-124.0
+ 30
+0.0
+ 40
+3.0
+  1
+Oven floor platform, rev H. Check against plan sheet 08 (fab) before cutting.
+ 11
+-25.0
+ 21
+-124.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+182
+330
+17
+100
+AcDbEntity
+  8
+TEXT
+100
+AcDbText
+ 10
+-25.0
+ 20
+-130.0
  30
 0.0
  40
@@ -10969,7 +10999,7 @@ The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws dr
  11
 -25.0
  21
--123.0
+-130.0
  31
 0.0
 100
@@ -12065,7 +12095,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-184
+185
   0
 DICTIONARYVAR
   5
@@ -12077,7 +12107,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:25:09.673006+00:00
+1.4.5 @ 2026-12-20T20:43:48.650625+00:00
   0
 VISUALSTYLE
   5
@@ -12781,7 +12811,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-184
+185
 330
 2D
 100
@@ -12789,7 +12819,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:25:09.680516+00:00
+1.4.5 @ 2026-12-20T20:43:48.657954+00:00
   0
 ENDSEC
   0

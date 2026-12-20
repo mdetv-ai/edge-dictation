@@ -51,12 +51,12 @@ PARTS = [
     part("A2", "Fixed crossing cleat", P.n("xcf"), f"{CL['a']} x {FIX['b']} x {CL['t']} angle", CL["a"], FIX["b"], CL["H"],
          holes=[(-CL["g"], ZA), (CL["g"], ZB)], cutA=HA,
          notes=[f"Leg A cut away above {HA}.", f"Round {HOLE} holes {CL['g']} from the heel: leg A {ZA} up, leg B {ZB} up.",
-                f"Handed: {P.n('xcf') // 2} as drawn, {P.n('xcf') // 2} mirror image."]),
+                f"HANDED: {P.n('xcf') // 2} as drawn, {P.n('xcf') // 2} mirror image."]),
     part("A3", "Sliding crossing cleat", P.n("xcs"), f"{CL['a']} x {SL['b']} x {CL['t']} angle ({CL['a']} leg = leg A)", CL["a"], SL["b"], CL["H"],
          holes=[(-CL["g"], ZA)], slots=[(SL["c0"], SL["c1"], ZB, SL["slot_w"])], cutA=HA,
          notes=[f"Leg A ({CL['a']}) cut away above {HA}; round {HOLE} hole {CL['g']} from the heel, {ZA} up.",
                 f"Leg B ({SL['b']}): {SL['slot_w']} wide slot {ZB} up, end centres {SL['c0']} and {SL['c1']} from the heel.",
-                f"Handed: {P.n('xcs') // 2} as drawn, {P.n('xcs') // 2} mirror image."]),
+                f"HANDED: {P.n('xcs') // 2} as drawn, {P.n('xcs') // 2} mirror image."]),
     part("A15", "Edge bracket", P.n("ecl"), f"{E['a']} x {E['a']} x {E['t']} angle", E["a"], E["a"], E["L"],
          holes=[(s * E["g"], z - E["z0"]) for s in (-1, 1) for z in E["zh"]],
          notes=[f"Two round {HOLE} holes in each leg, {E['g']} from the heel, {E['zh'][0] - E['z0']} and {E['zh'][1] - E['z0']} up."]),
@@ -67,17 +67,20 @@ PARTS = [
     part("A12", "Door-post stiffener", P.n("stf"), f"{ST['leg']} x {ST['leg']} x {ST['t']} angle", ST["leg"], ST["leg"], round(ST["L"]), snipe=P.SNIPE or 0,
          dia=PILOT, holes=[(-G12, z) for z in Z12],
          notes=[f"Nominal {round(ST['L'])} long: cut to the clear height measured in the first rolled purlins. Heel sniped {P.SNIPE} x {P.SNIPE} both ends.",
-                f"Leg A only: {len(Z12)} {PIL}, {G12:g} from the heel, {' / '.join(map(str, Z12))} up from the bottom end."]),
+                f"Leg A only: {len(Z12)} {PIL}, {G12:g} from the heel, {' / '.join(map(str, Z12))} up from the bottom end.",
+                f"HANDED: {P.n('stf') // 2} as drawn, {P.n('stf') // 2} mirror image (same blank, folded the other way)."]),
     part("A18", "Bearing stiffener in C1", P.n("bsc"), f"{BR['leg']} x {BR['leg']} x {BR['t']} angle", BR["leg"], BR["leg"], round(BR["L"]), snipe=P.SNIPE18 or 0,
          dia=PILOT, holes=[(-BS_G, z) for z in BSC_Z],
          notes=[f"Nominal {round(BR['L'])} long: cut to the clear height measured in the first rolled purlins. Heel sniped {P.SNIPE18} x {P.SNIPE18} both ends.",
                 f"Leg A (the flat leg, on C1's web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSC_Z))} up from the bottom end.",
-                "Mark these 'C1': the ones in the rail purlins have holes higher up."]),
+                "Mark these 'C1': the ones in the rail purlins have holes higher up.",
+                f"HANDED: {P.n('bsc') // 2} as drawn, {P.n('bsc') // 2} mirror image (same blank, folded the other way)."]),
     part("A18", "Bearing stiffener in rail purlin", P.n("bsl"), f"{BR['leg']} x {BR['leg']} x {BR['t']} angle", BR["leg"], BR["leg"], round(BR["L"]), snipe=P.SNIPE18 or 0,
          dia=PILOT, holes=[(-BS_G, z) for z in BSL_Z],
          notes=[f"Nominal {round(BR['L'])} long: cut to the clear height measured in the first rolled purlins. Heel sniped {P.SNIPE18} x {P.SNIPE18} both ends.",
                 f"Leg A (the flat leg, on the purlin web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSL_Z))} up from the bottom end.",
-                "Mark these 'RP': the ones in C1 have holes lower down."]),
+                "Mark these 'RP': the ones in C1 have holes lower down.",
+                f"HANDED: {P.n('bsl') // 2} as drawn, {P.n('bsl') // 2} mirror image (same blank, folded the other way)."]),
     part("A10", "Rear rail end stop", P.n("stop"), f"{SP['leg']} x {SP['leg']} x {SP['t']} angle", SP["leg"], SP["leg"], SP["L"],
          notes=["No holes. Welded across the rail base plate in our shop."]),
 ]
@@ -211,7 +214,7 @@ def new_doc():
     for name, col in (("CUT", 7), ("HOLES", 1), ("HEEL", 8), ("BEND", 5), ("DIMS", 3), ("TEXT", 7)):
         doc.layers.add(name, color=col)
     ds = doc.dimstyles.new("BR")
-    ds.dxf.dimtxt = 3; ds.dxf.dimasz = 2.5; ds.dxf.dimexe = 1.5; ds.dxf.dimexo = 1.5; ds.dxf.dimdec = 0
+    ds.dxf.dimtxt = 3; ds.dxf.dimasz = 2.5; ds.dxf.dimexe = 1.5; ds.dxf.dimexo = 1.5; ds.dxf.dimdec = 1; ds.dxf.dimzin = 8; ds.dxf.dimdsep = ord(".")
     ds.dxf.dimclrd = 3; ds.dxf.dimclre = 3; ds.dxf.dimclrt = 3; ds.dxf.dimtad = 1
     return doc
 
