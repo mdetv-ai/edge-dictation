@@ -2,13 +2,14 @@
 """DXF drawings of the brackets and cleats, for cutting and drilling outside: one file a part, plus all on one sheet.
 
 Every number comes from the model (geom.py / plans.py), the same as the fab sheet (08).
-Each angle is drawn opened out: both legs laid flat side by side, outside faces up, the heel line between them.
-This is a cutting and drilling picture of angle stock, not a sheet-metal unfold: cut it from the angle named.
-Layers: CUT (outline), HOLES (holes and slots), HEEL (heel line), DIMS, TEXT. Units mm, 1:1.
+Each part is folded from flat plate by the supplier (one 90 degree fold, inside radius = plate thickness).
+Two views a part: the folded part opened out (outside faces, outside sizes after folding: these govern) and the
+flat blank with the bend line (a guide, bend deduction from K = 0.33; the supplier sets it for their tooling).
+Layers: CUT (outline), HOLES (holes and slots), HEEL (heel line), BEND (bend line), DIMS, TEXT. Units mm, 1:1.
 
 usage: python3 tools/make_dxf.py [OUTDIR]     (default: brackets-dxf/ next to this folder's parent)
 """
-import math, os, sys
+import math, os, re, sys
 import ezdxf
 from ezdxf.enums import TextEntityAlignment
 
@@ -28,7 +29,9 @@ def part(mark, name, qty, stock, legA, legB, L, holes=(), slots=(), cutA=None, s
     """legA to the left of the heel (x < 0), legB to the right, length up the drawing (y).
     holes: (x, y) centres, diameter HOLE. slots: (x0, x1, y, width), x0/x1 the end centres.
     cutA: leg A cut away above this height. snipe: heel notch this deep at both ends."""
-    return dict(mark=mark, name=name, qty=qty, stock=stock, a=legA, b=legB, L=L, holes=list(holes), slots=list(slots),
+    t = int(re.search(r"x (\d+) angle", stock).group(1))
+    stock = re.sub(r"(\d+) x (\d+) x (\d+) angle", r"\3 plate folded to \1 x \2", stock)
+    return dict(mark=mark, name=name, qty=qty, stock=stock, t=t, a=legA, b=legB, L=L, holes=list(holes), slots=list(slots),
                 cutA=cutA, snipe=snipe, notes=list(notes), dia=dia or HOLE, legs=legs)
 
 
@@ -78,10 +81,59 @@ PARTS = [
     part("A10", "Rear rail end stop", P.n("stop"), f"{SP['leg']} x {SP['leg']} x {SP['t']} angle", SP["leg"], SP["leg"], SP["L"],
          notes=["No holes. Welded across the rail base plate in the shop."]),
 ]
-COMMON = ["Opened-out view of the outside faces, heel line dashed: cut from the angle named, not folded.",
-          "Holes and slots measured on the outside face. Hot-dip galvanised after cutting and drilling.",
+COMMON = ["FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,",
+          "outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,",
+          "drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding.",
           f"Oven floor platform, rev {REV}. Check against plan sheet 08 (fab) before cutting.",
           "The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws driven on site), at the same screw positions."]
+
+
+K = 0.33
+
+
+def bend(t):
+    """Bend allowance and deduction for one 90 degree fold, inside radius t."""
+    ba = math.pi / 2 * (t + K * t)
+    return ba, 2 * (t + t) - ba
+
+
+def draw_flat(msp, p, ox, oy):
+    """Flat blank, bend centre line at x = 0, drawn from the outside face. Returns the blank's half widths."""
+    a, b, L, cut, sn, t = p["a"], p["b"], p["L"], p["cutA"], p["snipe"], p["t"]
+    ba, bd = bend(t)
+    h = ba / 2
+    xa, xb = -(a - bd / 2), b - bd / 2
+    pts = [(xa, 0)] + ([(-sn, 0), (0, sn), (sn, 0)] if sn else []) + [(xb, 0), (xb, L)]
+    if cut:                                   # the fold stops at the cut: a relief t wide through the bend
+        pts += [(-h, L), (-h, cut + t), (h + t, cut + t), (h + t, cut), (xa, cut)]
+    else:
+        pts += ([(sn, L), (0, L - sn), (-sn, L)] if sn else []) + [(xa, L)]
+    msp.add_lwpolyline([(x + ox, y + oy) for x, y in pts], close=True, dxfattribs={"layer": "CUT"})
+    msp.add_line((ox, oy + sn), (ox, oy + (cut if cut else L - sn)), dxfattribs={"layer": "BEND", "linetype": "DASHDOT"})
+    fx = lambda x: math.copysign(abs(x) - bd / 2, x)
+    for x, y in p["holes"]:
+        msp.add_circle((fx(x) + ox, y + oy), p["dia"] / 2, dxfattribs={"layer": "HOLES"})
+    for x0, x1, y, w in p["slots"]:
+        r = w / 2; x0, x1 = fx(x0), fx(x1)
+        msp.add_line((x0 + ox, y + r + oy), (x1 + ox, y + r + oy), dxfattribs={"layer": "HOLES"})
+        msp.add_line((x0 + ox, y - r + oy), (x1 + ox, y - r + oy), dxfattribs={"layer": "HOLES"})
+        msp.add_arc((x1 + ox, y + oy), r, -90, 90, dxfattribs={"layer": "HOLES"})
+        msp.add_arc((x0 + ox, y + oy), r, 90, 270, dxfattribs={"layer": "HOLES"})
+    D = dict(dimstyle="BR")
+    hd = lambda x0, x1, y, base: msp.add_linear_dim(base=(ox, oy + base), p1=(x0 + ox, oy + y), p2=(x1 + ox, oy + y), angle=0, **D).render()
+    vd = lambda y0, y1, x, base: msp.add_linear_dim(base=(ox + base, oy), p1=(x + ox, y0 + oy), p2=(x + ox, y1 + oy), angle=90, **D).render()
+    hd(xa, xb, 0, -28); hd(xa, 0, 0, -14); hd(0, xb, 0, -14)
+    vd(0, L, xb, xb + 14)
+    xs = sorted(set(fx(x) for x, _ in p["holes"]) | set(v for x0, x1, _, _ in p["slots"] for v in (fx(x0), fx(x1))))
+    for i, x in enumerate(xs):
+        hd(0, x, L, L + 14 + 12 * i)
+    if cut:
+        vd(0, cut, xa, xa - 14); vd(cut, cut + t, h + t, xb + 28); hd(0, h + t, cut, cut - 10)
+    tx = lambda s_, x, y, hh=3.5: msp.add_text(s_, height=hh, dxfattribs={"layer": "TEXT"}).set_placement((x + ox, y + oy), align=TextEntityAlignment.MIDDLE_CENTER)
+    nh = len(xs)
+    tx("FLAT BLANK (guide)", (xa + xb) / 2, L + 26 + 12 * nh, 4)
+    tx(f"bend line: fold 90 deg, inside R {t}", (xa + xb) / 2, L + 19 + 12 * nh, 2.5)
+    return xa, xb, bd
 
 
 def draw(msp, p, ox=0.0, oy=0.0):
@@ -136,7 +188,12 @@ def draw(msp, p, ox=0.0, oy=0.0):
     # labels
     t = lambda s, x, y, h=3.5: msp.add_text(s, height=h, dxfattribs={"layer": "TEXT"}).set_placement((x + ox, y + oy), align=TextEntityAlignment.MIDDLE_CENTER)
     t(p["legs"][0], -a / 2, (hA if cut else L) - 10, 5); t(p["legs"][1], b / 2, L - 10, 5)
-    lines = [f"{p['mark']}  {p['name'].upper()}  -  {p['qty']} off", p["stock"] + f", {p['L']} long"] + p["notes"]
+    nfold = len(set(x for x, _ in p["holes"]))
+    t("FOLDED PART (outside sizes)", (b - a) / 2, L + 26 + 12 * max(nfold, 2 if p["slots"] else 0), 4)
+    fa, fb, bd = draw_flat(msp, p, ox + b + 110 + (a - bend(p["t"])[1] / 2), oy)
+    lines = [f"{p['mark']}  {p['name'].upper()}  -  {p['qty']} off", p["stock"] + f", {p['L']} long. Blank {fb - fa:.1f} wide (bend deduction {bd:.1f}, K {K})."] + p["notes"]
+    if cut:
+        lines.append(f"The fold stops at {cut}: relief {p['t']} wide through the bend, {p['t']} past it into leg B, as the flat blank.")
     y = -60
     for s in lines:
         msp.add_text(s, height=4 if s is lines[0] else 3, dxfattribs={"layer": "TEXT"}).set_placement((ox - a, oy + y))
@@ -148,7 +205,7 @@ def new_doc():
     doc = ezdxf.new("R2010", setup=True)
     doc.units = ezdxf.units.MM
     doc.header["$INSUNITS"] = 4
-    for name, col in (("CUT", 7), ("HOLES", 1), ("HEEL", 8), ("DIMS", 3), ("TEXT", 7)):
+    for name, col in (("CUT", 7), ("HOLES", 1), ("HEEL", 8), ("BEND", 5), ("DIMS", 3), ("TEXT", 7)):
         doc.layers.add(name, color=col)
     ds = doc.dimstyles.new("BR")
     ds.dxf.dimtxt = 3; ds.dxf.dimasz = 2.5; ds.dxf.dimexe = 1.5; ds.dxf.dimexo = 1.5; ds.dxf.dimdec = 0
@@ -175,7 +232,7 @@ def main():
         f = os.path.join(OUT, f"{p['mark']}-{p['name'].lower().replace(' ', '-')}.dxf")
         doc.saveas(f + ".tmp"); os.replace(f + ".tmp", f)
         draw(am, p, ox + p["a"] + 60, 0)
-        ox += max(p["a"] + p["b"] + 190, 460)
+        ox += max(2 * (p["a"] + p["b"]) + 300, 460)
     notes(am, 0, -150)
     for e in am.query("DIMENSION"):
         e.dxf.layer = "DIMS"
