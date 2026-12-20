@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8052199073
+2461395.8078819443
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8052199073
+2461395.8078819443
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{BDCA8482-250F-4F26-9084-5D227FBA9D63}
+{12B69217-BC5C-46CA-A122-E599A8DBF6A4}
   9
 $VERSIONGUID
   2
-{CCF2B89E-2D4C-4AA9-AC95-C196EAAFD045}
+{14DA89E5-5D80-4D6A-8ED5-33216D763BD7}
   9
 $EXTNAMES
 290
@@ -10215,7 +10215,7 @@ AcDbPolyline
  20
 0.0
  10
-199.13373867195583
+202.0
  20
 0.0
  10
@@ -10223,7 +10223,7 @@ AcDbPolyline
  20
 8.0
  10
-215.13373867195583
+212.26747734391165
  20
 0.0
  10
@@ -10235,7 +10235,7 @@ AcDbPolyline
  20
 214.0
  10
-215.13373867195583
+212.26747734391165
  20
 214.0
  10
@@ -10243,7 +10243,7 @@ AcDbPolyline
  20
 206.0
  10
-199.13373867195583
+202.0
  20
 214.0
  10
@@ -10875,7 +10875,7 @@ AcDbText
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding.
+drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).
  11
 -50.0
  21
@@ -12047,7 +12047,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:19:31.025419+00:00
+1.4.5 @ 2026-12-20T19:23:21.968965+00:00
   0
 VISUALSTYLE
   5
@@ -12759,7 +12759,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:19:31.036292+00:00
+1.4.5 @ 2026-12-20T19:23:21.980627+00:00
   0
 ENDSEC
   0

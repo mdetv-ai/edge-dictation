@@ -79,11 +79,11 @@ PARTS = [
                 f"Leg A (the flat leg, on the purlin web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSL_Z))} up from the bottom end.",
                 "Mark these 'RP': the ones in C1 have holes lower down."]),
     part("A10", "Rear rail end stop", P.n("stop"), f"{SP['leg']} x {SP['leg']} x {SP['t']} angle", SP["leg"], SP["leg"], SP["L"],
-         notes=["No holes. Welded across the rail base plate in the shop."]),
+         notes=["No holes. SUPPLY BLACK, NOT GALVANISED: it is welded across the rail base plate first, then galvanised with the plate."]),
 ]
 COMMON = ["FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,",
           "outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,",
-          "drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding.",
+          "drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).",
           f"Oven floor platform, rev {REV}. Check against plan sheet 08 (fab) before cutting.",
           "The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws driven on site), at the same screw positions."]
 
@@ -103,11 +103,12 @@ def draw_flat(msp, p, ox, oy):
     ba, bd = bend(t)
     h = ba / 2
     xa, xb = -(a - bd / 2), b - bd / 2
-    pts = [(xa, 0)] + ([(-sn, 0), (0, sn), (sn, 0)] if sn else []) + [(xb, 0), (xb, L)]
-    if cut:                                   # the fold stops at the cut: a relief t wide through the bend
-        pts += [(-h, L), (-h, cut + t), (h + t, cut + t), (h + t, cut), (xa, cut)]
+    sf = sn - bd / 2 if sn else 0             # the snipe is 'sn' along each outside face: less on the blank
+    pts = [(xa, 0)] + ([(-sf, 0), (0, sn), (sf, 0)] if sn else []) + [(xb, 0), (xb, L)]
+    if cut:                                   # the fold stops at the cut: a relief t wide through the bend; above it the
+        pts += [(0, L), (0, cut + t), (h + t, cut + t), (h + t, cut), (xa, cut)]   # edge is on the bend line, inside the heel face
     else:
-        pts += ([(sn, L), (0, L - sn), (-sn, L)] if sn else []) + [(xa, L)]
+        pts += ([(sf, L), (0, L - sn), (-sf, L)] if sn else []) + [(xa, L)]
     msp.add_lwpolyline([(x + ox, y + oy) for x, y in pts], close=True, dxfattribs={"layer": "CUT"})
     msp.add_line((ox, oy + sn), (ox, oy + (cut if cut else L - sn)), dxfattribs={"layer": "BEND", "linetype": "DASHDOT"})
     fx = lambda x: math.copysign(abs(x) - bd / 2, x)
@@ -145,7 +146,8 @@ def draw(msp, p, ox=0.0, oy=0.0):
     pts += [(b, 0), (b, L)]
     pts += [(sn, L), (0, L - sn)] if sn else [(0, L)]
     if cut:
-        pts += [(0, hA)]
+        tt = p["t"]; e = bend(tt)[1] / 2
+        pts[-1:] = [(e, L), (e, cut + tt), (3 * tt, cut + tt), (3 * tt, cut), (0, cut)]
     elif sn:
         pts += [(-sn, L)]
     pts += [(-a, hA)]
@@ -193,7 +195,8 @@ def draw(msp, p, ox=0.0, oy=0.0):
     fa, fb, bd = draw_flat(msp, p, ox + b + 110 + (a - bend(p["t"])[1] / 2), oy)
     lines = [f"{p['mark']}  {p['name'].upper()}  -  {p['qty']} off", p["stock"] + f", {p['L']} long. Blank {fb - fa:.1f} wide (bend deduction {bd:.1f}, K {K})."] + p["notes"]
     if cut:
-        lines.append(f"The fold stops at {cut}: relief {p['t']} wide through the bend, {p['t']} past it into leg B, as the flat blank.")
+        lines.append(f"The fold stops at {cut}: relief {p['t']} wide, to {3 * p['t']} in from the heel face. Above it leg B's edge is on the blank's bend line,")
+        lines.append(f"about {bd / 2:.0f} in from the heel face, so it stays clear of the cross purlin. Blanks are all the same: fold half one way, half the other.")
     y = -60
     for s in lines:
         msp.add_text(s, height=4 if s is lines[0] else 3, dxfattribs={"layer": "TEXT"}).set_placement((ox - a, oy + y))

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8052199073
+2461395.8078935184
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8052199073
+2461395.8078935184
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{8010727E-5814-4E23-9D94-6E75185E9B53}
+{0452D615-53FB-483D-AA68-F00047FC2C5C}
   9
 $VERSIONGUID
   2
-{C80123BD-064A-4207-AB4A-83296FDB3EF4}
+{8F7BDE91-6408-4420-B8CA-FC9E24E6789F}
   9
 $EXTNAMES
 290
@@ -8153,7 +8153,7 @@ AcDbText
  40
 3.0
   1
-No holes. Welded across the rail base plate in the shop.
+No holes. SUPPLY BLACK, NOT GALVANISED: it is welded across the rail base plate first, then galvanised with the plate.
  11
 -100.0
  21
@@ -8243,7 +8243,7 @@ AcDbText
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding.
+drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).
  11
 -100.0
  21
@@ -9415,7 +9415,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:19:31.096058+00:00
+1.4.5 @ 2026-12-20T19:23:22.056231+00:00
   0
 VISUALSTYLE
   5
@@ -10127,7 +10127,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:19:31.101180+00:00
+1.4.5 @ 2026-12-20T19:23:22.063037+00:00
   0
 ENDSEC
   0

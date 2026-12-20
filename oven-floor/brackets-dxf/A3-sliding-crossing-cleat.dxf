@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8052083333
+2461395.8078819443
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8052083333
+2461395.8078819443
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1E0
+1E1
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{A89BBA55-9D58-4D4D-91F7-9DC99A123DD3}
+{EAA70C2B-9265-45F4-BBB1-CDDDF3D1B182}
   9
 $VERSIONGUID
   2
-{1EC56244-ED9C-4C2D-9658-86E364E49499}
+{841AF860-3905-4257-88DA-CCDF76204229}
   9
 $EXTNAMES
 290
@@ -3229,7 +3229,7 @@ ACAD
   0
 APPID
   5
-1DD
+1DE
 330
 3
 100
@@ -3243,7 +3243,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-1DE
+1DF
 330
 3
 100
@@ -10973,7 +10973,7 @@ CUT
 100
 AcDbPolyline
  90
-7
+10
  70
 1
  10
@@ -10993,9 +10993,21 @@ AcDbPolyline
  20
 160.0
  10
-0.0
+5.732522656088363
  20
 160.0
+ 10
+5.732522656088363
+ 20
+79.0
+ 10
+18.0
+ 20
+79.0
+ 10
+18.0
+ 20
+73.0
  10
 0.0
  20
@@ -11869,11 +11881,11 @@ AcDbPolyline
  20
 160.0
  10
-298.0
+304.26747734391165
  20
 160.0
  10
-298.0
+304.26747734391165
  20
 79.0
  10
@@ -12813,7 +12825,7 @@ AcDbText
  40
 3.0
   1
-The fold stops at 73: relief 6 wide through the bend, 6 past it into leg B, as the flat blank.
+The fold stops at 73: relief 6 wide, to 18 in from the heel face. Above it leg B's edge is on the blank's bend line,
  11
 -75.0
  21
@@ -12837,17 +12849,17 @@ AcDbText
  10
 -75.0
  20
--106.0
+-102.0
  30
 0.0
  40
 3.0
   1
-FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,
+about 6 in from the heel face, so it stays clear of the cross purlin. Blanks are all the same: fold half one way, half the other.
  11
 -75.0
  21
--106.0
+-102.0
  31
 0.0
 100
@@ -12867,17 +12879,17 @@ AcDbText
  10
 -75.0
  20
--112.0
+-113.0
  30
 0.0
  40
 3.0
   1
-outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,
+FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,
  11
 -75.0
  21
--112.0
+-113.0
  31
 0.0
 100
@@ -12897,17 +12909,17 @@ AcDbText
  10
 -75.0
  20
--118.0
+-119.0
  30
 0.0
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding.
+outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,
  11
 -75.0
  21
--118.0
+-119.0
  31
 0.0
 100
@@ -12927,17 +12939,17 @@ AcDbText
  10
 -75.0
  20
--124.0
+-125.0
  30
 0.0
  40
 3.0
   1
-Oven floor platform, rev H. Check against plan sheet 08 (fab) before cutting.
+drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).
  11
 -75.0
  21
--124.0
+-125.0
  31
 0.0
 100
@@ -12957,7 +12969,37 @@ AcDbText
  10
 -75.0
  20
--130.0
+-131.0
+ 30
+0.0
+ 40
+3.0
+  1
+Oven floor platform, rev H. Check against plan sheet 08 (fab) before cutting.
+ 11
+-75.0
+ 21
+-131.0
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+1DD
+330
+17
+100
+AcDbEntity
+  8
+TEXT
+100
+AcDbText
+ 10
+-75.0
+ 20
+-137.0
  30
 0.0
  40
@@ -12967,7 +13009,7 @@ The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws dr
  11
 -75.0
  21
--130.0
+-137.0
  31
 0.0
 100
@@ -14063,7 +14105,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-1DF
+1E0
   0
 DICTIONARYVAR
   5
@@ -14075,7 +14117,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:19:30.947384+00:00
+1.4.5 @ 2026-12-20T19:23:21.889284+00:00
   0
 VISUALSTYLE
   5
@@ -14779,7 +14821,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-1DF
+1E0
 330
 2D
 100
@@ -14787,7 +14829,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:19:30.957138+00:00
+1.4.5 @ 2026-12-20T19:23:21.898938+00:00
   0
 ENDSEC
   0
