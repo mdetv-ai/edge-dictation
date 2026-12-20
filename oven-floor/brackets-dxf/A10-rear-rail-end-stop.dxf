@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8078935184
+2461395.8091319446
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8078935184
+2461395.8091319446
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{0452D615-53FB-483D-AA68-F00047FC2C5C}
+{E2C6F809-B3E6-4FF7-B308-52038732556C}
   9
 $VERSIONGUID
   2
-{8F7BDE91-6408-4420-B8CA-FC9E24E6789F}
+{535BBDEA-B37D-4352-B560-A8FFEE4624DA}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -8153,7 +8153,7 @@ AcDbText
  40
 3.0
   1
-No holes. SUPPLY BLACK, NOT GALVANISED: it is welded across the rail base plate first, then galvanised with the plate.
+No holes. Welded across the rail base plate in our shop.
  11
 -100.0
  21
@@ -8243,7 +8243,7 @@ AcDbText
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).
+drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.
  11
 -100.0
  21
@@ -9415,7 +9415,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:23:22.056231+00:00
+1.4.5 @ 2026-12-20T19:25:09.696932+00:00
   0
 VISUALSTYLE
   5
@@ -10127,7 +10127,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:23:22.063037+00:00
+1.4.5 @ 2026-12-20T19:25:09.702494+00:00
   0
 ENDSEC
   0

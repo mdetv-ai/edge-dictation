@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.8078935184
+2461395.8091319446
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.8078935184
+2461395.8091319446
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{5357D14B-0EF4-4059-BEB0-AEFFE4062E83}
+{181E1790-EAA4-4195-8782-FBCF1337F261}
   9
 $VERSIONGUID
   2
-{E165763A-AC46-4945-B8CB-00621783BE6D}
+{DAC1E101-39CF-4B61-8244-BE42E375C70F}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -10905,7 +10905,7 @@ AcDbText
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).
+drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.
  11
 -25.0
  21
@@ -12077,7 +12077,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:23:22.026928+00:00
+1.4.5 @ 2026-12-20T19:25:09.673006+00:00
   0
 VISUALSTYLE
   5
@@ -12789,7 +12789,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T19:23:22.036325+00:00
+1.4.5 @ 2026-12-20T19:25:09.680516+00:00
   0
 ENDSEC
   0

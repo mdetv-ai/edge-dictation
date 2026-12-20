@@ -79,11 +79,11 @@ PARTS = [
                 f"Leg A (the flat leg, on the purlin web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSL_Z))} up from the bottom end.",
                 "Mark these 'RP': the ones in C1 have holes lower down."]),
     part("A10", "Rear rail end stop", P.n("stop"), f"{SP['leg']} x {SP['leg']} x {SP['t']} angle", SP["leg"], SP["leg"], SP["L"],
-         notes=["No holes. SUPPLY BLACK, NOT GALVANISED: it is welded across the rail base plate first, then galvanised with the plate."]),
+         notes=["No holes. Welded across the rail base plate in our shop."]),
 ]
 COMMON = ["FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,",
           "outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,",
-          "drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. Hot-dip galvanised after folding (not A10).",
+          "drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.",
           f"Oven floor platform, rev {REV}. Check against plan sheet 08 (fab) before cutting.",
           "The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws driven on site), at the same screw positions."]
 
