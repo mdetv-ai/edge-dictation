@@ -24,12 +24,24 @@ HOLE = P.HOLE
 REV = "H"
 
 
-def part(mark, name, qty, stock, legA, legB, L, holes=(), slots=(), cutA=None, snipe=0, notes=()):
+def part(mark, name, qty, stock, legA, legB, L, holes=(), slots=(), cutA=None, snipe=0, notes=(), dia=None, legs=("A", "B")):
     """legA to the left of the heel (x < 0), legB to the right, length up the drawing (y).
     holes: (x, y) centres, diameter HOLE. slots: (x0, x1, y, width), x0/x1 the end centres.
     cutA: leg A cut away above this height. snipe: heel notch this deep at both ends."""
     return dict(mark=mark, name=name, qty=qty, stock=stock, a=legA, b=legB, L=L, holes=list(holes), slots=list(slots),
-                cutA=cutA, snipe=snipe, notes=list(notes))
+                cutA=cutA, snipe=snipe, notes=list(notes), dia=dia or HOLE, legs=legs)
+
+
+# Screw positions from the model. The screws are 12-24 self-drilling (F3c/F3a/F3e). The brackets get
+# pilot holes the screw thread still bites in, whichever side the screw is driven from (some go in
+# from behind the purlin web, and back-to-back cleats take one screw through both).
+PILOT = 4.5
+G12, Z12 = P._stf_screws()
+_bs = lambda k: [round(z) for z in k]
+BSC_Z = [round(z - 2.5 + 0.01) for z in BR["zc"]]                    # in C1: stiffener bottom on C1's bottom flange, 2.5 up
+BSL_Z = [round(z - P.Z_S - 2.5 + 0.01) for z in BR["zs"]]            # in a rail purlin: from the purlin underside, less its flange
+BS_G = 14
+PIL = f"pilot holes {PILOT} for the 12-24 self-drilling screws (the screw still drills the purlin)"
 
 
 PARTS = [
@@ -45,20 +57,31 @@ PARTS = [
     part("A15", "Edge bracket", P.n("ecl"), f"{E['a']} x {E['a']} x {E['t']} angle", E["a"], E["a"], E["L"],
          holes=[(s * E["g"], z - E["z0"]) for s in (-1, 1) for z in E["zh"]],
          notes=[f"Two round {HOLE} holes in each leg, {E['g']} from the heel, {E['zh'][0] - E['z0']} and {E['zh'][1] - E['z0']} up."]),
-    part("A7", "Noggin cleat", P.n("ncl"), f"{NC['leg']} x {NC['leg']} x {NC['t']} angle", NC["leg"], NC["leg"], NC["L"],
-         notes=["No holes: self-drilling screws on site."]),
+    part("A7", "Noggin cleat", P.n("ncl"), f"{NC['leg']} x {NC['leg']} x {NC['t']} angle", NC["leg"], NC["leg"], NC["L"], dia=PILOT, legs=("N", "P"),
+         holes=[(-NC["gauge"], z) for z in NC["zn"]] + [(NC["gauge"], z) for z in NC["zp"]],
+         notes=[f"Leg N (on the noggin web): {PIL}, {NC['gauge']} from the heel, {NC['zn'][0]} and {NC['zn'][1]} up.",
+                f"Leg P (on the purlin web): same, {NC['zp'][0]} and {NC['zp'][1]} up. Not handed: turn over for the other side."]),
     part("A12", "Door-post stiffener", P.n("stf"), f"{ST['leg']} x {ST['leg']} x {ST['t']} angle", ST["leg"], ST["leg"], round(ST["L"]), snipe=P.SNIPE or 0,
-         notes=[f"Nominal {round(ST['L'])} long: cut to the clear height measured in the first rolled purlins.",
-                f"Heel sniped {P.SNIPE} x {P.SNIPE} both ends. No holes: screws on site."]),
-    part("A18", "Bearing stiffener", P.n("bsc") + P.n("bsl"), f"{BR['leg']} x {BR['leg']} x {BR['t']} angle", BR["leg"], BR["leg"], round(BR["L"]), snipe=P.SNIPE18 or 0,
-         notes=[f"Nominal {round(BR['L'])} long: cut to the clear height measured in the first rolled purlins.",
-                f"Heel sniped {P.SNIPE18} x {P.SNIPE18} both ends. No holes: screws on site."]),
+         dia=PILOT, holes=[(-G12, z) for z in Z12],
+         notes=[f"Nominal {round(ST['L'])} long: cut to the clear height measured in the first rolled purlins. Heel sniped {P.SNIPE} x {P.SNIPE} both ends.",
+                f"Leg A only: {len(Z12)} {PIL}, {G12:g} from the heel, {' / '.join(map(str, Z12))} up from the bottom end."]),
+    part("A18", "Bearing stiffener in C1", P.n("bsc"), f"{BR['leg']} x {BR['leg']} x {BR['t']} angle", BR["leg"], BR["leg"], round(BR["L"]), snipe=P.SNIPE18 or 0,
+         dia=PILOT, holes=[(-BS_G, z) for z in BSC_Z],
+         notes=[f"Nominal {round(BR['L'])} long: cut to the clear height measured in the first rolled purlins. Heel sniped {P.SNIPE18} x {P.SNIPE18} both ends.",
+                f"Leg A (the flat leg, on C1's web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSC_Z))} up from the bottom end.",
+                "Mark these 'C1': the ones in the rail purlins have holes higher up."]),
+    part("A18", "Bearing stiffener in rail purlin", P.n("bsl"), f"{BR['leg']} x {BR['leg']} x {BR['t']} angle", BR["leg"], BR["leg"], round(BR["L"]), snipe=P.SNIPE18 or 0,
+         dia=PILOT, holes=[(-BS_G, z) for z in BSL_Z],
+         notes=[f"Nominal {round(BR['L'])} long: cut to the clear height measured in the first rolled purlins. Heel sniped {P.SNIPE18} x {P.SNIPE18} both ends.",
+                f"Leg A (the flat leg, on the purlin web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSL_Z))} up from the bottom end.",
+                "Mark these 'RP': the ones in C1 have holes lower down."]),
     part("A10", "Rear rail end stop", P.n("stop"), f"{SP['leg']} x {SP['leg']} x {SP['t']} angle", SP["leg"], SP["leg"], SP["L"],
          notes=["No holes. Welded across the rail base plate in the shop."]),
 ]
 COMMON = ["Opened-out view of the outside faces, heel line dashed: cut from the angle named, not folded.",
           "Holes and slots measured on the outside face. Hot-dip galvanised after cutting and drilling.",
-          f"Oven floor platform, rev {REV}. Check against plan sheet 08 (fab) before cutting."]
+          f"Oven floor platform, rev {REV}. Check against plan sheet 08 (fab) before cutting.",
+          "The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws driven on site), at the same screw positions."]
 
 
 def draw(msp, p, ox=0.0, oy=0.0):
@@ -77,7 +100,7 @@ def draw(msp, p, ox=0.0, oy=0.0):
     msp.add_lwpolyline([(x + ox, y + oy) for x, y in pts], close=True, dxfattribs={"layer": "CUT"})
     msp.add_line((ox, oy + (sn if sn else 0)), (ox, oy + (hA if cut else L - sn)), dxfattribs={"layer": "HEEL", "linetype": "DASHED"})
     for x, y in p["holes"]:
-        msp.add_circle((x + ox, y + oy), HOLE / 2, dxfattribs={"layer": "HOLES"})
+        msp.add_circle((x + ox, y + oy), p["dia"] / 2, dxfattribs={"layer": "HOLES"})
         msp.add_line((x + ox - 6, y + oy), (x + ox + 6, y + oy), dxfattribs={"layer": "HEEL"})
         msp.add_line((x + ox, y + oy - 6), (x + ox, y + oy + 6), dxfattribs={"layer": "HEEL"})
     for x0, x1, y, w in p["slots"]:
@@ -97,9 +120,13 @@ def draw(msp, p, ox=0.0, oy=0.0):
     if cut:
         vd(0, cut, -a, -a - 14)
     hs = sorted(set(p["holes"]), key=lambda t: (t[0], t[1]))
-    for x, y in hs:
-        hd(0, x, y, -28 if y < L / 2 else L + 14) if True else None
-        vd(0, y, x, (-a - 28) if x < 0 else (b + 28 + (14 if y > L / 2 else 0)))
+    gy = -42 if sn else -28
+    for gx in sorted(set(x for x, _ in hs)):
+        hd(0, gx, min(y for x, y in hs if x == gx), gy)
+    for sg in (-1, 1):
+        side = sorted((t for t in hs if (t[0] < 0) == (sg < 0)), key=lambda t: t[1])
+        for i, (x, y) in enumerate(side):
+            vd(0, y, x, (-a - 28 - 12 * i) if sg < 0 else (b + 28 + 12 * i))
     for x0, x1, y, w in p["slots"]:
         hd(0, x0, y, L + 14); hd(0, x1, y, L + 28)
         vd(0, y, x1, b + 28)
@@ -108,9 +135,9 @@ def draw(msp, p, ox=0.0, oy=0.0):
         hd(0, sn, 0, -28); vd(0, sn, 0, -a - 14)
     # labels
     t = lambda s, x, y, h=3.5: msp.add_text(s, height=h, dxfattribs={"layer": "TEXT"}).set_placement((x + ox, y + oy), align=TextEntityAlignment.MIDDLE_CENTER)
-    t("A", -a / 2, (hA if cut else L) - 10, 5); t("B", b / 2, L - 10, 5)
+    t(p["legs"][0], -a / 2, (hA if cut else L) - 10, 5); t(p["legs"][1], b / 2, L - 10, 5)
     lines = [f"{p['mark']}  {p['name'].upper()}  -  {p['qty']} off", p["stock"] + f", {p['L']} long"] + p["notes"]
-    y = -50
+    y = -60
     for s in lines:
         msp.add_text(s, height=4 if s is lines[0] else 3, dxfattribs={"layer": "TEXT"}).set_placement((ox - a, oy + y))
         y -= 7
@@ -148,8 +175,8 @@ def main():
         f = os.path.join(OUT, f"{p['mark']}-{p['name'].lower().replace(' ', '-')}.dxf")
         doc.saveas(f + ".tmp"); os.replace(f + ".tmp", f)
         draw(am, p, ox + p["a"] + 60, 0)
-        ox += p["a"] + p["b"] + 190
-    notes(am, 0, -140)
+        ox += max(p["a"] + p["b"] + 190, 460)
+    notes(am, 0, -150)
     for e in am.query("DIMENSION"):
         e.dxf.layer = "DIMS"
     f = os.path.join(OUT, "all-brackets.dxf")
