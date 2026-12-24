@@ -1032,8 +1032,8 @@ HPROWS = [[f"<b>{k}</b> {when[0].upper() + when[1:]}", f"page {hp_pages(k)}"] fo
 TOOLS = [[xx(t), xx(q)] for t, q in _S["TOOLS"]]
 ALSO = [
     f"Your roll-former and punch, for every {ROLLED} part",
-    f"Drill press or mag drill for the {HOLE} holes in the cleats and brackets; for the {CL_SLIDE['slot_w']} slots, drill {CL_SLIDE['slot_w']} at both ends and cut out between",
-    "Angle grinder with a diamond cup wheel (slab high spots), cutting and flap discs; cut-off saw for the angle",
+    "The cleats, brackets, stiffeners and end stops come laser cut, folded and holed from the supplier (files in brackets-dxf): no drilling or slotting of them in your shop",
+    "Angle grinder with a diamond cup wheel (slab high spots), cutting and flap discs; cut-off saw for the rail angle and the ledges",
     "Chalk line, straightedge and a square",
     "Impact driver with a short nutsetter, for the self-drillers",
     f"For the rivnuts: a {FIX_HOLE} transfer punch and two centring slugs (shop made); M10 sockets for the base plate bolts",
@@ -1252,7 +1252,7 @@ phase(1, ["p1", "p1b"],
       [f"<b>Shop: first pieces</b>, once hold point {HP_ROLL} is cleared. Roll and punch one rail purlin ({MK['lp']}) and one base edge purlin ({MK['bep']}), and check them against each other before you roll the rest (hold point {HP_FIRST}). "
        f"Measure the clear height between the flanges inside them and write it down: the stiffeners are cut to it (about {cut(MK['stf'])}).",
        f"<b>Shop: roll and punch the base frame.</b> {NCP} cross purlins to <b>{sp(cut('A1'))}</b>, {w(n('bep'))} base edge purlins to <b>{sp(cut('A14'))}</b>. Punch every hole pair {HOLE} round, {HOLE_IN} in from the top and the bottom of the web ({HOLE_CC} apart). Cross purlins, all {NCP} the same and the same from either end: {', '.join(sp(v) for v in CP_HOLES)}. Base edge purlins, from the front end: {runs(BEP_HOLES)}. Paint FRONT on their front ends.",
-       f"<b>Shop: edge brackets.</b> Cut {n('ecl')} from {sec(MK['ecl'])}, {EB['L']:g} long. Drill each leg {HOLE}, {EB['g']} from the heel, {EB_UP[0]:g} and {EB_UP[1]:g} up from the bottom end. Deburr.",
+       f"<b>Bought in: edge brackets.</b> {n('ecl')} {MK['ecl']} come from the supplier, folded from {EB['t']} plate to {EB['a']} × {EB['a']}, {EB['L']:g} long, each leg holed {HOLE}, {EB['g']} from the heel, {EB_UP[0]:g} and {EB_UP[1]:g} up from the bottom end. Check the first few against sheet {SHEET_OF.get('fab', '')}.",
        f"<b>Set out</b> from your slab survey (hold point {HP_SLAB}): door line, centreline and frame outline. Chalk the <b>backs</b> of the cross purlin webs, all with one tape from x = {sp(X0)}: x = {runs(CPX[:-1])} for {CN(0)} to {CN(NCP - 2)}, and {sp(CPX[-1])} for {LASTC}. Chalk the top purlin web lines too, y = {pm(WEB_Y)}.",
        f"<b>Packs.</b> Grind the spots your survey marked (check with the level): pack spots down to {GRIND} above the datum" + (f", flashing-line spots to {EDGE_GR:g} above it" if EDGE_GR is not None else "") + ". "
        f"Build each pack on its spot, the size on your survey table: at most {MAXPL} plates, thickest on top, a dab of construction adhesive under it. "
@@ -1274,9 +1274,9 @@ phase(1, ["p1", "p1b"],
 
 # phase 2
 phase(2, ["p2", "p2b", "p2c"],
-      [f"<b>Shop: cleats</b> (sheet {SHEET_OF.get('fab', '')}). Cut them {CL['H']} long: {n('xcf')} fixed ({MK['xcf']}) from {sec(MK['xcf'])}, {n('xcs')} sliding ({MK['xcs']}) from {sec(MK['xcs'])}. They are <b>handed</b>: make half of each the mirror image of the rest ({n('xcf') // 2} + {n('xcf') // 2} {MK['xcf']}, {n('xcs') // 2} + {n('xcs') // 2} {MK['xcs']}), and mark every hole from the end where leg A is kept. On every cleat, cut <b>leg A</b> (a {CL['a']} leg) away above {LEG_A_TOP:g} and drill it {HOLE}, {CL['g']} from the heel, {LEG_A_UP:g} up.",
+      [f"<b>Bought in: cleats</b> (sheet {SHEET_OF.get('fab', '')}). They come from the supplier, folded from {CL['t']} plate and holed, {CL['H']} long: {n('xcf')} fixed ({MK['xcf']}), {n('xcs')} sliding ({MK['xcs']}). They are <b>handed</b>: half of each are the mirror image of the rest ({n('xcf') // 2} + {n('xcf') // 2} {MK['xcf']}, {n('xcs') // 2} + {n('xcs') // 2} {MK['xcs']}), so sort them into two piles before you start. Check on every cleat that <b>leg A</b> (a {CL['a']} leg) is cut away above {LEG_A_TOP:g} and holed {HOLE}, {CL['g']} from the heel, {LEG_A_UP:g} up.",
        f"<b>Leg B</b>: on {MK['xcf']} a round {HOLE} hole, {CL['g']} from the heel, <b>{LEG_B_UP:g} up</b>. On {MK['xcs']} (the {CL_SLIDE['b']} leg) a <b>{CL_SLIDE['slot_w']} slot</b> along the leg, {LEG_B_UP:g} up, its centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel. Deburr every hole and slot.",
-       f"<b>Shop: stiffeners.</b> Cut {n('bsc') + n('bsl')} bearing stiffeners ({MK['bsc']}) from {sec(MK['bsc'])} and {n('stf')} door-post stiffeners ({MK['stf']}) from {sec(MK['stf'])}, all to the clear height you measured in phase 1 (about {cut(MK['bsc'])})"
+       f"<b>Bought in: stiffeners.</b> {n('bsc') + n('bsl')} bearing stiffeners ({MK['bsc']}, marked C1 or RP) and {n('stf')} door-post stiffeners ({MK['stf']}) come folded, {cut(MK['bsc'])} long, with 4.5 pilot holes for the screws. Check them against the clear height you measured in phase 1 and trim any that are long"
        f"{', heels sniped ' + SNIPE_A18 + ' at both ends' if SNIPE_A18 else ''}."
        + (f" When the cleats come back, file any zinc runs off leg B within {ZINC} of the slot: a {PLUG} plug must pass the whole slot." if ZINC and PLUG else ""),
        f"<b>Where they go:</b> fixed cleats on {CN(0)} under {FIX_UNDER[0][0]} to {FIX_UNDER[0][-1]} and on {CN(1)} under {FIX_UNDER[1][0]} to {FIX_UNDER[1][-1]}; sliding cleats on {SLIDEC} under {LN(ROLE['wall'][0])} to {LN(ROLE['wall'][-1])}. None on {LASTC} and none under the edge purlins.",

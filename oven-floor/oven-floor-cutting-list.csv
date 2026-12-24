@@ -1,9 +1,9 @@
 Mark,Item,Cut length / size (mm),Qty,Where / notes,Stock to order
 A1,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",4206,21,"Cross purlins C1-C21, all the same. Punch 18 hole pairs (43 in from top and bottom, 134 apart) at y = +-155, +-1155, +-1995, +-2060 (from the middle), i.e. 43, 108, 948, 1948, 2258, 3258, 4098, 4163 from one end",from the coil
 A14,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",12000,2,"Base edge purlins, one each side. Punch hole pairs at 120, 645, 1280, 1880, 2480, 3080, 3680, 4280, 4880, 5480, 6080, 6680, 7280, 7880, 8480, 9080, 9680, 10280, 10880, 11480, 11885 from the front end (both holes used: the edge brackets)",from the coil
-A15,75 x 75 x 6 angle,210,42,"Edge brackets, cross purlin to base edge purlin: two round 18 holes in each leg, 45 from the heel, 38 and 172 up",from the A2 bars
-A2,75 x 75 x 6 angle,160,10,"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes 45 from the heel, leg A 32 up, leg B 118 up; handed: 5 as drawn, 5 mirror image","2 x 6 m, with A15"
-A3,125 x 75 x 6 angle,160,108,"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole 45 from the heel 32 up; 125 leg: 28 slot 118 up, centres 40 to 90 from the heel; handed: 54 as drawn, 54 mirror image",3 x 6 m
+A15,75 x 75 x 6 angle,210,42,"Edge brackets, cross purlin to base edge purlin: two round 18 holes in each leg, 45 from the heel, 38 and 172 up","bought in, folded"
+A2,75 x 75 x 6 angle,160,10,"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes 45 from the heel, leg A 32 up, leg B 118 up; handed: 5 as drawn, 5 mirror image","bought in, folded"
+A3,125 x 75 x 6 angle,160,108,"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole 45 from the heel 32 up; 125 leg: 28 slot 118 up, centres 40 to 90 from the heel; handed: 54 as drawn, 54 mirror image","bought in, folded"
 A4,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",12000,4,"Rail purlins L3-L6. Punch hole pairs at 120, 645, 1289, 1889, 2489, 3089, 3689, 4289, 4889, 5489, 6089, 6689, 7289, 7889, 8489, 9089, 9689, 10289, 10889, 11489 from the front end",from the coil
 A5,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",11500,2,"Wall purlins L2, L7. Punch hole pairs at 145, 789, 1389, 1989, 2589, 3189, 3789, 4389, 4989, 5589, 6189, 6789, 7389, 7989, 8589, 9189, 9789, 10389, 10989 from the front end",from the coil
 A16,"C220 x 70 x 20 x 2.5, rolled from the 400 coil",11500,2,"Edge purlins L1, L8, no holes: they sit on the base edge purlins, screwed down at 600",from the coil
@@ -11,17 +11,17 @@ A6a,C220 x 70 x 20 x 2.5 (no holes),992,12,"Noggin, coped one end. Measure web t
 A6b,C220 x 70 x 20 x 2.5 (no holes),739,8,"Noggin, coped both ends. Measure web to web on site and cut 6 short",
 A6c,C220 x 70 x 20 x 2.5 (no holes),394,6,"Noggin, square ends. Measure web to web on site and cut 6 short",
 A6d,C220 x 70 x 20 x 2.5 (no holes),149,4,"Noggin, square ends. Measure web to web on site and cut 6 short",
-A7,50 x 50 x 3 angle,150,58,"Noggin cleats, one each end (none at the edge purlins on the rear closer)","2 x 6 m, with A12 and A17"
-A17,50 x 50 x 3 angle,810,2,"Corner cover ledges on the front closer, one each side of the apron",from the A7 bars
+A7,50 x 50 x 3 angle,150,58,"Noggin cleats, one each end (none at the edge purlins on the rear closer); 4.5 pilot holes 32 from the heel, two per leg","bought in, folded"
+A17,50 x 50 x 3 angle,810,2,"Corner cover ledges on the front closer, one each side of the apron",1 x 6 m
 A8a,180 x 10 flat,5988,4,"Hot rail base plate, door end, x 12 to 6 000 (needs a full 6 000 bar, or have it cut to length). Middle hole round 13, the rest 17 x 30 slots","8 x 6 m, with A8c"
 A8b,180 x 10 flat,4888,4,"Hot rail base plate, rear end, x 6 012 to 10 900. Middle hole round 13, the rest 17 x 30 slots",
 A8c,180 x 10 flat,697,4,Apron rail base plate. Round 13 holes,
 A9a,50 x 50 x 6 angle,5988,4,"Hot V rail, square ends, door end (needs a full 6 000 bar, or have it cut to length)","8 x 6 m, with A9c"
 A9b,50 x 50 x 6 angle,4778,4,"Hot V rail, square ends, rear end (stops 110 short of the plate for the end stop)",
 A9c,50 x 50 x 6 angle,697,4,Apron V rail,
-A10,100 x 100 x 10 angle,140,4,"Rail end stops, shop welded across the base plate",1 x 0.6 m
-A12,50 x 50 x 3 angle,214,6,"Door-post stiffeners inside the x = 0 noggins; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8",from the A7 bars
-A18,25 x 25 x 3 angle,214,8,"Bearing stiffeners at the front end: 4 inside the rail purlins over C1's web, 4 inside C1 under the rail purlin webs; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8",1 x 6 m
+A10,100 x 100 x 10 angle,140,4,"Rail end stops, shop welded across the base plate","bought in, folded"
+A12,50 x 50 x 3 angle,214,6,"Door-post stiffeners inside the x = 0 noggins; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed","bought in, folded"
+A18,25 x 25 x 3 angle,214,8,"Bearing stiffeners at the front end: 4 inside the rail purlins over C1's web, 4 inside C1 under the rail purlin webs; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed, two hole patterns (C1 and RP)","bought in, folded"
 A13a,30 x 8 flat,5968,4,"Runner under the hot base plate, door end","9 x 6 m incl. one spare, with A13c"
 A13b,30 x 8 flat,4868,4,"Runner under the hot base plate, rear end",
 A13c,30 x 8 flat,677,4,Runner under the apron base plate,
@@ -69,15 +69,12 @@ F8,"High-temp silicone, 260 C+",,4 tubes,"Only where nothing moves, and only out
 ,Stock to order,,Qty,,
 ,"C220 x 70 x 20 x 2.5 off your 400 x 2.5 coil (cross purlins, base edge purlins, top purlins, noggins and a 6 m spare), m",,233,,
 ,"  that is about this much coil, kg (7.85 kg/m)",,1830,,
-,75 x 75 x 6 angle x 6 m (fixed cleats and edge brackets),,2,,
-,125 x 75 x 6 angle x 6 m (sliding cleats),,3,,
+,"Brackets A2, A3, A7, A10, A12, A15 and A18: bought in, laser cut, folded from grade 250 plate and holed by the supplier, to the files in brackets-dxf",,236,,
 ,"26.9 x 3.2 CHS (DN20), one 1.5 m length (sleeves, 108 x 7.5 plus cuts)",,1,,
-,"50 x 50 x 3 angle x 6 m (noggin cleats, door-post stiffeners and corner cover ledges)",,2,,
-,25 x 25 x 3 angle x 6 m (bearing stiffeners),,1,,
+,50 x 50 x 3 angle x 6 m (corner cover ledges),,1,,
 ,180 x 10 flat x 6 m,,8,,
 ,50 x 50 x 6 angle x 6 m,,8,,
 ,30 x 8 flat x 6 m (runners),,9,,
-,100 x 100 x 10 angle x 0.6 m,,1,,
 ,"Pack plates 75 x 75, 1, 2, 5 and 10 mm",,from the slab survey,,
 ,"Finish: nothing is hot-dip galvanised. After cutting, holing and welding, you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more: A2, A3, A7, A8, A9, A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates",,all,,
 ,1.2 galv sheet 1250 x 3000 (strips),,14,,

@@ -1263,7 +1263,7 @@ def fab():
     d.vdim(hx + CL_FIX["b"] + d.f(5.2), B1 - CL["H"], B1, None, 1.8, ext=hx + CL_FIX["b"])
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + CL_FIX["b"] / 2, B1 - CL["H"] - d.f(1.2), "B", 2.2, "tb", "middle")
     _item(d, 0, T1, f"A2 FIXED CROSSING CLEAT · {n('xcf')} off",
-          f"{CL['a']} × {CL_FIX['b']} × {CL['t']} angle, {CL['H']} long, opened out (outside faces). Leg A goes on the cross purlin web: "
+          f"Bought in: {CL['t']} plate folded to {CL['a']} × {CL_FIX['b']}, {CL['H']} long. Shown opened out (outside faces). Leg A goes on the cross purlin web: "
           f"cut it away above {ha}. Round {HOLE} holes {CL['g']} from the heel: leg A {za} up, leg B {zb} up. {FIXED} only: bolts tight. Handed: {n('xcf') // 2} as drawn, {n('xcf') // 2} mirror image.", 52)
     # A3 sliding crossing cleat
     x = 420
@@ -1281,7 +1281,7 @@ def fab():
     d.vdim(x - d.f(2), B1 - za, B1, None, 1.8, ext=x)
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + cs["b"] / 2 + 20, B1 - d.f(2.0), "B", 2.2, "tb", "middle")
     _item(d, 354, T1, f"A3 SLIDING CROSSING CLEAT · {n('xcs')} off",
-          f"{CL['a']} × {cs['b']} × {CL['t']} angle, {CL['H']} long. Leg A as A2. Leg B ({cs['b']}): a {cs['slot_w']} slot {zb} up, bolt centres "
+          f"Bought in: {CL['t']} plate folded to {CL['a']} × {cs['b']}, {CL['H']} long. Leg A as A2. Leg B ({cs['b']}): a {cs['slot_w']} slot {zb} up, bolt centres "
           f"{cs['c0']} to {cs['c1']} from the heel. The sleeve (dashed) is set {cs['cold']} from the heel when cold and moves away from the heel "
           f"as the purlin grows. {SLIDE}. Handed: {n('xcs') // 2} as drawn, {n('xcs') // 2} mirror image.", 52)
     # A15 edge bracket
@@ -1297,7 +1297,7 @@ def fab():
     d.vdim(x - d.f(2), B1 - e["L"], B1, None, 1.8, ext=x)
     d.text(x + e["a"] / 2, B1 - e["L"] - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + e["a"] / 2, B1 - e["L"] - d.f(1.2), "B", 2.2, "tb", "middle")
     _item(d, 730, T1, f"A15 EDGE BRACKET · {n('ecl')} off",
-          f"{e['a']} × {e['a']} × {e['t']} angle, {e['L']} long ({e['z0']} clear of the purlin top and bottom). Two round {HOLE} holes in each leg, "
+          f"Bought in: {e['t']} plate folded to {e['a']} × {e['a']}, {e['L']} long ({e['z0']} clear of the purlin top and bottom). Two round {HOLE} holes in each leg, "
           f"{e['g']} from the heel, {zs_[0]} and {zs_[1]} up: through both punched holes of each purlin. Leg A on the cross purlin web, "
           f"leg B on the base edge purlin web.", 46)
     # A7 noggin cleat
@@ -1314,7 +1314,7 @@ def fab():
     d.vdim(hx + nc["leg"] + d.f(5.2), B1 - nc["zp"][0], B1, None, 1.8, ext=hx + nc["leg"])
     d.text(x + nc["leg"] / 2, B1 - nc["L"] - d.f(1.2), "N", 2.2, "tb", "middle"); d.text(hx + nc["leg"] / 2, B1 - nc["L"] - d.f(1.2), "P", 2.2, "tb", "middle")
     _item(d, 1040, T1, f"A7 NOGGIN CLEAT · {n('ncl')} off",
-          f"{nc['leg']} × {nc['leg']} × {nc['t']} angle, {nc['L']} long. No holes: {NCL_SCR} F3c per leg, {nc['gauge']} from the heel. "
+          f"Bought in: {nc['t']} plate folded to {nc['leg']} × {nc['leg']}, {nc['L']} long. 4.5 pilot holes where shown: {NCL_SCR} F3c per leg, {nc['gauge']} from the heel. "
           f"Leg N on the noggin web, leg P on the purlin web.", 38)
     # A12 door-post stiffener
     g12, z12 = _stf_screws()
@@ -1330,9 +1330,9 @@ def fab():
     d.vdim(hx + lg + d.f(2), B1 - z12[0], B1, None, 1.8, ext=hx + lg)
     d.hdim(hx - g12, hx, B1 + d.f(2.6), None, 1.8, ext=B1)
     y12 = _item(d, 1310, T1, f"A12 DOOR-POST STIFFENER · {n('stf')} off",
-                f"{lg} × {lg} × {STIFF['t']} angle, {L12} long: cut to the measured clear height" + (f", heel sniped {SNIPE} × {SNIPE} both ends" if SNIPE else "") +
-                f". {len(z12)} F3c through leg A into the noggin web, {' / '.join(str(z) for z in z12)} up.", 42)
-    # A18 bearing stiffener: a plain angle, the screws are driven on site
+                f"Bought in: {STIFF['t']} plate folded to {lg} × {lg}, {L12} long: check it against the measured clear height" + (f", heel sniped {SNIPE} × {SNIPE} both ends" if SNIPE else "") +
+                f". {len(z12)} pilot holes 4.5 in leg A for the F3c into the noggin web, {' / '.join(str(z) for z in z12)} up. Handed.", 42)
+    # A18 bearing stiffener: folded, with pilot holes
     lb_, L18 = BEAR["leg"], round(BEAR["L"])
     x = 1528
     hx = _ang(d, x, B1, lb_, lb_, L18, c="rail")
@@ -1341,10 +1341,9 @@ def fab():
             d.poly([(hx - SNIPE18, yy), (hx + SNIPE18, yy), (hx, yy + s_ * SNIPE18)], "bg")
     d.vdim(hx + lb_ + d.f(2), B1 - L18, B1, None, 1.8, ext=hx + lb_)
     _item(d, 1310, y12 + d.f(2.2), f"A18 BEARING STIFFENER · {n('bsc') + n('bsl')} off",
-          f"{lb_} × {lb_} × {BEAR['t']} angle, {L18} long: cut to the measured clear height" +
-          (f", heel sniped {SNIPE18} × {SNIPE18} both ends" if SNIPE18 else "") + f". No holes: {n('bscs') // n('bsc')} {mk('bscs')} each, "
-          f"on site. {n('bsc')} in C1 (phase {PH['bsc']}), {n('bsl')} in the rail purlins' front ends (phase {PH['bsl']}): Section B-B, "
-          "sheet 09.", 46)
+          f"Bought in: {BEAR['t']} plate folded to {lb_} × {lb_}, {L18} long (check the clear height)" +
+          (f", heel sniped {SNIPE18} × {SNIPE18}" if SNIPE18 else "") + f". {n('bscs') // n('bsc')} pilot holes 4.5, 14 from the heel. Handed. "
+          f"{n('bsc')} marked C1 (phase {PH['bsc']}), {n('bsl')} marked RP (phase {PH['bsl']}): Section B-B, sheet 09.", 46)
 
     # ---- row 2
     B2, T2 = 742, 790
@@ -1421,7 +1420,7 @@ def fab():
     d.hdim(x + Lr, xs, pt - hv - d.f(2), None, 1.8, ext=pt - hv)
     d.text(x + 4, ax_ - ROOT_MAX - 8, "WHEEL (GROOVE ROOT)", 1.6, "t")
     _item(d, 1310, T2, f"A10 REAR END STOP · {n('stop')} off",
-          f"{STOP['leg']} × {STOP['leg']} × {STOP['t']} angle, {STOP['L']} long, face at x = {sp(STOP['x'])}, welded across the base plate. "
+          f"Bought in: {STOP['t']} plate folded to {STOP['leg']} × {STOP['leg']}, {STOP['L']} long, face at x = {sp(STOP['x'])}, welded across the base plate. "
           f"Top {STOP_TOP:.0f}: at least {AXLE_CLR} above the wheel axle (rail top + groove-root radius), so wheels up to about "
           f"{ROOT_MAX:.0f} groove-root radius. Wheel size: hold point {hp('rolled and punched')}. A buffer on each stop face: "
           f"hold point {hp('engineer')}.", 46)
@@ -1716,6 +1715,11 @@ NOTES = HOLDS + RULES + [
     f"each, in {ph_name('cpc')}. They go on before the first rack (hold point {hp('first rack')}).",
     f"{_galv[0]} (hold point {hp('ordering')}). The purlins and noggins ({seq(_coil)}) are rolled from your "
     "coil and need nothing.",
+    f"Brackets: {mk('xcf')}, {mk('xcs')}, {mk('ncl')}, {mk('stop')}, {mk('stf')}, {mk('ecl')} and {mk('bsc')} are bought in, not cut from angle: laser cut, folded "
+    "from grade 250 plate (one 90° fold, inside radius = plate thickness) and holed by the supplier, to the files in brackets-dxf. Their outside "
+    f"sizes are the angle sizes given here. {mk('ncl')}, {mk('stf')} and {mk('bsc')} come with 4.5 pilot holes for the F3c screws. Half of each handed "
+    "bracket is folded the other way. Grade 250 folded plate in place of grade 300 angle: tell the engineer (hold point "
+    f"{hp('engineer')}).",
 ]
 
 # Sheet 01 holds the hold points, the site rules and the rest of the notes; these general notes print beside their drawing instead

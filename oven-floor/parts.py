@@ -1400,17 +1400,17 @@ def schedules(db):
             " (from the middle), i.e. " + ", ".join(f"{h + CP_HALF:g}" for h in hy) + " from one end", "from the coil")]
     ehx = ", ".join(str(round(xw - d * EDGE_CL["g"] - X0)) for xw, d in zip(CPX, CP_DIR))
     CUT.append(("A14", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - X0, n("bep"), "Base edge purlins, one each side. Punch hole pairs at " + ehx + " from the front end (both holes used: the edge brackets)", "from the coil"))
-    CUT.append(("A15", "75 x 75 x 6 angle", EDGE_CL["L"], n("ecl"), f"Edge brackets, cross purlin to base edge purlin: two round 18 holes in each leg, {EDGE_CL['g']} from the heel, {HOLE_IN - EDGE_CL['z0']} and {PD - HOLE_IN - EDGE_CL['z0']} up", "from the A2 bars"))
-    CUT.append(("A2", "75 x 75 x 6 angle", CL["H"], n("xcf"), f"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes {CL['g']} from the heel, leg A {Z_HA - CL['z0']:.0f} up, leg B {Z_HB - CL['z0']:.0f} up; handed: {n('xcf') // 2} as drawn, {n('xcf') // 2} mirror image", f"{nb['A2']} x 6 m, with A15"))
-    CUT.append(("A3", "125 x 75 x 6 angle", CL["H"], n("xcs"), f"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole {CL['g']} from the heel {Z_HA - CL['z0']:.0f} up; 125 leg: {CL_SLIDE['slot_w']} slot {Z_HB - CL['z0']:.0f} up, centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel; handed: {n('xcs') // 2} as drawn, {n('xcs') // 2} mirror image", f"{nb['A3']} x 6 m"))
+    CUT.append(("A15", "75 x 75 x 6 angle", EDGE_CL["L"], n("ecl"), f"Edge brackets, cross purlin to base edge purlin: two round 18 holes in each leg, {EDGE_CL['g']} from the heel, {HOLE_IN - EDGE_CL['z0']} and {PD - HOLE_IN - EDGE_CL['z0']} up", "bought in, folded"))
+    CUT.append(("A2", "75 x 75 x 6 angle", CL["H"], n("xcf"), f"Fixed crossing cleats, C1 and C2: leg A cut away above 73; round 18 holes {CL['g']} from the heel, leg A {Z_HA - CL['z0']:.0f} up, leg B {Z_HB - CL['z0']:.0f} up; handed: {n('xcf') // 2} as drawn, {n('xcf') // 2} mirror image", "bought in, folded"))
+    CUT.append(("A3", "125 x 75 x 6 angle", CL["H"], n("xcs"), f"Sliding crossing cleats, C3-C20: 75 leg cut away above 73, round 18 hole {CL['g']} from the heel {Z_HA - CL['z0']:.0f} up; 125 leg: {CL_SLIDE['slot_w']} slot {Z_HB - CL['z0']:.0f} up, centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel; handed: {n('xcs') // 2} as drawn, {n('xcs') // 2} mirror image", "bought in, folded"))
     hx = lambda w, d: ", ".join(str(round(cl + CP_DIR[k] * 0 + (-CP_DIR[k]) * (CL["g"] if k in FIXED_CPS else CL_SLIDE["cold"]) - w)) for k, cl in enumerate(CPX) if k in CLEATED_CPS and w <= cl - 1)
     CUT.append(("A4", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - X0, n("lp"), "Rail purlins L3-L6. Punch hole pairs at " + hx(X0, 0) + " from the front end", "from the coil"))
     CUT.append(("A5", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - XT, n("wp"), "Wall purlins L2, L7. Punch hole pairs at " + hx(XT, 0) + " from the front end", "from the coil"))
     CUT.append(("A16", "C220 x 70 x 20 x 2.5, rolled from the 400 coil", X1 - XT, n("ep"), "Edge purlins L1, L8, no holes: they sit on the base edge purlins, screwed down at 600", "from the coil"))
     for i, ((L, cope), q) in enumerate(sorted(nogs.items(), key=lambda kv: (-kv[0][0], kv[0][1]))):
         CUT.append((f"A6{chr(97 + i)}", "C220 x 70 x 20 x 2.5 (no holes)", L, q, f"Noggin, {cope}. Measure web to web on site and cut 6 short", "from the coil, plus one 6 m spare" if i == 0 else ""))
-    CUT.append(("A7", "50 x 50 x 3 angle", NOG_CLEAT["L"], n("ncl"), "Noggin cleats, one each end (none at the edge purlins on the rear closer)", f"{nb['A7']} x 6 m, with A12 and A17"))
-    CUT.append(("A17", "50 x 50 x 3 angle", CORNER["ledge"]["y1"] - CORNER["ledge"]["y0"], n("cpl"), "Corner cover ledges on the front closer, one each side of the apron", "from the A7 bars"))
+    CUT.append(("A7", "50 x 50 x 3 angle", NOG_CLEAT["L"], n("ncl"), "Noggin cleats, one each end (none at the edge purlins on the rear closer); 4.5 pilot holes 32 from the heel, two per leg", "bought in, folded"))
+    CUT.append(("A17", "50 x 50 x 3 angle", CORNER["ledge"]["y1"] - CORNER["ledge"]["y0"], n("cpl"), "Corner cover ledges on the front closer, one each side of the apron", "1 x 6 m"))
     for i, (L, q) in enumerate(sorted(hot.items(), reverse=True)):
         CUT.append((f"A8{chr(97 + i)}", f"{BASE_W} x {BASE_T} flat", L, q, "Hot rail base plate, " + ("door end, x 12 to 6 000 (needs a full 6 000 bar, or have it cut to length)" if i == 0 else "rear end, x 6 012 to 10 900") + ". Middle hole round 13, the rest 17 x 30 slots", f"{nb['A8']} x 6 m, with A8c" if i == 0 else ""))
     for L, q in cold_bp.items():
@@ -1419,9 +1419,9 @@ def schedules(db):
         CUT.append((f"A9{chr(97 + i)}", "50 x 50 x 6 angle", L, q, "Hot V rail, square ends, " + ("door end (needs a full 6 000 bar, or have it cut to length)" if i == 0 else f"rear end (stops {HOT1 - HOT_RAIL1:g} short of the plate for the end stop)"), f"{nb['A9']} x 6 m, with A9c" if i == 0 else ""))
     for L, q in cold_vr.items():
         CUT.append(("A9c", "50 x 50 x 6 angle", L, q, "Apron V rail", ""))
-    CUT.append(("A10", f"{STOP['leg']} x {STOP['leg']} x {STOP['t']} angle", STOP["L"], n("stop"), "Rail end stops, shop welded across the base plate", "1 x 0.6 m"))
-    CUT.append(("A12", "50 x 50 x 3 angle", stf_L, n("stf"), "Door-post stiffeners inside the x = 0 noggins; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8", "from the A7 bars"))
-    CUT.append(("A18", "25 x 25 x 3 angle", round(BEAR["L"]), n("bsc") + n("bsl"), f"Bearing stiffeners at the front end: {n('bsl')} inside the rail purlins over C1's web, {n('bsc')} inside C1 under the rail purlin webs; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8", "1 x 6 m"))
+    CUT.append(("A10", f"{STOP['leg']} x {STOP['leg']} x {STOP['t']} angle", STOP["L"], n("stop"), "Rail end stops, shop welded across the base plate", "bought in, folded"))
+    CUT.append(("A12", "50 x 50 x 3 angle", stf_L, n("stf"), "Door-post stiffeners inside the x = 0 noggins; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed", "bought in, folded"))
+    CUT.append(("A18", "25 x 25 x 3 angle", round(BEAR["L"]), n("bsc") + n("bsl"), f"Bearing stiffeners at the front end: {n('bsl')} inside the rail purlins over C1's web, {n('bsc')} inside C1 under the rail purlin webs; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed, two hole patterns (C1 and RP)", "bought in, folded"))
     for i, (L, q) in enumerate(sorted(runs.items(), reverse=True)):
         CUT.append((f"A13{chr(97 + i)}", f"{RUNNER['w']} x {RUNNER['t']} flat", L, q, "Runner under the hot base plate, " + ("door end" if i == 0 else "rear end"), f"{nb['A13'] + 1} x 6 m incl. one spare, with A13c" if i == 0 else ""))
     for L, q in cold_run.items():
@@ -1523,11 +1523,10 @@ def schedules(db):
     chq_sheets = shelf_sheets(chq_pieces, 1200, 2400)
     ORDER = [("C220 x 70 x 20 x 2.5 off your 400 x 2.5 coil (cross purlins, base edge purlins, top purlins, noggins and a 6 m spare), m", round(coil_m)),
              ("  that is about this much coil, kg (7.85 kg/m)", round(coil_m * 7.85)),
-             ("75 x 75 x 6 angle x 6 m (fixed cleats and edge brackets)", nb["A2"]), ("125 x 75 x 6 angle x 6 m (sliding cleats)", nb["A3"]),
+             ("Brackets A2, A3, A7, A10, A12, A15 and A18: bought in, laser cut, folded from grade 250 plate and holed by the supplier, to the files in brackets-dxf", n("xcf") + n("xcs") + n("ncl") + n("stop") + n("stf") + n("ecl") + n("bsc") + n("bsl")),
              (f"26.9 x 3.2 CHS (DN20), one 1.5 m length (sleeves, {n('slv')} x {SLEEVE_X['L']:g} plus cuts)", 1),
-             ("50 x 50 x 3 angle x 6 m (noggin cleats, door-post stiffeners and corner cover ledges)", nb["A7"]), ("25 x 25 x 3 angle x 6 m (bearing stiffeners)", 1), (f"{BASE_W} x {BASE_T} flat x 6 m", nb["A8"]), ("50 x 50 x 6 angle x 6 m", nb["A9"]),
+             ("50 x 50 x 3 angle x 6 m (corner cover ledges)", 1), (f"{BASE_W} x {BASE_T} flat x 6 m", nb["A8"]), ("50 x 50 x 6 angle x 6 m", nb["A9"]),
              (f"{RUNNER['w']} x {RUNNER['t']} flat x 6 m (runners)", nb["A13"] + 1),
-             (f"{STOP['leg']} x {STOP['leg']} x {STOP['t']} angle x 0.6 m", 1),
              ("Pack plates 75 x 75, 1, 2, 5 and 10 mm", "from the slab survey"),
              ("Finish: nothing is hot-dip galvanised. After cutting, holing and welding, you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more: " + ", ".join(sorted({T["mk"].rstrip("abcdefghijklmnopqrstuvwxyz") for T in db.types
                 if T["mk"] and T["mk"][0] == "A" and "C220" not in T["n"]}, key=lambda m: int(m[1:]))) + ", the chequer plate and the pack plates", "all"),
