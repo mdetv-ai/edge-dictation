@@ -224,8 +224,8 @@ BP_FEELER = grab(r"a ([\d.]+) feeler passes between the washer and the plate", _
 SKIRT = grab(r"\((PTFE[^;)]*)", HTXT[HP_RDM], "the door skirt cloth")
 BUFFER = grab(r"\((a steel spring, or a rubber [^)]*)\)", HTXT[HP_ENG], "what the end stop buffer is made of")
 F8_WHERE = next(r[3] for r in _S["FIX"] if r[0] == fm("silicone"))   # where silicone may go, and where never
-_GALV = next((a for a, q in _S["ORDER"] if a.startswith("Hot-dip galvanising")), "")
-GALV_STD = grab(r"(AS/NZS \d+)", _GALV, "the galvanising standard")
+_GALV = next((a for a, q in _S["ORDER"] if a.startswith("Finish:")), "")
+GALV_STD = None                                                # nothing is galvanised
 GALV_LIST = _GALV.split(": ", 1)[1] if ": " in _GALV else None  # the marks the galvaniser gets, as the stock order lists them
 _rm = sorted({re.sub(r"[a-z]$", "", r[0]) for r in _S["CUT"] if r[1].startswith(f"C{PD} ")}, key=lambda m: int(m[1:]))
 ROLLED_MK = ", ".join(_rm[:-1]) + f" and {_rm[-1]}"            # the purlins and noggins, rolled from the coil: no galvanising
@@ -890,7 +890,7 @@ UP = round(Z_PAN - parts.REV_G_PAN)
 CHANGES = [
     f"<b>One section for the whole frame:</b> {ROLLED}, rolled and punched from your {GIRTH} × {PT:g} coil: {NCP} cross purlins ({MK['cp']}), {w(n('bep'))} base edge purlins ({MK['bep']}), {w(n('lp'))} rail purlins ({MK['lp']}), {w(n('wp'))} wall purlins ({MK['wp']}), {w(n('ep'))} edge purlins ({MK['ep']}) and the noggins ({MK['nog']}).",
     f"<b>Bolted, not welded.</b> Every steel joint is an {BOLT} bolt ({MK['ecb']}), galv, grade 4.6 or 8.8, with a normal nut, through the punched {HOLE} holes: {fx(MK['ecb'])} in all, all tight. Nothing is welded to a purlin: the only welding is shop work on the rail base plates"
-    + (f", and every cut, holed or welded part is then <b>hot-dip galvanised</b> ({GALV_STD}, hold point {HP_ORDER})." if GALV_STD else "."),
+    + f". <b>Nothing is galvanised</b>: you coat the bare parts yourselves (hold point {HP_ORDER}).",
     f"<b>Nothing is fixed to the slab.</b> The floor stays put by its own weight: friction on its {n('shim')} steel packs: {PACK_CP} under the cross purlins, each centred where two webs cross, and {PACK_BEP} under the base edge purlins, packed from a slab survey (hold point {HP_SLAB}). No grout: the packs are the permanent bearing. The engineer checks this (hold point {HP_ENG}).",
     f"<b>Top purlins straight on the cross purlins</b>, with no plate between. A crossing cleat in each corner keeps the purlin in line and holds it down: {n('xcf')} fixed ({MK['xcf']}) at {FIXC}, each with {w(FXS_PER)} screws flange to flange as well, and {n('xcs')} sliding ({MK['xcs']}) at {SLIDEC}, with a {CL_SLIDE['slot_w']} slot and a sleeve ({MK['slv']}), so the bolt is tight and the cleat still slides.",
     f"<b>Strips, then bolts.</b> The top purlins go on against leg B with no bolts or clamps; the strips go in, then the leg B bolts pull the webs onto leg B.",
@@ -1012,7 +1012,7 @@ TOL = [("Frame level (cross purlin tops)", f"±{LEVEL_TOL} over {LEN_M}"),
        ("Rail level across a pair", "±1"),
        (f"Base plate sleeve in its slot, at {BOLT_T}&nbsp;°C", "±1 of centre")]
 SAFETY = [
-    "<b>Weld before galvanising.</b> The base plates, runners, rails and end stops are welded bare, then galvanised. Welding or grinding galvanised steel gives off zinc fume: if you ever must, grind the coating back first, weld with extraction, and touch up with zinc-rich paint.",
+    "<b>Weld before coating.</b> The base plates, runners, rails and end stops are welded bare, then coated.",
     "<b>Never weld to a purlin</b>, a cleat or a bolt.",
     "<b>Rockwool</b>: gloves, P2 mask, long sleeves and eye protection when cutting and rasping.",
     (f"<b>Crawl boards from phase {CRAWL_PH} on.</b> The {SHEET_T:g} strips, the wool and a single purlin flange won't take a person: see page {pg(f'ph{CRAWL_PH}w')}." if CRAWL_PH else
@@ -1037,8 +1037,8 @@ ALSO = [
     "Chalk line, straightedge and a square",
     "Impact driver with a short nutsetter, for the self-drillers",
     f"For the rivnuts: a {FIX_HOLE} transfer punch and two centring slugs (shop made); M10 sockets for the base plate bolts",
-    *([f"A {PLUG} plug (a short turned bar), to check every cleat slot after galvanising"] if PLUG else []),
-    "Welder, for the shop work on the base plates only: runners, rails and end stops, before galvanising",
+    *([f"A {PLUG} plug (a short turned bar), to check every cleat slot before it is fitted"] if PLUG else []),
+    "Welder, for the shop work on the base plates only: runners, rails and end stops, before coating",
     "Long insulation knife and a rasp board; sealant gun",
 ]
 HPNOTE = nb(f'<p class="small">Each one is printed in full on the page given, and all {w(len(HOLDS))} together from page {pg("open")}.</p>')
@@ -1061,8 +1061,9 @@ MODEL = [
 ]
 FINISH = ([f"<b>Hot-dip galvanised</b> to {GALV_STD}: every part on the galvanising line of the stock list, after it is cut, holed and welded (hold point {HP_ORDER}). Deburr everything before it goes."]
           if GALV_STD and GALV_LIST else []) + [
-    f"The purlins and noggins ({ROLLED_MK}) are rolled from your coil: no galvanising.",
-    f"The stiffeners ({MK['stf']}, {MK['bsc']}) are cut to the clear height measured in phase 1, then galvanised.",
+    f"<b>Not galvanised.</b> Nothing goes to a galvaniser: you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more. Deburr everything first.",
+    f"The purlins and noggins ({ROLLED_MK}) are rolled from your coil and need nothing.",
+    f"The stiffeners ({MK['stf']}, {MK['bsc']}) are cut to the clear height measured in phase 1.",
 ]   # the slot plug after galvanising is in "Also have" and phase 2
 # Before you start, then what to order: one flow, so the order starts in the first free column
 flow([H3("How positions are given")] + LIST(POS, "dots")
@@ -1251,7 +1252,7 @@ phase(1, ["p1", "p1b"],
       [f"<b>Shop: first pieces</b>, once hold point {HP_ROLL} is cleared. Roll and punch one rail purlin ({MK['lp']}) and one base edge purlin ({MK['bep']}), and check them against each other before you roll the rest (hold point {HP_FIRST}). "
        f"Measure the clear height between the flanges inside them and write it down: the stiffeners are cut to it (about {cut(MK['stf'])}).",
        f"<b>Shop: roll and punch the base frame.</b> {NCP} cross purlins to <b>{sp(cut('A1'))}</b>, {w(n('bep'))} base edge purlins to <b>{sp(cut('A14'))}</b>. Punch every hole pair {HOLE} round, {HOLE_IN} in from the top and the bottom of the web ({HOLE_CC} apart). Cross purlins, all {NCP} the same and the same from either end: {', '.join(sp(v) for v in CP_HOLES)}. Base edge purlins, from the front end: {runs(BEP_HOLES)}. Paint FRONT on their front ends.",
-       f"<b>Shop: edge brackets.</b> Cut {n('ecl')} from {sec(MK['ecl'])}, {EB['L']:g} long. Drill each leg {HOLE}, {EB['g']} from the heel, {EB_UP[0]:g} and {EB_UP[1]:g} up from the bottom end. Deburr, then have them galvanised (page {pg('order')}).",
+       f"<b>Shop: edge brackets.</b> Cut {n('ecl')} from {sec(MK['ecl'])}, {EB['L']:g} long. Drill each leg {HOLE}, {EB['g']} from the heel, {EB_UP[0]:g} and {EB_UP[1]:g} up from the bottom end. Deburr.",
        f"<b>Set out</b> from your slab survey (hold point {HP_SLAB}): door line, centreline and frame outline. Chalk the <b>backs</b> of the cross purlin webs, all with one tape from x = {sp(X0)}: x = {runs(CPX[:-1])} for {CN(0)} to {CN(NCP - 2)}, and {sp(CPX[-1])} for {LASTC}. Chalk the top purlin web lines too, y = {pm(WEB_Y)}.",
        f"<b>Packs.</b> Grind the spots your survey marked (check with the level): pack spots down to {GRIND} above the datum" + (f", flashing-line spots to {EDGE_GR:g} above it" if EDGE_GR is not None else "") + ". "
        f"Build each pack on its spot, the size on your survey table: at most {MAXPL} plates, thickest on top, a dab of construction adhesive under it. "
@@ -1276,7 +1277,7 @@ phase(2, ["p2", "p2b", "p2c"],
       [f"<b>Shop: cleats</b> (sheet {SHEET_OF.get('fab', '')}). Cut them {CL['H']} long: {n('xcf')} fixed ({MK['xcf']}) from {sec(MK['xcf'])}, {n('xcs')} sliding ({MK['xcs']}) from {sec(MK['xcs'])}. They are <b>handed</b>: make half of each the mirror image of the rest ({n('xcf') // 2} + {n('xcf') // 2} {MK['xcf']}, {n('xcs') // 2} + {n('xcs') // 2} {MK['xcs']}), and mark every hole from the end where leg A is kept. On every cleat, cut <b>leg A</b> (a {CL['a']} leg) away above {LEG_A_TOP:g} and drill it {HOLE}, {CL['g']} from the heel, {LEG_A_UP:g} up.",
        f"<b>Leg B</b>: on {MK['xcf']} a round {HOLE} hole, {CL['g']} from the heel, <b>{LEG_B_UP:g} up</b>. On {MK['xcs']} (the {CL_SLIDE['b']} leg) a <b>{CL_SLIDE['slot_w']} slot</b> along the leg, {LEG_B_UP:g} up, its centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel. Deburr every hole and slot.",
        f"<b>Shop: stiffeners.</b> Cut {n('bsc') + n('bsl')} bearing stiffeners ({MK['bsc']}) from {sec(MK['bsc'])} and {n('stf')} door-post stiffeners ({MK['stf']}) from {sec(MK['stf'])}, all to the clear height you measured in phase 1 (about {cut(MK['bsc'])})"
-       f"{', heels sniped ' + SNIPE_A18 + ' at both ends' if SNIPE_A18 else ''}. <b>Galvanise</b> them with the cleats."
+       f"{', heels sniped ' + SNIPE_A18 + ' at both ends' if SNIPE_A18 else ''}."
        + (f" When the cleats come back, file any zinc runs off leg B within {ZINC} of the slot: a {PLUG} plug must pass the whole slot." if ZINC and PLUG else ""),
        f"<b>Where they go:</b> fixed cleats on {CN(0)} under {FIX_UNDER[0][0]} to {FIX_UNDER[0][-1]} and on {CN(1)} under {FIX_UNDER[1][0]} to {FIX_UNDER[1][-1]}; sliding cleats on {SLIDEC} under {LN(ROLE['wall'][0])} to {LN(ROLE['wall'][-1])}. None on {LASTC} and none under the edge purlins.",
        f"Each cleat goes on the <b>back of the cross purlin web</b>: leg A flat on the web, its cut-away end up (one hand under {HANDS[0]}, the other under {HANDS[1]}), bolted through the upper punched hole ({Z_HA:g} up), at y = {pm(sorted({abs(y) for y in CPY})[:-1])}. Leg B stands up beside the top purlin's web line, on the side away from that purlin's flanges.",
@@ -1295,7 +1296,7 @@ phase(2, ["p2", "p2b", "p2c"],
 
 # phase 3: the top purlins go down against leg B, not bolted yet; the rivnuts go in at the end, before the strips
 RIV_STEPS = [
-    f"<b>Rivnuts, now, before the strips and the soft roll.</b> Finish the base plates first (runner, rail and end stop welded, then galvanised: the phase {TPH['bp']} and {TPH['bpc']} shop work), so the template is the finished plate. Sit each plate on its runner, runner over the web, where it goes for good (the door end of the front plate at x = 12, a 12 gap at x = 6 000, the apron plates from x = −700), with packers {RUNNER['t']} thick (runner offcuts) under its outer edge at both ends and the middle, and clamp it level to the purlin.",
+    f"<b>Rivnuts, now, before the strips and the soft roll.</b> Finish the base plates first (runner, rail and end stop welded: the phase {TPH['bp']} and {TPH['bpc']} shop work), so the template is the finished plate. Sit each plate on its runner, runner over the web, where it goes for good (the door end of the front plate at x = 12, a 12 gap at x = 6 000, the apron plates from x = −700), with packers {RUNNER['t']} thick (runner offcuts) under its outer edge at both ends and the middle, and clamp it level to the purlin.",
     f"Mark each round hole with a {FIX_HOLE} transfer punch, and each slot through a centring slug that fills it. Write the plate's line and end on the plate (say L4 door end), lift it off, pilot, drill {FIX_HOLE} and set the M10 steel rivnuts in the purlin's top flange: {n('rn', 'rns', 'rnc')} in all."]
 phase(3, ["p3", "p3b", "p3d"],
       [f"<b>Shop: roll and punch the top purlins.</b> {w(n('lp')).capitalize()} rail purlins ({MK['lp']}), {sp(cut(MK['lp']))}, holes from the front end: {runs(RAIL_HOLES)}. {w(n('wp')).capitalize()} wall purlins ({MK['wp']}), {sp(cut(MK['wp']))}: {runs(WALL_HOLES)}. {w(n('ep')).capitalize()} edge purlins ({MK['ep']}), {sp(cut(MK['ep']))}, no holes. Paint FRONT on the front end of every {MK['lp']} and {MK['wp']} as it comes off.",
@@ -1338,7 +1339,7 @@ phase(4, ["p4", "p4b", "p4c"],
 # phase 5
 phase(5, ["p5", "p5b"],
       [f"<b>Noggins:</b> measure web to web for each one and cut it {NOG_SHORT} short ({NOGL}). Rows: x = {sp(_NG('apron front')[0])} and {sp(_NG('apron middle')[0])} (apron, between the rail purlins only), {sp(_NG('front closer')[0])} (front closer, edge to edge), {sp(_NG('under front wall')[0])} (under the front wall), {sp(_NG('under rear wall')[0])} (under the rear wall), {sp(_NG('rear closer')[0])} (rear closer, edge to edge). Cope each end that meets the open side of a purlin: flanges back {COPE['back']}, web trimmed to {COPE['web']} (sheet {SHEET_OF.get('fab', '')}).",
-       f"<b>Door-post stiffeners</b> ({MK['stf']}, cut and galvanised in phase {TPH['bsc']}), on the bench, before the x = {sp(X_NF)} noggins go in. Slide {len(STIFF['y'])} into each x = {sp(X_NF)} noggin from its coped end, at |y| {', '.join(sp(y) for y in STIFF['y'])}. Tap them tight between the flanges and fix each with {STF_SCR} {MK['ns']}.",
+       f"<b>Door-post stiffeners</b> ({MK['stf']}, cut in phase {TPH['bsc']}), on the bench, before the x = {sp(X_NF)} noggins go in. Slide {len(STIFF['y'])} into each x = {sp(X_NF)} noggin from its coped end, at |y| {', '.join(sp(y) for y in STIFF['y'])}. Tap them tight between the flanges and fix each with {STF_SCR} {MK['ns']}.",
        f"<b>Cleats</b>: one at each end of every noggin (none at the edge purlins on the rear closer). One screw line per leg, {NOG_CLEAT['gauge']} from the heel: noggin leg at {NOG_CLEAT['zn'][0]} and {NOG_CLEAT['zn'][1]} up the cleat, purlin leg at {NOG_CLEAT['zp'][0]} and {NOG_CLEAT['zp'][1]}, so crossing screws never meet. Noggin tops flush with the purlins; the rear closer sits on the strips, {SHEET_T:g} higher.",
        f"<b>Row order:</b> fit and screw the x = {sp(XT)} row completely before the x = {sp(X_NF)} row. Its noggin-leg screws in the rail bays face the door with only {NOG_ROOM} to the x = {sp(X_NF)} web.",
        f"<b>Back to back:</b> where a purlin web has a noggin on each face in the same row ({BTB} places), {BTB_HOLD} and drive {BTB_SCR} {MK['ns3']} through cleat, web and cleat, from one side only: {BTB_FROM}.",
@@ -1376,7 +1377,7 @@ phase(7, ["p7", "p7b"],
       [f"<b>Shop, plates</b>, all finished before the rivnuts are set in phase {RIVNUT_PH} (they are the templates): drill the bolt holes {BASE_BOLT_Y} off the rail line on the purlin-flange side, 50 from each plate end (on {MK['bp']}b the last one at x = {sp(HOT_B[-1])}, {STOP['x'] - HOT_B[-1]:g} in front of the end stop face), no more than 500 apart. On a hot plate the middle hole is round {FIX_HOLE} (the plate's fixed point) and the rest are {HOT_SLOT[1]} × {HOT_SLOT[0]} slots along the rail: {MK['bp']}a {len(HOT_A)} bolts, fixed one at x = {sp(HOT_A[len(HOT_A) // 2])}; {MK['bp']}b {len(HOT_B)}, fixed at {sp(HOT_B[len(HOT_B) // 2])}. Make the two centring slugs.",
        f"<b>Shop, runner then rail:</b> weld the {RUNNER['w']} × {RUNNER['t']} runner under each plate, from the rail line {RUNNER['w']} toward the purlin flange, stopping {RUNNER['end']} short of each end: {TNOTE['rweld'][0].lower() + TNOTE['rweld'][1:]} Check the plate is straight. Then weld the rail on, apex up, centred: {TNOTE['weld']} The square-cut angle stands on its inner toe corners, so the apex is about {APEX:.1f} above the plate: <b>rail top about {Z_V:.0f}</b>. Measure the first rail.",
        f"<b>Shop, end stops:</b> weld one across each rear plate, face at x = {sp(STOP['x'])}: a {STOP_FILLET} fillet across the front heel ({STOP['L']}) and along both sides of the foot (2 × {STOP['leg']}). Its top ({STOP_TOP:.0f}) must be at least {STOP_CLEAR} above the wheel axle (rail top + the wheel's groove-root radius), so it suits a groove-root radius up to about {RROOT:.0f}. For bigger wheels use {STOP_BIGLEG} × {STOP['leg']} × {STOP['t']}, {STOP_BIGLEG} leg up (top {STOP_BIG:.0f}), and check the rack frame clears it. The engineer sizes a buffer for each stop face, or for each rack"
-       + (f": {BUFFER}" if BUFFER else "") + f" (hold point {HP_ENG}). Then have the plates, with their runners, rails and stops, galvanised.",
+       + (f": {BUFFER}" if BUFFER else "") + f" (hold point {HP_ENG}). Then coat the plates, with their runners, rails and stops, yourselves.",
        f"<b>Pans</b>: lay them loose in the {w(len(PANS))} runs, x = {sp(PANX0)} to {sp(PANX1)}, in pieces {', '.join(f'{sp(a)} → {sp(b)}' for a, b in PAN_X)} ({w(len(PAN_X) - 1)} of {sp(PAN_X[0][1] - PAN_X[0][0])} and a {sp(PAN_X[-1][1] - PAN_X[-1][0])} rear piece), lapped {PAN_LAP}, door-end piece on top. They lie on the wool. Lay each run's front piece to a string line at x = {sp(PANX0)}, {ON_FLANGE:g} onto the front closer's top flange. Widths: {PM_IN} {PAN_W['inner']}, {PM_MID} {PAN_W['mid']}, and on the outer runs ({', '.join(PM_OUT)}) {PAN_W['outer']} + {PAN_UP} upstand at the wall.",
        f"On the outer runs, notch the rear corner of each {' and '.join(PM_LAP)} {PAN_LAP} along by {PAN_LAP_TRIM} in from the upstand face, through upstand, bend and flat ({PAN_LAP} × {LAP_NOTCH} on the flat blank, before folding). Its flat then lies inside the upstand of the piece below.",
        f"The first outer pieces are the notched {MK['pann']}, one left and one right: no pan at x &lt; {PAN_NOTCH['x']} beyond |y| {sp(PAN_NOTCH['y'])}, so the front wall stands on the noggin. On the flat blank (about {BLANK:.0f} wide) the notch is {S5A_ALONG:g} along by {S5A_ACROSS} across from the upstand edge, R10 inside corner, cut before folding. The upstand then starts at x = {PAN_NOTCH['x']} and the {TONGUE:g} tongue runs out through the door opening.",
@@ -1385,7 +1386,7 @@ phase(7, ["p7", "p7b"],
        + (f": with the bolt tight, a {BP_FEELER} feeler passes between the washer and the plate." if BP_FEELER else "."),
        f"At bolting ({BOLT_T} °C), before you start the next plate, tap it along until every sleeve is within ±1 of its slot centre. Then tighten its fixed bolt{f', about {F5_NM} Nm' if F5_NM else ''}.",
        f"Check the rail apexes line up and are level across the {HOT_SPLICE[1] - HOT_SPLICE[0]} gap, and break the rail-head edges 2&nbsp;×&nbsp;45°. String-line every rail and check it is level.",
-       f"<b>Threshold covers</b> ({MK['tcv']}), {SHD[MK['tcv']]}, {TC_SIZE}" + (f", its {TC_HOLES} holes drilled before galvanising" if TC_HOLES else "")
+       f"<b>Threshold covers</b> ({MK['tcv']}), {SHD[MK['tcv']]}, {TC_SIZE}" + (f", its {TC_HOLES} holes drilled first" if TC_HOLES else "")
        + f". One each side of the doors, in front of the wall, level with the apron: on the front closer's top flange and the wall purlin's, x = {sp(TC['x0'])} to {sp(TC['x1'])}, |y| {sp(TC['y0'])} to {sp(TC['y1'])}, {TC_CLEAR:g} clear of where the front track goes. "
        f"{TCS_CL + TCS_WP} {MK['tcs']} each: {TCS_CL} into the front closer at x = {sp(TC['sx'])}, |y| {', '.join(sp(y) for y in TC['sy'])}; {TCS_WP} into the wall purlin at |y| {sp(TC['ya'])}, x = {' and '.join(sp(x) for x in TC['sa'])}."],
       ["Each pan edge slides by hand under the plates. No bolt goes through a pan.",
@@ -1402,7 +1403,7 @@ phase(7, ["p7", "p7b"],
 
 # phase 8
 phase(8, ["p8", "p8b", "p8d"],
-      [f"<b>Shop, with the oven's plates</b> (before the rivnuts go in, phase {RIVNUT_PH}): make the apron rail assemblies like them (runner first, then the rail), with a round {FIX_HOLE} hole at x = {', '.join(sp(x) for x in COLD[:-1])} and {sp(COLD[-1])}, and galvanise them with the rest. They are the templates for the {n('rnc')} apron rivnuts.",
+      [f"<b>Shop, with the oven's plates</b> (before the rivnuts go in, phase {RIVNUT_PH}): make the apron rail assemblies like them (runner first, then the rail), with a round {FIX_HOLE} hole at x = {', '.join(sp(x) for x in COLD[:-1])} and {sp(COLD[-1])}. They are the templates for the {n('rnc')} apron rivnuts.",
        f"Fit them on the rail purlins in front of the doors, x = {sp(COLD0)} to {sp(COLD1)}, each on the line written on it. <b>Before you tighten, set the door joint</b>: the oven's rails start at x = {HOT0} and the apron rails end at {sp(COLD1)}, a <b>{HOT0 - COLD1} gap, square cut</b>, each apron rail in line with the oven's rail and level with it. Then bolt them tight: the apron hardly grows, so nothing slides here.",
        f"Break the rail-head edges at the door joint 2&nbsp;×&nbsp;45°.",
        f"Drop the chequer plates ({MK['chq']}) between the apron base plates, x = {sp(CHQ_X[0])} to {sp(CHQ_X[1])}, onto the apron noggins and the front closer: {CHQ_SIZES}. {n('cs') // n('chq')} {MK['cs']} each, into the noggin flanges at x = {sp(CHQ_SCREW_X[0])} and {sp(CHQ_SCREW_X[1])}. {PANX0 - CHQ_X[1]} gap to the pans.",

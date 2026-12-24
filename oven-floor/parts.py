@@ -363,7 +363,7 @@ def build():
     # bearing stiffeners inside C1, one under each rail purlin web: the rail purlins' cut ends bear on C1
     db.T("bsc", "A18", f"Bearing stiffener 25 × 25 × 3 angle, {BEAR['L']:.0f} long (in C1)",
          "Inside C1, one under each rail purlin web: the standing leg in line with the cleat's leg B face (the rail purlin web line), the flat leg on C1's web, "
-         "running away from the cleat. Cut to the clear height measured inside the first rolled pieces, heel sniped 8 × 8 both ends and galvanised; turned upright inside the C "
+         "running away from the cleat. Cut to the clear height measured inside the first rolled pieces, heel sniped 8 × 8 both ends; turned upright inside the C "
          "through its open side and tapped tight. 3 screws through C1's web from behind.", 2, "cleat")
     db.T("bscs", "F3c", "12-24 × 25 hex self-drilling screw, #5 point (bearing stiffener in C1)",
          f"Three per stiffener, from behind C1 (the C1 to C2 bay) through C1's web into the stiffener's flat leg, {' / '.join(str(z) for z in BEAR['zc'])} up.", 2, "screw")
@@ -436,7 +436,7 @@ def build():
     # bearing stiffeners inside the front end of each rail purlin, over C1's web
     db.T("bsl", "A18", f"Bearing stiffener 25 × 25 × 3 angle, {BEAR['L']:.0f} long (in a rail purlin)",
          "Inside the front end of each rail purlin, over C1's web: the standing leg's back face 75 from the purlin's front end, the flat leg on the purlin web "
-         "running back toward C2. Cut to the clear height measured inside the first rolled pieces, heel sniped 8 × 8 both ends and galvanised; slid in from the front end on the bench "
+         "running back toward C2. Cut to the clear height measured inside the first rolled pieces, heel sniped 8 × 8 both ends; slid in from the front end on the bench "
          "and tapped tight. 3 screws from outside through the purlin web, above the fixed cleat.", 3, "cleat")
     db.T("bsls", "F3c", "12-24 × 25 hex self-drilling screw, #5 point (bearing stiffener in a rail purlin)",
          f"Three per stiffener, from outside through the rail purlin web into the stiffener's flat leg, 11 behind C1's web, {' / '.join(str(z - Z_S) for z in BEAR['zs'])} up from the purlin's underside.", 3, "screw")
@@ -1113,7 +1113,7 @@ def conns():
     C("stiffener", "Door-post stiffener", ["stf", "ns"], f"50 × 50 × 3 angle, about {STIFF['L']:.0f} long; 3 × 12-24 × 25 hex screws, #5 point",
       [("stiffener leg", STIFF["t"]), ("noggin web", T_STD)],
       f"Three in each x = 0 noggin beside the doors, at |y| {', '.join(th(y) for y in STIFF['y'][:-1])} and {th(STIFF['y'][-1])}: a door post on the front wall line "
-      f"(|y| {th(WALL['front_y'][0])} to {th(WALL['front_y'][1])}) sits over one; the one at {th(STIFF['y'][0])} is for a post further in, which moves the pan notch and the front track (RDM's hold point). Cut to the clear height measured inside the first rolled pieces (about {STIFF['L']:.0f}), heel sniped 8 × 8 both ends and galvanised; tapped tight. Screws 25 from the heel at 55, 110 and 165 up.",
+      f"(|y| {th(WALL['front_y'][0])} to {th(WALL['front_y'][1])}) sits over one; the one at {th(STIFF['y'][0])} is for a post further in, which moves the pan notch and the front track (RDM's hold point). Cut to the clear height measured inside the first rolled pieces (about {STIFF['L']:.0f}), heel sniped 8 × 8 both ends; tapped tight. Screws 25 from the heel at 55, 110 and 165 up.",
       "On the bench, before the noggin is cleated in: slide them in from the coped end.",
       V("Door-post stiffeners", 5, (30, 1500, Z_S + 110), 25, 58, 620, "Top flange cut away: three stiffeners standing inside the front-wall noggin beside the door.", cz=Z_P - 30))
     C("bearing", "Bearing stiffeners at the front end", ["bsl", "bsc", "bsls", "bscs"],
@@ -1121,7 +1121,7 @@ def conns():
       [("web", PT), ("stiffener leg", BEAR["t"])],
       "The rail purlins end 75 past C1's web, so a wheel on the apron end loads the purlin web right beside its cut end, where a 2.5 web can fold. "
       "One stiffener stands inside the end of each rail purlin, right over C1's web, and one inside C1, right under each rail purlin web: the wheel load "
-      f"goes down steel on steel. Each is cut to the clear height measured inside the first rolled pieces (about {BEAR['L']:.0f}), heel sniped 8 × 8 both ends and galvanised, then tapped tight.",
+      f"goes down steel on steel. Each is cut to the clear height measured inside the first rolled pieces (about {BEAR['L']:.0f}), heel sniped 8 × 8 both ends, then tapped tight.",
       "C1's four: in phase 2, through C1's open side, screws from behind C1. The rail purlins' four: on the bench, slid in from the front end, "
       "screws from outside above the fixed cleat.",
       V("Bearing stiffeners at C1", 3, (-640, 230, 230), 140, 20, 720,
@@ -1529,7 +1529,7 @@ def schedules(db):
              (f"{RUNNER['w']} x {RUNNER['t']} flat x 6 m (runners)", nb["A13"] + 1),
              (f"{STOP['leg']} x {STOP['leg']} x {STOP['t']} angle x 0.6 m", 1),
              ("Pack plates 75 x 75, 1, 2, 5 and 10 mm", "from the slab survey"),
-             ("Hot-dip galvanising to AS/NZS 4680, after cutting, holing and welding: " + ", ".join(sorted({T["mk"].rstrip("abcdefghijklmnopqrstuvwxyz") for T in db.types
+             ("Finish: nothing is hot-dip galvanised. After cutting, holing and welding, you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more: " + ", ".join(sorted({T["mk"].rstrip("abcdefghijklmnopqrstuvwxyz") for T in db.types
                 if T["mk"] and T["mk"][0] == "A" and "C220" not in T["n"]}, key=lambda m: int(m[1:]))) + ", the chequer plate and the pack plates", "all"),
              ("1.2 galv sheet 1250 x 3000 (strips)", strip_sheets),
              ("3.0 galv sheet 1250 x 3000 (pans)", pan_nest["1250 x 3000"]), ("or 3.0 galv sheet 1500 x 3000 (pans)", pan_nest["1500 x 3000"]),
@@ -1636,7 +1636,7 @@ def holds(db=None):
          f"Roll and punch one rail purlin (A4) and one base edge purlin (A14). Lay them side by side, webs up, front ends flush. At {fixed} their hole pairs "
          f"line up within 1; at C3 to C20 the A4 pair sits {CL_SLIDE['cold'] - CL['g']} further back, within 3. Check a wall purlin (A5) the same way, its "
          f"front end {XT - X0} back. Out? Fix the length setting and try again. Paint FRONT on the front end of every A4, A5 and A14 as it comes off: a "
-         f"right-hand piece is the same part turned upside down, never end for end. Measure the clear height between the flanges inside the A4 and write it down: the A12 and A18 stiffeners are cut to it (about {BEAR['L']:.0f}), then galvanised. Measure the inside radius of a web-to-flange bend on an offcut and "
+         f"right-hand piece is the same part turned upside down, never end for end. Measure the clear height between the flanges inside the A4 and write it down: the A12 and A18 stiffeners are cut to it (about {BEAR['L']:.0f}). Measure the inside radius of a web-to-flange bend on an offcut and "
          f"send it to the engineer (hold point {H['eng']}): they sign off before you roll the rest."),
         (H["rdm"], "RDM doors and walls, before phase 5",
          f"Door posts: each stands on the front wall line (|y| {_sp(WALL['front_y'][0])} to {_sp(WALL['front_y'][1])}) over a stiffener ("
@@ -1666,7 +1666,7 @@ def holds(db=None):
          f"Gasket rated 550 °C or more. Base-plate threadlocker rated 230 °C or more. M16 × {BOLT_L} galv bolts, grade 4.6 or 8.8, with normal nuts. "
          f"F3c 12-24 × {NS_L} hex with a #5 point. Rockwool slab thickness tolerance −1/+3 (EN 13162 T5) or tighter. Pack plates of {plates} by thickness "
          "from the slab survey, plus 15 %. Every cut, holed or welded steel part (angles, flats, plates, rails, stops, chequer plate and pack "
-         "plates) hot-dip galvanised to AS/NZS 4680 after it is cut, holed and welded."),
+         "plates) is left bare by the supplier, not galvanised: you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more."),
         (H["rack"], f"first rack, before the roll test in phase {next(i + 1 for i, p in enumerate(PHASES) if 'roll test' in p)}",
          f"No rack goes on the rails until your runway is joined and has its end stop; until then bar off the apron front (a temporary rail stop needs the "
          f"engineer). The corner covers are on. A step onto the apron, about {apron:.0f} above the slab (3 risers of about "

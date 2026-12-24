@@ -195,7 +195,7 @@
     ],
     [
      "—",
-     "Hot-dip galvanising, AS/NZS 4680",
+     "Not galvanised: coat it yourselves",
      "all"
     ]
    ],
@@ -204,14 +204,14 @@
     "A8a (180 × 10 flat) and A9a (50 × 50 × 6 angle), 5 988 each: each needs a full 6 000 bar, or have them cut to length.",
     "Pack plates: count each thickness from the pack sizes on your survey table (step 0.2), then add 15 %.",
     "End stops: wheel groove-root radius over about 50 (step M1)? Order 150 × 100 × 10 angle instead (step M11).",
-    "Book the hot-dip galvanising for every cut, holed or welded steel part, after it is cut, holed and welded."
+    "Nothing is galvanised. You coat the bare steel parts yourselves (spray or similar)."
    ],
    "check": [
     "233 m of coil (about 1 830 kg) covers every purlin and noggin, plus a 6 m spare.",
-    "Galvanising: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates."
+    "Bare parts to coat: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates. In the hot box the coating must be rated 200 °C or more."
    ],
    "watch": [
-    "The purlins and noggins (A1, A4, A5, A6, A14, A16) come off your coil: no galvanising."
+    "The purlins and noggins (A1, A4, A5, A6, A14, A16) come off your coil and need nothing."
    ],
    "pic": {
     "iso": [
@@ -310,7 +310,7 @@
       ]
      }
     ],
-    "caption": "Orange: cut from bought steel and plate, then galvanised. Grey: rolled from your coil."
+    "caption": "Orange: cut from bought steel and plate, bare. Grey: rolled from your coil."
    },
    "ref": {
     "manual": "what to order",
@@ -1152,7 +1152,7 @@
     "Every hot plate: one round hole in the middle, slots along the rail."
    ],
    "watch": [
-    "The finished plates are the templates for the rivnuts on site (phase 3). Weld and galvanise them before then."
+    "The finished plates are the templates for the rivnuts on site (phase 3). Weld and coat them before then."
    ],
    "pic": {
     "diagram": "fab:A8+",
@@ -1954,7 +1954,7 @@
     "Cut the four side flashings (S10) to 5 800 long."
    ],
    "check": [
-    "Every chequer plate hole drilled before the plates go to the galvaniser."
+    "Every chequer plate hole drilled before the plates are coated."
    ],
    "pic": {
     "diagram": "drill:chq",
@@ -2099,7 +2099,7 @@
   },
   {
    "id": "M15",
-   "title": "Galvanise, then check the slots",
+   "title": "Coat, then check the slots",
    "where": "shop",
    "need": [
     [
@@ -2115,7 +2115,7 @@
    ],
    "do": [
     "Deburr everything before it goes.",
-    "Hot-dip galvanise to AS/NZS 4680: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates.",
+    "Nothing is galvanised. Coat the bare parts yourselves: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates.",
     "Send the plates with their runners, rails and stops welded on.",
     "When the cleats come back, file any zinc runs off leg B within 30 of the slot."
    ],
@@ -2123,7 +2123,7 @@
     "A 27.5 plug passes the whole slot of every A3."
    ],
    "watch": [
-    "Weld before galvanising. Welding or grinding galvanised steel gives off zinc fume.",
+    "Weld before coating.",
     "If you ever must: grind the coating back first, weld with extraction, touch up with zinc-rich paint."
    ],
    "pic": {
@@ -2172,7 +2172,7 @@
       ]
      }
     ],
-    "caption": "Check every A3 slot after galvanising: the sleeve must slide in it."
+    "caption": "Check every A3 slot after coating: the sleeve must slide in it."
    },
    "ref": {
     "manual": "what to order, phase 2",

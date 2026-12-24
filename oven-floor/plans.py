@@ -1403,7 +1403,7 @@ def fab():
     _item(d, 980, T2, "A9 V RAIL AND A13 RUNNER · shop welds",
           f"Runner first, {RUNNER['end']} short of each plate end, both edges; check the plate is straight. Then the rail, centred on the plate: "
           f"it stands on its inner toe corners, apex {Z_V - Z_PLT:.1f} above the plate (measure the first one). Stitch welds filling the groove at both toes. "
-          f"Then hot-dip galvanised (note {note_no('Finish')}).", 50)
+          f"Not galvanised (note {note_no('Finish')}).", 50)
     # end stop (side view)
     x, pt = 1328, 690
     hv = Z_V - Z_PLT
@@ -1606,7 +1606,7 @@ def _datum_rule():
 
 
 DATUM_RULE = _datum_rule()
-_galv = next(r for r in ORDER if str(r[0]).startswith("Hot-dip galvanising"))          # the finish, from the stock order
+_galv = next(r for r in ORDER if str(r[0]).startswith("Finish:"))          # the finish, from the stock order
 _coil = []                                                                          # parts rolled from the coil: no finish needed
 for _r in CUT:
     _mk = re.sub(r"[a-z]+$", "", _r[0])
@@ -1714,7 +1714,7 @@ NOTES = HOLDS + RULES + [
     f"corner covers {mk('cpc')} ({n('cpc')}, {CORNER['t']:g} chequer plate) lie {sp(Z_P - Z_C)} lower, on C1's top flange, the base edge purlin's "
     f"and a ledge {mk('cpl')} screwed to the front closer's outer face ({n('cpls') // n('cpl')} {mk('cpls')}): {n('cpcs') // n('cpc')} {mk('cpcs')} "
     f"each, in {ph_name('cpc')}. They go on before the first rack (hold point {hp('first rack')}).",
-    f"Finish: {_galv[0][0].lower() + _galv[0][1:]} (hold point {hp('ordering')}). The purlins and noggins ({seq(_coil)}) are rolled from your "
+    f"{_galv[0]} (hold point {hp('ordering')}). The purlins and noggins ({seq(_coil)}) are rolled from your "
     "coil and need nothing.",
 ]
 

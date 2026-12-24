@@ -674,7 +674,7 @@ def drill_svg(W_=176, H_=98):
                          f'<path d="M{cx - 1.3:.2f} {cy:.2f}h2.6M{cx:.2f} {cy - 1.3:.2f}v2.6" stroke="{INK}" stroke-width=".15"/>')
             x += w + beside + 8
         y += title_h + rh + below
-    b.append(T(2, H_ - fs * 1.6, "Holes 6.5, drilled before galvanising. Hole centres: the numbers under a plate are in from its B1-side edge, "
+    b.append(T(2, H_ - fs * 1.6, "Holes 6.5. Hole centres: the numbers under a plate are in from its B1-side edge, "
                "the numbers beside it back from its front edge.", fs * .82, fill=MUT))
     b.append(T(2, H_ - .4, "Seen from above, front edge (door end) at the top. The B2-side corner and threshold covers are mirror images: "
                "measure them from their B2-side edge.", fs * .82, fill=MUT))
@@ -978,7 +978,7 @@ def render_pages():
 HP_SHORT = {
     1: "Your rack data first: wheel gauge and loads, wheel size, rack mass and push speed, and RDM's side wall line. The punched holes fix the rail lines for good.",
     10: "An engineer signs the design off with your rack data, the slab survey and the bend radius from the first pieces. This is a concept design with rough hand checks only.",
-    8: "Order to the spec in the manual: 550 °C gasket, 230 °C threadlocker, M16 × 35 galv bolts, F3c screws with a #5 point, pack plates plus 15 %. Every cut, drilled or welded steel part hot-dip galvanised after.",
+    8: "Order to the spec in the manual: 550 °C gasket, 230 °C threadlocker, M16 × 35 galv bolts, F3c screws with a #5 point, pack plates plus 15 %. Nothing is galvanised: you coat the bare steel parts yourselves.",
     3: "First pieces: one A4 and one A14 side by side, their hole pairs checked against each other (an A5 too). Measure the clear height inside the A4 for the stiffeners, and the bend radius for the engineer.",
     2: "The slab survey from phase 0 (cores, joints and cracks, a level and a pack size at every pack spot) is done and the engineer has accepted it before any pack goes down.",
     5: "Frame square and level before any strip goes down: diagonals equal within 5, cross purlin tops ±2, rail purlin tops ±1.5, every pack bearing, all bracket and leg A bolts tight and paint-marked.",
