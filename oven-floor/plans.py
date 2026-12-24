@@ -1264,7 +1264,7 @@ def fab():
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + CL_FIX["b"] / 2, B1 - CL["H"] - d.f(1.2), "B", 2.2, "tb", "middle")
     _item(d, 0, T1, f"A2 FIXED CROSSING CLEAT · {n('xcf')} off",
           f"Bought in: {CL['t']} plate folded to {CL['a']} × {CL_FIX['b']}, {CL['H']} long. Shown opened out (outside faces). Leg A goes on the cross purlin web: "
-          f"cut it away above {ha}. Round {HOLE} holes {CL['g']} from the heel: leg A {za} up, leg B {zb} up. {FIXED} only: bolts tight. Handed: {n('xcf') // 2} as drawn, {n('xcf') // 2} mirror image.", 52)
+          f"cut it away above {ha}. Round {HOLE} holes {CL['g']} from the heel: leg A {za} up, leg B {zb} up. {FIXED} only: bolts tight. Handed: {n('xcf') // 2} + {n('xcf') // 2} mirror.", 52)
     # A3 sliding crossing cleat
     x = 420
     hx = _ang(d, x, B1, CL["a"], cs["b"], CL["H"], ha)
@@ -1282,8 +1282,8 @@ def fab():
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + cs["b"] / 2 + 20, B1 - d.f(2.0), "B", 2.2, "tb", "middle")
     _item(d, 354, T1, f"A3 SLIDING CROSSING CLEAT · {n('xcs')} off",
           f"Bought in: {CL['t']} plate folded to {CL['a']} × {cs['b']}, {CL['H']} long. Leg A as A2. Leg B ({cs['b']}): a {cs['slot_w']} slot {zb} up, bolt centres "
-          f"{cs['c0']} to {cs['c1']} from the heel. The sleeve (dashed) is set {cs['cold']} from the heel when cold and moves away from the heel "
-          f"as the purlin grows. {SLIDE}. Handed: {n('xcs') // 2} as drawn, {n('xcs') // 2} mirror image.", 52)
+          f"{cs['c0']} to {cs['c1']} from the heel. The sleeve (dashed) is set {cs['cold']} from the heel cold and moves away "
+          f"as the purlin grows. {SLIDE}. Handed: {n('xcs') // 2} + {n('xcs') // 2} mirror.", 52)
     # A15 edge bracket
     e = EDGE_CL
     x = 790
@@ -1343,7 +1343,7 @@ def fab():
     _item(d, 1310, y12 + d.f(2.2), f"A18 BEARING STIFFENER · {n('bsc') + n('bsl')} off",
           f"Bought in: {BEAR['t']} plate folded to {lb_} × {lb_}, {L18} long (check the clear height)" +
           (f", heel sniped {SNIPE18} × {SNIPE18}" if SNIPE18 else "") + f". {n('bscs') // n('bsc')} pilot holes 4.5, 14 from the heel. Handed. "
-          f"{n('bsc')} marked C1 (phase {PH['bsc']}), {n('bsl')} marked RP (phase {PH['bsl']}): Section B-B, sheet 09.", 46)
+          f"{n('bsc')} marked C1 (phase {PH['bsc']}), {n('bsl')} marked RP (phase {PH['bsl']}): sheet 09.", 46)
 
     # ---- row 2
     B2, T2 = 742, 790

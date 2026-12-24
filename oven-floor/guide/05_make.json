@@ -140,13 +140,8 @@
     ],
     [
      "—",
-     "75 × 75 × 6 angle × 6 m: A2, A15",
-     2
-    ],
-    [
-     "—",
-     "125 × 75 × 6 angle × 6 m: A3",
-     3
+     "Brackets, bought in folded and holed: A2, A3, A7, A10, A12, A15, A18",
+     236
     ],
     [
      "—",
@@ -155,12 +150,7 @@
     ],
     [
      "—",
-     "50 × 50 × 3 angle × 6 m: A7, A12, A17",
-     2
-    ],
-    [
-     "—",
-     "25 × 25 × 3 angle × 6 m: A18",
+     "50 × 50 × 3 angle × 6 m: A17",
      1
     ],
     [
@@ -180,11 +170,6 @@
     ],
     [
      "—",
-     "100 × 100 × 10 angle × 0.6 m: A10",
-     1
-    ],
-    [
-     "—",
      "6 mm chequer plate 1 200 × 2 400: S9",
      1
     ],
@@ -201,9 +186,10 @@
    ],
    "do": [
     "Order the stock in the list, to the spec in hold point 8. The cutting list (sheet 12) gives every piece.",
+    "Brackets: send the files in brackets-dxf to the supplier. They laser cut, fold and hole them from grade 250 plate.",
     "A8a (180 × 10 flat) and A9a (50 × 50 × 6 angle), 5 988 each: each needs a full 6 000 bar, or have them cut to length.",
     "Pack plates: count each thickness from the pack sizes on your survey table (step 0.2), then add 15 %.",
-    "End stops: wheel groove-root radius over about 50 (step M1)? Order 150 × 100 × 10 angle instead (step M11).",
+    "End stops: wheel groove-root radius over about 50 (step M1)? Have A10 folded to 150 × 100 instead, and change its drawing first (step M11).",
     "Nothing is galvanised. You coat the bare steel parts yourselves (spray or similar)."
    ],
    "check": [
@@ -894,70 +880,56 @@
   },
   {
    "id": "M7",
-   "title": "Cut the edge brackets, stiffeners and noggin cleats",
+   "title": "Check the bought-in edge brackets, stiffeners and noggin cleats",
    "where": "shop",
    "layout": "wide",
    "pic_h": 94,
    "need": [
     [
      "—",
-     "Drill press or mag drill, cut-off saw",
-     ""
-    ],
-    [
-     "—",
-     "75 × 75 × 6 angle × 6 m (with A2)",
-     2
-    ],
-    [
-     "—",
-     "50 × 50 × 3 angle × 6 m",
-     2
-    ],
-    [
-     "—",
-     "25 × 25 × 3 angle × 6 m",
+     "50 × 50 × 3 angle × 6 m, cut-off saw",
      1
     ],
     [
      "A15",
-     "Edge bracket, 75 × 75 × 6, 210 long",
+     "Edge bracket, folded 75 × 75, 210 long",
      42
     ],
     [
      "A18",
-     "Bearing stiffener, 25 × 25 × 3",
+     "Bearing stiffener, folded 25 × 25: 4 C1, 4 RP",
      8
     ],
     [
      "A12",
-     "Door-post stiffener, 50 × 50 × 3",
+     "Door-post stiffener, folded 50 × 50",
      6
     ],
     [
      "A7",
-     "Noggin cleat, 50 × 50 × 3, 150 long",
+     "Noggin cleat, folded 50 × 50, 150 long",
      58
     ],
     [
      "A17",
-     "Corner cover ledge, 50 × 50 × 3, 810 long",
+     "Corner cover ledge, 810 long",
      2
     ]
    ],
    "do": [
-    "Edge brackets (A15): cut 42 from the 75 × 75 × 6, 210 long.",
-    "Drill each bracket leg 18 round, 45 from the heel, 38 and 172 up from the bottom end.",
-    "Stiffeners: cut 8 A18 and 6 A12 to the clear height from step M5. Snipe the heel 8 × 8 at both ends.",
-    "Noggin cleats (A7): cut 58, 150 long. Corner cover ledges (A17): cut 2, 810 long.",
-    "Deburr every cut and hole."
+    "These come from the supplier folded and holed (files in brackets-dxf).",
+    "Edge brackets (A15): two 18 holes in each leg, 45 from the heel, 38 and 172 up.",
+    "Stiffeners (A18, A12): hold each against the clear height from step M5. Trim any that are long.",
+    "Noggin cleats (A7): 4.5 pilot holes, 32 from the heel, two per leg.",
+    "Corner cover ledges (A17): cut 2 from the angle, 810 long. Deburr."
    ],
    "check": [
     "42 brackets, two 18 holes in each leg, 134 apart.",
-    "Every stiffener cut to the clear height you measured (about 214)."
+    "Every stiffener fits the clear height you measured (about 214).",
+    "A12 and A18 are handed. Keep the A18 marked C1 apart from those marked RP."
    ],
    "watch": [
-    "No holes in A7, A12, A17 or A18: F3c self-drilling screws go through them on site."
+    "The F3c screws go through the 4.5 pilot holes on site. No holes in A17."
    ],
    "pic": {
     "diagram": "dwg:fab@720,20,916,496",
@@ -972,19 +944,9 @@
   },
   {
    "id": "M8",
-   "title": "Cut and drill the crossing cleats and sleeves",
+   "title": "Check the bought-in crossing cleats; cut the sleeves",
    "where": "shop",
    "need": [
-    [
-     "—",
-     "125 × 75 × 6 angle × 6 m",
-     3
-    ],
-    [
-     "—",
-     "75 × 75 × 6 angle, left from the A15",
-     ""
-    ],
     [
      "—",
      "26.9 × 3.2 CHS (DN20) × 1.5 m",
@@ -1007,11 +969,11 @@
     ]
    ],
    "do": [
-    "Cut them 160 long: 10 A2 from the 75 × 75 × 6, 108 A3 from the 125 × 75 × 6.",
-    "<b>They are handed.</b> On half of each, cut leg A (a 75 leg) away above 73 from one end; on the rest, from the other end. Mark every hole up from the kept end.",
-    "Leg A: drill 18, 45 from the heel, 32 up. Leg B of A2: drill 18 round, 45 from the heel, 118 up.",
-    "Leg B of A3 (the 125 leg): a 28 slot along it, 118 up, centres 40 to 90 from the heel. Drill 28 at both ends, cut out between.",
-    "Sleeves (F1t): 108 and 10 spares from the CHS, 7.5 long, ends square. Deburr every hole, slot and sleeve."
+    "The cleats come from the supplier, folded from 6 plate and holed, 160 long: 10 A2 and 108 A3.",
+    "<b>They are handed.</b> Half of each are the mirror image of the rest. Sort them into two piles now.",
+    "Check leg A (a 75 leg): cut away above 73, an 18 hole 45 from the heel, 32 up. Leg B of A2: an 18 round hole, 45 from the heel, 118 up.",
+    "Check leg B of A3 (the 125 leg): a 28 slot along it, 118 up, centres 40 to 90 from the heel.",
+    "Sleeves (F1t): cut 108 and 10 spares from the CHS, 7.5 long, ends square. Deburr every sleeve."
    ],
    "check": [
     "10 A2 with round holes, 108 A3 with slots: 5 + 5 and 54 + 54 mirror pairs.",
@@ -1411,13 +1373,8 @@
    "where": "shop",
    "need": [
     [
-     "—",
-     "100 × 100 × 10 angle × 0.6 m",
-     1
-    ],
-    [
      "A10",
-     "End stop, 140 long",
+     "End stop, bought in: 10 plate folded to 100 × 100, 140 long",
      4
     ],
     [
@@ -1432,7 +1389,7 @@
     ]
    ],
    "do": [
-    "Cut 4 end stops (A10), 140 long, from the 100 × 100 × 10 angle.",
+    "The 4 end stops (A10) come from the supplier, folded from 10 plate, 140 long. Check the fold is square.",
     "Set one across the rear end of each A8b, face toward the door at x = 10 800: 30 behind the last hole.",
     "Weld it: a 6 fillet across the front heel (140) and along both sides of the foot (2 × 100).",
     "Buffers: the engineer sizes one for each stop face, or for each rack: a steel spring, or a rubber rated for 200 °C that is not silicone, such as FKM (hold point 10)."
@@ -1441,7 +1398,7 @@
     "Stop top 558: at least 10 above the wheel axle (rail top + the wheel's groove-root radius)."
    ],
    "watch": [
-    "Groove-root radius over about 50? Use 150 × 100 × 10, 150 leg up (top 608), and check the rack frame clears it.",
+    "Groove-root radius over about 50? Have A10 folded to 150 × 100, 150 leg up (top 608), and check the rack frame clears it.",
     "No silicone anywhere inside the oven, the end stop buffers included: it craters powder coat."
    ],
    "pic": {
