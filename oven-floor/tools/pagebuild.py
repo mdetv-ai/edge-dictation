@@ -270,7 +270,7 @@ SS_C2 = found(r"at most \d+ apart across each strip on every cross purlin \(\d+ 
 SS_JOINT = found(r"one row \d+ each side of a joint", CONN["strip"]["check"])
 SLIDE_DO = found(r"Drop the sleeve into the slot at the hole, then the bolt through it from the bay side, and do the nut up tight on the sleeve",
                  CONN["slide"]["access"])                                # setting a sliding bolt, phase 4
-PLUG = found(r"File any zinc runs off leg B within \d+ of the slot: a [\d.]+ plug must pass the whole slot", CONN["slide"]["check"])
+PLUG = found(r"Clean any coating runs off leg B within \d+ of the slot: a [\d.]+ plug must pass the whole slot", CONN["slide"]["check"])
 BTB_HOLD = found(r"hold both cleats tight to the web \(a helper pushes the far one with a block\)", CONN["nog-btb"]["check"])
 # bearing stiffeners at the front end: in C1 under each rail purlin web (phase 2), in each rail purlin's end over C1's web (phase 3)
 N_BSC, N_BSL = n("bsc"), n("bsl")
@@ -783,7 +783,7 @@ shop = ('Before you start: hold points, then the shop work.',
         f'and {n("xcs")} sliding cleats ({MK["xcs"]}, {CL_SLIDE_SIZE}, slotted), each {CL["H"]} long with leg A cut away above {CL_CUT:g}, and the '
         f'{n("slv")} sleeves ({MK["slv"]}), {SLEEVE_X["L"]:g} long with square ends. Finish the base plates now, before phase {PH_RIVNUT}: weld the runners, '
         f'check them straight, then stitch-weld the V rails and the end stops. Make the centring slugs for the slotted rivnuts. Every cut, holed or '
-        f'welded steel part is {GALV_HP}: {GALV_PARTS}. When the cleats come back, {PLUG[0].lower() + PLUG[1:]}.')
+        f'welded steel part is {GALV_HP}: {GALV_PARTS}. After you coat the cleats: {PLUG[0].lower() + PLUG[1:]}.')
 body = {
     1: f'Door line and centreline on the slab. Chalk the base edge purlin web lines at ±{BEP_Y}, x = {sp(X0)} to {sp(X1)}, with the diagonals between '
        f'their corners equal (about {DIAG}); then the cross purlin webs at x = {CP_XS}, and the top purlin web lines at y = {TOP_WEBS}. Mark all '

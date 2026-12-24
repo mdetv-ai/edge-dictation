@@ -2114,17 +2114,16 @@
     ]
    ],
    "do": [
-    "Deburr everything before it goes.",
+    "Deburr everything before you coat it.",
     "Nothing is galvanised. Coat the bare parts yourselves: A2, A3, A7 to A10, A12, A13, A15, A17, A18, the chequer plate and the pack plates.",
-    "Send the plates with their runners, rails and stops welded on.",
-    "When the cleats come back, file any zinc runs off leg B within 30 of the slot."
+    "Coat the plates with their runners, rails and stops already welded on.",
+    "After you coat the cleats, clean any runs off leg B within 30 of the slot."
    ],
    "check": [
     "A 27.5 plug passes the whole slot of every A3."
    ],
    "watch": [
-    "Weld before coating.",
-    "If you ever must: grind the coating back first, weld with extraction, touch up with zinc-rich paint."
+    "Weld before coating."
    ],
    "pic": {
     "iso": [
@@ -2160,7 +2159,7 @@
     ],
     "labels": [
      {
-      "text": "A3 leg B: file zinc runs off",
+      "text": "A3 leg B: clean coating runs off",
       "keys": [
        "xcs:^Cleat at C4 under L4 "
       ]
