@@ -6,7 +6,7 @@ S=/tmp/claude-0/s/075776515789/scratchpad
 R=/home/user/edge-dictation/oven-floor
 cd $R
 python3 plans.py .                       # plans.json, parts.js, cutting-list CSV, clash check
-python3 make_pdf.py                      # plan-set.html (13 sheets)
+python3 make_pdf.py                      # plan-set.html (14 sheets)
 node tools/printpdf.js plan-set.html oven-floor-plans.pdf    # -> the plan PDF, made easy for printers
 sh $S/sync.sh                            # viewer sources scratchpad -> repo
 (cd $S && python3 testpage.py)           # test3d.html for the renderers

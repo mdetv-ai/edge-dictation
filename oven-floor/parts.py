@@ -614,7 +614,7 @@ def build():
     # ------------------------------------------------------------ phase 7: pans, lane rails, cross rails, fillers, stops
     tongue = PAN_NOTCH["y"] - PANS[-1][0]
     st = STOP
-    db.T("pan", "S3–S8", "3 mm floor pan",
+    db.T("pan", "S3–S7", "3 mm floor pan",
          f"Laid loose. The edges beside the rails and at L3 and L4 lie on the purlin flanges; pans that meet there butt with a {PAN_BUTT} gap. Runs 2 to 4 stop at the cross rails; the two outer runs lap 50, "
          f"door-end piece on top, and turn up 80 at the wall; at each lap the upper piece's last 50 is notched {PAN_LAP_TRIM} in from the upstand. They lie on the wool and touch nothing sideways.", 7, "pan", unit="piece")
     db.T("pann", "S5a", "3 mm outer pan, notched at the front wall",
@@ -643,8 +643,8 @@ def build():
          f"A {FIL['L']} slice of the same welded V rail and base bar. It drops into the {2 * V_GAP} gap and stands on the cross rail, {V_GAP - FIL['L'] // 2} clear each end. In: before a rack rolls over the gap. Out: before the transfer car moves. Paint it a bright colour.", 7, "filler")
     db.T("filp", "F11", "M10 × 16 bolt and washer (filler peg)", f"Screwed down into a tapped hole in the filler; its end stands 4 out below and drops in the 12 hole in the cross rail. The head is the grip.", 7, "bolt")
     db.T("stop", "A10", f"End stop post, {st['a']} × {st['b']} × {st['t']} angle, {st['z1'] - st['z0']} long",
-         f"Stands on end behind each rail, its {st['a']} leg bolted flat to the purlin web's outer face, its {st['b']} leg across the wheel path. Below the pans the {st['b']} leg is cut away. Top {st['z1']}, at least 10 above the wheel axle. No weld.", 7, "plate")
-    db.T("stb", "F1", "M16 × 35 bolt, 2 washers, nut (end stop)", "Four a stop, through the angle and the purlin web, nuts inside the C. Fit the posts before the wool.", 7, "bolt")
+         f"Stands on end behind each rail, its {st['a']} leg bolted flat to the purlin web's outer face, its {st['b']} leg across the wheel path. Below the pans the {st['b']} leg is cut away. Top {st['z1']}, at least 10 above the wheel axle. No weld.", 5, "plate")
+    db.T("stb", "F1", "M16 × 35 bolt, 2 washers, nut (end stop)", "Four a stop, through the angle and the purlin web, nuts inside the C. Fit the posts before the wool.", 5, "bolt")
     xs_p = []
     a = PANX0
     while True:
@@ -1708,7 +1708,7 @@ def holds(db=None):
          f"grows and shrinks, up to about 10 kN along the oven, both ways every heat cycle, so the front wall stands in a 2.5 track (S12f) whose legs bear on "
          f"the panels, {Z_WALL_F - Z_WALL:.1f} higher than the side walls: OK? If not, RDM restrains the front wall for ±10 kN. The panel skins: what are they, "
          f"and may we screw into them? The side and rear walls slide 10 to 20 a cycle on their gaskets: OK? The floor is about {round(Z_PAN - REV_G_PAN)} "
-         f"higher than the last drawings: rail tops about {Z_V:.0f} above the packs, wall tops about {_sp(round(Z_WALL + WALL['H'] + SHIM, -1))} above the slab."),
+         f"higher than the first drawings RDM saw: rail tops about {Z_V:.0f} above the packs, wall tops about {_sp(round(Z_WALL + WALL['H'] + SHIM, -1))} above the slab."),
         (H["square"], "frame square and level, before phase 4",
          f"Before any strip goes down, because after that the packs and the leg A bolts are out of reach. Square: the two diagonals between the web backs "
          f"of the base edge purlins at their ends (x = {_sp(X0)} and {_sp(X1)}, y = ±{_sp(BEP_W)}), equal within {SQUARE_TOL}, about {_sp(round(diag))} each. Set them "
@@ -1726,7 +1726,7 @@ def holds(db=None):
          f"Gasket rated 550 °C or more. Rail bolt threadlocker rated 230 °C or more. M16 × {BOLT_L} galv bolts, grade 4.6 or 8.8, with normal nuts. "
          f"F3c 12-24 × {NS_L} hex with a #5 point. Rockwool slab thickness tolerance −1/+3 (EN 13162 T5) or tighter. Pack plates of {plates} by thickness "
          "from the slab survey, plus 15 %. Every cut, holed or welded steel part (angles, flats, plates, rails, stops, covers and pack "
-         "plates) is left bare by the supplier, not galvanised: you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more."),
+         "plates) comes bare, not galvanised: you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more."),
         (H["rack"], f"first rack, before the roll test in phase {next(i + 1 for i, p in enumerate(PHASES) if 'roll test' in p)}",
          f"No rack goes on the rails until the booth floor's rails are joined and have their own end stops; until then bar off the apron front (a temporary rail stop needs the "
          f"engineer). The corner covers are on. A step onto the apron, about {apron:.0f} above the slab (3 risers of about "
