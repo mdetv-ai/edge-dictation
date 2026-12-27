@@ -995,7 +995,7 @@
     ]
    ],
    "do": [
-    "Stand one on end behind each rail: on L5 and on L6.",
+    "Stand one on end behind each rail: on L4 and on L3.",
     "Its 150 leg goes flat on the purlin web's outer face, front face at x = 10 800, top at 558 (118 above the purlin).",
     "The 75 leg points <b>over the purlin</b>, square across the wheel path.",
     "Mark the four holes from the end stop and drill them 18 in the web.",
@@ -1011,18 +1011,18 @@
     "cam": {
      "target": [
       10860,
-      1150,
+      -1150,
       440
      ],
-     "az": 215,
+     "az": 145,
      "el": 24,
      "d": 900
     },
     "labels": [
      {
-      "text": "A10 end stop on L6",
+      "text": "A10 end stop on L3",
       "keys": [
-       "stop:L6"
+       "stop:L3"
       ]
      },
      {
@@ -1032,7 +1032,7 @@
       ]
      }
     ],
-    "caption": "The end stop on L6, from the web side."
+    "caption": "The end stop on L3, from the web side."
    },
    "insets": [
     {
@@ -1043,24 +1043,24 @@
      "cam": {
       "target": [
        10860,
-       690,
+       -690,
        440
       ],
-      "az": 205,
+      "az": 155,
       "el": 30,
       "d": 2000
      },
      "labels": [
       {
-       "text": "L5, V rail line",
+       "text": "L4, V rail line",
        "keys": [
-        "stop:L5"
+        "stop:L4"
        ]
       },
       {
-       "text": "L6, flat rail line",
+       "text": "L3, flat rail line",
        "keys": [
-        "stop:L6"
+        "stop:L3"
        ]
       }
      ],

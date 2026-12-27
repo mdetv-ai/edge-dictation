@@ -37,7 +37,7 @@
     "Write down your racks: V wheels one side, flanged flat wheels the other, 1 000 apart; loads, wheel OD, groove depth, flange width; rack mass, push speed.",
     "Find how close two wheels on one rail can come. Two racks back to back count.",
     "Get RDM's side wall line: the wall purlin webs (y = ±1 950) go under the walls' outside face (|y| 1 900 to 1 950).",
-    "Your booth floor's oven lane carries on these two rails, V rail at y = 200, flat rail at y = 1 200, from x = −700: tops level within 1, a 12 gap. V rail top about 480, flat top 468 above the datum.",
+    "Your booth floor's oven lane carries on these two rails, V rail 200 and flat rail 1 200 to the right of the centreline, looking in, from x = −700: tops level within 1, a 12 gap. V rail top about 480, flat top 468 above the datum.",
     "Send it all to the engineer, with the slab survey from phase 0: they accept the slab, limit the wheel loads, or order pads. <b>Roll and punch nothing but the first pieces (step M5) until they sign off.</b>"
    ],
    "check": [
@@ -113,7 +113,7 @@
       "text": "Your booth rails meet the apron rails",
       "at": [
        -700,
-       200,
+       -200,
        480
       ]
      }
@@ -283,7 +283,7 @@
       "text": "A4 rail purlins: off your coil",
       "at": [
        8000,
-       -1160,
+       230,
        440
       ]
      },
@@ -308,7 +308,7 @@
      {
       "text": "A10 end stops",
       "keys": [
-       "stop:L6"
+       "stop:L3"
       ]
      }
     ],
@@ -1157,10 +1157,10 @@
     "cam": {
      "target": [
       10590,
-      225,
+      -225,
       460
      ],
-     "az": 140,
+     "az": 220,
      "el": 36,
      "d": 600
     },
@@ -1172,7 +1172,7 @@
       "text": "A9 V rail, apex up",
       "at": [
        10560,
-       200,
+       -200,
        480
       ]
      },
@@ -1186,7 +1186,7 @@
       "text": "A8 bar",
       "at": [
        10540,
-       268,
+       -268,
        455
       ]
      },
@@ -1194,7 +1194,7 @@
       "text": "17 × 30 slot",
       "at": [
        10740,
-       240,
+       -240,
        455
       ]
      }
@@ -1270,10 +1270,10 @@
     "cam": {
      "target": [
       2720,
-      1200,
+      -1200,
       460
      ],
-     "az": 215,
+     "az": 145,
      "el": 30,
      "d": 520
     },
@@ -1286,7 +1286,7 @@
       "text": "A19 flat rail, 50 × 10",
       "at": [
        2800,
-       1180,
+       -1180,
        468
       ]
      },
@@ -1294,7 +1294,7 @@
       "text": "A21 channel, legs down",
       "at": [
        2621,
-       1210,
+       -1210,
        456.5
       ]
      },
@@ -1302,7 +1302,7 @@
       "text": "F10 head flush",
       "at": [
        2670,
-       1210,
+       -1210,
        468
       ]
      }
@@ -1311,7 +1311,7 @@
    },
    "insets": [
     {
-     "diagram": "dwg:flat@1122,-500,150,112",
+     "diagram": "dwg:flat@-1272,-500,150,112",
      "caption": "Cut through a bolt (sheet 07)."
     },
     {
@@ -1346,7 +1346,7 @@
     ]
    ],
    "do": [
-    "Cross rails: eleven countersunk M6 holes, 18 either side of the middle in turn, 110, 260, 410, 560, 710, 1 160, 1 610, 1 760, 1 910, 2 060 and 2 210 from the y = −1 160 end. The sixth round 6.6, the rest 6.6 × 12 slots. Countersink so the heads sit flush or just below.",
+    "Cross rails: eleven countersunk M6 holes, 18 either side of the middle in turn, 110, 260, 410, 560, 710, 1 160, 1 610, 1 760, 1 910, 2 060 and 2 210 from the y = 1 160 end. The sixth round 6.6, the rest 6.6 × 12 slots. Countersink so the heads sit flush or just below.",
     "Take the sharp edges off both long sides and the ends.",
     "Keep the V rail angle offcut: the transfer car's pack cuts its four filler tops, 62 long, from it.",
     "End stops: cut two 246 long. Four 18 holes in the 150 leg, 35 and 115 from the heel, 33 and 93 up. Cut the 75 leg away for the bottom 134."
@@ -1400,13 +1400,13 @@
    },
    "insets": [
     {
-     "diagram": "dwg:fab@1322,556,310,160",
+     "diagram": "dwg:fab@1312,542,324,180",
      "caption": "A10 end stop (sheet 08)."
     },
     {
      "diagram": "dwg:fab2@-30,40,1500,190",
      "w": 2,
-     "caption": "A20: hole centres from the y = −1 160 end (sheet 14)."
+     "caption": "A20: hole centres from the y = 1 160 end (sheet 14)."
     }
    ],
    "ins_h": 50,
@@ -1539,7 +1539,7 @@
     ]
    ],
    "do": [
-    "Outer pan blanks about 742 wide (B1 side), 739 (B2 side).",
+    "Outer pan blanks about 739 wide (B1 side), 742 (B2 side).",
     "S4-3 and S7-3: notch 156 along × 18 in for the end stop, starting 929 from the front end, in the rail-side edge.",
     "S5, S5a: notch the rear corner 50 × 85 at the upstand edge (once folded, 50 along by 10 in).",
     "S5a: notch the door end 205 along, 477 in, R10 corner.",
@@ -1588,11 +1588,11 @@
       ],
       "b": [
        -145,
-       -1225,
+       -1228,
        444
       ],
       "style": "dim",
-      "text": "265 tongue"
+      "text": "262 tongue"
      },
      {
       "a": [
@@ -1617,7 +1617,7 @@
       ]
      }
     ],
-    "caption": "S5a folded, door end, B1 side: the notch leaves a 265 tongue (262 on the B2 side); the upstand starts 205 back."
+    "caption": "S5a folded, door end, B1 side: the notch leaves a 262 tongue (265 on the B2 side); the upstand starts 205 back."
    },
    "insets": [
     {
@@ -1827,13 +1827,13 @@
       {
        "text": "S9b threshold cover",
        "keys": [
-        "tcv:left"
+        "tcv:right"
        ]
       },
       {
        "text": "S9a corner cover",
        "keys": [
-        "cpc:left"
+        "cpc:right"
        ]
       },
       {
@@ -1845,13 +1845,13 @@
       {
        "text": "S12f front track",
        "keys": [
-        "trkf:left"
+        "trkf:right"
        ]
       },
       {
        "text": "S12 side track",
        "keys": [
-        "trk:left, x 0 "
+        "trk:right, x 0 "
        ]
       }
      ],
@@ -1860,11 +1860,11 @@
     },
     {
      "iso": [
-      "trk:left, x 0 ",
+      "trk:right, x 0 ",
       "wp:^L2 "
      ],
      "new": [
-      "trk:left, x 0 "
+      "trk:right, x 0 "
      ],
      "cam": {
       "target": [

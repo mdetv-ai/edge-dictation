@@ -366,9 +366,9 @@ _shm = lambda pre: [r[0] for r in _S["SHEET"] if str(r[2]).startswith(pre)]
 PM_OUT = [r[0] for r in _S["SHEET"] if r[0].startswith(("S5", "S6"))]                    # the outer runs: S5, S5a, S6
 PM_LAP = [m for m in PM_OUT if "(lap)" in next(r[2] for r in _S["SHEET"] if r[0] == m)]   # notched for the lap: S5, S5a
 PAN_W = [round(b - a) for a, b in PANS]                      # flat widths, run 1 to run 5
-TONGUE = [PAN_NOTCH["y"] - abs(PANS[0][1]), PAN_NOTCH["y"] - PANS[-1][0]]   # S5a tongues, left and right
-BLANK = [w_ + PAN_UP - parts.BEND_DED for w_ in (PAN_W[0], PAN_W[-1])]           # outer pan blank before folding
-LAP_NOTCH = round(BLANK[0] - (PAN_W[0] - PAN_LAP_TRIM))  # outer lap notch across the blank (50 along)
+TONGUE = [PAN_NOTCH["y"] - PANS[-1][0], PAN_NOTCH["y"] - abs(PANS[0][1])]   # S5a tongues, left and right looking in
+BLANK = [w_ + PAN_UP - parts.BEND_DED for w_ in (PAN_W[-1], PAN_W[0])]           # outer pan blank before folding
+LAP_NOTCH = round(BLANK[0] - (PAN_W[-1] - PAN_LAP_TRIM))  # outer lap notch across the blank (50 along)
 S5A_ALONG, S5A_ACROSS = PAN_NOTCH["x"] - PANX0, round(BLANK[0] - TONGUE[0])
 ON_FLANGE = XT + PB - PANX0                                 # pans onto the front closer's top flange
 APEX = Z_V - Z_PLT
@@ -386,7 +386,7 @@ CHQ_SIZES = xx([r for r in _S["SHEET"] if r[0] == "S9"][0][2])
 _PAST = [c for c in parts.CONNS if c.get("past") is not None]
 MINPAST = min(c["past"] for c in _PAST)
 MINNAME = [c for c in _PAST if c["past"] == MINPAST][0]["name"]
-RACKGROW = round(HOT * (VR[1] - VR[0]), 1)
+RACKGROW = round(HOT * abs(VR[1] - VR[0]), 1)
 _riv = re.search(r"Rivnuts set at the end of phase (\d+)", _CONN["baseplate"]["access"])
 RIVNUT_PH = int(_riv.group(1)) if _riv else TPH["lp"]       # the rivnuts go in once the rail purlins are down, before the strips
 TC = TCOVER                                                 # threshold covers
@@ -456,7 +456,7 @@ EPS_STEP = parts.EPS_X[1] - parts.EPS_X[0]
 CRAWL_PH = next((ph for ph, t in SITE if "crawl board" in t), None)
 
 # ------------------------------------------------------------------ the 3D views (stages_h.json)
-OVER = ((4300, 0, 200), 140, 27, 14500)                       # one camera for every stage overview and the cover
+OVER = ((4300, 0, 200), 220, 27, 14500)                       # one camera for every stage overview and the cover
 _x4, _w4 = CPX[3], LONG[ROLE["rail"][1]][0]                   # C4, at rail purlin L4
 _xs4 = xbolt(3)
 _xr = V_BOLTS[1][1]                                           # a slotted V rail bolt
@@ -466,7 +466,7 @@ _xn = CPX[STRIP_JOINT_CPS[0]] - 60
 _fxc = [c for l, c in _FX if l.startswith(f"{LN(ROLE['rail'][1])} screwed down to {CN(1)} ")]   # the two screws at C2 on the −200 rail purlin
 _fx = (sum(c[1] for c in _fxc) / len(_fxc), sum(c[2] for c in _fxc) / len(_fxc))
 CLOSE = [  # id, stage, target, az, el, d, caption, extra
-    ("p1b", 1, (_x4 + 40, -BEP_W + 40, 110), 55, 18, 560, f"{CN(3)} at the left edge: the edge bracket, {w(len(EB_UP))} {BOLT.split(' ×')[0]} through each purlin.", dict(tint=.25)),
+    ("p1b", 1, (_x4 + 40, -BEP_W + 40, 110), 55, 18, 560, f"{CN(3)} at the right-hand edge, looking in: the edge bracket, {w(len(EB_UP))} {BOLT.split(' ×')[0]} through each purlin.", dict(tint=.25)),
     ("p1c", 1, (-300, -1500, 0), 215, 32, 1900, "Cross purlins hidden: the packs (red), centred where the web lines cross, and under the base edge purlin on the same web lines.", dict(tint=.15, hideT=["cp"], hi="shim")),
     ("p2b", 2, (_x4 + 40, _w4 + 20, Z_C - 30), 45, 30, 650, f"{CN(3)} at the y = {sp(_w4)} rail line: leg A bolted to the cross purlin, leg B up.", {}),
     ("p2c", 2, (CPX[0] - 20, RAILY[2] + 15, 105), 205, 16, 620, f"{CN(0)} from the front at the y = {sp(RAILY[2])} rail line: a bearing stiffener ({MK['bsc']}, red) standing inside it, under the rail purlin web line.", dict(hi="bsc")),
@@ -478,19 +478,19 @@ CLOSE = [  # id, stage, target, az, el, d, caption, extra
     ("p4d", 4, (_fx[0], _fx[1], Z_S + 10), -110, 58, 430, f"Fixed crossing at {CN(1)}, the top purlin cut off above its bolt: the bolt through leg B and the two screws (red) down through both flanges.", dict(cz=Z_S + 80, hi="fxs")),
     ("p4e", 4, (_xs4, _w4 - 10, Z_HB), 170, 12, 420, f"Sliding crossing at {CN(3)}, cut through the bolt: the sleeve (red) in the slot, standing on the purlin web.", dict(cx=_xs4, hi="slv")),
     ("p5b", 5, (40, -1235, Z_S + 110), 215, 45, 620, f"Top flanges cut away: the x = {sp(X_NF)} noggin coped past the lips of {LN(ROLE['rail'][0])}, and its cleat.", dict(cz=Z_P - 30, hi="ncl")),
-    ("p5c", 5, (XT, -1500, Z_S + 110), 215, 30, 1700, f"Left front corner: the front closer (x = {sp(XT)}) and the noggin under the front wall.", {}),
+    ("p5c", 5, (XT, -1500, Z_S + 110), 215, 30, 1700, f"Right front corner, looking in: the front closer (x = {sp(XT)}) and the noggin under the front wall.", {}),
     ("p6b", 6, (2500, -600, Z_ST + 80), 200, 22, 1300, f"Cut across the floor: soft roll inside each C; slab {SLAB['T']} then {SLAB2['T']} on the strips, flush with the purlin tops.", dict(cx=2500)),
-    ("p7b", 7, (_xr, 225, Z_P + 16), 165, 18, 420, "The V rail, cut through a slotted bolt: rivnut, packer strips, sleeve (red), base bar, washer. The pans lie on the purlin flange both sides.", dict(cx=_xr, hi="rns")),
-    ("p7c", 7, (_xf, 1200, Z_P + 6), 200, 14, 330, "The flat rail, cut through a bolt: folded channel, flat bar, bolt head flush.", dict(cx=_xf)),
-    ("p7e", 7, (XR_X[0], 215, Z_P + 20), 215, 38, 620, "A cross rail for the transfer car, through the gap in the V rail. The car's own filler, not shown, stands in the gap.", dict(hi="xr", tint=.2)),
+    ("p7b", 7, (_xr, -225, Z_P + 16), -165, 18, 420, "The V rail, cut through a slotted bolt: rivnut, packer strips, sleeve (red), base bar, washer. The pans lie on the purlin flange both sides.", dict(cx=_xr, hi="rns")),
+    ("p7c", 7, (_xf, -1200, Z_P + 6), -200, 14, 330, "The flat rail, cut through a bolt: folded channel, flat bar, bolt head flush.", dict(cx=_xf)),
+    ("p7e", 7, (XR_X[0], -215, Z_P + 20), -215, 38, 620, "A cross rail for the transfer car, through the gap in the V rail. The car's own filler, not shown, stands in the gap.", dict(hi="xr", tint=.2)),
     ("p7d", 7, ((TC["x0"] + TC["x1"]) / 2, -(TC["y0"] + TC["y1"]) / 2, Z_P), 215, 45, 1300, f"Beside the doors: the threshold cover ({MK['tcv']}, red), chequer plate, 3 above the apron plates, on the front closer and the wall purlin, over the wool.", dict(hi="tcv")),
-    ("p8b", 8, (-400, 0, Z_P + 4), 145, 38, 1650, "The apron: the V rail and the flat rail carried out in front of the doors, with 3 mm plates between and beside them.", dict(tint=.5)),
-    ("p8c", 8, (4, 200, Z_V - 27), 205, 40, 620, "Door line: the square gap between the apron rail and the oven's rail.", {}),
+    ("p8b", 8, (-400, 0, Z_P + 4), -145, 38, 1650, "The apron: the V rail and the flat rail carried out in front of the doors, with 3 mm plates between and beside them.", dict(tint=.5)),
+    ("p8c", 8, (4, -200, Z_V - 27), -205, 40, 620, "Door line: the square gap between the apron rail and the oven's rail.", {}),
     ("p8d", 8, ((CC["x0"] + CC["x1"]) / 2, (CC["y0"] + CC["y1"]) / 2, Z_C), 210, 40, 1700, f"Beside the apron: the corner cover ({MK['cpc']}, red), a step down at cross purlin level, on {CN(0)}, the base edge purlin and its ledge.", dict(hi="cpc")),
-    ("p9b", 9, (3000, 2030, 300), 205, 18, 1150, "Cut across the right edge, outer insulation hidden: the side flashing (red) over the open sides of the edge purlin and the base edge purlin; the wall panel in its track on the wall purlin.", dict(cx=3000, hideT=["outer"], hi="fls")),
+    ("p9b", 9, (3000, 2030, 300), 205, 18, 1150, "Cut across the left-hand edge, outer insulation hidden: the side flashing (red) over the open sides of the edge purlin and the base edge purlin; the wall panel in its track on the wall purlin.", dict(cx=3000, hideT=["outer"], hi="fls")),
     ("p9c", 9, (30, 1640, Z_P + 11), 18, 30, 900, "Inside the front corner: the notched pan, the front and side tracks.", dict(tint=.05)),
     ("p9d", 9, (25, TRACK_F["sy"][0], Z_P + 10), 80, 14, 520, f"Cut along the front wall at a base screw: the {TRACK_F['t']:g} track ({MK['trkf']}) on the x = 0 noggin, a wafer screw (red) into the noggin flange, the panel on its gasket.", dict(cy=TRACK_F["sy"][0], hi="tsfa", tint=.05)),
-    ("dcs", 7, (STOP["x"] + 30, 1200, Z_P + 30), 215, 25, 720, f"End stop at x = {sp(STOP['x'])}, standing behind the rail, bolted to the purlin web.", dict(tint=0)),
+    ("dcs", 7, (STOP["x"] + 30, -1200, Z_P + 30), -215, 25, 720, f"End stop at x = {sp(STOP['x'])}, standing behind the rail, bolted to the purlin web.", dict(tint=0)),
 ]
 CAPTION = {v[0]: v[6] for v in CLOSE}
 
@@ -857,7 +857,7 @@ page("Oven floor platform", nb(f"""
     <div class="eyebrow">Construction manual · floor only · rev {REV}</div>
     <h1>Oven floor platform</h1>
     <p class="lede">Step-by-step build of the insulated floor for the RDM box oven, run at {T_RUN}&nbsp;°C. It goes with the {len(SHEETS)}-sheet A3 plan set (rev {REV}), the cutting list and the 3D model. Every mark in this manual ({MK['cp']}, {MK['strip']}, {MK['ecb']} …) is a line on the cutting list, and every quantity is counted from the 3D model of the floor.</p>
-    <p class="lede"><b>New in rev {REV}:</b> the fillers for the four gaps in the V rail now ride on the transfer car (car pack, rev D), so the loose fillers, their pegs, the peg holes and the hooks are gone, and the order of work is the car's. One flat rail joint moved 20. The rest is as rev L. Page {pg("changes")} lists the changes.</p>
+    <p class="lede"><b>New in rev {REV}:</b> the V rail and the flat rail are now on the <b>right-hand side, looking in through the oven door</b>, in line with the booth's oven lane. Revs L and M had them on the left. The frame, the folded brackets and every height are as rev M; the rails, pans, apron plates and end stops change sides. Page {pg("changes")} lists the changes.</p>
     <h3>The build, bottom to top</h3>
     <table class="stack">
       <tr><td>7</td><td>Floor pans {PAN_T}&nbsp;mm, lying on the wool, + the V rail, the flat rail and four cross rails for the transfer car</td><td>pans {Z_PAN:g}<br>flat rail {Z_F:g}<br>V rail about {Z_V:.0f}</td></tr>
@@ -882,11 +882,14 @@ else:
                 "and checks the oven walls and the outer insulation against the floor top.")
 UP = round(Z_PAN - parts.REV_G_PAN)
 CHANGES = [
+    f"<b>The rails are on the right (rev {REV}).</b> Looking in through the oven door, the V rail is {V_LANE} right of the centreline, on L4, and the flat rail {sp(F_LANE)} right, on L3. The cross rails, end stops, pans, apron plates and the slab cuts round the end stops go with them. The purlins, noggins, cleats and folded brackets have not changed.",
+    f"<b>Mind the signs.</b> In these drawings y grows to the left looking in, so the rails are at y = {sp(V_LINE)} and {sp(F_LINE)}. The booth's and the transfer car's packs count y to the right: their +{V_LANE} and +{sp(F_LANE)} are the same two lines.",
+    f"<b>The end stop posts</b> ({MK['stop']}) are the other hand from the rev M sheets: heel on the right, seen from the outside of the 150 leg. The A10 bracket file already shows them this way.",
     f"<b>One V rail and one flat rail.</b> The V rail stands at y = {sp(V_LINE)}, the flat rail at y = {sp(F_LINE)}, in line with the booth floor's oven lane. Nothing beside the flat rail stands higher than the pans, so the racks' wheel flanges pass.",
     f"<b>Four cross rails</b> ({MK['xr']}) at x = {', '.join(sp(x) for x in XR_X)} for the transfer car. The V rail has a {2 * V_GAP} gap at each.",
     f"<b>No loose fillers.</b> The transfer car (its pack, rev D) carries hinged fillers that drop into those gaps by themselves. The loose fillers A22, pegs F11, peg holes and hooks of rev L are gone.",
     f"<b>The first flat rail joint</b> is at x = {sp(F_SEGS[0][1])} to {sp(F_SEGS[1][0])}, 20 further in than rev L, so the car's filler slides over solid bar and not along the gap.",
-    f"<b>Rail purlin webs are {RAIL_IN} inside the rail lines</b> (y = ±{V_LINE - RAIL_IN} and ±{sp(F_LINE - RAIL_IN)}), so each rail sits on the flat of the purlin's top flange.",
+    f"<b>Rail purlin webs are {RAIL_IN} inside the rail lines</b> (y = ±{V_LANE - RAIL_IN} and ±{sp(F_LANE - RAIL_IN)}), so each rail sits on the flat of the purlin's top flange.",
     f"<b>End stops</b> ({MK['stop']}) are bolted to the purlin webs, not welded: 150 × 75 × 10 angle from the booth's spare bar.",
     f"<b>Made in-house:</b> every cleat, bracket and stiffener is folded from your 3 mm strip, and the pans, apron plates and corner covers are your 3 mm sheet. The pan cover strips are gone.",
     f"<b>One section for the whole frame:</b> {ROLLED}, rolled and punched from your {GIRTH} × {PT:g} coil: {NCP} cross purlins ({MK['cp']}), {w(n('bep'))} base edge purlins ({MK['bep']}), {w(n('lp'))} rail purlins ({MK['lp']}), {w(n('wp'))} wall purlins ({MK['wp']}), {w(n('ep'))} edge purlins ({MK['ep']}) and the noggins ({MK['nog']}).",
@@ -982,7 +985,7 @@ DCIMG = (f'<div class="dcimgs"><figure>{img("p4d", 900)}<figcaption>Fixed crossi
          f'<figure>{img("dcs", 900)}<figcaption>End stop bolted to the purlin web.</figcaption></figure></div>')
 HOLD_INTRO = nb(f"<p>Stop at each one until it is cleared. The engineer's is last; each one is printed again where it falls.</p>")
 dc_first, dc_last = flow(
-    [H3(f"Changed in rev L and rev {REV}")] + LIST(CHANGES) + [BREAK(),
+    [H3(f"Changed in revs L, M and {REV}")] + LIST(CHANGES) + [BREAK(),
      H3("How the floor stays put"), U(f'<div class="plan">{_plan}</div>{KEY}', lambda wd: _plan_h + 10.5), U(DCIMG, lambda wd: 42)]
     + LIST(STAY, "dots", cont="How the floor stays put, continued")
     + [H3("Checked and fine")] + LIST(CHECKED, "dots", cont="Checked and fine, continued")
@@ -996,9 +999,9 @@ if PAGE_OF.get("open", 0) > dc_first + 2:
 # ------------------------------------------------------------------ before you start
 POS = [
     f"<b>x</b>: along the oven, from the <b>door line</b> (the outside face of the front wall panel). Positive goes into the oven. The frame runs from x = {sp(X0)} to {sp(X1)}.",
-    f"<b>y</b>: across, from the oven <b>centreline</b>. The platform runs from y = {sp(-EDGE)} to +{sp(EDGE)}.",
+    f"<b>y</b>: across, from the oven <b>centreline</b>. The platform runs from y = {sp(-EDGE)} to +{sp(EDGE)}. Looking in through the door, <b>minus y is on the right</b>: that is the rail side.",
     f"<b>Heights</b>: from the underside of the cross purlins, which sit on steel packs ({SHIM} mm at the datum spot, {PACK_LO} to {PACK_HI} elsewhere).",
-    f"<b>C1 … C{NCP}</b> are the cross purlins from the front. <b>L1 … L{len(LONG)}</b> are the top purlins from y −: {LNAMES['edge']} edge, {LNAMES['wall']} wall, {LNAMES['rail']} rail purlins.",
+    f"<b>C1 … C{NCP}</b> are the cross purlins from the front. <b>L1 … L{len(LONG)}</b> are the top purlins from the right to the left, looking in (from y −): {LNAMES['edge']} edge, {LNAMES['wall']} wall, {LNAMES['rail']} rail purlins.",
 ]
 TOL = [("Frame level (cross purlin tops)", f"±{LEVEL_TOL} over {LEN_M}"),
        ("Frame square (diagonals)", f"within {SQUARE_TOL} of each other"),
@@ -1009,7 +1012,7 @@ TOL = [("Frame level (cross purlin tops)", f"±{LEVEL_TOL} over {LEN_M}"),
        (f"Sliding cleat bolt, at {BOLT_T}&nbsp;°C", f"about {HEEL} from the heel end of its slot"),
        ("Rockwool top", f"{RASP + ' below the purlin tops, ' if RASP else ''}never proud"),
        ("Rail straightness", "±1 in any 3 m"),
-       ("Rail gauge (pair)", f"{sp(VR[1] - VR[0])} ±2"),
+       ("Rail gauge (pair)", f"{sp(abs(VR[1] - VR[0]))} ±2"),
        ("Flat rail top below the V rail apex", f"{Z_V - Z_F:.0f} ±1"),
        (f"V rail bolt sleeve in its slot, at {BOLT_T}&nbsp;°C", "±1 of centre")]
 SAFETY = [
@@ -1309,8 +1312,8 @@ phase(2, ["p2", "p2b", "p2c"],
 
 # phase 3: the top purlins go down against leg B, not bolted yet; the rivnuts go in at the end, before the strips
 RIV_STEPS = [
-    f"<b>Rivnuts, now, before the strips and the soft roll.</b> Finish the rails first (V rail welded to its base bar, flat rail drilled and countersunk), so each template is the finished rail. Set each one on its purlin where it goes for good, its rail line {RAIL_IN} in from the web's outer face: V rail at y = {sp(V_LINE)} on two packer strips, pieces at x = {', '.join(f'{sp(a)} to {sp(b)}' for a, b in V_SEGS)}; flat rail at y = {sp(F_LINE)} on its channel, pieces at x = {', '.join(f'{sp(a)} to {sp(b)}' for a, b in F_SEGS)}; both apron rails from x = {sp(COLD0)}. Clamp them.",
-    f"Mark each round hole with a transfer punch and each slot through a centring slug that fills it. Write the line and the end on the rail (say L5 door end), lift it off, pilot, drill {FIX_HOLE} and set the M10 steel rivnuts in the purlin's top flange: {n('rn', 'rns', 'rnc', 'frb', 'frbc')} in all."]
+    f"<b>Rivnuts, now, before the strips and the soft roll.</b> Finish the rails first (V rail welded to its base bar, flat rail drilled and countersunk), so each template is the finished rail. Set each one on its purlin where it goes for good, its rail line {RAIL_IN} in from the web's outer face: V rail on L4, at y = {sp(V_LINE)}, on two packer strips, pieces at x = {', '.join(f'{sp(a)} to {sp(b)}' for a, b in V_SEGS)}; flat rail on L3, at y = {sp(F_LINE)}, on its channel, pieces at x = {', '.join(f'{sp(a)} to {sp(b)}' for a, b in F_SEGS)}; both apron rails from x = {sp(COLD0)}. Clamp them.",
+    f"Mark each round hole with a transfer punch and each slot through a centring slug that fills it. Write the line and the end on the rail (say L4 door end), lift it off, pilot, drill {FIX_HOLE} and set the M10 steel rivnuts in the purlin's top flange: {n('rn', 'rns', 'rnc', 'frb', 'frbc')} in all."]
 phase(3, ["p3", "p3b", "p3d"],
       [f"<b>Shop: roll and punch the top purlins.</b> {w(n('lp')).capitalize()} rail purlins ({MK['lp']}), {sp(cut(MK['lp']))}, holes from the front end: {runs(RAIL_HOLES)}. {w(n('wp')).capitalize()} wall purlins ({MK['wp']}), {sp(cut(MK['wp']))}: {runs(WALL_HOLES)}. {w(n('ep')).capitalize()} edge purlins ({MK['ep']}), {sp(cut(MK['ep']))}, no holes. Paint FRONT on the front end of every {MK['lp']} and {MK['wp']} as it comes off.",
        f"<b>Bearing stiffeners</b> ({MK['bsl']}), on the bench. Lay each rail purlin on edge as it will lie, FRONT end toward you ({LN(ROLE['rail'][0])} and {LN(ROLE['rail'][1])} open to your right, {LN(ROLE['rail'][2])} and {LN(ROLE['rail'][3])} to your left): the flange on the bench is its underside. Write its line by FRONT, then slide a stiffener into its front end, the standing leg's back face {BEAR_END} from the front end, the flat leg on the web running back toward {CN(1)}. Tap it tight between the flanges. "
@@ -1394,9 +1397,9 @@ phase(7, ["p7", "p7b"],
        f"<b>Shop, flat rail:</b> {FRW} × {FRT} flat with five holes {F_BOLT_DX} apart, {FRW / 2 + F_BOLT_Y:g} in from the web-side edge: the middle one round 11, the rest {F_SLOT[1]} × {F_SLOT[0]} slots, countersunk 20 (on the slots at three centres 4 apart, so the head can slide). Fold its channel from {FPK['t']} strip, {FPK['w']} wide × {FPK['h']} high, with the same holes, not countersunk, {F_BOLT_Y - FPK['y0']} in from the web-side edge.",
        f"<b>Shop, cross rails:</b> drill the four cross rails to sheet 14: eleven M6 countersunk holes each. Coat all the rails yourselves. Keep the V rail angle offcut: the transfer car's pack makes its four filler tops from it, {CARFIL['L']} long.",
        f"<b>Cross rails</b>: lay each on its row of three noggins, centred on x = {', '.join(sp(x) for x in XR_X)}, y = {sp(XR['y0'])} to {sp(XR['y1'])}. Mark, drill and set the M6 countersunk rivnuts in the noggin flanges, then screw down, heads flush, threadlocker on all. The screw at y = 0 goes tight. Nip up the ten slotted ones, then back them off a quarter turn.",
-       f"<b>Pans</b>: lay them loose in the {w(len(PANS))} runs, x = {sp(PANX0)} to {sp(PANX1)}. Runs 2, 3 and 4 ({', '.join(str(v) for v in PAN_W[1:4])} wide) are five pieces each: {', '.join(f'{sp(a)} → {sp(b)}' for a, b in PAN_X)}, stopping {33 - XR['w'] // 2} clear of each cross rail; the rear pieces of runs 3 and 4 are notched round the end stops. The two outer runs ({PAN_W[0]} and {PAN_W[-1]} + {PAN_UP} upstand at the wall) are {', '.join(f'{sp(a)} → {sp(b)}' for a, b in PAN_XO)}, lapped {PAN_LAP}, door-end piece on top. The long edges lie on the purlin flanges, with a {PAN_BUTT} gap over L3 and L4.",
+       f"<b>Pans</b>: lay them loose in the {w(len(PANS))} runs, x = {sp(PANX0)} to {sp(PANX1)}. Runs 2, 3 and 4 ({', '.join(str(v) for v in PAN_W[1:4])} wide) are five pieces each: {', '.join(f'{sp(a)} → {sp(b)}' for a, b in PAN_X)}, stopping {33 - XR['w'] // 2} clear of each cross rail; the rear pieces of runs 2 and 3 are notched round the end stops. Run 1 is on the right, looking in. The two outer runs ({PAN_W[0]} and {PAN_W[-1]} + {PAN_UP} upstand at the wall) are {', '.join(f'{sp(a)} → {sp(b)}' for a, b in PAN_XO)}, lapped {PAN_LAP}, door-end piece on top. The long edges lie on the purlin flanges, with a {PAN_BUTT} gap over L5 and L6.",
        f"On the outer runs, notch the rear corner of each {', '.join(PM_LAP[:-1])} and {PM_LAP[-1]} {PAN_LAP} along by {PAN_LAP_TRIM} in from the upstand face, through upstand, bend and flat ({PAN_LAP} × {LAP_NOTCH} on the flat blank, before folding). Its flat then lies inside the upstand of the piece below.",
-       f"The first outer pieces are the notched {MK['pann']}, one left and one right: no pan at x &lt; {PAN_NOTCH['x']} beyond |y| {sp(PAN_NOTCH['y'])}, so the front wall stands on the noggin. On the flat blanks (about {BLANK[0]:.0f} left and {BLANK[1]:.0f} right) the notch is {S5A_ALONG:g} along by {S5A_ACROSS} across from the upstand edge, R10 inside corner, cut before folding. The tongues left are {TONGUE[0]:g} and {TONGUE[1]:g}.",
+       f"The first outer pieces are the notched {MK['pann']}, one left and one right (looking in): no pan at x &lt; {PAN_NOTCH['x']} beyond |y| {sp(PAN_NOTCH['y'])}, so the front wall stands on the noggin. On the flat blanks (about {BLANK[0]:.0f} left and {BLANK[1]:.0f} right) the notch is {S5A_ALONG:g} along by {S5A_ACROSS} across from the upstand edge, R10 inside corner, cut before folding. The tongues left are {TONGUE[0]:g} and {TONGUE[1]:g}.",
        f"<b>V rail down</b>: packers over the rivnut heads, then each bar on the line written on it, {V_GAP} back from each cross rail's centre. Bolt one bar at a time: {F5_WASH} OD washer, {F5_BOLT} bolt, high-temperature threadlocker (hold point {HP_ORDER}). In a slot, the sleeve stands on the rivnut head and the bolt goes up tight, about {F5_NM} Nm; the bar slides under the washer with {parts.SLEEVE_FLOAT:g} to spare. Tap the bar along until every sleeve is within ±1 of its slot centre, then tighten the middle bolt.",
        f"<b>Flat rail down</b>: channel, legs down, then the flat bar, M10 × 50 countersunk with threadlocker, heads flush. Middle bolt tight; nip up the other four, then back them off a quarter turn. 8 gaps between pieces.",
        f"Check the four <b>gaps in the V rail</b>: {2 * V_GAP} wide, the cross rail clean and flat in each, nothing proud. The transfer car's own fillers stand there. Break the rail-head edges at every gap 2&nbsp;×&nbsp;45°. String-line both rails and check they are level.",
@@ -1406,7 +1409,7 @@ phase(7, ["p7", "p7b"],
       ["Every pan slides a little by hand. No bolt goes through a pan.",
        f"A sleeve in every V rail slot, within ±1 of its centre; the middle bolt of every bar tight, about {F5_NM} Nm.",
        "Every countersunk head flush: a straightedge slides over the flat rail and the cross rails.",
-       f"Rails straight ±1 in any 3 m; V apex to flat rail centre {sp(F_LINE - V_LINE)} ±2. V rail top measured (about {Z_V:.0f}) and the figure sent to RDM.",
+       f"Rails straight ±1 in any 3 m; V apex to flat rail centre {sp(F_LANE - V_LANE)} ±2. V rail top measured (about {Z_V:.0f}) and the figure sent to RDM.",
        f"Four gaps in the V rail, {2 * V_GAP} ±1 each, with a clean cross rail in each.",
        f"Both threshold covers flat on the front closer and the wall purlin, {n('tcs')} screws in, back edges at x = {sp(TC['x1'])}, clear of the front track's place."],
       [f"Don't screw or seal the pans down, and nothing between the pans and the walls. They must be free to grow, about {PANGROW} over the full length when hot.",

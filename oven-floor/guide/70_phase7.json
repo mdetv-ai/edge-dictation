@@ -23,7 +23,7 @@
     ]
    ],
    "do": [
-    "Lay each rail (A20) flat on its row of three noggins, centred on x = 2 635, 5 035, 7 435 and 9 835, from y = −1 160 to 1 100.",
+    "Lay each rail (A20) flat on its row of three noggins, centred on x = 2 635, 5 035, 7 435 and 9 835, from y = −1 100 to 1 160.",
     "Mark the eleven holes, drill, and set the M6 countersunk rivnuts in the noggin flanges.",
     "Screw down with threadlocker, heads flush.",
     "The screw at y = 0 goes tight.",
@@ -125,7 +125,7 @@
    "need": [
     [
      "S3",
-     "Floor pan 996 wide, run 2: S3-1, S3-2 (3), S3-3",
+     "Floor pan 996 wide, run 4: S3-1, S3-2 (3), S3-3",
      5
     ],
     [
@@ -135,7 +135,7 @@
     ],
     [
      "S4",
-     "Floor pan 932 wide, run 4: S4-1, S4-2 (3), S4-3",
+     "Floor pan 932 wide, run 2: S4-1, S4-2 (3), S4-3",
      5
     ],
     [
@@ -148,8 +148,8 @@
     "Stretch a string line across at <b>x = −145</b>. Each front piece goes to it, 15 onto the front closer's top flange.",
     "Lay each run loose in five pieces: −145 → 2 602, 2 668 → 5 002, 5 068 → 7 402, 7 468 → 9 802, 9 868 → 11 030.",
     "Stop <b>3 clear of each cross rail</b>, both sides.",
-    "The long edges lie on the purlin flanges, with a 4 gap over L3 and L4.",
-    "The notched rear pieces of runs 3 and 4 go round the end stops."
+    "The long edges lie on the purlin flanges, with a 4 gap over L5 and L6.",
+    "The notched rear pieces of runs 2 and 3 go round the end stops."
    ],
    "check": [
     "Every pan slides a little by hand.",
@@ -178,7 +178,7 @@
       "text": "S3, 996 wide",
       "at": [
        1400,
-       -700,
+       700,
        443
       ]
      },
@@ -194,7 +194,7 @@
       "text": "S4, 932 wide",
       "at": [
        3800,
-       700,
+       -700,
        443
       ]
      },
@@ -202,7 +202,7 @@
       "text": "S3-3 rear piece",
       "at": [
        10400,
-       -700,
+       700,
        443
       ]
      }
@@ -211,12 +211,12 @@
      {
       "a": [
        -145,
-       -1350,
+       1350,
        443
       ],
       "b": [
        -145,
-       1350,
+       -1350,
        443
       ],
       "style": "chalk",
@@ -275,10 +275,10 @@
      "cam": {
       "target": [
        10860,
-       1130,
+       -1130,
        450
       ],
-      "az": 215,
+      "az": 145,
       "el": 42,
       "d": 800
      },
@@ -287,18 +287,18 @@
        "text": "S4-3 notched round the stop",
        "at": [
         10700,
-        1290,
+        -1290,
         443
        ]
       },
       {
        "text": "A10 end stop",
        "keys": [
-        "stop:L6"
+        "stop:L3"
        ]
       }
      ],
-     "caption": "Round the end stop on L6."
+     "caption": "Round the end stop on L3."
     }
    ],
    "ref": {
@@ -336,13 +336,13 @@
    ],
    "do": [
     "Lay the notched S5a first, one on the B1 side and one on the B2 side, to the line at x = −145.",
-    "Set the upstand at the wall: it starts at x = 60, and the tongue (265 on the B1 side, 262 on the B2 side) runs out through the door opening.",
+    "Set the upstand at the wall: it starts at x = 60, and the tongue (262 on the B1 side, 265 on the B2 side) runs out through the door opening.",
     "Lay S5, S5 and the S6 rear piece behind it: −145 → 2 845, 2 795 → 5 785, 5 735 → 8 725, 8 675 → 11 030. Lap 50, door-end piece on top.",
     "At each lap, set the notched rear corner <b>inside the upstand of the piece below</b>."
    ],
    "check": [
     "No pan at x < 60 beyond |y| 1 490: the front wall stands on the noggin.",
-    "Outer runs 667 wide on the B1 side, 664 on the B2 side, + 80 upstand at the wall."
+    "Outer runs 664 wide on the B1 side, 667 on the B2 side, + 80 upstand at the wall."
    ],
    "watch": [
     "Nothing between the pans and the walls: the pans must be free to grow."
@@ -368,7 +368,7 @@
       ]
      },
      {
-      "text": "262 tongue, out through the door",
+      "text": "265 tongue, out through the door",
       "at": [
        -70,
        1380,
@@ -481,7 +481,7 @@
   },
   {
    "id": "7.4",
-   "title": "Set the V rail on L5 and bolt it",
+   "title": "Set the V rail on L4 and bolt it",
    "adds": [
     "bp",
     "run",
@@ -536,16 +536,16 @@
     "cam": {
      "target": [
       1400,
-      300,
+      -300,
       440
      ],
-     "az": 215,
+     "az": 145,
      "el": 36,
      "d": 3300
     },
     "labels": [
      {
-      "text": "V rail on L5, apex up",
+      "text": "V rail on L4, apex up",
       "keys": [
        "vr:x 12 to"
       ]
@@ -560,7 +560,7 @@
       "text": "70 gap at a cross rail",
       "at": [
        2635,
-       230,
+       -230,
        445.5
       ]
      }
@@ -576,7 +576,7 @@
        "text": "Bolt on its sleeve",
        "at": [
         3167,
-        240,
+        -240,
         462
        ]
       },
@@ -584,7 +584,7 @@
        "text": "Packers over the rivnut",
        "at": [
         3167,
-        205,
+        -205,
         442.5
        ]
       }
@@ -608,7 +608,7 @@
      },
      "labels": [
       {
-       "text": "Five pieces on L5",
+       "text": "Five pieces on L4",
        "keys": [
         "vr:x 5070"
        ]
@@ -626,7 +626,7 @@
   },
   {
    "id": "7.5",
-   "title": "Set the flat rail on L6 and bolt it",
+   "title": "Set the flat rail on L3 and bolt it",
    "adds": [
     "fr",
     "fch",
@@ -672,16 +672,16 @@
     "cam": {
      "target": [
       1400,
-      1200,
+      -1200,
       450
      ],
-     "az": 215,
+     "az": 145,
      "el": 36,
      "d": 3000
     },
     "labels": [
      {
-      "text": "A19 flat rail on L6",
+      "text": "A19 flat rail on L3",
       "keys": [
        "fr:x 12 to"
       ]
@@ -690,7 +690,7 @@
       "text": "Middle bolt: tight",
       "at": [
        1312,
-       1210,
+       -1210,
        468
       ]
      },
@@ -698,7 +698,7 @@
       "text": "8 gap",
       "at": [
        2609,
-       1200,
+       -1200,
        468.3
       ]
      }
@@ -714,7 +714,7 @@
        "text": "A21 channel over the rivnut",
        "at": [
         4546,
-        1197.5,
+        -1197.5,
         448
        ]
       }
@@ -738,7 +738,7 @@
      },
      "labels": [
       {
-       "text": "Four pieces on L6",
+       "text": "Four pieces on L3",
        "keys": [
         "fr:x 5228"
        ]
@@ -789,7 +789,7 @@
       "text": "70 gap",
       "at": [
        5035,
-       200,
+       -200,
        470
       ]
      },
@@ -797,7 +797,7 @@
       "text": "A20 cross rail",
       "at": [
        5035,
-       60,
+       -60,
        445
       ]
      },
@@ -805,7 +805,7 @@
       "text": "A9 V rail",
       "at": [
        5110,
-       200,
+       -200,
        479
       ]
      }
@@ -836,7 +836,7 @@
        "text": "Gap 1",
        "at": [
         2635,
-        200,
+        -200,
         460
        ]
       },
@@ -844,7 +844,7 @@
        "text": "Gap 2",
        "at": [
         5035,
-        200,
+        -200,
         460
        ]
       },
@@ -852,7 +852,7 @@
        "text": "Gap 3",
        "at": [
         7435,
-        200,
+        -200,
         460
        ]
       },
@@ -860,7 +860,7 @@
        "text": "Gap 4",
        "at": [
         9835,
-        200,
+        -200,
         460
        ]
       }
@@ -902,7 +902,7 @@
     "cam": {
      "target": [
       3000,
-      700,
+      -700,
       460
      ],
      "az": 180,
@@ -917,12 +917,12 @@
      {
       "a": [
        3000,
-       200,
+       -200,
        530
       ],
       "b": [
        3000,
-       1200,
+       -1200,
        530
       ],
       "style": "dim",
@@ -934,7 +934,7 @@
       "text": "V rail apex, about 480",
       "at": [
        3001,
-       200,
+       -200,
        479
       ]
      },
@@ -942,7 +942,7 @@
       "text": "Flat rail top, 468",
       "at": [
        3001,
-       1200,
+       -1200,
        467
       ]
      }
@@ -970,12 +970,12 @@
       {
        "a": [
         12,
-        200,
+        -200,
         500
        ],
        "b": [
         10790,
-        200,
+        -200,
         500
        ],
        "style": "chalk",
@@ -984,12 +984,12 @@
       {
        "a": [
         12,
-        1200,
+        -1200,
         500
        ],
        "b": [
         10790,
-        1200,
+        -1200,
         500
        ],
        "style": "chalk",
@@ -1039,7 +1039,7 @@
      {
       "text": "S9b threshold cover",
       "keys": [
-       "tcv:right"
+       "tcv:left"
       ]
      },
      {
@@ -1072,13 +1072,13 @@
       {
        "text": "S9b, B1 side",
        "keys": [
-        "tcv:left"
+        "tcv:right"
        ]
       },
       {
        "text": "S9b, B2 side",
        "keys": [
-        "tcv:right"
+        "tcv:left"
        ]
       }
      ],

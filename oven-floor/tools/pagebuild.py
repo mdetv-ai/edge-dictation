@@ -405,7 +405,7 @@ for _k, _when, _ in HOLDS:
 WHEEL = found(r"about [\d.]+ t per wheel", hold_text(HP_ENG))            # 'about 1 t per wheel', as the hold points say it
 BUFFER = found(r"a buffer on each stop face or on each rack", hold_text(HP_ENG))   # the end stops get a buffer, the engineer's (3)
 SKIRT = found(r"a flexible skirt on each leaf \(PTFE-coated glass-fibre cloth, [^)]*\)", hold_text(HP_RDM))   # RDM's door seal, never silicone
-RUNWAY = found(r"its V rail \(y = [^)]*\) and flat rail \(y = [^)]*\) meet the apron rails at x = [−\d ]+ level \([^)]*\) and in line, both within \d+, with a \d+ gap", hold_text(HP_OWNER)).replace("its V rail", "the booth floor's V rail", 1)
+RUNWAY = found(r"its V rail \([^)]*\) and flat rail \([^)]*\) meet the apron rails at x = [−\d ]+ level \([^)]*\) and in line, both within \d+, with a \d+ gap", hold_text(HP_OWNER)).replace("its V rail", "the booth floor's V rail", 1)
 STEP = found(r"A step onto the apron, [^.]*?stands outside the door swing", hold_text(HP_RACK1))
 GALV_HP = found(r"bare, not galvanised: you coat the bare steel parts yourselves \(spray or similar\); a coating on parts inside the hot box must be rated 200 °C or more", hold_text(HP_ORDER))   # the ordering hold point says it too
 HOT_RULE = found(r"HOT SURFACE at the door threshold: while the oven runs, and for about an hour after, the apron rails and plates run at about "
@@ -502,8 +502,8 @@ cards = [
          f'layer 2 starts {PROUD} and is rasped flush with the purlin tops: {RASP_OK}, because a proud slab lifts the pans. Never pack slabs up. {NO_L2}'),
     card("Rails", "One V rail, one flat rail, four cross rails",
          f'The V rail ({MK["vr"]}) is a {VR_SEC}, apex up, stitch-welded in the shop to a {BASE_W} × {BASE_T} bar ({MK["bp"]}) that sits on two loose '
-         f'{RUNNER["w"]} × 2.5 strips ({MK["run"]}). It runs at y = {sp(V_LINE)}, its top about {Z_V:.0f}: measure the first one. The flat rail '
-         f'({MK["fr"]}, {FRW} × {FRT}) runs at y = {sp(F_LINE)} on a channel folded from 3 mm strip ({MK["fch"]}), top {Z_F:g}. Nothing beside it stands '
+         f'{RUNNER["w"]} × 2.5 strips ({MK["run"]}). It runs on L4, {V_LANE} right of the centreline looking in from the door, its top about {Z_V:.0f}: measure the first one. The flat rail '
+         f'({MK["fr"]}, {FRW} × {FRT}) runs on L3, {sp(F_LANE)} right, on a channel folded from 3 mm strip ({MK["fch"]}), top {Z_F:g}. Nothing beside it stands '
          f'higher than the pans, so the wheel flanges pass. Both bolt into {RIVNUT}s in the purlin\'s top flange, with slots so they can grow. Four cross '
          f'rails ({MK["xr"]}, {XR["w"]} × {XR["t"]}) at x = {XR_XS} carry the transfer car. End stops ({MK["stop"]}) at x = {sp(STOP["x"])} are bolted to the '
          f'purlin webs ({hps(HP_OWNER)}), with {BUFFER} ({hps(HP_ENG)}). The V rail stitches are the only welds in the floor.'),
@@ -557,7 +557,12 @@ cards = [
          f'the pans and the walls: {SILICONE}.'),
 ]
 changed = [
-    f'<b>One V rail and one flat rail</b> ({MK["vr"]} at y = {sp(V_LINE)}, {MK["fr"]} at y = {sp(F_LINE)}), in line with the booth floor\'s oven lane, and '
+    f'<b>The rails are on the right (rev {REV}).</b> Looking in through the oven door, the V rail and the flat rail are now on the right-hand side, in line with the booth\'s oven '
+    f'lane; revs L and M had them on the left. The cross rails, end stops, pans, apron plates and slab cuts go with them. The purlins, noggins, cleats and folded brackets have not changed.',
+    f'<b>Mind the signs.</b> Here y grows to the left looking in, so the rails are at y = {sp(V_LINE)} and {sp(F_LINE)}. The booth\'s and the transfer car\'s packs count y to the right: '
+    f'their +{V_LANE} and +{sp(F_LANE)} are the same two lines.',
+    f'<b>End stop posts</b> ({MK["stop"]}) are the other hand from the rev M sheets. The A10 bracket file already shows them this way.',
+    f'<b>One V rail and one flat rail</b> ({MK["vr"]} on L4, {MK["fr"]} on L3), in line with the booth floor\'s oven lane, and '
     f'<b>four cross rails</b> ({MK["xr"]}) so the transfer car can carry a rack across inside the oven.',
     f'<b>No loose fillers.</b> The transfer car (its pack, rev D) carries hinged fillers that drop into the four {2 * V_GAP} gaps in the V rail by themselves. The loose fillers A22, pegs F11, peg holes and hooks of rev L are gone.',
     f'<b>The first flat rail joint</b> is at x = {sp(F_SEGS[0][1])} to {sp(F_SEGS[1][0])}, 20 further in than rev L, so the car\'s filler slides over solid bar and not along the gap.',
@@ -600,7 +605,7 @@ review = f'''<section aria-labelledby="h-review">
   <div class="findings">
 {chr(10).join(cards)}
   </div>
-  <h3>Changed in rev L and rev {REV}</h3>
+  <h3>Changed in revs L, M and {REV}</h3>
   <ol class="steps">
     {"".join(f"<li><span>{c}</span></li>" for c in changed)}
   </ol>

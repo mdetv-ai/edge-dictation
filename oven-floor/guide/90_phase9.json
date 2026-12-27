@@ -49,7 +49,7 @@
      {
       "text": "S12 side track, 5 575",
       "keys": [
-       "trk:left, x 0 to"
+       "trk:right, x 0 to"
       ]
      },
      {
@@ -221,7 +221,7 @@
      {
       "text": "S9b threshold cover",
       "keys": [
-       "tcv:right"
+       "tcv:left"
       ]
      },
      {
@@ -289,13 +289,13 @@
       {
        "text": "S12f, B1 side",
        "keys": [
-        "trkf:left"
+        "trkf:right"
        ]
       },
       {
        "text": "S12f, B2 side",
        "keys": [
-        "trkf:right"
+        "trkf:left"
        ]
       }
      ],
@@ -798,7 +798,7 @@
      {
       "text": "S10a apron flashing",
       "keys": [
-       "fla:left"
+       "fla:right"
       ]
      },
      {
@@ -1217,7 +1217,7 @@
       "text": "Door gap about 15",
       "at": [
        4.5,
-       200,
+       -200,
        479
       ]
      },
@@ -1225,7 +1225,7 @@
       "text": "Car's fillers still drop in",
       "at": [
        7435,
-       200,
+       -200,
        470
       ]
      }
@@ -1241,12 +1241,12 @@
       {
        "a": [
         -3,
-        200,
+        -200,
         492
        ],
        "b": [
         12,
-        200,
+        -200,
         492
        ],
        "style": "dim",

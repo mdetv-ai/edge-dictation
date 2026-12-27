@@ -3,7 +3,7 @@ x = along the oven from the door line (outside face of the front wall panel), po
 y = across from the oven centreline.  z = up from the underside of the cross purlins (on their packs).
 Every other script (drawings, parts database, model, cutting list, manual) reads from here.
 """
-REV = "M"
+REV = "N"
 
 # ---------------------------------------------------------------- the one section: C220 x 70 x 20 x 2.5 off the 400 x 2.5 coil
 PD, PB, PL, PT = 220, 70, 20, 2.5     # depth, flange, lip, thickness (girth 220 + 2 x 70 + 2 x 20 = 400)
@@ -50,7 +50,10 @@ LONG = [(-2105, -1, XT, X1, "edge", PT), (-1950, 1, XT, X1, "wall", PT),
         (1950, -1, XT, X1, "wall", PT), (2105, 1, XT, X1, "edge", PT)]
 WEBS = [l[0] for l in LONG]
 RAIL_IN = 12                         # rail line to the purlin web's outer face
-V_LINE, F_LINE = 200, 1200           # lane rails: V rail over L5, flat rail over L6 (in line with the booth's oven lane)
+V_LANE, F_LANE = 200, 1200           # lane rails, measured to the RIGHT of the centreline looking in from the door (in line with the booth's oven lane)
+LS = -1                              # in this model x runs into the oven and z up, so y grows to the LEFT looking in: the lane is on the -y side.
+                                     # The booth's and the transfer car's packs count y to the right: their y = +200 is y = -200 here
+V_LINE, F_LINE = LS * V_LANE, LS * F_LANE     # V rail over L4, flat rail over L3
 VR = [V_LINE, F_LINE]
 
 # ---------------------------------------------------------------- 1.2 strips: in the bays between the top purlins, on the cross purlins
@@ -122,7 +125,8 @@ V_TOE_OUT = VLEG * 0.5 ** 0.5        # 21.2: leg tips
 V_TOE_IN = (VLEG - VT) * 0.5 ** 0.5  # 17.7: inner toe corners, where it stands
 Z_V = Z_PLT + V_H                    # apex, 479.7
 XR_X = (2635, 5035, 7435, 9835)      # transfer car cross rails
-XR = dict(w=60, t=5, y0=-1160, y1=1100, ys=(-1050, -900, -750, -600, -450, 0, 450, 600, 750, 900, 1050), sx=18, fixed=0)
+XR_LANE = dict(w=60, t=5, y0=-1160, y1=1100, ys=(-1050, -900, -750, -600, -450, 0, 450, 600, 750, 900, 1050), sx=18, fixed=0)
+XR = dict(XR_LANE, y0=-XR_LANE["y1"], y1=-XR_LANE["y0"], ys=tuple(-v for v in reversed(XR_LANE["ys"])))
 V_GAP = 35                           # V rail, base bar and packer stop 35 either side of each cross rail centre
 FRW, FRT = 50, 10                    # flat lane rail 50 x 10
 FPK = dict(w=28, h=18, t=3, y0=-4)   # its channel, legs down: 4 on the web side of the rail line to 24, inside the rail's edge
@@ -147,15 +151,17 @@ PANX0, PANX1 = -145, 11030           # front: 15 on the front closer's top flang
 PAN_X = [(PANX0, XR_X[0] - 33)] + [(a + 33, b - 33) for a, b in zip(XR_X, XR_X[1:])] + [(XR_X[-1] + 33, PANX1)]   # runs 2 to 4: pans stop at the cross rails
 PAN_L, PAN_LAP = 2990, 50            # 2 990 pieces leave 10 trim on a 3 000 sheet
 PAN_OUT = 1892                       # outer pan edge: upstand 1 889-1 892, 6 clear of the wall track leg
-_m3, _m4, _m6 = -1188 - 35, -188 - 35, F_LINE + 26    # butt lines on the L3 and L4 flanges; the L6 flange beside the flat rail's packer
-PANS = [(-PAN_OUT, _m3 - 2), (_m3 + 2, _m4 - 2), (_m4 + 2, V_LINE - PAN_WEB), (V_LINE + 60, F_LINE - PAN_WEB), (_m6 + 2, PAN_OUT)]
+_m3, _m4, _m6 = -1188 - 35, -188 - 35, F_LANE + 26    # to the right: butt lines on the L6 and L5 flanges; the L3 flange beside the flat rail's packer
+PANS_LANE = [(-PAN_OUT, _m3 - 2), (_m3 + 2, _m4 - 2), (_m4 + 2, V_LANE - PAN_WEB), (V_LANE + 60, F_LANE - PAN_WEB), (_m6 + 2, PAN_OUT)]
+PANS = [(-b, -a) for a, b in reversed(PANS_LANE)]     # run 1 is the right-hand outer run, looking in
 PAN_LAP_TRIM = 10                    # outer runs: the upper piece's last 50 is notched 10 in from the upstand face, so it clears the bend below
 PAN_UP = 80
 PAN_NOTCH = dict(x=60, y=1490)       # door-end outer pans: no pan at x < 60 for |y| > 1 490, clear of the front wall beside the doors
 TCOVER = dict(x0=-195, x1=-5, y0=PAN_NOTCH["y"] + 2, y1=1946, t=6, sx=-165, sy=(1520, 1640, 1760, 1845), sa=(-165, -40), ya=1914)
                                      # threshold covers: 6 chequer over the wool in front of the wall beside the doors, level with
                                      # the apron, on the front closer's and the wall purlin's top flanges; 4 + 2 screws each
-CHQ = [(-1188 - 67, _m4 - 2), PANS[2], PANS[3]]      # apron plates, your 3 mm sheet
+CHQ_LANE = [(-1188 - 67, _m4 - 2), PANS_LANE[2], PANS_LANE[3]]
+CHQ = [(-b, -a) for a, b in reversed(CHQ_LANE)]      # apron plates, your 3 mm sheet
 CHQ_T = 3
 CHQ_X = (X0 + 3, -155)
 CHQ_SCREW_X = (X0 + 40, -180)

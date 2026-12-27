@@ -27,7 +27,7 @@ TOOLS = os.path.join(here, "tools", "guide")
 GDIR = os.path.join(here, "guide")
 CACHE = os.environ.get("GUIDE_CACHE", os.path.join(tempfile.gettempdir(), "oven-floor-guide-cache"))
 DATE = "27 Dec 2026"
-REV = "M"
+REV = "N"
 
 args = sys.argv[1:]
 if "--help" in args or "-h" in args:
@@ -1314,9 +1314,10 @@ def overview_page():
 def names_page():
     def inner():
         key = [("C1 to C21", "Cross purlins: the bottom layer, across the floor, on packs. C1 at the front."),
-               ("L1 to L8", "Top purlins: along the floor, straight on the cross purlins. L5 and L6 carry the rack rails, L3 to L6 the cross rails."),
+               ("L1 to L8", "Top purlins: along the floor, straight on the cross purlins. L4 carries the V rail and L3 the flat rail; L3 to L6 carry the cross rails."),
                ("B1, B2", "Base edge purlins: down the two outer edges, under the edge purlins L1 and L8."),
-               ("x, y, height", "x along the floor from the door line, y across from the centreline, height up from the underside of the cross purlins.")]
+               ("x, y, height", "x along the floor from the door line, y across from the centreline, height up from the underside of the cross purlins."),
+               ("Right side", "Standing in the booth looking in: B1, L1 to L4 and the rails are on your right (minus y).")]
         k = "".join(f'<div class="kb"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in key)
         return (head_plain("Names and set-out lines", ("Chalk these on the slab in step 0.1, before the survey." if HAS0 else "Chalk these on the slab before the first pack goes down.") + " Every step uses these names.")
                 + f'<div class="dgw" style="width:277mm;margin-top:2mm"><div class="frame" style="width:277mm;height:128mm">{setout_svg(272, 123)}</div></div>'
@@ -1352,13 +1353,13 @@ def section_page():
     def inner():
         return (head_plain("The same layers, drawn", "Cut across the whole floor, then the wall base and the edge close up. From the plan set.")
                 + '<div style="display:flex;flex-direction:column;gap:2.5mm;margin-top:2mm">'
-                + dg("section", 277, 60, "Section A-A across the floor at x = 6 062, looking toward the door (plan sheet 06, 1:20 there). "
+                + dg("section", 277, 60, PLANS["drawings"]["section"]["title"] + ", so the rails show on the left (plan sheet 06, 1:20 there). "
                      "The heights on the right are the same as on the layers page.")
                 + '<div style="display:flex;gap:6mm">'
                 + dg("wall", 168, 84, "Detail 1: the wall base and the platform edge (plan sheet 06, 1:5 there).")
                 + '<div class="box" style="flex:1"><h4>How to read these drawings</h4><ul>'
                 + "".join(f"<li>{para(t)}</li>" for t in (
-                    "A section is the floor sawn through and looked at end on. Section A-A is cut 6 m in from the door, looking back toward it.",
+                    "A section is the floor sawn through and looked at end on. Section A-A is cut about 5 m in from the door, looking back toward it.",
                     "Parts the cut goes through have a <b>heavy outline</b>. Parts beyond the cut are drawn thin.",
                     "<b>Dashed</b>: the RDM wall panels and the outer insulation. They go on at the end, in phase 9.",
                     "Heights are above the <b>datum</b>: the underside of the cross purlins, on top of the packs.",

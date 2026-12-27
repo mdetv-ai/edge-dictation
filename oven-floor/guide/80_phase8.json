@@ -46,7 +46,7 @@
     ]
    ],
    "do": [
-    "Set the apron V rail on L5 (packers under it) and the apron flat rail on L6 (channel under it), x = −700 to −3, each on the line written on it.",
+    "Set the apron V rail on L4 (packers under it) and the apron flat rail on L3 (channel under it), x = −700 to −3, each on the line written on it.",
     "<b>Before you tighten</b>, set the ends at x = −3, a 15 gap to the oven's rails, in line and level with them.",
     "V rail: three M10 × 40, 30 OD washers, threadlocker, about 25 Nm.",
     "Flat rail: three M10 × 50, heads flush, threadlocker, tight.",
@@ -59,22 +59,22 @@
     "cam": {
      "target": [
       -330,
-      700,
+      -700,
       450
      ],
-     "az": 205,
+     "az": 155,
      "el": 38,
      "d": 2300
     },
     "labels": [
      {
-      "text": "Apron V rail on L5",
+      "text": "Apron V rail on L4",
       "keys": [
        "vrc"
       ]
      },
      {
-      "text": "Apron flat rail on L6",
+      "text": "Apron flat rail on L3",
       "keys": [
        "frc"
       ]
@@ -83,7 +83,7 @@
       "text": "Door line, x = 0",
       "at": [
        0,
-       1500,
+       -1500,
        443
       ]
      }
@@ -92,12 +92,12 @@
      {
       "a": [
        0,
-       1700,
+       -1700,
        446
       ],
       "b": [
        0,
-       -300,
+       300,
        446
       ],
       "style": "door"
@@ -109,10 +109,10 @@
      "cam": {
       "target": [
        -351.5,
-       230,
+       -230,
        456
       ],
-      "az": 158,
+      "az": 202,
       "el": 14,
       "d": 300
      },
@@ -124,7 +124,7 @@
        "text": "F5 bolt, tight: no sleeve",
        "at": [
         -351.5,
-        240,
+        -240,
         462
        ]
       }
@@ -187,12 +187,12 @@
      {
       "a": [
        -3,
-       200,
+       -200,
        492
       ],
       "b": [
        12,
-       200,
+       -200,
        492
       ],
       "style": "dim",
@@ -219,28 +219,27 @@
      "cam": {
       "target": [
        4.5,
-       200,
+       -200,
        470
       ],
-      "az": 270,
+      "az": 90,
       "el": 6,
       "d": 170
      },
      "cut": {
-      "cy": 190,
-      "cyf": true
+      "cy": -190
      },
      "new": [],
      "lines": [
       {
        "a": [
         -3,
-        200,
+        -200,
         492
        ],
        "b": [
         12,
-        200,
+        -200,
         492
        ],
        "style": "dim",
@@ -252,7 +251,7 @@
        "text": "Apron rail, ends at x = −3",
        "at": [
         -40,
-        190.5,
+        -190.5,
         462
        ]
       },
@@ -260,7 +259,7 @@
        "text": "Oven rail, starts at x = 12",
        "at": [
         60,
-        190.5,
+        -190.5,
         462
        ]
       }
@@ -284,7 +283,7 @@
     "cs"
    ],
    "do": [
-    "Drop the three apron plates (S9, 3 mm) in, x = −697 to −155: 1 030 wide on the B1 side, 413 in the middle, 932 between the V rail and the flat rail.",
+    "Drop the three apron plates (S9, 3 mm) in, x = −697 to −155: 1 030 wide on the B2 side, 413 in the middle, 932 between the V rail and the flat rail.",
     "They rest on the apron noggins and the front closer.",
     "Screw each down with 4 F3a into the noggin flanges, at x = −660 and −180."
    ],
@@ -372,7 +371,7 @@
        ]
       },
       {
-       "text": "S3 pan",
+       "text": "S4 pan",
        "at": [
         -110,
         -699,
@@ -427,7 +426,7 @@
      {
       "text": "A17 ledge, heel down",
       "keys": [
-       "cpl:right"
+       "cpl:left"
       ]
      },
      {
@@ -455,7 +454,7 @@
       {
        "text": "A17 ledge",
        "keys": [
-        "cpl:right"
+        "cpl:left"
        ]
       }
      ],
@@ -499,7 +498,7 @@
      {
       "text": "S9a corner cover",
       "keys": [
-       "cpc:right"
+       "cpc:left"
       ]
      },
      {
@@ -712,7 +711,7 @@
      {
       "text": "Buffer on each end stop",
       "keys": [
-       "stop:L5"
+       "stop:L4"
       ]
      },
      {
@@ -735,7 +734,7 @@
       {
        "text": "A10 end stop: buffer on its face",
        "keys": [
-        "stop:L6"
+        "stop:L3"
        ]
       }
      ],
@@ -842,12 +841,12 @@
      {
       "a": [
        -700,
-       700,
+       -700,
        520
       ],
       "b": [
        10800,
-       700,
+       -700,
        520
       ],
       "style": "dim",
@@ -857,12 +856,12 @@
      {
       "a": [
        2635,
-       -1160,
+       1160,
        470
       ],
       "b": [
        2635,
-       1100,
+       -1100,
        470
       ],
       "style": "dim"
@@ -870,12 +869,12 @@
      {
       "a": [
        5035,
-       -1160,
+       1160,
        470
       ],
       "b": [
        5035,
-       1100,
+       -1100,
        470
       ],
       "style": "dim",
@@ -884,12 +883,12 @@
      {
       "a": [
        7435,
-       -1160,
+       1160,
        470
       ],
       "b": [
        7435,
-       1100,
+       -1100,
        470
       ],
       "style": "dim"
@@ -897,12 +896,12 @@
      {
       "a": [
        9835,
-       -1160,
+       1160,
        470
       ],
       "b": [
        9835,
-       1100,
+       -1100,
        470
       ],
       "style": "dim"
@@ -913,7 +912,7 @@
       "text": "Rack lane: V rail and flat rail",
       "at": [
        1500,
-       1200,
+       -1200,
        468
       ]
      },
@@ -921,7 +920,7 @@
       "text": "Car's fillers close these gaps",
       "at": [
        7435,
-       200,
+       -200,
        470
       ]
      }
@@ -932,7 +931,7 @@
      "cam": {
       "target": [
        3000,
-       700,
+       -700,
        470
       ],
       "az": 180,
@@ -947,12 +946,12 @@
       {
        "a": [
         3000,
-        200,
+        -200,
         530
        ],
        "b": [
         3000,
-        1200,
+        -1200,
         530
        ],
        "style": "dim",
@@ -964,7 +963,7 @@
        "text": "V wheels run on the apex",
        "at": [
         3001,
-        200,
+        -200,
         479
        ]
       },
@@ -972,7 +971,7 @@
        "text": "Flat wheels run here",
        "at": [
         3001,
-        1200,
+        -1200,
         467
        ]
       }

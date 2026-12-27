@@ -192,31 +192,41 @@ CHW = 0.602                                                    # DejaVu Sans Mon
 
 class D:
     """One drawing. sc = scale denominator; text sizes are given in paper mm."""
-    def __init__(s, sc):
-        s.sc, s.e = sc, []
+    def __init__(s, sc, mir=False):
+        """mir: the drawing is set out in lane measurements (y to the right looking in, x to the right) and turned over left to
+        right as it is drawn, so it shows the rail layer as it really stands, on the -y side of the model."""
+        s.sc, s.e, s.mir = sc, [], mir
 
     def f(s, mm):
         return mm * s.sc
 
+    def X(s, x):
+        return -x if s.mir else x
+
     def rect(s, x0, y0, x1, y1, c):
+        x0, x1 = s.X(x0), s.X(x1)
         x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1))
         s.e.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{x1-x0:.1f}" height="{y1-y0:.1f}" class="{c}"/>')
 
     def poly(s, pts, c, closed=True):
-        s.e.append(f'<{"polygon" if closed else "polyline"} points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" class="{c}"/>')
+        s.e.append(f'<{"polygon" if closed else "polyline"} points="{" ".join(f"{s.X(x):.1f},{y:.1f}" for x, y in pts)}" class="{c}"/>')
 
     def line(s, x0, y0, x1, y1, c="o"):
-        s.e.append(f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" class="{c}"/>')
+        s.e.append(f'<line x1="{s.X(x0):.1f}" y1="{y0:.1f}" x2="{s.X(x1):.1f}" y2="{y1:.1f}" class="{c}"/>')
 
     def circ(s, x, y, r, c="o"):
-        s.e.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" class="{c}"/>')
+        s.e.append(f'<circle cx="{s.X(x):.1f}" cy="{y:.1f}" r="{r:.1f}" class="{c}"/>')
 
     def obround(s, x0, y0, x1, y1, c):
+        x0, x1 = s.X(x0), s.X(x1)
         x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1))
         r = min(x1 - x0, y1 - y0) / 2
         s.e.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{x1-x0:.1f}" height="{y1-y0:.1f}" rx="{r:.1f}" class="{c}"/>')
 
     def text(s, x, y, txt, mm=2.5, c="t", a="start", rot=None):
+        if s.mir:
+            a = {"start": "end", "end": "start"}.get(a, a)
+            x = -x - (s.f(1.6) if rot is not None else 0)
         r = f' transform="rotate({rot} {x:.1f} {y:.1f})"' if rot is not None else ""
         s.e.append(f'<text x="{x:.1f}" y="{y:.1f}" class="{c}" font-size="{s.f(mm):.1f}" text-anchor="{a}" stroke="var(--card)" stroke-width="{s.f(0.3):.1f}" stroke-linejoin="round" paint-order="stroke"{r}>{str(txt).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")}</text>')
 
@@ -292,6 +302,8 @@ class D:
 
     def svg(s, vb, title):
         x0, y0, w, h = vb
+        if s.mir:
+            vb = (-(x0 + w), y0, w, h)
         return {"vb": vb, "sc": s.sc, "title": title, "wmm": w / s.sc, "hmm": h / s.sc,
                 "body": "\n".join(s.e)}
 
@@ -381,14 +393,32 @@ def _prims(p):
         yield "prism", (pr["x0"], pr["x1"]), (min(ys), max(ys)), (min(zs), max(zs)), pr["poly"]
 
 
+_MIR = []
+
+
+def _mirrored():
+    """The model's parts in lane measurements (y turned over), for the mirrored drawings."""
+    if not _MIR:
+        for p in _DB.parts:
+            _MIR.append(dict(p, b=[[b[0], b[1], -b[3], -b[2]] + list(b[4:]) for b in p["b"]], c=[[c[0], c[1], -c[2]] + list(c[3:]) for c in p["c"]],
+                             p=[dict(pr, poly=[(-y, z) for y, z in pr["poly"]]) for pr in p["p"]]))
+    return _MIR
+
+
+def lane_ln(ls):
+    """The L numbers, on the rail side, of the lines a mirrored drawing is set out on."""
+    return ln([len(LONG) - 1 - i for i in ls])
+
+
 def proj(d, view, cut, depth, win, keys=None, skip=(), over=None):
     """Draw the model's parts in section, clipped to win = (h0, h1, v0, v1) in model mm.
     'yz': looking toward the door (-x), y to the right: what lies up to `depth` beyond the plane x = cut.
     'xz': looking toward +y, x to the right: what lies up to `depth` beyond the plane y = cut.
+    On a mirrored drawing cut and win are lane measurements: 'xz' then looks toward -y with x to the left.
     Parts the plane cuts get a heavy outline; nearer parts are drawn over farther ones."""
     h0w, h1w, v0w, v1w = win
     items = []
-    for p in _DB.parts:
+    for p in (_mirrored() if d.mir else _DB.parts):
         k = _KEY[p["t"]]
         if k in SKIP or k in skip or (keys is not None and k not in keys):
             continue
@@ -415,11 +445,11 @@ def proj(d, view, cut, depth, win, keys=None, skip=(), over=None):
                 hc, vc = (H[0] + H[1]) / 2, (V[0] + V[1]) / 2
                 if not (h0w <= hc <= h1w and v0w <= vc <= v1w):
                     continue
-                el = f'<circle cx="{hc:.1f}" cy="{-vc:.1f}" r="{extra[1]:.1f}" class="{c}"/>'
+                el = f'<circle cx="{d.X(hc):.1f}" cy="{-vc:.1f}" r="{extra[1]:.1f}" class="{c}"/>'
             elif kind == "prism" and view == "yz":
-                el = f'<polygon points="{" ".join(f"{y:.1f},{-z:.1f}" for y, z in extra)}" class="{c}"/>'
+                el = f'<polygon points="{" ".join(f"{d.X(y):.1f},{-z:.1f}" for y, z in extra)}" class="{c}"/>'
             else:
-                el = f'<rect x="{h0:.1f}" y="{-v1:.1f}" width="{h1 - h0:.1f}" height="{v1 - v0:.1f}" class="{c}"/>'
+                el = f'<rect x="{min(d.X(h0), d.X(h1)):.1f}" y="{-v1:.1f}" width="{h1 - h0:.1f}" height="{v1 - v0:.1f}" class="{c}"/>'
             items.append((round(near, 3), pr, len(items), el))
     items.sort()
     d.e += [el for *_, el in items]
@@ -517,7 +547,7 @@ def plan_frame():
     d.text(lx - d.f(8.8), 0, "DOOR END", 2.6, "tb", "middle", rot=-90)
     d.lead(CPX[1] + CP_DIR[1] * PB / 2, -1500, 250, -1640, f"{FIXED}: the fixed point|(fixed crossing cleats, sheet 04)", 2.1)
     kb = len(CPX) // 2 + 1
-    br = first("ecl", lambda p: f"C{kb + 1}," in p["l"] and "left" in p["l"])["b"][0]
+    br = first("ecl", lambda p: f"C{kb + 1}," in p["l"] and "right" in p["l"])["b"][0]
     kp = 5
     we, de = BEP[0]
     y0 = EDGE + d.f(10)
@@ -794,6 +824,8 @@ def plan_pans():
         c = p["c"][0]; d.circ(c[1], -c[2], d.f(0.4 if _KEY[p["t"]] == "xrs" else 0.45), "bg" if "slotted" in p["l"] else "dot")
     for p in of("rns"):
         c = p["c"][0]; d.circ(c[1], -c[2], d.f(0.45), "bg")
+    for v, t_ in ((-1, "LEFT-HAND SIDE, LOOKING IN FROM THE DOOR"), (1, "RIGHT-HAND SIDE, LOOKING IN FROM THE DOOR: THE RAILS ARE ON THIS SIDE")):
+        d.text(5200, v * 1995 + d.f(0.8), t_, 2.3, "tb", "middle")
     top = -EDGE - d.f(6)
     for k, (a, b_) in enumerate(pieces):
         d.hdim(a, b_, top - (d.f(5) if k % 2 else 0), f"{sp(b_ - a)} OUTER PAN", 2.2, ext=-EDGE)
@@ -817,9 +849,9 @@ def plan_pans():
            f"level: each on C1's top flange, the base edge purlin's and a ledge {mk('cpl')} (dashed) screwed to the front closer's "
            f"outside face. {n('cpcs') // n('cpc')} {mk('cpcs')} per cover (dots), {n('cpls') // n('cpl')} {mk('cpls')} per ledge. "
            f"{PHU('cpc')}", 2.1)
-    d.lead(700, -200, 1500, 470, f"V rail, y = {pm(V_LINE)[1:] if pm(V_LINE)[0] == '±' else sp(V_LINE)}: {VR_ANG} angle on a {BASE_W} × {BASE_T} base bar, {len(V_SEGS)} pieces and the apron piece,|"
+    d.lead(700, -200, 1500, 470, f"V rail, y = {sp(V_LINE)}: {VR_ANG} angle on a {BASE_W} × {BASE_T} base bar, {len(V_SEGS)} pieces and the apron piece,|"
            f"stopping {V_GAP} either side of each cross rail's centre line", 2.1)
-    d.lead(5700, -F_LINE, 6050, -1640, f"Flat rail, y = {sp(F_LINE)}: {FRW} × {FRT} flat on a folded channel, {len(F_SEGS)} pieces ({' / '.join(sp(b - a) for a, b in F_SEGS)}), 8 gaps", 2.1)
+    d.lead(6700, -F_LINE, 6950, 1400, f"Flat rail, y = {sp(F_LINE)}: {FRW} × {FRT} flat on a folded channel,|{len(F_SEGS)} pieces ({' / '.join(sp(b - a) for a, b in F_SEGS)}), 8 gaps", 2.1)
     d.lead(XR_X[1], -V_LINE, XR_X[1] + 260, -480, f"{2 * V_GAP} gap in the V rail at each cross rail.|The transfer car's own fillers drop in here", 2.1)
     d.lead(XR_X[2], 900, XR_X[2] + 260, 960, f"Cross rail {mk('xr')} for the transfer car: {XR['w']} × {XR['t']} flat, y = {sp(XR['y0'])} to {sp(XR['y1'])},|{n('xrs') // n('xr')} {mk('xrs')} each, on its own row of noggins", 2.1)
     d.lead(COLD1, -V_LINE, 300, -480, f"{sp(HOT0 - COLD1)} gap at the door line, both rails", 2.1)
@@ -839,12 +871,13 @@ def plan_pans():
            f"of the doors), 3 above the apron plates:|over the wool in front of the wall, on the front closer's and the wall purlin's top flanges, "
            f"{sp(TRK_FX0 - tc[1])} clear of the front track.|{n('tcs') // n('tcv')} {mk('tcs')} screws each (dots): {TCS_NOG} into the closer, "
            f"{TCS_WP} into the wall purlin. {PHU('tcv')}", 2.1)
-    for lab, yy, (xl, xr) in (("B", DOOR_YC, (-800, 800)), ("C", TH_YC, (TH_X[0] - 60, TH_X[1]))):
+    for lab, yy, (xl, xr) in (("B", -DOOR_YC, (-800, 800)), ("C", TH_YC, (TH_X[0] - 60, TH_X[1]))):
         d.line(xl, -yy, xr, -yy, "cl k")
         for x, s_ in ((xl, -1), (xr, 1)):
             d.text(x + s_ * d.f(2.4), -yy + d.f(1.1), lab, 3.0, "tb", "middle")
-            d.arrow(x, -yy - d.f(2.6), 0, -1, 1.5)
-            d.line(x, -yy, x, -yy - d.f(1.8), "o k")
+            u = 1 if lab == "B" else -1                            # B-B looks toward the right-hand wall, C-C toward the left-hand one
+            d.arrow(x, -yy + u * d.f(2.6), 0, u, 1.5)
+            d.line(x, -yy, x, -yy + u * d.f(1.8), "o k")
     return d.svg((X0 - d.f(8), -EDGE - d.f(28), (X1 - X0) + d.f(30), 2 * EDGE + d.f(37)), "Floor pans and rails plan")
 
 
@@ -930,7 +963,7 @@ def detail_wall():
               (we + de * 20, Zs(150), f"Base edge purlin B2 ({mk('bep')}), open side out"),
               (EDGE - 30, Zs(-3), "Pack F7 under it at every cross purlin, flush with the platform edge")],
           2265, 2.2, top=Zs(600), bottom=Zs(-40), chars=50)
-    p = first("ecl", lambda p: f"C{CUT_K + 1}," in p["l"] and "right" in p["l"])
+    p = first("ecl", lambda p: f"C{CUT_K + 1}," in p["l"] and "left" in p["l"])
     L_ = x1 - d.f(9)
     stack(d, [(PAN_OUT - 1, Zs(Z_P + 60), f"Pan upstand {PAN_UP}, {sp(trk - PAN_OUT)} clear of the track"),
               (1760, Zs(Z_PAN - 1), "Loose pan"),
@@ -946,12 +979,12 @@ def detail_wall():
 
 
 def detail_rail(name):
-    d = D(4)
+    d = D(4, mir=True)
     li = [i for i in ROLE_LINES["rail"] if LONG[i][1] > 0][0]
     c, dr = LONG[li][0], LONG[li][1]
     win = (c - 330, c + 250, -40, 525)
     proj(d, "yz", CUT_X, CUT_DEPTH, win, over={"wool1": "soft", "wool2": "soft"})
-    R = V_LINE
+    R = V_LANE
     d.hdim(R + BASE_Y0, R + BASE_Y0 + BASE_W, Zs(Z_V + 18), f"{BASE_W} BASE BAR", 2.2)
     d.hdim(R, R + BASE_BOLT_Y, Zs(Z_V + 5), sp(BASE_BOLT_Y), 2.2)
     d.hdim(c, R, Zs(Z_V + 34), f"{RAIL_IN} RAIL LINE TO WEB", 2.0, ext=Zs(Z_V))
@@ -966,7 +999,7 @@ def detail_rail(name):
                f"head through a {HOT_SLOT[1]} × {HOT_SLOT[0]} slot, {sp(SLEEVE_FLOAT)} proud of the bar, {F5_WASH} OD washer: the bolt is tight, the bar slides. "
                f"Middle bolt of each hot bar in a round {FIX_HOLE} hole, tight"),
               (R + 20, Zs(Z_P + 3), f"Packer {mk('run')}: two loose strips {RUNNER['w']} × 2.5, {RIV_CLR} holes over the rivnut heads"),
-              (c + dr * 1.2, Zs(380), f"Rail purlin {ln([li])}, {SEC}, straight on the cross purlin: the wheel load goes down its web"),
+              (c + dr * 1.2, Zs(380), f"Rail purlin {lane_ln([li])}, {SEC}, straight on the cross purlin: the wheel load goes down its web"),
               (c + dr * 40, Zs(330), "Soft wool roll packed inside the C"),
               (c + 160, Zs(300), f"Rigid rockwool slab {WOOL_T} on the strip, rasped flush with the purlin tops: the pan lies on it "
                                  "(shown see-through)"),
@@ -980,9 +1013,9 @@ def detail_rail(name):
 
 
 def detail_flat():
-    d = D(1.5)
+    d = D(1.5, mir=True)
     p0 = min((p for p in of("frb") if "slotted" in p["l"]), key=lambda p: abs(p["c"][0][1] - 3000))
-    x, R, w = p0["c"][0][1], F_LINE, F_LINE - RAIL_IN
+    x, R, w = p0["c"][0][1], F_LANE, F_LANE - RAIL_IN
     win = (R - 70, R + 80, 395, 482)
     proj(d, "yz", x, 60, win, over={"wool1": "soft", "wool2": "soft"})
     d.hdim(R - FRW / 2, R + FRW / 2, Zs(Z_F + 12), f"{FRW} FLAT RAIL", 2.2, ext=Zs(Z_F))
@@ -996,16 +1029,16 @@ def detail_flat():
                                           f"the rest in {F_SLOT[1]} × {F_SLOT[0]} countersunk slots: nip up, back off a quarter turn"),
               (R + FPK["y0"] + FPK["w"] - 1, Zs(Z_P + 8), f"Channel {mk('fch')}, {FPK['w']} × {FPK['h']}, folded from your {FPK['t']} sheet, legs down on the flat of the flange"),
               (R + 60, Zs(Z_PAN - 1), "Loose pan, 4 clear of the channel"),
-              (w + 1.2, Zs(405), "Rail purlin L6")], R + 88, 2.1, top=Zs(484), bottom=Zs(395), chars=46)
+              (w + 1.2, Zs(405), f"Rail purlin {lane_ln([5])}")], R + 88, 2.1, top=Zs(484), bottom=Zs(395), chars=46)
     return d.svg((R - 78, Zs(500), 285, 112), "Detail 7 - flat rail")
 
 
 def detail_cross():
     """Cut at the first cross rail along the V rail, with the transfer car's filler dashed in the gap."""
-    d = D(2)
+    d = D(2, mir=True)
     X = XR_X[0]
     win = (X - 130, X + 130, 385, 482)
-    proj(d, "xz", V_LINE - 1, 60, win, over={"wool1": "soft", "wool2": "soft"})
+    proj(d, "xz", V_LANE - 1, 60, win, over={"wool1": "soft", "wool2": "soft"})
     z0 = 2 + Z_P
     c = CARFIL                                                   # the car's filler, dashed: angle on two side plates
     d.rect(X - c["L"] / 2, Zs(Z_V), X + c["L"] / 2, Zs(Z_V - V_TOE_OUT), "gh")
@@ -1018,15 +1051,15 @@ def detail_cross():
               (X + CARFIL["dx"], Zs(Z_P + 8), "It stands on two 3 mm edges, 47 apart, on the cross rail"),
               (X + 27, Zs(Z_P + 2.5), f"Cross rail {mk('xr')}, {XR['w']} × {XR['t']}, on a row of noggins; screw heads flush"),
               (X + 90, Zs(Z_PLT - 5), "V rail, base bar and packer stop here"),
-              (X + 100, Zs(430), "Rail purlin L5, seen from its open side")], X + 138, 2.0, top=Zs(490), bottom=Zs(380), chars=34)
+              (X + 100, Zs(430), f"Rail purlin {lane_ln([4])}, seen from its open side")], X + 138, 2.0, top=Zs(490), bottom=Zs(380), chars=34)
     return d.svg((X - 140, Zs(507), 406, 140), f"Detail 5 - the V rail gap at a cross rail (cut along the V rail)")
 
 
 def detail_stop():
-    d = D(5)
+    d = D(5, mir=True)
     x0 = STOP["x"]
-    win = (x0 - 190, X1 + 10, 210, 600)
-    proj(d, "xz", V_LINE - RAIL_IN - STOP["t"] - 2, 120, win, skip=("strip", "ss", "fls", "flr", "tsl", "cb", "pb", "slv", "ns", "ns3", "nso", "panel", "outer", "pan", "wool1", "wool2", "soft", "trk", "nog", "ncl", "xcs", "xcf"))
+    win = (x0 - 150, X1 + 10, 210, 600)
+    proj(d, "xz", V_LANE - RAIL_IN - STOP["t"] - 2, 120, win, skip=("strip", "ss", "fls", "flr", "tsl", "cb", "pb", "slv", "ns", "ns3", "nso", "panel", "outer", "pan", "wool1", "wool2", "soft", "trk", "nog", "ncl", "xcs", "xcf"))
     ax, r = Z_V + 42.5, 42.5
     d.circ(x0 - 62.5, Zs(ax), 62.5, "gh"); d.circ(x0 - 62.5, Zs(ax), 5, "gh")
     d.line(x0 - 62.5, Zs(ax), x0 + 180, Zs(ax), "dim n")
@@ -1040,7 +1073,7 @@ def detail_stop():
     stack(d, [(x0 + 60, Zs(STOP["z1"] - 10), f"End stop {mk('stop')}, {n('stop')} off: {STOP['a']} × {STOP['b']} × {STOP['t']} angle, {STOP['z1'] - STOP['z0']} long, standing on end. "
                                               f"The {STOP['a']} leg is flat on the purlin web's outer face; the {STOP['b']} leg points over the purlin, square across the wheel path, cut away for the bottom {STOP['cut'] - STOP['z0']}"),
               (x0 + STOP["bx"][1], Zs(STOP["bz"][1]), "Four M16 × 35 in 18 holes, nuts inside the C, done up before the wool goes in. No weld"),
-              (x0 + 200, Zs(300), "Rail purlin web, L5 or L6 (rail line 12 in from it)")], X1 + d.f(4), 2.0, top=Zs(600), bottom=Zs(210), chars=33)
+              (x0 + 200, Zs(300), "Rail purlin web, L4 or L3 (rail line 12 in from it)")], X1 + d.f(4), 2.0, top=Zs(600), bottom=Zs(210), chars=33)
     d.text(x0 - 62.5, Zs(ax + 72), "WHEEL", 1.8, "t", "middle")
     return d.svg((x0 - 200, Zs(630), 965, 440), "Detail 6 - end stop, seen from the web side")
 
@@ -1060,11 +1093,11 @@ def fab2():
         d.para(L + d.f(8), y - d.f(5), body, 95, 1.9)
     # cross rail, true scale
     y = 60
-    xs = XR["ys"]
-    bar(y, XR["y1"] - XR["y0"], XR["w"], [(v - XR["y0"], XR["w"] / 2 + (XR["sx"] if i % 2 else -XR["sx"]), 6 if i == XR["ys"].index(0) else 6, None) for i, v in enumerate(xs)], f"A20 CROSS RAIL · {n('xr')} off",
-        f"{XR['w']} × {XR['t']} flat, {sp(XR['y1'] - XR['y0'])} long. Eleven M6 countersunk holes, alternately {XR['sx']} either side of the middle: the sixth round 6.6, "
+    xs = XR_LANE["ys"]
+    bar(y, XR_LANE["y1"] - XR_LANE["y0"], XR["w"], [(v - XR_LANE["y0"], XR["w"] / 2 + (XR["sx"] if i % 2 else -XR["sx"]), 6 if i == XR_LANE["ys"].index(0) else 6, None) for i, v in enumerate(xs)], f"A20 CROSS RAIL · {n('xr')} off",
+        f"{XR['w']} × {XR['t']} flat, {sp(XR_LANE['y1'] - XR_LANE['y0'])} long. Eleven M6 countersunk holes, alternately {XR['sx']} either side of the middle: the sixth round 6.6, "
         f"the rest 6.6 × 12 slots along the bar. Heads flush or just below: the car's fillers slide along the bar.")
-    d.chain_h([0] + [v - XR["y0"] for v in xs] + [XR["y1"] - XR["y0"]], y + XR["w"] + d.f(4), 1.8, ext=y + XR["w"], merge=False)
+    d.chain_h([0] + [v - XR_LANE["y0"] for v in xs] + [XR_LANE["y1"] - XR_LANE["y0"]], y + XR["w"] + d.f(4), 1.8, ext=y + XR["w"], merge=False)
     # flat rail
     y = 330
     L = F_SEGS[0][1] - F_SEGS[0][0]
@@ -1077,12 +1110,12 @@ def fab2():
     return d.svg((-80, -50, 3780, 560), "Rail parts")
 
 
-DOOR_LI = [i for i in ROLE_LINES["rail"] if LONG[i][1] > 0][0]         # Section B-B: on this rail purlin,
+DOOR_LI = [i for i in ROLE_LINES["rail"] if LONG[i][1] > 0][0]         # Section B-B: on this rail purlin (lane measurements),
 DOOR_YC = LONG[DOOR_LI][0] - 100                                         # in the bay beside it, looking at its web
 
 
 def detail_door():
-    d = D(6)
+    d = D(6, mir=True)
     xa, xb = -740, 640
     li = DOOR_LI
     w, dr = LONG[li][0], LONG[li][1]
@@ -1109,7 +1142,7 @@ def detail_door():
     d.text(X0, b + d.f(4.2), "FRONT END, C1 AND C2 WEBS (OUTER FACES), DOOR LINE, C3 WEB", 2.0, "dt")
     k1, k2 = FIXED_CPS[-1], SLIDE_K[0]
     gn = next(g for g in _parts.nog_pieces() if g["xw"] == NOG_X[1])
-    stack(d, [(-560, Zs(330), f"Rail purlin {ln([li])} runs straight through the door line, {sp(X1 - X0)} in one length, straight on the cross purlins"),
+    stack(d, [(-560, Zs(330), f"Rail purlin {lane_ln([li])} runs straight through the door line, {sp(X1 - X0)} in one length, straight on the cross purlins"),
               (-300, Zs(Z_V - 12), f"Apron V rail and base bar ({mk('vrc')}, {mk('bpc')}), fixed: a HOT label on each rail (site rule, phase {HOT_PH})"),
               (-400, Zs(Z_P + 3), f"Apron plate {mk('chq')} on the apron noggins"),
               (XT + 30, Zs(250), f"Front closer noggin, x = {sp(XT)}"),
@@ -1134,7 +1167,7 @@ def detail_door():
               (CPX[k2] + CP_DIR[k2] * PT / 2, Zs(110), f"Cross purlin C{k2 + 1} on its packs")],
           xb + d.f(3), 2.3, top=Zs(zt), bottom=Zs(-60), chars=44)
     return d.svg((xa - d.f(67), Zs(zt) - d.f(5), (xb - xa) + d.f(67 + 66), zt + 60 + d.f(5) + d.f(6) + d.f(7)),
-                 f"Section B-B at the door line, on rail purlin {ln([li])}")
+                 f"Section B-B at the door line, on rail purlin {lane_ln([li])}")
 
 
 
@@ -1508,6 +1541,7 @@ def fab():
           f"Paint with stove paint (note {note_no('Finish')}).", 50)
     # end stop, front and side
     x, pt = 1328, 690
+    q, d = d, D(d.sc, mir=True)                                  # drawn heel left, then turned over: heel right, seen from the outside faces
     H = STOP["z1"] - STOP["z0"]
     k = 0.5
     yy = lambda z: pt - (z - STOP["z0"]) * k * 1.0
@@ -1522,8 +1556,11 @@ def fab():
     d.vdim(x2 + STOP["b"] * k + d.f(6), yy(STOP["cut"]), yy(STOP["z0"]), sp(STOP["cut"] - STOP["z0"]), 1.8, ext=x2 + STOP["b"] * k)
     d.hdim(x, x + STOP["a"] * k, yy(STOP["z1"]) - d.f(2), sp(STOP["a"]), 1.8, ext=yy(STOP["z1"]))
     d.hdim(x2, x2 + STOP["b"] * k, yy(STOP["z1"]) - d.f(2), sp(STOP["b"]), 1.8, ext=yy(STOP["z1"]))
+    m = x2 + STOP["b"] * k + d.f(6) + x                          # back over the same patch of the sheet
+    q.e.append(f'<g transform="translate({m:.1f} 0)">' + "".join(d.e) + "</g>")
+    d = q
     _item(d, 1310, T2, f"A10 REAR END STOP · {n('stop')} off",
-          f"{STOP['a']} × {STOP['b']} × {STOP['t']} angle, {sp(H)} long, both the same hand. {STOP['a']} leg: four {HOLE} holes, {STOP['bx'][0]} and {STOP['bx'][1]} from the heel, {STOP['bz'][0] - STOP['z0']} and "
+          f"{STOP['a']} × {STOP['b']} × {STOP['t']} angle, {sp(H)} long, both the same hand, seen here from the outside faces (heel on the right). {STOP['a']} leg: four {HOLE} holes, {STOP['bx'][0]} and {STOP['bx'][1]} from the heel, {STOP['bz'][0] - STOP['z0']} and "
           f"{STOP['bz'][1] - STOP['z0']} up. {STOP['b']} leg: cut away for the bottom {STOP['cut'] - STOP['z0']}. Detail 6, sheet 14. A buffer on each stop face: hold point {hp('engineer')}.", 46)
     return d.svg((-24, -22, 1640, 975), "Fabricated parts and fixing details")
 
@@ -1777,7 +1814,7 @@ NOTES = HOLDS + RULES + [
     f"grow toward the rear: about {GROW_C20:.0f} at C{SLIDE_K[-1] + 1} (the slot allows {CL_SLIDE['c1'] - CL_SLIDE['cold']}) and about "
     f"{GROW_REAR:.0f} at x = {sp(X1)}. Keep everything at least {REAR_FREE} clear behind x = {sp(X1)}: the purlin ends, the rear closer and the rear "
     f"flashing move. The cross purlins, base edge purlins and edge purlins stay cold. The rear closer has no cleats at the edge purlins: it slides past them.",
-    f"Rails: two lane rails and four cross rails. V rail at y = {sp(V_LINE)}: {VR_ANG} angle stitch welded to a {BASE_W} × {BASE_T} base bar on two loose packer "
+    f"Rails: two lane rails and four cross rails. The lane rails are on the right-hand side, looking in through the oven door, in line with the booth's oven lane; the booth's and the car's packs count y the other way (their +{V_LANE} is −{V_LANE} here). V rail at y = {sp(V_LINE)}: {VR_ANG} angle stitch welded to a {BASE_W} × {BASE_T} base bar on two loose packer "
     f"strips, top about {Z_V:.0f} (measure the first one), in {len(V_SEGS)} hot pieces with a {2 * V_GAP} gap at each cross rail. Flat rail at y = {sp(F_LINE)}: {FRW} × {FRT} flat on a folded "
     f"channel, top {sp(Z_F)}, in {len(F_SEGS)} pieces. Both rail lines sit {RAIL_IN} in from the purlin web's outer face, on the flat of the flange. End stops {mk('stop')} "
     f"stand behind each rail, bolted to the purlin web (detail 6, sheet 14), top {STOP_TOP:.0f}, with a buffer on each face (hold point {hp('engineer')}).",
@@ -1789,7 +1826,7 @@ NOTES = HOLDS + RULES + [
     f"Transfer car and the V rail gaps (sheet 14): the car runs on the four cross rails {mk('xr')}, through the {2 * V_GAP} gaps in the V rail. It carries its own hinged fillers, which drop into the gaps when it is "
     f"right across and stand on the cross rails on two 3 mm edges 47 apart. {_parts.GAP_RULE} If the car is out of the oven, no rack goes past the first gap. Order of work: the car's pack, rev D.",
     f"Floor pans ({PAN_T:g} sheet) lie loose on the wool: never screw or seal them down. Their long edges lie on the rail purlin flanges: under the base bar both sides of the V rail, 4 clear of the flat "
-    f"rail's channel, and butted with a {PAN_BUTT} gap over {ln(ROLE_LINES['rail'][:2])}. They start at x = {sp(PANX0)}: lay each run's front "
+    f"rail's channel, and butted with a {PAN_BUTT} gap over {ln(ROLE_LINES['rail'][2:])}. They start at x = {sp(PANX0)}: lay each run's front "
     f"piece to a line. Runs 2 to 4 stop {33 - XR['w'] // 2} clear of each cross rail. The two outer runs lap {PAN_LAP}, door-end piece on top; the first piece is notched at the front wall ({mk('pann')}) and each upper "
     f"piece's last {PAN_LAP} is notched {PAN_LAP_TRIM} in from the upstand face. Threshold covers {mk('tcv')} ({n('tcv')}, {_tc['t']:g} chequer "
     f"plate) close the wool beside the doors: {n('tcs') // n('tcv')} {mk('tcs')} each, {TCS_NOG} into the front closer "
@@ -1882,11 +1919,11 @@ def captions():
                 f"notched at the front wall ({mk('pann')}). Threshold covers {mk('tcv')} beside the doors, corner covers {mk('cpc')} beside the apron. "
                 f"Sections B-B and C-C: sheet 09.",
         "section": f"Section A-A is cut at x = {sp(CUT_X)}, through a slotted V rail bolt, looking toward the door: C{CUT_K + 1} and its crossing "
-                   "cleats are beyond. Cut parts have a heavy outline. The wool fills the bays right up to the pans. Oven wall and outer "
+                   "cleats are beyond. The rails are on the right going in, so looking back out they show on the left. Cut parts have a heavy outline. The wool fills the bays right up to the pans. Oven wall and outer "
                    "insulation dashed.",
         "rear": f"Detail 4 is cut along the floor in the bay between {ln([i for i in ROLE_LINES['rail'] if LONG[i][1] > 0])}, looking toward the "
-                f"side wall: C{len(CPX)}, the rear closer and the rear flashing cut.",
-        "vrail": f"Detail 2 is the V rail on L5 (web at y = {sp(V_LINE - RAIL_IN)}); detail 7 the flat rail on L6 (web at y = {sp(F_LINE - RAIL_IN)}). Both rail lines are {RAIL_IN} in from the web's outer face. Insulation shown see-through.",
+                f"left-hand side wall: C{len(CPX)}, the rear closer and the rear flashing cut.",
+        "vrail": f"Detail 2 is the V rail on L4 (web at y = {sp(V_LINE + RAIL_IN)}); detail 7 the flat rail on L3 (web at y = {sp(F_LINE + RAIL_IN)}). Both rail lines are {RAIL_IN} in from the web's outer face. Insulation shown see-through.",
         "door": f"The rail purlins run through the door line in one length. Only the rails are cut there: square, with a "
                 f"{sp(HOT0 - COLD1)} gap. Section C-C is cut at y = {pm(TH_YC)} through a threshold cover screw and the corner cover, looking toward "
                 "the side wall; the other side of the doors is the same, mirrored. Both are marked on sheet 05.",

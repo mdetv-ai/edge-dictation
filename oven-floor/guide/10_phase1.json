@@ -605,13 +605,13 @@
      {
       "text": "A15 edge bracket",
       "keys": [
-       "ecl:^Edge bracket, C4, left"
+       "ecl:^Edge bracket, C4, right"
       ]
      },
      {
       "text": "F1 bolt head on the bracket",
       "keys": [
-       "ecb:to C4, left"
+       "ecb:to C4, right"
       ]
      },
      {
@@ -648,8 +648,8 @@
      },
      "hide": [
       "bep",
-      "ecl:right",
-      "ecb:right"
+      "ecl:left",
+      "ecb:left"
      ],
      "w": 1.0,
      "labels": [
@@ -688,7 +688,7 @@
       {
        "text": "F1 nut",
        "keys": [
-        "ecb:base edge purlin at C4, left"
+        "ecb:base edge purlin at C4, right"
        ]
       }
      ],

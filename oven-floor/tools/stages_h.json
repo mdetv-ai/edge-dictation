@@ -6,7 +6,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -22,7 +22,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -38,7 +38,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -54,7 +54,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -70,7 +70,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -86,7 +86,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -102,7 +102,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -118,7 +118,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -134,7 +134,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
@@ -145,7 +145,7 @@
  },
  {
   "id": "p1b",
-  "name": "C4 at the left edge: the edge bracket, two M16 through each purlin.",
+  "name": "C4 at the right-hand edge, looking in: the edge bracket, two M16 through each purlin.",
   "stage": 1,
   "close": true,
   "p": [
@@ -368,7 +368,7 @@
  },
  {
   "id": "p5c",
-  "name": "Left front corner: the front closer (x = −200) and the noggin under the front wall.",
+  "name": "Right front corner, looking in: the front closer (x = −200) and the noggin under the front wall.",
   "stage": 5,
   "close": true,
   "p": [
@@ -409,12 +409,12 @@
   "p": [
    2.7802,
    0.5858,
-   -0.3284
+   0.3284
   ],
   "t": [
    3.166,
    0.456,
-   -0.225
+   0.225
   ],
   "tint": 0.4,
   "cx": 3166.0,
@@ -426,35 +426,35 @@
   "stage": 7,
   "close": true,
   "p": [
-   2.9941,
+   3.0041,
    0.5258,
-   -1.0905
+   1.0905
   ],
   "t": [
-   3.295,
+   3.305,
    0.446,
-   -1.2
+   1.2
   ],
   "tint": 0.4,
-  "cx": 3295.0
+  "cx": 3305.0
  },
  {
   "id": "p7e",
-  "name": "A cross rail for the transfer car, through the gap in the V rail, with its loose filler (red) in place.",
+  "name": "A cross rail for the transfer car, through the gap in the V rail. The car's own filler, not shown, stands in the gap.",
   "stage": 7,
   "close": true,
   "p": [
    2.2348,
    0.8417,
-   0.0652
+   -0.0652
   ],
   "t": [
    2.635,
    0.46,
-   -0.215
+   0.215
   ],
   "tint": 0.2,
-  "hi": "fil"
+  "hi": "xr"
  },
  {
   "id": "p7d",
@@ -482,7 +482,7 @@
   "p": [
    -1.4651,
    1.4598,
-   -0.7458
+   0.7458
   ],
   "t": [
    -0.4,
@@ -499,12 +499,12 @@
   "p": [
    -0.4264,
    0.8513,
-   0.0007
+   -0.0007
   ],
   "t": [
    0.004,
    0.4527,
-   -0.2
+   0.2
   ],
   "tint": 0.4
  },
@@ -528,7 +528,7 @@
  },
  {
   "id": "p9b",
-  "name": "Cut across the right edge, outer insulation hidden: the side flashing (red) over the open sides of the edge purlin and the base edge purlin; the wall panel in its track on the wall purlin.",
+  "name": "Cut across the left-hand edge, outer insulation hidden: the side flashing (red) over the open sides of the edge purlin and the base edge purlin; the wall panel in its track on the wall purlin.",
   "stage": 9,
   "close": true,
   "p": [
@@ -592,12 +592,12 @@
   "p": [
    10.2955,
    0.7743,
-   -0.8257
+   0.8257
   ],
   "t": [
    10.83,
    0.47,
-   -1.2
+   1.2
   ],
   "tint": 0
  },
@@ -608,7 +608,7 @@
   "p": [
    -5.597,
    6.7829,
-   -8.3046
+   8.3046
   ],
   "t": [
    4.3,
