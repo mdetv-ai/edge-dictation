@@ -62,6 +62,15 @@ tools = table(["Tools", "How many, what for"], P["tools"], "small")
 packs = table(P["packs"]["head"], P["packs"]["rows"], "small packs")
 punch = f'<p class="sub" style="max-width:none">{esc(P["punch_note"])}</p>' + table(P["punch_head"], P["punch"], "small punch")
 build = f"<p class='sub'><b>Build-up, bottom to top:</b> {esc(P['buildup'])}</p>"
+sheet_rows = []                                                     # printed list: rows of one mark, sheet and use share a line
+for r in P["sheet"]:
+    key = (_re.sub(r"-\d+$", "", r[0]), r[1], r[4])
+    if sheet_rows and sheet_rows[-1][-1] == key and len(r[2]) < 32 and sheet_rows[-1][5]:
+        sheet_rows[-1][0] = key[0]
+        sheet_rows[-1][2] += f"; {r[2]} ({r[3]} off)"; sheet_rows[-1][3] += r[3]
+    else:
+        sheet_rows.append([r[0], r[1], f"{r[2]} ({r[3]} off)" if len(r[2]) < 32 else r[2], r[3], r[4], len(r[2]) < 32, key])
+sheet_rows = [r[:5] for r in sheet_rows]
 sheets = [
     ("Notes, levels and sheet list", "-", f'<div class="cover"><h2>Insulated oven floor platform - floor only (rev {REV})</h2><div class="fit flow" style="font-size:7.4pt"><p class="sub cov">{esc(P["cover"])}</p>{notes}<b class="th">Levels</b>{levels}<b class="th">Sheets</b>@@INDEX@@{build}</div></div>'),
     ("Base frame: purlins, brackets, packs", "1:40", dwg("frame") + cap("frame", 380) +
@@ -71,7 +80,7 @@ sheets = [
     ("Floor pans and rails", "1:40", dwg("pans") + cap("pans") + snotes("pans")),
     ("Section A-A, wall base and rear end", "1:20, 1:5, 1:6", dwg("section") + cap("section", 380) +
         '<div class="row">' + dwg("wall") + '<div>' + dwg("rear") + cap("rear", round(D["rear"]["wmm"])) + '</div></div>'),
-    ("Rail detail", "1:3", dwg("vrail") + cap("vrail") + snotes("vrail")),
+    ("Rail details", "1:4, 1:1.5", dwg("vrail") + '<div class="row">' + dwg("flat") + "<div>" + cap("vrail", 190) + snotes("vrail") + "</div></div>"),
     ("Fabricated parts and fixing details", "1:6, 1:2", '<div class="row">' + dwg("fab") + '<div>' + dwg("slide") + cap("slide", 110) + '</div></div>' + punch + snotes("slide")),
     ("Door threshold", "1:6, 1:8", dwg("door") + cap("door") +
         '<div class="row">' + dwg("thresh") + f'<p class="sub hot">{hot(C["hot"])}</p></div>'),
@@ -79,9 +88,10 @@ sheets = [
         table(CONN_HEAD, P["conns"][:CONN_SPLIT], "small conn") + '</div>'),
     ("Connection schedule (2 of 2)", "-", '<div class="fit" style="font-size:7.6pt"><p class="sub">Continued from sheet 10.</p>' + table(CONN_HEAD, P["conns"][CONN_SPLIT:], "small conn") + '</div>'),
     ("Cutting list: steel", "-", '<div class="fit" style="font-size:8.5pt">' + table(["Mark", "Section", "Cut length", "Qty", "Where it goes", "Stock"], P["cut"]) + '</div>'),
-    ("Sheet, insulation, fixings and stock order", "-", '<div class="fit cols3" style="font-size:7.4pt"><div>' + table(["Mark", "Sheet", "Size", "Qty", "Use"], P["sheet"], "small") +
+    ("Sheet, insulation, fixings and stock order", "-", '<div class="fit cols3" style="font-size:7.4pt"><div>' + table(["Mark", "Sheet", "Size", "Qty", "Use"], sheet_rows, "small") +
         '</div><div>' + table(["Mark", "Fixing", "Qty", "Where"], P["fix"], "small") + '<div style="height:3mm"></div>' + tools +
         '</div><div>' + table(["Mark", "Insulation", "Qty", "Notes"], P["insul"], "small") + '<div style="height:3mm"></div>' + order + '</div></div>'),
+    ("Cross rails, loose fillers and end stops", "1:10, 1:2, 1:5", dwg("fab2") + '<div class="row">' + dwg("cross") + dwg("stop") + '</div>' + snotes("cross")),
 ]
 N = len(sheets)
 _ix = [(f"{i + 1:02d}", t) for i, (t, s, b) in enumerate(sheets)]

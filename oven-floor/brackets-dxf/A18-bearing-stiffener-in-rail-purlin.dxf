@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.86375
+2461402.4776157406
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.86375
+2461402.4776157406
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{A4D7357F-0CA9-4A77-979E-698AB1480C20}
+{675DD492-5879-4258-854F-402199219E9E}
   9
 $VERSIONGUID
   2
-{04062173-5A2F-4A17-8A24-6331E9F50F69}
+{B4A53D87-5F51-46BD-8C1F-0A8B0570E505}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -10725,7 +10725,7 @@ AcDbText
  40
 3.0
   1
-3 plate folded to 25 x 25, 214 long. Blank 44.3 wide (bend deduction 5.7, K 0.33).
+3 strip folded to 25 x 25, 214 long. Blank 44.3 wide (bend deduction 5.7, K 0.33).
  11
 -25.0
  21
@@ -10875,7 +10875,7 @@ AcDbText
  40
 3.0
   1
-FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,
+FOLD IN-HOUSE from your 3 mm strip: one 90 deg fold, inside radius about 3. Left: the folded part opened out, outside faces,
  11
 -25.0
  21
@@ -10935,7 +10935,7 @@ AcDbText
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.
+drawn from the outside face (fold away from you), a guide only: set it for your own press. NOT GALVANISED: coat them yourselves.
  11
 -25.0
  21
@@ -10965,7 +10965,7 @@ AcDbText
  40
 3.0
   1
-Oven floor platform, rev H. Check against plan sheet 08 (fab) before cutting.
+Oven floor platform, rev L. Check against plan sheet 08 (fab) before cutting.
  11
 -25.0
  21
@@ -12107,7 +12107,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T20:43:48.650625+00:00
+1.4.5 @ 2026-12-27T11:27:46.887059+00:00
   0
 VISUALSTYLE
   5
@@ -12819,7 +12819,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T20:43:48.657954+00:00
+1.4.5 @ 2026-12-27T11:27:46.896657+00:00
   0
 ENDSEC
   0

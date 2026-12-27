@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461395.86375
+2461402.4776157406
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461395.86375
+2461402.4776157406
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{BAE1BD72-5BA2-46DF-8201-1EA207AD4DE5}
+{5D9F10D1-05B0-4AC8-8D3B-3F4F439D0073}
   9
 $VERSIONGUID
   2
-{40E42EE7-849F-4716-957F-B27D1E161106}
+{4B7321EC-CD2E-450A-BE1C-5C08D938D9B7}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -11069,7 +11069,7 @@ AcDbText
  40
 4.0
   1
-A7  NOGGIN CLEAT  -  58 off
+A7  NOGGIN CLEAT  -  82 off
  11
 -50.0
  21
@@ -11099,7 +11099,7 @@ AcDbText
  40
 3.0
   1
-3 plate folded to 50 x 50, 150 long. Blank 94.3 wide (bend deduction 5.7, K 0.33).
+3 strip folded to 50 x 50, 150 long. Blank 94.3 wide (bend deduction 5.7, K 0.33).
  11
 -50.0
  21
@@ -11189,7 +11189,7 @@ AcDbText
  40
 3.0
   1
-FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,
+FOLD IN-HOUSE from your 3 mm strip: one 90 deg fold, inside radius about 3. Left: the folded part opened out, outside faces,
  11
 -50.0
  21
@@ -11249,7 +11249,7 @@ AcDbText
  40
 3.0
   1
-drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.
+drawn from the outside face (fold away from you), a guide only: set it for your own press. NOT GALVANISED: coat them yourselves.
  11
 -50.0
  21
@@ -11279,7 +11279,7 @@ AcDbText
  40
 3.0
   1
-Oven floor platform, rev H. Check against plan sheet 08 (fab) before cutting.
+Oven floor platform, rev L. Check against plan sheet 08 (fab) before cutting.
  11
 -50.0
  21
@@ -12421,7 +12421,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T20:43:48.578416+00:00
+1.4.5 @ 2026-12-27T11:27:46.757594+00:00
   0
 VISUALSTYLE
   5
@@ -13133,7 +13133,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-20T20:43:48.586131+00:00
+1.4.5 @ 2026-12-27T11:27:46.768060+00:00
   0
 ENDSEC
   0

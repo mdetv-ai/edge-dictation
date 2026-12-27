@@ -2,9 +2,9 @@
 """DXF drawings of the brackets and cleats, for cutting and drilling outside: one file a part, plus all on one sheet.
 
 Every number comes from the model (geom.py / plans.py), the same as the fab sheet (08).
-Each part is folded from flat plate by the supplier (one 90 degree fold, inside radius = plate thickness).
+Each part is folded in-house from 3 mm strip (one 90 degree fold, inside radius about 3); the end stop A10 is cut from rolled angle.
 Two views a part: the folded part opened out (outside faces, outside sizes after folding: these govern) and the
-flat blank with the bend line (a guide, bend deduction from K = 0.33; the supplier sets it for their tooling).
+flat blank with the bend line (a guide, bend deduction from K = 0.33; set it for your own press).
 Layers: CUT (outline), HOLES (holes and slots), HEEL (heel line), BEND (bend line), DIMS, TEXT. Units mm, 1:1.
 
 usage: python3 tools/make_dxf.py [OUTDIR]     (default: brackets-dxf/ next to this folder's parent)
@@ -22,7 +22,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, "brackets-dxf")
 CL, FIX, SL, E, NC, ST, BR, SP = P.CL, P.CL_FIX, P.CL_SLIDE, P.EDGE_CL, P.NOG_CLEAT, P.STIFF, P.BEAR, P.STOP
 ZA, ZB, HA = P.Z_HA - CL["z0"], P.Z_HB - CL["z0"], CL["a_top"] - CL["z0"]
 HOLE = P.HOLE
-REV = "H"
+REV = P.REV
 
 
 def part(mark, name, qty, stock, legA, legB, L, holes=(), slots=(), cutA=None, snipe=0, notes=(), dia=None, legs=("A", "B")):
@@ -30,7 +30,7 @@ def part(mark, name, qty, stock, legA, legB, L, holes=(), slots=(), cutA=None, s
     holes: (x, y) centres, diameter HOLE. slots: (x0, x1, y, width), x0/x1 the end centres.
     cutA: leg A cut away above this height. snipe: heel notch this deep at both ends."""
     t = int(re.search(r"x (\d+) angle", stock).group(1))
-    stock = re.sub(r"(\d+) x (\d+) x (\d+) angle", r"\3 plate folded to \1 x \2", stock)
+    stock = re.sub(r"(\d+) x (\d+) x (\d+) angle", r"\3 strip folded to \1 x \2", stock)
     return dict(mark=mark, name=name, qty=qty, stock=stock, t=t, a=legA, b=legB, L=L, holes=list(holes), slots=list(slots),
                 cutA=cutA, snipe=snipe, notes=list(notes), dia=dia or HOLE, legs=legs)
 
@@ -81,12 +81,11 @@ PARTS = [
                 f"Leg A (the flat leg, on the purlin web) only: 3 {PIL}, {BS_G} from the heel, {' / '.join(map(str, BSL_Z))} up from the bottom end.",
                 "Mark these 'RP': the ones in C1 have holes lower down.",
                 f"HANDED: {P.n('bsl') // 2} as drawn, {P.n('bsl') // 2} mirror image (same blank, folded the other way)."]),
-    part("A10", "Rear rail end stop", P.n("stop"), f"{SP['leg']} x {SP['leg']} x {SP['t']} angle", SP["leg"], SP["leg"], SP["L"],
-         notes=["No holes. Welded across the rail base plate in our shop."]),
+    part("A17", "Corner cover ledge", P.n("cpl"), "50 x 50 x 3 angle", 50, 50, 810, notes=["No holes: 3 F3c screws through it on site. Not handed."]),
 ]
-COMMON = ["FOLDED from flat grade 250 plate: one 90 deg fold, inside radius = plate thickness. Left: the folded part opened out, outside faces,",
+COMMON = ["FOLD IN-HOUSE from your 3 mm strip: one 90 deg fold, inside radius about 3. Left: the folded part opened out, outside faces,",
           "outside sizes after folding (these govern); holes and slots measured from the outside face of the other leg. Right: the flat blank,",
-          "drawn from the outside face (fold away from you), a guide only: set the blank for your own bend deduction. NOT GALVANISED: supply plain (black) steel.",
+          "drawn from the outside face (fold away from you), a guide only: set it for your own press. NOT GALVANISED: coat them yourselves.",
           f"Oven floor platform, rev {REV}. Check against plan sheet 08 (fab) before cutting.",
           "The pilot holes in A7, A12 and A18 are extra to sheet 08 (it shows the screws driven on site), at the same screw positions."]
 
@@ -224,6 +223,37 @@ def notes(msp, x, y):
         msp.add_text(s, height=3, dxfattribs={"layer": "TEXT"}).set_placement((x, y)); y -= 6
 
 
+def stop_dxf(path):
+    """A10 end stop: rolled 150 x 75 x 10 angle, opened out from the outside faces. Heel at x = 0."""
+    doc = new_doc(); msp = doc.modelspace(); s = SP
+    H, cut = s["z1"] - s["z0"], s["cut"] - s["z0"]
+    a, b, t = s["a"], s["b"], s["t"]
+    msp.add_lwpolyline([(-a, 0), (0, 0), (0, cut), (b, cut), (b, H), (-a, H)], close=True, dxfattribs={"layer": "CUT"})
+    msp.add_line((0, cut), (0, H), dxfattribs={"layer": "HEEL", "linetype": "DASHED"})
+    zs = [z - s["z0"] for z in s["bz"]]
+    for x in s["bx"]:
+        for z in zs:
+            msp.add_circle((-x, z), HOLE / 2, dxfattribs={"layer": "HOLES"})
+    D = dict(dimstyle="BR")
+    hd = lambda x0, x1, y, base: msp.add_linear_dim(base=(0, base), p1=(x0, y), p2=(x1, y), angle=0, **D).render()
+    vd = lambda y0, y1, x, base: msp.add_linear_dim(base=(base, 0), p1=(x, y0), p2=(x, y1), angle=90, **D).render()
+    hd(-a, 0, 0, -14); hd(0, b, cut, H + 14); vd(0, H, b, b + 28); vd(0, cut, b, b + 14)
+    hd(-s["bx"][0], 0, 0, -26); hd(-s["bx"][1], 0, 0, -38); vd(0, zs[0], -a, -a - 14); vd(0, zs[1], -a, -a - 26)
+    tx = lambda t_, x, y: msp.add_text(t_, height=3.5, dxfattribs={"layer": "TEXT"}).set_placement((x, y), align=TextEntityAlignment.MIDDLE_CENTER)
+    tx(f"{a} LEG: ON THE PURLIN WEB", -a / 2, H - 20); tx(f"{b} LEG: FACE", b / 2, H - 20)
+    y = -60
+    for line in [f"A10  REAR RAIL END STOP  -  {P.n('stop')} off",
+                 f"{a} x {b} x {t} angle, {H} long, cut from the spray booth's spare bar. Rolled angle, not folded. Opened out, outside faces.",
+                 f"{a} leg: four {HOLE} holes, {s['bx'][0]} and {s['bx'][1]} from the heel, {zs[0]} and {zs[1]} up from the bottom end. M16 x 35, nuts inside the purlin.",
+                 f"{b} leg: cut away for the bottom {cut}, flush with the inside face of the {a} leg. No weld. Both the same hand: as drawn.",
+                 f"It stands on end behind the rail, the {b} leg pointing over the purlin, face at x = {s['x']}, top {s['z1']} above the packs.",
+                 f"Oven floor platform, rev {REV}. Not galvanised."]:
+        msp.add_text(line, height=4 if line.startswith("A10") else 3, dxfattribs={"layer": "TEXT"}).set_placement((-a, y)); y -= 7
+    for e in msp.query("DIMENSION"):
+        e.dxf.layer = "DIMS"
+    doc.saveas(path + ".tmp"); os.replace(path + ".tmp", path)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     allp = new_doc(); am = allp.modelspace(); ox = 0
@@ -242,6 +272,7 @@ def main():
     notes(am, 0, -150)
     for e in am.query("DIMENSION"):
         e.dxf.layer = "DIMS"
+    stop_dxf(os.path.join(OUT, "A10-rear-rail-end-stop.dxf"))
     f = os.path.join(OUT, "all-brackets.dxf")
     allp.saveas(f + ".tmp"); os.replace(f + ".tmp", f)
     for p in PARTS:

@@ -1,61 +1,80 @@
 Pack,Mark,Description,How it is made,Thickness mm,Quantity,Length mm,Width mm,Weight each kg,Weight total kg,What it is for
-Oven floor,A1,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,21,4206,400,33.02,693.4,"Cross purlins C1-C21, all the same"
-Oven floor,A14,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,2,12000,400,94.20,188.4,"Base edge purlins, one each side"
-Oven floor,A15,"Edge bracket: 6 plate folded to 75 x 75, flat blank 138.5 x 210",Laser cut and folded,6,42,210,138.5,1.32,55.5,"Edge brackets, cross purlin to base edge purlin. DXF in oven-floor-brackets.zip"
-Oven floor,A2,"Fixed crossing cleat: 6 plate folded to 75 x 75, flat blank 138.5 x 160",Laser cut and folded,6,10,160,138.5,0.73,7.3,"Fixed crossing cleats, C1 and C2; handed 5 + 5. DXF in oven-floor-brackets.zip"
-Oven floor,A3,"Sliding crossing cleat: 6 plate folded to 75 x 125 (75 leg = leg A), flat blank 188.5 x 160",Laser cut and folded,6,108,160,188.5,1.03,110.9,"Sliding crossing cleats, C3-C20; handed 54 + 54. DXF in oven-floor-brackets.zip"
-Oven floor,A4,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,4,12000,400,94.20,376.8,Rail purlins L3-L6
-Oven floor,A5,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,2,11500,400,90.28,180.6,"Wall purlins L2, L7"
-Oven floor,A16,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,2,11500,400,90.28,180.6,"Edge purlins L1, L8, no holes"
-Oven floor,A6a,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,12,992,400,7.79,93.4,"Noggin, coped one end"
-Oven floor,A6b,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,8,739,400,5.80,46.4,"Noggin, coped both ends"
-Oven floor,A6c,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,6,394,400,3.09,18.6,"Noggin, square ends"
-Oven floor,A6d,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,4,149,400,1.17,4.7,"Noggin, square ends"
-Oven floor,A7,"Noggin cleat: 3 plate folded to 50 x 50, flat blank 94.3 x 150",Laser cut and folded,3,58,150,94.3,0.33,19.2,"Noggin cleats, one each end (none at the edge purlins on the rear closer) (3 mm, but outsourced with the other brackets). DXF in oven-floor-brackets.zip"
-Oven floor,A17,50 x 50 x 3 angle,"Stock steel, cut to length",3,2,810,50,1.89,3.8,"Corner cover ledges on the front closer, one each side of the apron."
-Oven floor,A8a,180 x 10 flat,"Stock steel, cut to length",10,4,5988,180,84.61,338.4,"Hot rail base plate, door end, x 12 to 6 000 (needs a full 6 000 bar, or have it cut to length). Holes and slots to drill."
-Oven floor,A8b,180 x 10 flat,"Stock steel, cut to length",10,4,4888,180,69.07,276.3,"Hot rail base plate, rear end, x 6 012 to 10 900. Holes and slots to drill."
-Oven floor,A8c,180 x 10 flat,"Stock steel, cut to length",10,4,697,180,9.85,39.4,Apron rail base plate. Holes and slots to drill.
-Oven floor,A9a,50 x 50 x 6 angle,"Stock steel, cut to length",6,4,5988,50,26.77,107.1,"Hot V rail, square ends, door end (needs a full 6 000 bar, or have it cut to length)."
-Oven floor,A9b,50 x 50 x 6 angle,"Stock steel, cut to length",6,4,4778,50,21.36,85.4,"Hot V rail, square ends, rear end (stops 110 short of the plate for the end stop)."
-Oven floor,A9c,50 x 50 x 6 angle,"Stock steel, cut to length",6,4,697,50,3.12,12.5,Apron V rail.
-Oven floor,A10,"Rear rail end stop: 10 plate folded to 100 x 100, flat blank 180.9 x 140",Laser cut and folded,10,4,140,180.9,1.99,8.0,"Rail end stops, shop welded across the base plate. DXF in oven-floor-brackets.zip"
-Oven floor,A12,"Door-post stiffener: 3 plate folded to 50 x 50, flat blank 94.3 x 214",Laser cut and folded,3,6,214,94.3,0.47,2.8,"Door-post stiffeners inside the x = 0 noggins; handed 3 + 3 (3 mm, but outsourced with the other brackets). DXF in oven-floor-brackets.zip"
-Oven floor,A18,"Bearing stiffener in C1: 3 plate folded to 25 x 25, flat blank 44.3 x 214",Laser cut and folded,3,4,214,44.3,0.22,0.9,"Bearing stiffeners at the front end; handed 2 + 2 (3 mm, but outsourced with the other brackets). DXF in oven-floor-brackets.zip"
-Oven floor,A18,"Bearing stiffener in rail purlin: 3 plate folded to 25 x 25, flat blank 44.3 x 214",Laser cut and folded,3,4,214,44.3,0.22,0.9,"Bearing stiffeners at the front end; handed 2 + 2 (3 mm, but outsourced with the other brackets). DXF in oven-floor-brackets.zip"
-Oven floor,A13a,30 x 8 flat,"Stock steel, cut to length",8,4,5968,30,11.24,45.0,"Runner under the hot base plate, door end."
-Oven floor,A13b,30 x 8 flat,"Stock steel, cut to length",8,4,4868,30,9.17,36.7,"Runner under the hot base plate, rear end."
-Oven floor,A13c,30 x 8 flat,"Stock steel, cut to length",8,4,677,30,1.28,5.1,Runner under the apron base plate.
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,6,3000,920,26.00,156.0,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,2,2428,920,21.04,42.1,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,6,3000,606,17.13,102.8,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,2,2428,606,13.86,27.7,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,3,3000,384,10.85,32.6,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,1,2428,384,8.78,8.8,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,6,3000,145,4.10,24.6,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S1,1.2 mm strip,In-house: do not price,1.2,2,2428,145,3.32,6.6,"In the bays between the top purlins, on the cross purlins"
-Oven floor,S3,3 mm sheet,In-house: do not price,3,6,2990,852,59.99,360.0,Floor pan
-Oven floor,S4,3 mm sheet,In-house: do not price,3,2,2355,852,47.25,94.5,"Floor pan, rear piece"
-Oven floor,S5,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,4,2990,691,48.66,194.6,"Floor pan, outer run"
-Oven floor,S5a,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,2,2990,691,48.66,97.3,"Floor pan, outer run, first piece"
-Oven floor,S6,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,2,2355,691,38.32,76.6,"Floor pan, outer run, rear piece"
-Oven floor,S7,3 mm sheet,In-house: do not price,3,3,2990,256,18.03,54.1,Floor pan
-Oven floor,S8,3 mm sheet,In-house: do not price,3,1,2355,256,14.20,14.2,"Floor pan, rear piece"
-Oven floor,S9b,"6 mm chequer plate, 6 holes 6.5",Laser cut plate,6,2,454,190,4.31,8.6,"Threshold covers in front of the wall beside the doors, level with the apron"
-Oven floor,S9a,"6 mm chequer plate, 6 holes 6.5",Laser cut plate,6,2,873,490,21.39,42.8,"Corner covers beside the apron, at cross purlin level"
-Oven floor,S9,"6 mm chequer plate, 4 holes 6.5",Laser cut plate,6,2,814,542,22.06,44.1,Apron infill between the rail base plates
-Oven floor,S9,"6 mm chequer plate, 4 holes 6.5",Laser cut plate,6,1,214,542,5.80,5.8,Apron infill between the rail base plates
-Oven floor,S10,"0.55 mm folded flashing, girth 577",In-house: do not price,0.55,4,5800,577,14.45,57.8,"Side edge flashing over the open sides of the edge purlin and the base edge purlin, to 2 below the base frame, lapped 100, screwed to the edge purlin's top and bottom lips and the base edge purlin's bottom lip"
-Oven floor,S10a,"0.55 mm folded flashing, girth 257",In-house: do not price,0.55,2,500,257,0.55,1.1,"Apron edge flashing over the base edge purlin in front of the box, screwed to its top and bottom lips"
-Oven floor,S11,"0.55 mm folded flashing, girth 544",In-house: do not price,0.55,1,4500,544,10.57,10.6,"Rear edge flashing, down over C21 to 6 above the bottom of the base frame (it moves with the purlins, so it stays off the slab), screwed to the rear closer only"
-Oven floor,S12,"1.2 mm folded U track, 52 inside x 40 legs (side wall track)",In-house: do not price,1.2,4,5575,135,7.09,28.4,"Wall base track, 26"
-Oven floor,S12,"1.2 mm folded U track, 52 inside x 40 legs (rear wall track)",In-house: do not price,1.2,1,3796,135,4.83,4.8,"Wall base track, 26"
-Oven floor,S12f,"2.5 mm folded U track, 52 inside x 40 legs (front wall track)",In-house: do not price,2.5,2,398,135,1.05,2.1,"Front wall tracks beside the doors, on the x = 0 noggin"
-Oven floor,F7,Pack plate 75 x 75 x 1,In-house: do not price,1,168,75,75,0.04,7.4,"Packs under the frame at 168 spots. ALLOWANCE of one per spot: real numbers of each thickness come from the slab survey, plus 15 %"
-Oven floor,F7,Pack plate 75 x 75 x 2,In-house: do not price,2,168,75,75,0.09,14.8,"Packs under the frame at 168 spots. ALLOWANCE of one per spot: real numbers of each thickness come from the slab survey, plus 15 %"
-Oven floor,F7,Pack plate 75 x 75 x 5,Laser cut plate,5,168,75,75,0.22,37.1,"Packs under the frame at 168 spots. ALLOWANCE of one per spot: real numbers of each thickness come from the slab survey, plus 15 %"
-Oven floor,F7,Pack plate 75 x 75 x 10,Laser cut plate,10,168,75,75,0.44,74.2,"Packs under the frame at 168 spots. ALLOWANCE of one per spot: real numbers of each thickness come from the slab survey, plus 15 %"
-Oven floor,N1,"Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600",Bought item,100,69,1200,600,10.08,695.5,"Insulation layer 1, between the top purlins"
-Oven floor,N1b,"Rockwool slab 120 mm, 140 kg/m3 or denser, 1200 x 600",Bought item,120,69,1200,600,12.10,834.6,"Insulation layer 2, under the floor pans"
-Oven floor,N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3. Quantity is m2",Bought item,50,51,,,2.00,102.0,Fill inside every purlin and noggin
-Oven floor,N3,"Glass-fibre gasket tape 50 x 3, rated 550 C or more. Quantity is metres",Bought item,3,30,,50,,,"Under every wall panel, inside the track"
+Oven floor platform rev L,A1,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,21,4206,400,33.02,693.4,"Cross purlins C1-C21, all the same"
+Oven floor platform rev L,A14,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,2,12000,400,94.20,188.4,"Base edge purlins, one each side"
+Oven floor platform rev L,A15,"Edge bracket: 3 strip folded to 75 x 75, flat blank 144.3 x 210",In-house: do not price,3,42,210,144.3,0.69,29.0,"Edge brackets, cross purlin to base edge purlin. DXF in oven-floor-brackets.zip"
+Oven floor platform rev L,A2,"Fixed crossing cleat: 3 strip folded to 75 x 75, flat blank 144.3 x 160",In-house: do not price,3,10,160,144.3,0.38,3.8,"Fixed crossing cleats, C1 and C2; handed 5 + 5. DXF in oven-floor-brackets.zip"
+Oven floor platform rev L,A3,"Sliding crossing cleat: 3 strip folded to 75 x 125 (75 leg = leg A), flat blank 194.3 x 160",In-house: do not price,3,108,160,194.3,0.53,57.3,"Sliding crossing cleats, C3-C20; handed 54 + 54. DXF in oven-floor-brackets.zip"
+Oven floor platform rev L,A4,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,4,12000,400,94.20,376.8,Rail purlins L3-L6
+Oven floor platform rev L,A5,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,2,11500,400,90.28,180.6,"Wall purlins L2, L7"
+Oven floor platform rev L,A16,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,2,11500,400,90.28,180.6,"Edge purlins L1, L8, no holes"
+Oven floor platform rev L,A6a,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,20,992,400,7.79,155.7,"Noggin, coped one end"
+Oven floor platform rev L,A6b,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,8,751,400,5.90,47.2,"Noggin, coped both ends"
+Oven floor platform rev L,A6c,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,10,370,400,2.90,29.0,"Noggin, square ends"
+Oven floor platform rev L,A6d,"C220 x 70 x 20 x 2.5 C purlin, rolled from 400 wide coil",In-house: do not price,2.5,4,149,400,1.17,4.7,"Noggin, square ends"
+Oven floor platform rev L,A7,"Noggin cleat: 3 strip folded to 50 x 50, flat blank 94.3 x 150",In-house: do not price,3,82,150,94.3,0.33,27.2,"Noggin cleats, one each end (none at the edge purlins on the rear closer). DXF in oven-floor-brackets.zip"
+Oven floor platform rev L,A17,"Corner cover ledge: 3 strip folded to 50 x 50, flat blank 94.3 x 810",In-house: do not price,3,2,810,94.3,1.80,3.6,"Corner cover ledges on the front closer, one each side of the apron. DXF in oven-floor-brackets.zip"
+Oven floor platform rev L,A8a,100 x 10 flat,"Stock steel, cut to length",10,1,2588,100,20.32,20.3,Hot V rail base bar. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A8b,100 x 10 flat,"Stock steel, cut to length",10,3,2330,100,18.29,54.9,Hot V rail base bar. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A8d,100 x 10 flat,"Stock steel, cut to length",10,1,920,100,7.22,7.2,Hot V rail base bar. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A8c,100 x 10 flat,"Stock steel, cut to length",10,1,697,100,5.47,5.5,Apron V rail base bar. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A9a,30 x 30 x 5 angle,"Stock steel, cut to length",5,1,2588,30,5.64,5.6,"Hot V lane rail, square ends, stitch welded to its base bar"
+Oven floor platform rev L,A9b,30 x 30 x 5 angle,"Stock steel, cut to length",5,3,2330,30,5.08,15.2,"Hot V lane rail, square ends, stitch welded to its base bar"
+Oven floor platform rev L,A9d,30 x 30 x 5 angle,"Stock steel, cut to length",5,1,920,30,2.01,2.0,"Hot V lane rail, square ends, stitch welded to its base bar"
+Oven floor platform rev L,A9c,30 x 30 x 5 angle,"Stock steel, cut to length",5,1,697,30,1.52,1.5,Apron V lane rail
+Oven floor platform rev L,A22,"100 x 10 flat + 30 x 30 x 5 angle, sawn off finished rail",Offcut you have: do not price,10,4,62,100,0.62,2.5,Loose rail filler. Comes out of the A8 and A9 bars
+Oven floor platform rev L,A13a,"60 x 2.5 packer strip off your coil, 20 holes",In-house: do not price,2.5,2,2588,60,3.05,6.1,"V rail packers, two strips a bar, 20 holes at the bolt centres"
+Oven floor platform rev L,A13b,"60 x 2.5 packer strip off your coil, 20 holes",In-house: do not price,2.5,6,2330,60,2.74,16.5,"V rail packers, two strips a bar, 20 holes at the bolt centres"
+Oven floor platform rev L,A13d,"60 x 2.5 packer strip off your coil, 20 holes",In-house: do not price,2.5,2,920,60,1.08,2.2,"V rail packers, two strips a bar, 20 holes at the bolt centres"
+Oven floor platform rev L,A13c,"60 x 2.5 packer strip off your coil, 20 holes",In-house: do not price,2.5,2,697,60,0.82,1.6,"Apron V rail packers, two strips, 20 holes"
+Oven floor platform rev L,A19a,50 x 10 flat,"Stock steel, cut to length",10,2,2777,50,10.90,21.8,Flat lane rail. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A19b,50 x 10 flat,"Stock steel, cut to length",10,2,2600,50,10.21,20.4,Flat lane rail. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A19c,50 x 10 flat,"Stock steel, cut to length",10,1,697,50,2.74,2.7,Apron flat lane rail. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A21a,"28 x 18 channel, 3 mm strip folded, flat blank 52.5",In-house: do not price,3,2,2777,52.5,3.43,6.9,"Flat rail channel, holes as its rail, 14 in from the web-side edge, not countersunk"
+Oven floor platform rev L,A21b,"28 x 18 channel, 3 mm strip folded, flat blank 52.5",In-house: do not price,3,2,2600,52.5,3.21,6.4,"Flat rail channel, holes as its rail, 14 in from the web-side edge, not countersunk"
+Oven floor platform rev L,A21c,"28 x 18 channel, 3 mm strip folded, flat blank 52.5",In-house: do not price,3,1,697,52.5,0.86,0.9,"Apron flat rail channel, three 11 holes"
+Oven floor platform rev L,A20,60 x 5 flat,"Stock steel, cut to length",5,4,2260,60,5.32,21.3,Transfer car cross rails. Holes and slots drilled in-house: plan sheets 08 and 14
+Oven floor platform rev L,A10,"150 x 75 x 10 angle, four 18 holes, one leg part cut away",Offcut you have: do not price,10,2,246,225,4.18,8.4,End stop posts. DXF in oven-floor-brackets.zip
+Oven floor platform rev L,A12,"Door-post stiffener: 3 strip folded to 50 x 50, flat blank 94.3 x 214",In-house: do not price,3,6,214,94.3,0.47,2.8,Door-post stiffeners inside the x = 0 noggins; handed 3 + 3. DXF in oven-floor-brackets.zip
+Oven floor platform rev L,A18,"Bearing stiffener in C1: 3 strip folded to 25 x 25, flat blank 44.3 x 214",In-house: do not price,3,4,214,44.3,0.22,0.9,Bearing stiffeners at the front end; handed 2 + 2. DXF in oven-floor-brackets.zip
+Oven floor platform rev L,A18,"Bearing stiffener in rail purlin: 3 strip folded to 25 x 25, flat blank 44.3 x 214",In-house: do not price,3,4,214,44.3,0.22,0.9,Bearing stiffeners at the front end; handed 2 + 2. DXF in oven-floor-brackets.zip
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,6,3000,923,26.08,156.5,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,2,2428,923,21.11,42.2,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,6,3000,618,17.46,104.8,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,2,2428,618,14.13,28.3,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,3,3000,366,10.34,31.0,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,1,2428,366,8.37,8.4,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,6,3000,148,4.18,25.1,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S1,1.2 mm strip,In-house: do not price,1.2,2,2428,148,3.39,6.8,"In the bays between the top purlins, on the cross purlins"
+Oven floor platform rev L,S3-1,3 mm sheet,In-house: do not price,3,1,2747,996,64.43,64.4,Floor pan
+Oven floor platform rev L,S3-2,3 mm sheet,In-house: do not price,3,3,2334,996,54.75,164.2,Floor pan
+Oven floor platform rev L,S3-3,3 mm sheet,In-house: do not price,3,1,1162,996,27.26,27.3,Floor pan
+Oven floor platform rev L,S4-1,3 mm sheet,In-house: do not price,3,1,2747,932,60.29,60.3,Floor pan
+Oven floor platform rev L,S4-2,3 mm sheet,In-house: do not price,3,3,2334,932,51.23,153.7,Floor pan
+Oven floor platform rev L,S4-3,"3 mm sheet, notched for the end stop",In-house: do not price,3,1,1162,932,25.50,25.5,Floor pan
+Oven floor platform rev L,S5-1,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,2,2990,742,52.25,104.5,"Floor pan, outer run"
+Oven floor platform rev L,S5a-1,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,1,2990,742,52.25,52.2,"Floor pan, outer run, first piece"
+Oven floor platform rev L,S6-1,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,1,2355,742,41.15,41.2,"Floor pan, outer run, rear piece"
+Oven floor platform rev L,S5-2,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,2,2990,739,52.04,104.1,"Floor pan, outer run"
+Oven floor platform rev L,S5a-2,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,1,2990,739,52.04,52.0,"Floor pan, outer run, first piece"
+Oven floor platform rev L,S6-2,"3 mm sheet, folded 80 upstand, notched",In-house: do not price,3,1,2355,739,40.99,41.0,"Floor pan, outer run, rear piece"
+Oven floor platform rev L,S7-1,3 mm sheet,In-house: do not price,3,1,2747,413,26.72,26.7,Floor pan
+Oven floor platform rev L,S7-2,3 mm sheet,In-house: do not price,3,3,2334,413,22.70,68.1,Floor pan
+Oven floor platform rev L,S7-3,"3 mm sheet, notched for the end stop",In-house: do not price,3,1,1162,413,11.30,11.3,Floor pan
+Oven floor platform rev L,S9b,"6 mm chequer plate, 6 holes 6.5",Laser cut plate,6,2,454,190,4.31,8.6,Threshold covers in front of the wall beside the doors
+Oven floor platform rev L,S9a,"3 mm sheet, 6 holes 6.5, TWO LAYERS each cover",In-house: do not price,3,4,873,490,10.07,40.3,"Corner covers beside the apron, at cross purlin level"
+Oven floor platform rev L,S9,"3 mm sheet, 4 holes 6.5",In-house: do not price,3,1,1030,542,13.15,13.1,Apron plates between and beside the rails
+Oven floor platform rev L,S9,"3 mm sheet, 4 holes 6.5",In-house: do not price,3,1,413,542,5.27,5.3,Apron plates between and beside the rails
+Oven floor platform rev L,S9,"3 mm sheet, 4 holes 6.5",In-house: do not price,3,1,932,542,11.90,11.9,Apron plates between and beside the rails
+Oven floor platform rev L,S10,"0.55 mm folded flashing, girth 577",In-house: do not price,0.55,4,5800,577,14.45,57.8,"Side edge flashing over the open sides of the edge purlin and the base edge purlin, to 2 below the base frame, lapped 100, screwed to the edge purlin's top and bottom lips and the base edge purlin's bottom lip"
+Oven floor platform rev L,S10a,"0.55 mm folded flashing, girth 257",In-house: do not price,0.55,2,500,257,0.55,1.1,"Apron edge flashing over the base edge purlin in front of the box, screwed to its top and bottom lips"
+Oven floor platform rev L,S11,"0.55 mm folded flashing, girth 544",In-house: do not price,0.55,1,4500,544,10.57,10.6,"Rear edge flashing, down over C21 to 6 above the bottom of the base frame (it moves with the purlins, so it stays off the slab), screwed to the rear closer only"
+Oven floor platform rev L,S12,"1.2 mm folded U track, 52 inside x 40 legs (side wall track)",In-house: do not price,1.2,4,5575,135,7.09,28.4,"Wall base track, 26"
+Oven floor platform rev L,S12,"1.2 mm folded U track, 52 inside x 40 legs (rear wall track)",In-house: do not price,1.2,1,3796,135,4.83,4.8,"Wall base track, 26"
+Oven floor platform rev L,S12f,"2.5 mm folded U track, 52 inside x 40 legs (front wall track)",In-house: do not price,2.5,2,398,135,1.05,2.1,"Front wall tracks beside the doors, on the x = 0 noggin"
+Oven floor platform rev L,F7,Pack plate 75 x 75 x 3,In-house: do not price,3,336,75,75,0.13,44.5,"Packs under the frame at 168 spots. ALLOWANCE of two of each per spot: real numbers of each thickness come from the slab survey, plus 15 %"
+Oven floor platform rev L,F7,Pack plate 75 x 75 x 2.5,In-house: do not price,2.5,336,75,75,0.11,37.1,"Packs under the frame at 168 spots. ALLOWANCE of two of each per spot: real numbers of each thickness come from the slab survey, plus 15 %"
+Oven floor platform rev L,F7,Pack plate 75 x 75 x 1.2,In-house: do not price,1.2,336,75,75,0.05,17.8,"Packs under the frame at 168 spots. ALLOWANCE of two of each per spot: real numbers of each thickness come from the slab survey, plus 15 %"
+Oven floor platform rev L,N1,"Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600",Bought item,100,68,1200,600,10.08,685.4,"Insulation layer 1, between the top purlins"
+Oven floor platform rev L,N1b,"Rockwool slab 120 mm, 140 kg/m3 or denser, 1200 x 600",Bought item,120,68,1200,600,12.10,822.5,"Insulation layer 2, under the floor pans"
+Oven floor platform rev L,N2,"Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3. Quantity is m2",Bought item,50,55,,,2.00,110.0,Fill inside every purlin and noggin
+Oven floor platform rev L,N3,"Glass-fibre gasket tape 50 x 3, rated 550 C or more. Quantity is metres",Bought item,3,30,,50,,,"Under every wall panel, inside the track"

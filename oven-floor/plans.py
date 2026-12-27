@@ -122,7 +122,7 @@ WEB_GAP = CL["t"] + STRIP_GAP                                  # strip edge to a
 EPS_N = n("eps") // max(1, len(ROLE_LINES["edge"]))
 SIDE_TSF_Y = sorted({abs(p["c"][0][2]) for p in of("tsf") if p["l"].startswith("Side")})
 FL_SCREW_Z = sorted({round(p["c"][0][3], 1) for p in of("tsl") if p["l"].startswith(("Side flashing", "Apron flashing"))})
-STOP_TOP = Z_PLT + STOP["leg"]
+STOP_TOP = STOP["z1"]
 DIAG = math.hypot(X1 - X0, 2 * BEP_W)                          # frame diagonal between the outer corners of the base edge purlin webs
 WOOL_FLUSH = abs(Z_W1 - Z_P) < 0.05                            # the wool comes right up to the pans
 WOOL_T = f"{SLAB['T']} + {SLAB2['T']}"                         # the two slab layers
@@ -174,7 +174,7 @@ CUT_DEPTH = CUT_X - (CPX[CUT_K] + CP_DIR[CUT_K] * PB) + 5      # back to the far
 
 STYLE = """
 .o{stroke:var(--ink);fill:none}.steel{fill:var(--steel);stroke:var(--ink)}.pur{fill:var(--steel2);stroke:var(--ink)}
-.galv{fill:var(--galv);stroke:var(--ink)}.wool{fill:var(--wool);stroke:var(--ink)}.blk{fill:var(--board);stroke:var(--ink)}
+.accent{fill:#f2c9c1;stroke:var(--ink)}.galv{fill:var(--galv);stroke:var(--ink)}.wool{fill:var(--wool);stroke:var(--ink)}.blk{fill:var(--board);stroke:var(--ink)}
 .rail{fill:var(--accent);stroke:var(--ink)}.slab{fill:var(--slab);stroke:var(--ink)}.bg{fill:var(--card);stroke:var(--ink)}
 .gh{fill:none;stroke:var(--ink);stroke-dasharray:6 4;opacity:.65}.hid{fill:none;stroke:var(--ink);stroke-dasharray:2 2;opacity:.7}
 .cl{fill:none;stroke:var(--dim);stroke-dasharray:14 3 2 3;opacity:.8}
@@ -356,12 +356,12 @@ def render(d, cls="", style_attr=""):
 # ---------------------------------------------------------------- sections drawn straight from the model's parts
 STY = dict(slab="slab", cp="pur", bep="pur", ecl="rail", shim="pk", xcf="rail", xcs="rail", bsc="rail", bsl="rail", lp="steel",
            wp="steel", ep="steel", strip="galv", nog="pur", ncl="rail", stf="rail", soft="soft", wool1="wool", wool2="wool",
-           pan="galv", pann="galv", bp="steel", run="steel", vr="rail", stop="steel", bpc="steel", runc="steel", vrc="rail",
+           pan="galv", pann="galv", bp="steel", run="steel", vr="rail", stop="steel", bpc="steel", runc="steel", vrc="rail", fr="rail", frc="rail", fch="steel", fchc="steel", xr="steel", fil="accent",
            chq="pur", tcv="pur", cpc="pur", cpl="rail", trk="galv", trkf="galv", gsk="blk", fls="galv", fla="galv", flr="galv",
            panel="gh", outer="gh")
 BOLTS = {"ecb", "cb", "pb", "pbw", "fxs", "slv", "eps", "bscs", "bsls", "ss", "ns", "ns3", "nso", "nps", "rn", "rns", "rnc", "cs",
-         "tcs", "cpcs", "cpls", "tsf", "tsfa", "tsl"}
-SKIP = {"cslot", "pslot", "weld", "rweld"}
+         "tcs", "cpcs", "cpls", "tsf", "tsfa", "tsl", "frb", "frbc", "xrs", "filp", "stb"}
+SKIP = {"cslot", "pslot", "weld"}
 PRIO = dict(slab=0, panel=9, outer=9)
 NOHEAVY = {"gh", "wool", "soft", "slab", "bolt", "pk", "blk"}
 
@@ -442,7 +442,7 @@ def vrail(c, base, zf):
     """V rail outline, apex up, square-cut toes standing on the inner toe corners.  zf(h) maps a height above
     the plate (mm) to drawing units; c is the rail line."""
     h, o, i_ = Z_V - Z_PLT, V_TOE_OUT, V_TOE_IN
-    return [(c - o, zf(h - o)), (c, zf(h)), (c + o, zf(h - o)), (c + i_, zf(0)), (c, zf(h - 6 * 2 ** 0.5)), (c - i_, zf(0))]
+    return [(c - o, zf(h - o)), (c, zf(h)), (c + o, zf(h - o)), (c + i_, zf(0)), (c, zf(h - VT * 2 ** 0.5)), (c - i_, zf(0))]
 
 
 def _pan_pieces():
@@ -760,10 +760,11 @@ def plan_pans():
             pts = [(PANX0, yi), (PANX0, yn), (PAN_NOTCH["x"], yn), (PAN_NOTCH["x"], yo), (PANX1, yo), (PANX1, yi)]
             d.poly([(x, -y) for x, y in pts], "galv")
             d.line(PAN_NOTCH["x"], -(yo - so * PAN_T), PANX1, -(yo - so * PAN_T), "o n")
+            for (a, b) in pieces[:-1]:
+                d.line(b, -y0, b, -y1, "o"); d.line(b - PAN_LAP, -y0, b - PAN_LAP, -y1, "hid n")
         else:
-            d.rect(PANX0, -y0, PANX1, -y1, "galv")
-        for (a, b) in pieces[:-1]:
-            d.line(b, -y0, b, -y1, "o"); d.line(b - PAN_LAP, -y0, b - PAN_LAP, -y1, "hid n")
+            for a, b in PAN_X:
+                d.rect(a, -y0, b, -y1, "galv")
     for ya, yb in CHQ:
         d.rect(CHQ_X[0], -ya, CHQ_X[1], -yb, "pur")
     for p in of("cpc", "tcv"):                                   # chequer covers: corner covers at cross purlin level, threshold covers
@@ -778,23 +779,33 @@ def plan_pans():
     for p in of("trkf"):                                         # front wall tracks S12f beside the doors, on the x = 0 noggin
         xs = [v for b in p["b"] for v in b[:2]]; ys = [v for b in p["b"] for v in b[2:4]]
         d.rect(min(xs), -min(ys), max(xs), -max(ys), "galv k")
-    for c in RAILS:
-        h = BASE_W / 2
-        for (p0, p1) in ((HOT0, HOT_SPLICE[0]), (HOT_SPLICE[1], HOT1), (COLD0, COLD1)):
-            d.rect(p0, -(c - h), p1, -(c + h), "steel")
-            d.rect(p0, -(c - 12), HOT_RAIL1 if p1 == HOT1 else p1, -(c + 12), "rail")
-        d.rect(STOP["x"], -(c - STOP["L"] / 2), STOP["x"] + STOP["leg"], -(c + STOP["L"] / 2), "o k")
-    for p in of("rn", "rnc"):
-        c = p["c"][0]; d.circ(c[1], -c[2], d.f(0.45), "dot")
+    for p in of("xr"):                                           # transfer car cross rails, fillers at the V rail
+        b = p["b"]
+        d.rect(min(v[0] for v in b), -min(v[2] for v in b), max(v[1] for v in b), -max(v[3] for v in b), "steel")
+    for p in of("bp", "bpc", "fch", "fchc", "fr", "frc"):
+        b = p["b"]
+        d.rect(min(v[0] for v in b), -min(v[2] for v in b), max(v[1] for v in b), -max(v[3] for v in b), "rail" if _KEY[p["t"]] in ("fr", "frc") else "steel")
+    for a, b in V_SEGS + [(COLD0, COLD1)]:
+        d.rect(a, -(V_LINE - V_TOE_OUT), b, -(V_LINE + V_TOE_OUT), "rail"); d.line(a, -V_LINE, b, -V_LINE, "o n")
+    for p in of("fil"):
+        b = p["b"][0]
+        d.rect(b[0], -b[2], b[1], -b[3], "accent k")
+    for p in of("stop"):
+        for b in p["b"]:
+            d.rect(b[0], -b[2], b[1], -b[3], "o k")
+    for p in of("rn", "rnc", "frb", "frbc", "xrs"):
+        c = p["c"][0]; d.circ(c[1], -c[2], d.f(0.4 if _KEY[p["t"]] == "xrs" else 0.45), "bg" if "slotted" in p["l"] else "dot")
     for p in of("rns"):
         c = p["c"][0]; d.circ(c[1], -c[2], d.f(0.45), "bg")
     top = -EDGE - d.f(6)
     for k, (a, b_) in enumerate(pieces):
-        d.hdim(a, b_, top - (d.f(5) if k % 2 else 0), f"{sp(b_ - a)} PIECE", 2.2, ext=-EDGE)
+        d.hdim(a, b_, top - (d.f(5) if k % 2 else 0), f"{sp(b_ - a)} OUTER PAN", 2.2, ext=-EDGE)
     t2 = top - d.f(12)
-    d.hdim(HOT0, HOT_SPLICE[0], t2, f"{sp(HOT_SPLICE[0] - HOT0)} HOT PLATE + RAIL", 2.2)
-    d.hdim(HOT_SPLICE[1], HOT1, t2, f"{sp(HOT1 - HOT_SPLICE[1])} HOT PLATE (RAIL {sp(HOT_RAIL1 - HOT_SPLICE[1])})", 2.2)
+    for a, b_ in V_SEGS:
+        d.hdim(a, b_, t2, f"{sp(b_ - a)} V RAIL", 2.2)
     d.hdim(COLD0, COLD1, t2, sp(COLD1 - COLD0), 2.2)
+    d.hdim(XR_X[0], XR_X[1], t2 - d.f(6), f"{sp(XR_X[1] - XR_X[0])} CROSS RAILS (ALL THREE BAYS THE SAME)", 2.2)
+    d.hdim(0, XR_X[0], t2 - d.f(6), f"{sp(XR_X[0])} DOOR LINE TO THE FIRST CROSS RAIL", 2.2)
     r = X1 + d.f(6)
     for (y0, y1) in PANS:
         w = y1 - y0
@@ -804,30 +815,31 @@ def plan_pans():
     ty = EDGE + d.f(2.2)
     d.line((cc[0] + cc[1]) / 2, -(cc[2] + cc[3]) / 2, -600, ty, "o n"); d.circ((cc[0] + cc[1]) / 2, -(cc[2] + cc[3]) / 2, d.f(0.35), "steel")
     d.lead(-450, 700, -600, ty,
-           f"Apron chequer plate, {CHQ_T}: infill {mk('chq')} between the rails, x = {sp(CHQ_X[0])} to {sp(CHQ_X[1])}, at apron level; "
+           f"Apron plates, {CHQ_T} sheet: {mk('chq')} between and beside the rails, x = {sp(CHQ_X[0])} to {sp(CHQ_X[1])}, at apron level; "
            f"corner covers {mk('cpc')} {sp(cc[1] - cc[0])} × {sp(cc[3] - cc[2])} ({n('cpc')} off) beside it, {sp(Z_P - Z_C)} lower at cross purlin|"
            f"level: each on C1's top flange, the base edge purlin's and a ledge {mk('cpl')} (dashed) screwed to the front closer's "
            f"outside face. {n('cpcs') // n('cpc')} {mk('cpcs')} per cover (dots), {n('cpls') // n('cpl')} {mk('cpls')} per ledge. "
            f"{PHU('cpc')}", 2.1)
-    d.lead(700, 200, 1500, 520, f"{TN['vr']}, on a {BASE_W} × {BASE_T} base plate with a {RUNNER['w']} × {RUNNER['t']}|"
-           f"runner under it, on all {len(VR)} rail lines: y = {seq([pm(v) for v in _vr])}", 2.1)
-    d.lead(COLD1, 200, 300, 960, f"{sp(HOT0 - COLD1)} gap at the door line between the apron and oven rails", 2.1)
-    d.lead(HOT_SPLICE[0] + 6, -1200, HOT_SPLICE[0] + 300, -1560, f"{sp(HOT_SPLICE[1] - HOT_SPLICE[0])} gap in base plate and rail at x = {sp(HOT_SPLICE[0])}", 2.1)
-    d.lead(STOP["x"] + 50, 1200, HOT1 - 300, 1620, f"End stop {mk('stop')} welded across the base plate, face at x = {sp(STOP['x'])}", 2.1, "end")
-    p = min((p for p in of("rns") if p["c"][0][2] > 0 and abs(p["c"][0][2] - VR[-1]) < BASE_W), key=lambda p: abs(p["c"][0][1] - 7600))
+    d.lead(700, -200, 1500, 470, f"V rail, y = {pm(V_LINE)[1:] if pm(V_LINE)[0] == '±' else sp(V_LINE)}: {VR_ANG} angle on a {BASE_W} × {BASE_T} base bar, {len(V_SEGS)} pieces and the apron piece,|"
+           f"stopping {V_GAP} either side of each cross rail's centre line", 2.1)
+    d.lead(5700, -F_LINE, 6050, -1640, f"Flat rail, y = {sp(F_LINE)}: {FRW} × {FRT} flat on a folded channel, {len(F_SEGS)} pieces ({' / '.join(sp(b - a) for a, b in F_SEGS)}), 8 gaps", 2.1)
+    d.lead(XR_X[1], -V_LINE, XR_X[1] + 260, -480, f"Loose filler {mk('fil')} (pink): {n('fil')} off, one in each {2 * V_GAP} gap.|IN before a rack rolls. OUT before the car moves", 2.1)
+    d.lead(XR_X[2], 900, XR_X[2] + 260, 960, f"Cross rail {mk('xr')} for the transfer car: {XR['w']} × {XR['t']} flat, y = {sp(XR['y0'])} to {sp(XR['y1'])},|{n('xrs') // n('xr')} {mk('xrs')} each, on its own row of noggins", 2.1)
+    d.lead(COLD1, -V_LINE, 300, -480, f"{sp(HOT0 - COLD1)} gap at the door line, both rails", 2.1)
+    d.lead(STOP["x"] + 50, -(V_LINE - 15), HOT1 - 300, 480, f"End stop {mk('stop')} behind each rail,|bolted to the purlin web, face at x = {sp(STOP['x'])}", 2.1, "end")
+    p = min((p for p in of("rns")), key=lambda p: abs(p["c"][0][1] - 7900))
     c = p["c"][0]
-    d.lead(c[1], -c[2], 7900, -830, f"Base plate bolts F5 (dots): fixed in a round {FIX_HOLE} hole (solid),|"
-           f"sliding in a {HOT_SLOT[1]} × {HOT_SLOT[0]} slot (open)", 2.1)
+    d.lead(c[1], -c[2], 8100, -640, f"Rail bolts F5 and F10 (dots): solid = fixed, round hole;|open = sliding, in a slot", 2.1)
     a1, b1 = pieces[0]
-    d.lead(b1 - 25, -700, b1 + 400, -880, f"End laps {PAN_LAP}, door-end piece on top, loose. Outer runs: the upper piece's|"
-           f"last {PAN_LAP} notched {PAN_LAP_TRIM} in from the upstand face, so it lies inside the lower upstand", 2.1)
-    tg = PAN_NOTCH["y"] - (VR[-1] + PAN_GAP_B)
+    d.lead(b1 - 25, 1600, b1 + 400, 1690, f"End laps {PAN_LAP}, door-end piece on top, loose. Outer runs: the upper piece's|"
+           f"last {PAN_LAP} notched {PAN_LAP_TRIM} in from the upstand face, so it lies inside the lower upstand. Runs 2 to 4 stop at the cross rails", 2.1)
+    tg = PAN_NOTCH["y"] - PANS[-1][0]
     d.lead(PANX0 + 30, -1400, 450, -1720, f"{mk('pann')}: outer pans notched x < {sp(PAN_NOTCH['x'])} beyond y = {pm(PAN_NOTCH['y'])} ({sp(PAN_NOTCH['x'] - PANX0)} along x,|"
            f"{sp(tg)} tongue), so the front wall and its {sp(TRKF_T)} track {mk('trkf')} stand on the x = 0 noggin. Pans start at x = {sp(PANX0)}", 2.1)
     tc = first("tcv")["b"][0]
-    d.lead((tc[0] + tc[1]) / 2, -(tc[2] + tc[3]) / 2, 450, 1370,
+    d.lead((tc[0] + tc[1]) / 2, -(tc[2] + tc[3]) / 2, 450, 1300,
            f"{mk('tcv')}: threshold cover, {sp(tc[5] - tc[4])} chequer plate {sp(tc[1] - tc[0])} × {sp(tc[3] - tc[2])}, {n('tcv')} off (one each side "
-           f"of the doors), level with the apron:|over the wool in front of the wall, on the front closer's and the wall purlin's top flanges, "
+           f"of the doors), 3 above the apron plates:|over the wool in front of the wall, on the front closer's and the wall purlin's top flanges, "
            f"{sp(TRK_FX0 - tc[1])} clear of the front track.|{n('tcs') // n('tcv')} {mk('tcs')} screws each (dots): {TCS_NOG} into the closer, "
            f"{TCS_WP} into the wall purlin. {PHU('tcv')}", 2.1)
     for lab, yy, (xl, xr) in (("B", DOOR_YC, (-800, 800)), ("C", TH_YC, (TH_X[0] - 60, TH_X[1]))):
@@ -836,7 +848,7 @@ def plan_pans():
             d.text(x + s_ * d.f(2.4), -yy + d.f(1.1), lab, 3.0, "tb", "middle")
             d.arrow(x, -yy - d.f(2.6), 0, -1, 1.5)
             d.line(x, -yy, x, -yy - d.f(1.8), "o k")
-    return d.svg((X0 - d.f(8), -EDGE - d.f(22), (X1 - X0) + d.f(30), 2 * EDGE + d.f(31)), "Floor pans and rails plan")
+    return d.svg((X0 - d.f(8), -EDGE - d.f(28), (X1 - X0) + d.f(30), 2 * EDGE + d.f(37)), "Floor pans and rails plan")
 
 
 # ---------------------------------------------------------------- section across (y right, z up), looking toward the door
@@ -846,7 +858,7 @@ LEV = [(-SHIM, f"ABOUT {sp(-SHIM)} SLAB AT THE DATUM SPOT ({sp(SHIM)} PACK)"), (
       ([(Z_P, f"{sp(Z_P)} TOP OF PURLINS = TOP OF THE WOOL (RASPED FLUSH)")] if WOOL_FLUSH else
        [(Z_W1, f"{sp(Z_W1)} TOP OF INSULATION"), (Z_P, f"{sp(Z_P)} TOP OF PURLINS")]) + \
       [(Z_PAN, f"{sp(Z_PAN)} FLOOR (TOP OF PANS)"), (Z_WALL, f"{sp(Z_WALL)} BASE OF THE SIDE WALL PANELS"),
-       (Z_PLB, f"{sp(Z_PLB)} / {sp(Z_PLT)} BASE PLATE UNDERSIDE / TOP"), (Z_V, f"ABOUT {Z_V:.0f} TOP OF V RAILS (MEASURE)")]
+       (Z_PLB, f"{sp(Z_PLB)} / {sp(Z_PLT)} V RAIL BASE BAR UNDERSIDE / TOP"), (Z_F, f"{sp(Z_F)} TOP OF THE FLAT RAIL"), (Z_V, f"ABOUT {Z_V:.0f} TOP OF THE V RAIL (MEASURE)")]
 if Z_S != Z_C:
     LEV.insert(3, (Z_S, f"{sp(Z_S)} UNDERSIDE OF TOP PURLINS"))
 
@@ -873,12 +885,12 @@ def section_aa():
         d.text(x + d.f(3.8), ty + d.f(0.7), t, 2.0, "dt")
     for v in RAILS:
         s_ = 1 if v > 0 else -1
-        d.lead(v, Zs(Z_V), v + s_ * 260, Zs(640), f"V rail|y = {sp(v)}", 2.2, "start" if s_ > 0 else "end")
+        d.lead(v, Zs(Z_V if v == V_LINE else Z_F), v + s_ * 260, Zs(640), f"{'V' if v == V_LINE else 'Flat'} rail|y = {sp(v)}", 2.2, "start" if s_ > 0 else "end")
     wl = LONG[ROLE_LINES["wall"][0]][0]
     rl = LONG[ROLE_LINES["rail"][0]]
     pk = min(PACK_YI)
     stack(d, [(wl + 25, Zs(700), "Oven side wall in its track on the gasket; outer insulation dashed"),
-              (-1600, Zs(Z_PAN - 1), f"Loose floor pan, {PAN_T:g} galv, lying on the wool"),
+              (-1600, Zs(Z_PAN - 1), f"Loose floor pan, {PAN_T:g} sheet, lying on the wool"),
               (rl[0] + rl[1] * 1.2, Zs(380), f"Top purlins, cut: rail purlins {ln(ROLE_LINES['rail'])}, wall purlins "
                                              f"{ln(ROLE_LINES['wall'])}, edge purlins {EDGE_L}"),
               (-1650, Zs(320), f"Rockwool slab {WOOL_T} ({mk('wool1')}, {mk('wool2')}) on the strips, rasped flush with the purlin tops"),
@@ -937,26 +949,26 @@ def detail_wall():
 
 
 def detail_rail(name):
-    d = D(3)
+    d = D(4)
     li = [i for i in ROLE_LINES["rail"] if LONG[i][1] > 0][0]
     c, dr = LONG[li][0], LONG[li][1]
     win = (c - 330, c + 250, -40, 525)
     proj(d, "yz", CUT_X, CUT_DEPTH, win, over={"wool1": "soft", "wool2": "soft"})
-    h = BASE_W / 2
-    d.hdim(c - h, c + h, Zs(Z_V + 18), f"{BASE_W} BASE PLATE", 2.2)
-    d.hdim(c, c + dr * BASE_BOLT_Y, Zs(Z_V + 5), sp(BASE_BOLT_Y), 2.2)
+    R = V_LINE
+    d.hdim(R + BASE_Y0, R + BASE_Y0 + BASE_W, Zs(Z_V + 18), f"{BASE_W} BASE BAR", 2.2)
+    d.hdim(R, R + BASE_BOLT_Y, Zs(Z_V + 5), sp(BASE_BOLT_Y), 2.2)
+    d.hdim(c, R, Zs(Z_V + 34), f"{RAIL_IN} RAIL LINE TO WEB", 2.0, ext=Zs(Z_V))
     d.vdim(c - 290, Zs(Z_S), Zs(Z_P), sp(Z_P - Z_S), 2.2, ext=c - 10)
     d.vdim(c - 290, Zs(0), Zs(Z_C), sp(Z_C), 2.2, ext=c - 10)
-    d.lead(c - 150, Zs(Z_PAN), c - 160, Zs(480),
-           f"Loose pan: tucked {sp(BASE_W / 2 - PAN_GAP)} under the|plate (web side), {sp(BASE_W / 2 - PAN_GAP_B)} on the bolt|side; slides in the {sp(Z_PLB - Z_P)} slot", 2.3, "end")
-    stack(d, [(c + 8, Zs(Z_V - 6), f"{VR_ANG} angle, apex up, standing on its inner toe corners: top {Z_V - Z_PLT:.1f} above the plate"),
-              (c + dr * 75, Zs(Z_PLT - 4), f"{BASE_W} × {BASE_T} base plate, centred on the purlin web"),
-              (c + dr * BASE_BOLT_Y + 8, Zs(Z_P + RIVNUT_HEAD + SPACER + 6),
-               f"{F5_BOLT} into a steel rivnut, {BASE_BOLT_Y} off the rail line, flange side: {SPACER} spacer, sleeve "
-               f"{SLEEVE['od']} OD × {SLEEVE['L']:g} (F5s) standing on it through a {HOT_SLOT[1]} × {HOT_SLOT[0]} slot, {sp(SLEEVE_FLOAT)} "
-               f"proud of the plate, {F5_WASH} OD washer: the bolt is tight, the plate slides. Middle bolt of each hot plate in a round "
-               f"{FIX_HOLE} hole, tight. {sp(PLATE_END)} from each plate end, then {PLATE_MAX} max"),
-              (c + dr * 15, Zs(Z_P + 3), f"{RUNNER['w']} × {RUNNER['t']} runner welded under the plate, right over the purlin web: the wheel load path"),
+    d.lead(c - 100, Zs(Z_PAN), c - 160, Zs(490),
+           f"Loose pan, its edge on the purlin flange|and under the base bar; free to slide", 2.3, "end")
+    stack(d, [(R + 6, Zs(Z_V - 6), f"{VR_ANG} angle, apex up, standing on its inner toe corners: top {Z_V - Z_PLT:.1f} above the bar. Stitch welded"),
+              (R + 70, Zs(Z_PLT - 4), f"{BASE_W} × {BASE_T} base bar, {-BASE_Y0} on the web side of the rail line"),
+              (R + BASE_BOLT_Y + 8, Zs(Z_P + RIVNUT_HEAD + 8),
+               f"{F5_BOLT} into a steel rivnut, {BASE_BOLT_Y} off the rail line: sleeve {SLEEVE['od']} OD × {SLEEVE['L']:g} (F5s) standing on the rivnut "
+               f"head through a {HOT_SLOT[1]} × {HOT_SLOT[0]} slot, {sp(SLEEVE_FLOAT)} proud of the bar, {F5_WASH} OD washer: the bolt is tight, the bar slides. "
+               f"Middle bolt of each hot bar in a round {FIX_HOLE} hole, tight"),
+              (R + 20, Zs(Z_P + 3), f"Packer {mk('run')}: two loose strips {RUNNER['w']} × 2.5, {RIV_CLR} holes over the rivnut heads"),
               (c + dr * 1.2, Zs(380), f"Rail purlin {ln([li])}, {SEC}, straight on the cross purlin: the wheel load goes down its web"),
               (c + dr * 40, Zs(330), "Soft wool roll packed inside the C"),
               (c + 160, Zs(300), f"Rigid rockwool slab {WOOL_T} on the strip, rasped flush with the purlin tops: the pan lies on it "
@@ -966,8 +978,118 @@ def detail_rail(name):
               (c - dr * 45, Zs(Z_HA), f"Leg A bolted to C{CUT_K + 1} through its upper punched hole"),
               (c + 150, Zs(Z_ST), f"{SHEET_T:g} strip on the cross purlin flange"),
               (c + 200, Zs(110), f"Cross purlin C{CUT_K + 1} (beyond), {SEC}, on its packs")],
-          c + 280, 2.3, top=Zs(530), bottom=Zs(-40), chars=52)
-    return d.svg((c - 340, Zs(530), 950, 530 + 60), name)
+          c + 285, 2.2, top=Zs(545), bottom=Zs(-40), chars=52)
+    return d.svg((c - 420, Zs(560), 1150, 560 + 60), name)
+
+
+def detail_flat():
+    d = D(1.5)
+    p0 = min((p for p in of("frb") if "slotted" in p["l"]), key=lambda p: abs(p["c"][0][1] - 3000))
+    x, R, w = p0["c"][0][1], F_LINE, F_LINE - RAIL_IN
+    win = (R - 70, R + 80, 395, 482)
+    proj(d, "yz", x, 60, win, over={"wool1": "soft", "wool2": "soft"})
+    d.hdim(R - FRW / 2, R + FRW / 2, Zs(Z_F + 12), f"{FRW} FLAT RAIL", 2.2, ext=Zs(Z_F))
+    d.hdim(R, R + F_BOLT_Y, Zs(Z_F + 5), sp(F_BOLT_Y), 2.0)
+    d.line(R, Zs(Z_F + 24), R, Zs(400), "cl n")
+    d.hdim(w, R, Zs(Z_F + 19), f"{RAIL_IN}", 2.0, ext=Zs(Z_P))
+    d.vdim(R - 45, Zs(Z_P), Zs(Z_F - FRT), sp(FPK["h"]), 2.0, ext=R - 5)
+    d.vdim(R - 45, Zs(Z_F - FRT), Zs(Z_F), sp(FRT), 2.0, ext=R - 25)
+    stack(d, [(R + 20, Zs(Z_F - 4), f"{FRW} × {FRT} flat {mk('fr')}, top {sp(Z_F)}. Nothing beside it stands higher than the pans, so the racks' wheel flanges pass both sides"),
+              (R + F_BOLT_Y, Zs(Z_F - 2), f"M10 × 50 countersunk socket screw, {F_BOLT_Y} off the line, head flush, into a steel rivnut. Middle one of five round and tight; "
+                                          f"the rest in {F_SLOT[1]} × {F_SLOT[0]} countersunk slots: nip up, back off a quarter turn"),
+              (R + FPK["y0"] + FPK["w"] - 1, Zs(Z_P + 8), f"Channel {mk('fch')}, {FPK['w']} × {FPK['h']}, folded from your {FPK['t']} sheet, legs down on the flat of the flange"),
+              (R + 60, Zs(Z_PAN - 1), "Loose pan, 4 clear of the channel"),
+              (w + 1.2, Zs(405), "Rail purlin L6")], R + 88, 2.1, top=Zs(484), bottom=Zs(395), chars=46)
+    return d.svg((R - 78, Zs(500), 285, 112), "Detail 7 - flat rail")
+
+
+def detail_cross():
+    """Two cuts at the first cross rail: along the V rail through the filler, and across it."""
+    d = D(2)
+    X = XR_X[0]
+    win = (X - 130, X + 130, 385, 482)
+    proj(d, "xz", V_LINE - 1, 60, win, over={"wool1": "soft", "wool2": "soft"})
+    z0 = 2 + Z_P
+    d.rect(X - 5, Zs(Z_P + XR["t"] + 10), X + 5, Zs(Z_P + 1), "hid k")                           # the peg, behind the cut
+    d.hdim(X - V_GAP, X + V_GAP, Zs(Z_V + 6), f"{2 * V_GAP} GAP", 2.0, ext=Zs(Z_V))
+    d.hdim(X - FIL["L"] / 2, X + FIL["L"] / 2, Zs(Z_V + 17), f"{FIL['L']} FILLER, 4 CLEAR EACH END", 2.0, ext=Zs(Z_V))
+    d.hdim(X - XR["w"] / 2, X + XR["w"] / 2, Zs(376), f"{XR['w']} CROSS RAIL", 2.0, ext=Zs(Z_P))
+    stack(d, [(X + 15, Zs(Z_V - 8), f"Loose filler {mk('fil')}: the same rail and base bar, standing on the cross rail, top level with the V rail"),
+              (X + 3, Zs(Z_P + 3), f"Peg: M10 × 16 bolt from above, sticks 4 out below into the {FIL['hole']} hole in the cross rail (dashed, 40 off the rail line)"),
+              (X + 27, Zs(Z_P + 2.5), f"Cross rail {mk('xr')}, {XR['w']} × {XR['t']}, on a row of noggins; screw heads flush"),
+              (X + 90, Zs(Z_PLT - 5), "V rail, base bar and packer stop here"),
+              (X + 100, Zs(430), "Rail purlin L5, seen from its open side")], X + 138, 2.0, top=Zs(490), bottom=Zs(380), chars=34)
+    return d.svg((X - 140, Zs(507), 406, 140), f"Detail 5 - loose filler in the V rail gap at a cross rail (cut along the V rail)")
+
+
+def detail_stop():
+    d = D(5)
+    x0 = STOP["x"]
+    win = (x0 - 190, X1 + 10, 210, 600)
+    proj(d, "xz", V_LINE - RAIL_IN - STOP["t"] - 2, 120, win, skip=("strip", "ss", "fls", "flr", "tsl", "cb", "pb", "slv", "ns", "ns3", "nso", "panel", "outer", "pan", "wool1", "wool2", "soft", "trk", "nog", "ncl", "xcs", "xcf"))
+    ax, r = Z_V + 42.5, 42.5
+    d.circ(x0 - 62.5, Zs(ax), 62.5, "gh"); d.circ(x0 - 62.5, Zs(ax), 5, "gh")
+    d.line(x0 - 62.5, Zs(ax), x0 + 180, Zs(ax), "dim n")
+    d.vdim(x0 + 190, Zs(ax), Zs(STOP["z1"]), f"{STOP['z1'] - ax:.0f}", 1.9, ext=x0 + STOP["a"])
+    d.vdim(x0 + 235, Zs(Z_P), Zs(STOP["z1"]), sp(STOP["z1"] - Z_P), 1.9, ext=x0 + STOP["a"])
+    d.vdim(x0 + 235, Zs(STOP["z0"]), Zs(Z_P), sp(Z_P - STOP["z0"]), 1.9, ext=x0 + STOP["a"])
+    d.hdim(x0, x0 + STOP["bx"][0], Zs(STOP["z0"] - 14), None, 1.8, ext=Zs(STOP["z0"])); d.hdim(x0, x0 + STOP["bx"][1], Zs(STOP["z0"] - 34), None, 1.8, ext=Zs(STOP["z0"]))
+    d.vdim(x0 - 22, Zs(STOP["z0"]), Zs(STOP["bz"][0]), sp(STOP["bz"][0] - STOP["z0"]), 1.8, ext=x0)
+    d.vdim(x0 - 48, Zs(STOP["z0"]), Zs(STOP["bz"][1]), sp(STOP["bz"][1] - STOP["z0"]), 1.8, ext=x0)
+    d.hdim(x0 - 10, x0, Zs(STOP["z1"] + 16), None, 1.8, ext=Zs(STOP["z1"]))
+    stack(d, [(x0 + 60, Zs(STOP["z1"] - 10), f"End stop {mk('stop')}, {n('stop')} off: {STOP['a']} × {STOP['b']} × {STOP['t']} angle, {STOP['z1'] - STOP['z0']} long, standing on end. "
+                                              f"The {STOP['a']} leg is flat on the purlin web's outer face; the {STOP['b']} leg points over the purlin, square across the wheel path, cut away for the bottom {STOP['cut'] - STOP['z0']}"),
+              (x0 + STOP["bx"][1], Zs(STOP["bz"][1]), "Four M16 × 35 in 18 holes, nuts inside the C, done up before the wool goes in. No weld"),
+              (x0 + 200, Zs(300), "Rail purlin web, L5 or L6 (rail line 12 in from it)")], X1 + d.f(4), 2.0, top=Zs(600), bottom=Zs(210), chars=38)
+    d.text(x0 - 62.5, Zs(ax + 72), "WHEEL", 1.8, "t", "middle")
+    return d.svg((x0 - 200, Zs(630), 965, 440), "Detail 6 - end stop, seen from the web side")
+
+
+def fab2():
+    """Rail parts as flat patterns: A19, A20, A22."""
+    d = D(10)
+    def bar(y, L, w, holes, label, body, brk=None):
+        """holes: (x, offset from the near edge, kind)"""
+        d.rect(0, y, L, y + w, "steel")
+        for hx, hy, kind, lab in holes:
+            if kind == "slot":
+                d.obround(hx - 9.5, y + hy - 5.5, hx + 9.5, y + hy + 5.5, "bg k")
+            else:
+                d.circ(hx, y + hy, kind, "bg k")
+        d.text(0, y - d.f(7.5), label, 2.3, "tb")
+        d.para(L + d.f(8), y - d.f(5), body, 95, 1.9)
+    # cross rail, true scale
+    y = 60
+    xs = XR["ys"]
+    bar(y, XR["y1"] - XR["y0"], XR["w"], [(v - XR["y0"], XR["w"] / 2 + (XR["sx"] if i % 2 else -XR["sx"]), 6 if i == XR["ys"].index(0) else 6, None) for i, v in enumerate(xs)] +
+        [(V_LINE + FIL["peg_y"] - XR["y0"], XR["w"] / 2, FIL["hole"] / 2, None)], f"A20 CROSS RAIL · {n('xr')} off",
+        f"{XR['w']} × {XR['t']} flat, {sp(XR['y1'] - XR['y0'])} long. Eleven M6 countersunk holes, alternately {XR['sx']} either side of the middle: the sixth round 6.6, "
+        f"the rest 6.6 × 12 slots along the bar. One plain {FIL['hole']} hole on the middle line for the filler's peg.")
+    d.chain_h([0] + [v - XR["y0"] for v in xs] + [XR["y1"] - XR["y0"]], y + XR["w"] + d.f(4), 1.8, ext=y + XR["w"], merge=False)
+    d.hdim(0, V_LINE + FIL["peg_y"] - XR["y0"], y + XR["w"] + d.f(10), f"{sp(V_LINE + FIL['peg_y'] - XR['y0'])} PEG HOLE", 1.8, ext=y + XR["w"])
+    # flat rail
+    y = 330
+    L = F_SEGS[0][1] - F_SEGS[0][0]
+    m = L / 2
+    hs = [m + k * F_BOLT_DX for k in (-2, -1, 0, 1, 2)]
+    bar(y, L, FRW, [(h, FRW / 2 + F_BOLT_Y, 5.5 if i == 2 else "slot", None) for i, h in enumerate(hs)], f"A19 FLAT RAIL · {n('fr')} off ({' / '.join(sp(b - a) for a, b in F_SEGS)}), A19c apron {n('frc')} off",
+        f"{FRW} × {FRT} flat. Five holes {F_BOLT_DX} apart from the middle, {FRW / 2 + F_BOLT_Y:g} from the web-side edge, countersunk 20: middle round 11, the rest {F_SLOT[0]} × {F_SLOT[1]} slots. "
+        f"Channel A21 has the same holes, not countersunk.")
+    d.chain_h([0] + hs + [L], y + FRW + d.f(4), 1.8, ext=y + FRW, merge=False)
+    # filler, twice size
+    y = 600
+    d.text(0, y - d.f(7.5), f"A22 LOOSE FILLER · {n('fil')} off (drawn four times as big)", 2.3, "tb")
+    k = 4
+    d.rect(0, y, FIL["L"] * k, y + BASE_W * k, "accent k"); r0 = -BASE_Y0
+    d.rect(0, y + (r0 - V_TOE_OUT) * k, FIL["L"] * k, y + (r0 + V_TOE_OUT) * k, "rail"); d.line(0, y + r0 * k, FIL["L"] * k, y + r0 * k, "o n")
+    d.circ(FIL["L"] * k / 2, y + (r0 + FIL["peg_y"]) * k, 5 * k, "bg k")
+    d.hdim(0, FIL["L"] * k, y - d.f(2.4), str(FIL["L"]), 1.8, ext=y)
+    d.vdim(-d.f(2.4), y, y + r0 * k, sp(r0), 1.8, ext=0); d.vdim(-d.f(6), y, y + (r0 + FIL["peg_y"]) * k, sp(r0 + FIL["peg_y"]), 1.8, ext=0)
+    d.vdim(FIL["L"] * k + d.f(4), y, y + BASE_W * k, sp(BASE_W), 1.8, ext=FIL["L"] * k, out=1)
+    d.para(FIL["L"] * k + d.f(14), y + d.f(2),
+           f"Saw four slices off a spare end of finished, welded V rail (same {BASE_W} × {BASE_T} bar and {VR_ANG} angle), so the top matches the rail. Drill and tap M10 and screw in an "
+           f"M10 × 16 bolt with one washer: its end must stand 4 out below. Take the sharp edges off, paint them a bright colour, number them 1 to 4 and hang them on four numbered hooks by the doors.", 95, 1.9)
+    return d.svg((-80, -50, 3780, 1120), "Rail parts")
 
 
 DOOR_LI = [i for i in ROLE_LINES["rail"] if LONG[i][1] > 0][0]         # Section B-B: on this rail purlin,
@@ -1003,8 +1125,8 @@ def detail_door():
     k1, k2 = FIXED_CPS[-1], SLIDE_K[0]
     gn = next(g for g in _parts.nog_pieces() if g["xw"] == NOG_X[1])
     stack(d, [(-560, Zs(330), f"Rail purlin {ln([li])} runs straight through the door line, {sp(X1 - X0)} in one length, straight on the cross purlins"),
-              (-300, Zs(Z_V - 12), f"Apron V rail and base plate ({mk('vrc')}, {mk('bpc')}), fixed: a HOT label on each rail (site rule, phase {HOT_PH})"),
-              (-400, Zs(Z_P + 3), f"Chequer plate {mk('chq')} on the apron noggins"),
+              (-300, Zs(Z_V - 12), f"Apron V rail and base bar ({mk('vrc')}, {mk('bpc')}), fixed: a HOT label on each rail (site rule, phase {HOT_PH})"),
+              (-400, Zs(Z_P + 3), f"Apron plate {mk('chq')} on the apron noggins"),
               (XT + 30, Zs(250), f"Front closer noggin, x = {sp(XT)}"),
               (CPX[k1] - CP_DIR[k1] * CL["g"], Zs(Z_HB), f"Fixed cleats at {FIXED}: round holes, bolts tight, plus {FXS_N} {mk('fxs')} "
                                                           f"screws each (dashed, behind the web) down through the purlin's bottom flange "
@@ -1018,7 +1140,7 @@ def detail_door():
               (bsc["b"][0][0] + 8, Zs(40), f"Bearing stiffener {mk('bsc')} inside C1 under the purlin web: {n('bscs') // n('bsc')} "
                                             f"{mk('bscs')} through C1's web from behind, phase {PH['bsc']}")],
           xa - d.f(3), 2.3, "end", top=Zs(zt), bottom=Zs(-60), chars=44)
-    stack(d, [(320, Zs(Z_PLT + 10), f"Hot rail starts {sp(HOT0)} inside the door line, on its runner"),
+    stack(d, [(320, Zs(Z_PLT + 10), f"Hot rail starts {sp(HOT0)} inside the door line, on its packer"),
               (250, Zs(Z_P + 1.5), f"Loose floor pans from x = {sp(PANX0)}"),
               (300, Zs(330), "Rockwool slab and soft roll, shown see-through"),
               (30, Zs(280), "Noggin under the front wall and doorway, x = 0, with the door-post stiffeners"),
@@ -1100,14 +1222,14 @@ def detail_thresh():
     lv = max(led["b"], key=lambda b: b[5])                                   # the ledge's standing leg, on the closer's face
     k2 = FIXED_CPS[-1]
     stack(d, [(tc["x0"] + 30, Zs(Z_P + tc["t"] / 2), f"Threshold cover {mk('tcv')}, {tc['t']:g} chequer plate, one each side of the doors, "
-                                                     f"level with the apron: on the front closer's top flange and the wall purlin's, "
+                                                     f"3 above the apron plates: on the front closer's top flange and the wall purlin's, "
                                                      f"{sp(TRK_FX0 - tc['x1'])} clear of the front track"),
               (tc["sx"], Zs(Z_P - 12), f"{n('tcs') // n('tcv')} {mk('tcs')} screws each: {TCS_NOG} into the closer, {TCS_WP} into the "
                                        f"wall purlin, phase {PH['tcs']}"),
               (nog["b"][0][0], Zs(330), f"Front closer x = {sp(XT)}: a HOT label on its outer face (site rule, phase {HOT_PH})"),
               ((lv[0] + lv[1]) / 2, Zs(lv[5] - 12), f"Ledge {mk('cpl')} on the closer's outer face, flat leg level with C1's top: "
                                                      f"{n('cpls') // n('cpl')} {mk('cpls')} into the closer web"),
-              ((cc["x0"] + cc["x1"]) / 2, Zs(Z_C + cc["t"] / 2), f"Corner cover {mk('cpc')}, {cc['t']:g} chequer plate, on C1, the base edge "
+              ((cc["x0"] + cc["x1"]) / 2, Zs(Z_C + cc["t"] / 2), f"Corner cover {mk('cpc')}, two layers of 3 sheet, on C1, the base edge "
                                                                  f"purlin and the ledge: {n('cpcs') // n('cpc')} {mk('cpcs')}, phase {PH['cpc']}"),
               (CPX[0] + CP_DIR[0] * 1.25, Zs(110), "C1 on its packs")],
           xa - d.f(3), 2.0, "end", top=Zs(zt), bottom=Zs(zb), chars=34)
@@ -1173,6 +1295,7 @@ ROOT_MAX = STOP_TOP - (AXLE_CLR or 0) - Z_V                    # largest groove-
 PACK_SZ = round(of("shim")[0]["b"][0][1] - of("shim")[0]["b"][0][0])
 NOG_END = round(min(g["ya"] - g["fa"] for g in _parts.nog_pieces()), 1)   # noggin end clear of the purlin web
 PLATE_END = min(round(p["c"][0][1] - HOT0, 1) for p in of("rn", "rns") if abs(p["c"][0][1] - HOT0) < 200)
+BAR_PITCH = max(round(b - a) for a, b in zip(*(lambda v: (v, v[1:]))(sorted(p["c"][0][1] for p in of("rn", "rns")))))
 TN = {}
 for _T in _DB.types:
     TN.setdefault(_T["key"], _T["n"])
@@ -1205,7 +1328,6 @@ def note_no(start):
 F5_BOLT = _model_text("rn", r"^(M\d+ × \d+) bolt", str)             # base plate bolt, from the model's name
 F5_WASH = _model_text("rn", r"(\d+) OD washer")
 VR_ANG = _model_text("vr", r"(\d+ × \d+ × \d+) angle", str)
-CHQ_T = _model_text("chq", r"(\d+) mm chequer")
 SS_NAME = _model_text("ss", r"^(\S+ × \d+ wafer)", str)
 TSF_PITCH = _model_text("tsf", r"at most (\d+) apart")
 PLATE_MAX = _model_any(r"(\d+) max apart")
@@ -1263,7 +1385,7 @@ def fab():
     d.vdim(hx + CL_FIX["b"] + d.f(5.2), B1 - CL["H"], B1, None, 1.8, ext=hx + CL_FIX["b"])
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + CL_FIX["b"] / 2, B1 - CL["H"] - d.f(1.2), "B", 2.2, "tb", "middle")
     _item(d, 0, T1, f"A2 FIXED CROSSING CLEAT · {n('xcf')} off",
-          f"Bought in: {CL['t']} plate folded to {CL['a']} × {CL_FIX['b']}, {CL['H']} long. Shown opened out (outside faces). Leg A goes on the cross purlin web: "
+          f"Made in-house: {CL['t']} mm sheet folded to {CL['a']} × {CL_FIX['b']}, {CL['H']} long. Shown opened out (outside faces). Leg A goes on the cross purlin web: "
           f"cut it away above {ha}. Round {HOLE} holes {CL['g']} from the heel: leg A {za} up, leg B {zb} up. {FIXED} only: bolts tight. Handed: {n('xcf') // 2} + {n('xcf') // 2} mirror.", 52)
     # A3 sliding crossing cleat
     x = 420
@@ -1281,7 +1403,7 @@ def fab():
     d.vdim(x - d.f(2), B1 - za, B1, None, 1.8, ext=x)
     d.text(x + CL["a"] / 2, B1 - ha - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + cs["b"] / 2 + 20, B1 - d.f(2.0), "B", 2.2, "tb", "middle")
     _item(d, 354, T1, f"A3 SLIDING CROSSING CLEAT · {n('xcs')} off",
-          f"Bought in: {CL['t']} plate folded to {CL['a']} × {cs['b']}, {CL['H']} long. Leg A as A2. Leg B ({cs['b']}): a {cs['slot_w']} slot {zb} up, bolt centres "
+          f"Made in-house: {CL['t']} mm sheet folded to {CL['a']} × {cs['b']}, {CL['H']} long. Leg A as A2. Leg B ({cs['b']}): a {cs['slot_w']} slot {zb} up, bolt centres "
           f"{cs['c0']} to {cs['c1']} from the heel. The sleeve (dashed) is set {cs['cold']} from the heel cold and moves away "
           f"as the purlin grows. {SLIDE}. Handed: {n('xcs') // 2} + {n('xcs') // 2} mirror.", 52)
     # A15 edge bracket
@@ -1297,7 +1419,7 @@ def fab():
     d.vdim(x - d.f(2), B1 - e["L"], B1, None, 1.8, ext=x)
     d.text(x + e["a"] / 2, B1 - e["L"] - d.f(1.2), "A", 2.2, "tb", "middle"); d.text(hx + e["a"] / 2, B1 - e["L"] - d.f(1.2), "B", 2.2, "tb", "middle")
     _item(d, 730, T1, f"A15 EDGE BRACKET · {n('ecl')} off",
-          f"Bought in: {e['t']} plate folded to {e['a']} × {e['a']}, {e['L']} long ({e['z0']} clear of the purlin top and bottom). Two round {HOLE} holes in each leg, "
+          f"Made in-house: {e['t']} mm sheet folded to {e['a']} × {e['a']}, {e['L']} long ({e['z0']} clear of the purlin top and bottom). Two round {HOLE} holes in each leg, "
           f"{e['g']} from the heel, {zs_[0]} and {zs_[1]} up: through both punched holes of each purlin. Leg A on the cross purlin web, "
           f"leg B on the base edge purlin web.", 46)
     # A7 noggin cleat
@@ -1314,7 +1436,7 @@ def fab():
     d.vdim(hx + nc["leg"] + d.f(5.2), B1 - nc["zp"][0], B1, None, 1.8, ext=hx + nc["leg"])
     d.text(x + nc["leg"] / 2, B1 - nc["L"] - d.f(1.2), "N", 2.2, "tb", "middle"); d.text(hx + nc["leg"] / 2, B1 - nc["L"] - d.f(1.2), "P", 2.2, "tb", "middle")
     _item(d, 1040, T1, f"A7 NOGGIN CLEAT · {n('ncl')} off",
-          f"Bought in: {nc['t']} plate folded to {nc['leg']} × {nc['leg']}, {nc['L']} long. 4.5 pilot holes where shown: {NCL_SCR} F3c per leg, {nc['gauge']} from the heel. "
+          f"Made in-house: {nc['t']} mm sheet folded to {nc['leg']} × {nc['leg']}, {nc['L']} long. 4.5 pilot holes where shown: {NCL_SCR} F3c per leg, {nc['gauge']} from the heel. "
           f"Leg N on the noggin web, leg P on the purlin web.", 38)
     # A12 door-post stiffener
     g12, z12 = _stf_screws()
@@ -1330,7 +1452,7 @@ def fab():
     d.vdim(hx + lg + d.f(2), B1 - z12[0], B1, None, 1.8, ext=hx + lg)
     d.hdim(hx - g12, hx, B1 + d.f(2.6), None, 1.8, ext=B1)
     y12 = _item(d, 1310, T1, f"A12 DOOR-POST STIFFENER · {n('stf')} off",
-                f"Bought in: {STIFF['t']} plate folded to {lg} × {lg}, {L12} long: check it against the measured clear height" + (f", heel sniped {SNIPE} × {SNIPE} both ends" if SNIPE else "") +
+                f"Made in-house: {STIFF['t']} mm sheet folded to {lg} × {lg}, {L12} long: check it against the measured clear height" + (f", heel sniped {SNIPE} × {SNIPE} both ends" if SNIPE else "") +
                 f". {len(z12)} pilot holes 4.5 in leg A for the F3c into the noggin web, {' / '.join(str(z) for z in z12)} up. Handed.", 42)
     # A18 bearing stiffener: folded, with pilot holes
     lb_, L18 = BEAR["leg"], round(BEAR["L"])
@@ -1341,7 +1463,7 @@ def fab():
             d.poly([(hx - SNIPE18, yy), (hx + SNIPE18, yy), (hx, yy + s_ * SNIPE18)], "bg")
     d.vdim(hx + lb_ + d.f(2), B1 - L18, B1, None, 1.8, ext=hx + lb_)
     _item(d, 1310, y12 + d.f(2.2), f"A18 BEARING STIFFENER · {n('bsc') + n('bsl')} off",
-          f"Bought in: {BEAR['t']} plate folded to {lb_} × {lb_}, {L18} long (check the clear height)" +
+          f"Made in-house: {BEAR['t']} mm sheet folded to {lb_} × {lb_}, {L18} long (check the clear height)" +
           (f", heel sniped {SNIPE18} × {SNIPE18}" if SNIPE18 else "") + f". {n('bscs') // n('bsc')} pilot holes 4.5, 14 from the heel. Handed. "
           f"{n('bsc')} marked C1 (phase {PH['bsc']}), {n('bsl')} marked RP (phase {PH['bsl']}): sheet 09.", 46)
 
@@ -1363,67 +1485,61 @@ def fab():
     _item(d, 0, T2, "A6 NOGGIN END COPE",
           f"Where a noggin meets the open side of a purlin, cut its flanges and lips off {COPE['back']} back and trim the web to {COPE['web']} high, "
           f"so it slides past the purlin's lips ({PD - 2 * PL} clear between them). Noggins are cut {2 * NOG_END:g} shorter than the measured web to web.", 52)
-    # base plate end (plan)
+    # base bar end (plan)
     x, y0 = 470, 560
     Lp = 420
-    mid = y0 + BASE_W / 2
+    mid = y0 - BASE_Y0
     d.rect(x, y0, x + Lp, y0 + BASE_W, "steel")
     d.rect(x, mid - V_TOE_OUT, x + Lp, mid + V_TOE_OUT, "rail")
-    d.rect(x + RUNNER["end"], mid, x + Lp, mid + RUNNER["w"], "hid")
     d.line(x - 20, mid, x + Lp + 30, mid, "cl")
     yb_ = mid + BASE_BOLT_Y
     d.obround(x + PLATE_END - HOT_SLOT[0] / 2, yb_ - HOT_SLOT[1] / 2, x + PLATE_END + HOT_SLOT[0] / 2, yb_ + HOT_SLOT[1] / 2, "bg k")
     d.circ(x + PLATE_END, yb_, SLEEVE["od"] / 2, "o n")
     d.line(x + Lp - 22, y0 - 10, x + Lp - 2, y0 + BASE_W + 10, "o"); d.line(x + Lp - 10, y0 - 10, x + Lp + 10, y0 + BASE_W + 10, "o")
     d.hdim(x, x + PLATE_END, y0 - d.f(2.4), None, 1.8, ext=y0)
-    d.vdim(x + Lp + d.f(5.6), mid, yb_, None, 1.8, ext=x + Lp - 10)
+    d.vdim(x + Lp + d.f(5.6), y0, yb_, None, 1.8, ext=x + Lp - 10)
     d.vdim(x - d.f(2.6), y0, y0 + BASE_W, None, 1.8, ext=x)
+    d.vdim(x - d.f(6), y0, mid, None, 1.8, ext=x)
     d.text(x + PLATE_END + 30, yb_ + 5, f"{HOT_SLOT[1]} × {HOT_SLOT[0]} SLOT", 1.8, "t")
-    d.text(x + 150, mid - 12, "V RAIL ON TOP", 1.8, "tb")
-    d.lead(x + 260, mid + RUNNER["w"], x + 300, y0 + BASE_W + d.f(3.2), "RUNNER UNDER (DASHED)", 1.7)
-    _item(d, 420, T2, f"A8 RAIL BASE PLATE · {n('bp')} off, A8c {n('bpc')} off",
-          f"{BASE_W} × {BASE_T} flat on a {RUNNER['w']} × {RUNNER['t']} runner (A13, dashed), runner {RUNNER['end']} short of each plate end. {F5_BOLT.split(" × ")[0]} bolts "
-          f"{BASE_BOLT_Y} off the rail line on the flange side, {sp(PLATE_END)} from each plate end, at most {PLATE_MAX} apart. Hot plates: the middle hole "
-          f"round {FIX_HOLE}, the rest {HOT_SLOT[1]} × {HOT_SLOT[0]} slots with a sleeve. Apron plates ({mk('bpc')}): all round {FIX_HOLE}. Mark the rivnuts from the finished plate.", 76)
-    # runner and V rail welds (section)
+    d.text(x + 150, mid - 4, "V RAIL ON TOP", 1.8, "tb")
+    _item(d, 420, T2, f"A8 V RAIL BASE BAR · {n('bp')} off, A8c {n('bpc')} off",
+          f"{BASE_W} × {BASE_T} flat, rail line {-BASE_Y0} from the web-side edge. {F5_BOLT.split(" × ")[0]} bolts "
+          f"{BASE_BOLT_Y} off the rail line, {sp(PLATE_END)} from each end, at most {BAR_PITCH} apart. Hot bars: the middle hole "
+          f"round {FIX_HOLE}, the rest {HOT_SLOT[1]} × {HOT_SLOT[0]} slots with a sleeve. Apron bar ({mk('bpc')}): all round {FIX_HOLE}. Mark the rivnuts from the finished rail. "
+          f"Packer strips {mk('run')}: {RUNNER['w']} wide, {RIV_CLR} holes at the same centres, {BASE_BOLT_Y - RUNNER['y0']} from the web-side edge.", 76)
+    # V rail weld (section)
     x = 980
-    cx, pt = x + 140, 640
-    d.rect(cx - BASE_W / 2, pt, cx + BASE_W / 2, pt + BASE_T, "steel")
-    d.rect(cx, pt + BASE_T, cx + RUNNER["w"], pt + BASE_T + RUNNER["t"], "steel")
-    for yy, s_ in ((cx, -1), (cx + RUNNER["w"], 1)):
-        d.poly([(yy, pt + BASE_T), (yy + s_ * 4, pt + BASE_T), (yy, pt + BASE_T + 4)], "steel k")
+    cx, pt = x + 110, 640
+    d.rect(cx + BASE_Y0, pt, cx + BASE_Y0 + BASE_W, pt + BASE_T, "steel")
     d.poly(vrail(cx, pt, lambda h: pt - h), "rail")
     for s_ in (-1, 1):
-        d.poly([(cx + s_ * V_TOE_IN, pt), (cx + s_ * (V_TOE_OUT + 5), pt), (cx + s_ * V_TOE_OUT, pt - (Z_V - Z_PLT - V_TOE_OUT))], "steel k")
-    d.hdim(cx - BASE_W / 2, cx + BASE_W / 2, pt + d.f(5.6), None, 1.8)
-    d.vdim(cx - BASE_W / 2 - d.f(2), pt - (Z_V - Z_PLT), pt, f"{Z_V - Z_PLT:.1f}", 1.8, ext=cx)
-    d.lead(cx + V_TOE_OUT + 3, pt - 2, cx + 110, pt - 60, "toe weld", 1.8)
-    d.lead(cx + RUNNER["w"] + 2, pt + BASE_T + 2, cx + 110, pt + 36, "runner weld", 1.8)
-    _item(d, 980, T2, "A9 V RAIL AND A13 RUNNER · shop welds",
-          f"Runner first, {RUNNER['end']} short of each plate end, both edges; check the plate is straight. Then the rail, centred on the plate: "
-          f"it stands on its inner toe corners, apex {Z_V - Z_PLT:.1f} above the plate (measure the first one). Stitch welds filling the groove at both toes. "
-          f"Not galvanised (note {note_no('Finish')}).", 50)
-    # end stop (side view)
+        d.poly([(cx + s_ * V_TOE_IN, pt), (cx + s_ * V_TOE_OUT, pt), (cx + s_ * V_TOE_OUT, pt - (Z_V - Z_PLT - V_TOE_OUT))], "steel k")
+    d.hdim(cx + BASE_Y0, cx + BASE_Y0 + BASE_W, pt + d.f(4.6), None, 1.8)
+    d.vdim(cx + BASE_Y0 - d.f(2), pt - (Z_V - Z_PLT), pt, f"{Z_V - Z_PLT:.1f}", 1.8, ext=cx)
+    d.lead(cx + V_TOE_OUT, pt - 2, cx + 90, pt - 60, "weld, flush", 1.8)
+    _item(d, 980, T2, "A9 V RAIL ON ITS BASE BAR",
+          f"The only welds in the floor. The rail stands on its inner toe corners, apex {Z_V - Z_PLT:.1f} above the bar (measure the first one). Stitch welds 50 long, 200 centres staggered, filling the groove at both toes "
+          f"and not proud of the leg tips: a wheel rim runs 5 above the bar. One stitch within 10 of every rail end. Check the bar is straight after. "
+          f"Paint with stove paint (note {note_no('Finish')}).", 50)
+    # end stop, front and side
     x, pt = 1328, 690
-    hv = Z_V - Z_PLT
-    gap = STOP["x"] - HOT_RAIL1
-    Lr = 140
-    d.rect(x, pt, x + Lr + gap + STOP["leg"] + 40, pt + BASE_T, "steel")
-    d.rect(x, pt - hv, x + Lr, pt, "rail")
-    xs = x + Lr + gap
-    d.rect(xs, pt - STOP["leg"], xs + STOP["t"], pt, "pur"); d.rect(xs, pt - STOP["t"], xs + STOP["leg"], pt, "pur")
-    ax_ = pt - hv - ROOT_MAX
-    d.circ(x + Lr - ROOT_MAX - 10, ax_, ROOT_MAX, "gh"); d.circ(x + Lr - ROOT_MAX - 10, ax_, 4, "gh")
-    d.line(x + Lr - ROOT_MAX - 10, ax_, xs + STOP["leg"] + 30, ax_, "dim n")
-    d.vdim(xs + STOP["leg"] + d.f(2), pt - STOP["leg"], pt, None, 1.8, ext=xs + STOP["t"])
-    d.vdim(xs + STOP["leg"] + d.f(5.4), pt - STOP["leg"], ax_, f"{AXLE_CLR} MIN", 1.8, ext=xs + STOP["t"])
-    d.hdim(x + Lr, xs, pt - hv - d.f(2), None, 1.8, ext=pt - hv)
-    d.text(x + 4, ax_ - ROOT_MAX - 8, "WHEEL (GROOVE ROOT)", 1.6, "t")
+    H = STOP["z1"] - STOP["z0"]
+    k = 0.5
+    yy = lambda z: pt - (z - STOP["z0"]) * k * 1.0
+    d.rect(x, yy(STOP["z1"]), x + STOP["a"] * k, yy(STOP["z0"]), "pur")
+    d.line(x + STOP["t"] * k, yy(STOP["z1"]), x + STOP["t"] * k, yy(STOP["z0"]), "hid")
+    for bx_ in STOP["bx"]:
+        for bz in STOP["bz"]:
+            d.circ(x + bx_ * k, yy(bz), 9 * k, "bg k")
+    x2 = x + STOP["a"] * k + d.f(9)
+    d.poly([(x2, yy(STOP["z0"])), (x2, yy(STOP["z1"])), (x2 + STOP["b"] * k, yy(STOP["z1"])), (x2 + STOP["b"] * k, yy(STOP["cut"])), (x2 + STOP["t"] * k, yy(STOP["cut"])), (x2 + STOP["t"] * k, yy(STOP["z0"]))], "pur")
+    d.vdim(x2 + STOP["b"] * k + d.f(2.4), yy(STOP["z1"]), yy(STOP["z0"]), sp(H), 1.8, ext=x2 + STOP["b"] * k)
+    d.vdim(x2 + STOP["b"] * k + d.f(6), yy(STOP["cut"]), yy(STOP["z0"]), sp(STOP["cut"] - STOP["z0"]), 1.8, ext=x2 + STOP["b"] * k)
+    d.hdim(x, x + STOP["a"] * k, yy(STOP["z1"]) - d.f(2), sp(STOP["a"]), 1.8, ext=yy(STOP["z1"]))
+    d.hdim(x2, x2 + STOP["b"] * k, yy(STOP["z1"]) - d.f(2), sp(STOP["b"]), 1.8, ext=yy(STOP["z1"]))
     _item(d, 1310, T2, f"A10 REAR END STOP · {n('stop')} off",
-          f"Bought in: {STOP['t']} plate folded to {STOP['leg']} × {STOP['leg']}, {STOP['L']} long, face at x = {sp(STOP['x'])}, welded across the base plate. "
-          f"Top {STOP_TOP:.0f}: at least {AXLE_CLR} above the wheel axle (rail top + groove-root radius), so wheels up to about "
-          f"{ROOT_MAX:.0f} groove-root radius. Wheel size: hold point {hp('rolled and punched')}. A buffer on each stop face: "
-          f"hold point {hp('engineer')}.", 46)
+          f"{STOP['a']} × {STOP['b']} × {STOP['t']} angle, {sp(H)} long, both the same hand. {STOP['a']} leg: four {HOLE} holes, {STOP['bx'][0]} and {STOP['bx'][1]} from the heel, {STOP['bz'][0] - STOP['z0']} and "
+          f"{STOP['bz'][1] - STOP['z0']} up. {STOP['b']} leg: cut away for the bottom {STOP['cut'] - STOP['z0']}. Detail 6, sheet 14. A buffer on each stop face: hold point {hp('engineer')}.", 46)
     return d.svg((-24, -22, 1640, 975), "Fabricated parts and fixing details")
 
 
@@ -1580,11 +1696,12 @@ LEVELS += [("Top of the strips", sp(Z_ST))]
 LEVELS += ([(f"Top of the top purlins = top of the wool ({sp(Z_W1 - Z_W0)} of rockwool slab, {WOOL_T}, rasped flush)", sp(Z_P))] if WOOL_FLUSH else
            [(f"Top of the insulation ({sp(Z_W1 - Z_W0)} of rockwool slab)", sp(Z_W1)), ("Top of the top purlins", sp(Z_P))])
 LEVELS += [("Floor (top of the pans, lying on the wool)", sp(Z_PAN)),
-           (f"Top of the apron chequer plate {mk('chq')} and the threshold covers {mk('tcv')}", sp(Z_P + TCOVER["t"])),
+           (f"Top of the threshold covers {mk('tcv')}", sp(Z_P + TCOVER["t"])), (f"Top of the apron plates {mk('chq')}", sp(Z_P + CHQ_T)),
            (f"Base of the side and rear wall panels (track {TRACK['t']:g} + gasket {GASKET:g})", sp(Z_WALL)),
            (f"Base of the front wall panels beside the doors (track {TRKF_T:g} + gasket {GASKET:g})", sp(Z_WALL_F)),
-           ("Underside / top of the rail base plates", f"{sp(Z_PLB)} / {sp(Z_PLT)}"),
-           ("Top of the V rails (measure the first one)", f"about {Z_V:.0f}")]
+           ("Top of the transfer car cross rails", sp(Z_P + XR["t"])),
+           ("Underside / top of the V rail base bars", f"{sp(Z_PLB)} / {sp(Z_PLT)}"), ("Top of the flat rail", sp(Z_F)),
+           ("Top of the V rail and its loose fillers (measure the first one)", f"about {Z_V:.0f}")]
 LEVELS.sort(key=lambda r: float(re.search(r"-?\d+(?:\.\d+)?", re.sub(r"\s", "", r[1].replace("−", "-"))).group()))  # bottom to top
 
 NOG_X = sorted({r[0] for r in NOG})
@@ -1639,8 +1756,8 @@ NOTES = HOLDS + RULES + [
     f"yet: the strips go in first. Edge purlins {mk('ep')} ({EDGE_L}) sit web over web on the base edge purlins with no cleats: {EPS_N} {mk('eps')} "
     f"screws each, down through the bottom flange into the base edge purlin's top flange, {sp(PB / 2)} out from the web, every "
     f"{sp(_parts.EPS_X[1] - _parts.EPS_X[0])} from x = {sp(_parts.EPS_X[0])} to {sp(_parts.EPS_X[-1])}. Drive them from outside, through the "
-    "open side, with a right-angle drill or a stubby driver, before the flashing. Then set the base-plate rivnuts (see Base plates).",
-    f"Bearing stiffeners {mk('bsc')} ({n('bsc') + n('bsl')}, {BEAR['leg']} × {BEAR['leg']} × {BEAR['t']} angle): the rail purlins end "
+    "open side, with a right-angle drill or a stubby driver, before the flashing. Then set the rail rivnuts (see Rail bolts).",
+    f"Bearing stiffeners {mk('bsc')} ({n('bsc') + n('bsl')}, {BEAR['leg']} × {BEAR['leg']}, {BEAR['t']} folded): the rail purlins end "
     f"{sp(CPX[0] - X0)} past C1's web, so a wheel on the apron loads the web beside its cut end. {PHU('bsc')}: one inside C1 under each rail "
     f"purlin web, turned upright through its open side and tapped tight, {n('bscs') // n('bsc')} {mk('bscs')} through C1's web from behind. "
     f"{PHU('bsl')}: one inside the front end of each rail purlin, over C1's web, slid in on the bench, {n('bsls') // n('bsl')} {mk('bsls')} "
@@ -1675,21 +1792,23 @@ NOTES = HOLDS + RULES + [
     f"grow toward the rear: about {GROW_C20:.0f} at C{SLIDE_K[-1] + 1} (the slot allows {CL_SLIDE['c1'] - CL_SLIDE['cold']}) and about "
     f"{GROW_REAR:.0f} at x = {sp(X1)}. Keep everything at least {REAR_FREE} clear behind x = {sp(X1)}: the purlin ends, the rear closer and the rear "
     f"flashing move. The cross purlins, base edge purlins and edge purlins stay cold. The rear closer has no cleats at the edge purlins: it slides past them.",
-    f"Rails: all {len(VR)} are V rails, on the rail purlin webs (y = {seq([pm(v) for v in _v])}). Each sits on a {BASE_W} × {BASE_T} "
-    f"base plate with a {RUNNER['w']} × {RUNNER['t']} runner welded under it, right over the purlin web. The square-cut angle stands on its inner "
-    f"toe corners: rail top about {Z_V:.0f} (measure the first one). Shop welds: runner, then rail, then the end stops (sheet 08). End stop top "
-    f"{STOP_TOP:.0f}, at least {AXLE_CLR} above the wheel axle, with a buffer on each stop face (hold point {hp('engineer')}).",
-    f"Base plates (sheet 07): {F5_BOLT} bolts into steel rivnuts in the purlin top flange ({mk('rn')}), {BASE_BOLT_Y} off the rail line on the flange "
-    f"side, at most {PLATE_MAX} apart. Hot plates: middle bolt in a round {FIX_HOLE} hole (fixed), the rest in {HOT_SLOT[1]} × {HOT_SLOT[0]} "
-    f"slots, each on a sleeve F5s {SLEEVE['L']:g} long standing on the spacer, {sp(SLEEVE_FLOAT)} proud of the plate: the bolt is tight and "
-    f"the plate slides. Mark the rivnuts from the finished plate, set on {RUNNER['t']} packers and clamped: a {FIX_HOLE} transfer punch in the "
-    f"round holes, a centring slug in the slots. Set the rivnuts at the end of phase {PH['lp']}, before the strips and the soft roll. At "
-    f"bolting, every sleeve within {SLEEVE_TOL} of its slot centre; threadlocker (hold point {hp('ordering')}), about {F5_NM} Nm.",
-    f"Floor pans ({PAN_T:g} galv) lie loose on the wool: never screw or seal them down. Their long edges tuck under the base plates beside the runner "
-    f"({BASE_W / 2 - PAN_GAP:g} on the web side, {BASE_W / 2 - PAN_GAP_B:g} on the bolt side). They start at x = {sp(PANX0)}: lay each run's front "
-    f"piece to a line. End laps {PAN_LAP}, door-end piece on top. Outer runs: the first piece is notched at the front wall ({mk('pann')}) and each upper "
+    f"Rails: two lane rails and four cross rails. V rail at y = {sp(V_LINE)}: {VR_ANG} angle stitch welded to a {BASE_W} × {BASE_T} base bar on two loose packer "
+    f"strips, top about {Z_V:.0f} (measure the first one), in {len(V_SEGS)} hot pieces with a {2 * V_GAP} gap at each cross rail. Flat rail at y = {sp(F_LINE)}: {FRW} × {FRT} flat on a folded "
+    f"channel, top {sp(Z_F)}, in {len(F_SEGS)} pieces. Both rail lines sit {RAIL_IN} in from the purlin web's outer face, on the flat of the flange. End stops {mk('stop')} "
+    f"stand behind each rail, bolted to the purlin web (detail 6, sheet 14), top {STOP_TOP:.0f}, with a buffer on each face (hold point {hp('engineer')}).",
+    f"Rail bolts (sheet 07): V rail, {F5_BOLT} into steel rivnuts ({mk('rn')}), {BASE_BOLT_Y} off the rail line; hot bars have the middle bolt in a round "
+    f"{FIX_HOLE} hole (fixed), the rest in {HOT_SLOT[1]} × {HOT_SLOT[0]} slots, each on a sleeve F5s {SLEEVE['L']:g} long standing on the rivnut head, {sp(SLEEVE_FLOAT)} proud of the bar: "
+    f"the bolt is tight and the bar slides; every sleeve within {SLEEVE_TOL} of its slot centre, about {F5_NM} Nm. Flat rail, M10 × 50 countersunk ({mk('frb')}), {F_BOLT_Y} off the line, heads flush: middle one tight, "
+    f"slotted ones nipped up and backed off a quarter turn. Cross rails, M6 countersunk ({mk('xrs')}), heads flush: the one at y = 0 tight, the slotted ones the same quarter turn back. High-temperature threadlocker on all "
+    f"(hold point {hp('ordering')}). Mark the rivnuts from the finished rails, clamped on the bare purlins on their line; set them at the end of phase {PH['lp']}, before the strips and the soft roll.",
+    f"Transfer car and loose fillers (sheet 14): the car runs on the four cross rails {mk('xr')}, through the gaps in the V rail. The V wheels cannot cross a {2 * V_GAP} gap, so a loose filler "
+    f"{mk('fil')} goes in each. Order of work: first load in and across on the car, car clear; all four fillers IN; second load in; cure; second load out; all four fillers OUT; car back. "
+    f"Four numbered hooks by the doors: four on the hooks, the car may move; none on the hooks, a rack may roll.",
+    f"Floor pans ({PAN_T:g} sheet) lie loose on the wool: never screw or seal them down. Their long edges lie on the rail purlin flanges: under the base bar both sides of the V rail, 4 clear of the flat "
+    f"rail's channel, and butted with a {PAN_BUTT} gap over {ln(ROLE_LINES['rail'][:2])}. They start at x = {sp(PANX0)}: lay each run's front "
+    f"piece to a line. Runs 2 to 4 stop {33 - XR['w'] // 2} clear of each cross rail. The two outer runs lap {PAN_LAP}, door-end piece on top; the first piece is notched at the front wall ({mk('pann')}) and each upper "
     f"piece's last {PAN_LAP} is notched {PAN_LAP_TRIM} in from the upstand face. Threshold covers {mk('tcv')} ({n('tcv')}, {_tc['t']:g} chequer "
-    f"plate, level with the apron) close the wool beside the doors: {n('tcs') // n('tcv')} {mk('tcs')} each, {TCS_NOG} into the front closer "
+    f"plate) close the wool beside the doors: {n('tcs') // n('tcv')} {mk('tcs')} each, {TCS_NOG} into the front closer "
     f"and {TCS_WP} into the wall purlin (sheet 09).",
     f"Walls: the side walls stand loose in a {TRACK['t']:g} galv base track ({mk('trk')}) on the wall purlins, screwed at y = {pm(SIDE_TSF_Y[-1])} (wafer "
     f"heads), on a glass-fibre gasket (N3). The side tracks and gasket run {sp(TRACK['side_x1'] - WALL['rear'][1])} past the rear wall, to x = "
@@ -1709,16 +1828,15 @@ NOTES = HOLDS + RULES + [
     "Heat: every top purlin web crosses the full insulation and sits straight on a cross purlin, so it carries heat from the pans down into the base "
     "frame. The cross purlins, the packs and the slab under them will run warm. That is fine for the steel and the concrete.",
     f"Apron: the rail purlins run {sp(-X0)} in front of the door line in one length, with two rows of noggins (x = {sp(X0)} and "
-    f"{sp(sorted(NOG_X)[1])}) and {CHQ_T} mm chequer plate ({mk('chq')}) between the apron rail base plates. Outside the outer rail purlins, "
-    f"corner covers {mk('cpc')} ({n('cpc')}, {CORNER['t']:g} chequer plate) lie {sp(Z_P - Z_C)} lower, on C1's top flange, the base edge purlin's "
+    f"{sp(sorted(NOG_X)[1])}) and {CHQ_T} mm sheet plates ({mk('chq')}) between and beside the apron rails: put grit in the paint, smooth sheet is slippery. Outside the outer rail purlins, "
+    f"corner covers {mk('cpc')} ({n('cpc')}, two layers of 3 sheet) lie {sp(Z_P - Z_C)} lower, on C1's top flange, the base edge purlin's "
     f"and a ledge {mk('cpl')} screwed to the front closer's outer face ({n('cpls') // n('cpl')} {mk('cpls')}): {n('cpcs') // n('cpc')} {mk('cpcs')} "
     f"each, in {ph_name('cpc')}. They go on before the first rack (hold point {hp('first rack')}).",
     f"{_galv[0]} (hold point {hp('ordering')}). The purlins and noggins ({seq(_coil)}) are rolled from your "
     "coil and need nothing.",
-    f"Brackets: {mk('xcf')}, {mk('xcs')}, {mk('ncl')}, {mk('stop')}, {mk('stf')}, {mk('ecl')} and {mk('bsc')} are bought in, not cut from angle: laser cut, folded "
-    "from grade 250 plate (one 90° fold, inside radius = plate thickness) and holed by the supplier, to the files in brackets-dxf. Their outside "
-    f"sizes are the angle sizes given here. {mk('ncl')}, {mk('stf')} and {mk('bsc')} come with 4.5 pilot holes for the F3c screws. Half of each handed "
-    "bracket is folded the other way. Grade 250 folded plate in place of grade 300 angle: tell the engineer (hold point "
+    f"Brackets: {mk('xcf')}, {mk('xcs')}, {mk('ncl')}, {mk('stf')}, {mk('ecl')}, {mk('bsc')} and {mk('cpl')} are folded in-house from your 3 mm strip (one 90° fold, inside radius about 3) "
+    "to the files in brackets-dxf. Outside sizes as given here. Half of each handed bracket is folded the other way. The end stops are cut from the booth's spare 150 × 75 × 10 angle. "
+    "3 mm folded cleats in place of 6: tell the engineer (hold point "
     f"{hp('engineer')}).",
 ]
 
@@ -1727,7 +1845,8 @@ NOTES = HOLDS + RULES + [
 NOTE_AT = [("Top purlins sit straight", "purlins", "Top purlins"), ("Bearing stiffeners", "purlins", "Bearing stiffeners"),
            ("Bolting the top purlins down", "purlins", "Bolting the top purlins down"), ("Noggins", "purlins", "Noggins"),
            ("Setting a sliding bolt", "slide", "Setting a sliding bolt"), ("Floor pans", "pans", "Floor pans"),
-           ("Apron:", "pans", "Apron"), ("Rails:", "vrail", "Rails"), ("Base plates", "vrail", "Base plates")]
+           ("Apron:", "pans", "Apron"), ("Rails:", "vrail", "Rails"), ("Rail bolts", "vrail", "Rail bolts"),
+           ("Transfer car", "cross", "Transfer car and loose fillers")]
 NOTE_AT = [[note_no(s) - 1, k, t] for s, k, t in NOTE_AT]
 
 GIRTH = PD + 2 * PB + 2 * PL
@@ -1740,10 +1859,10 @@ BUILDUP = (f"steel packs on the slab ({n('shim')}); the base frame: {n('cp')} cr
            f"the {len(LONG) - len(ROLE_LINES['edge'])} rail and wall purlins straight on the cross purlins against leg B of the cleats, bolted to them "
            f"once the strips are in (fixed at {FIXED}, with {FXS_N} flange screws at each fixed crossing; sliding on sleeves from C{SLIDE_K[0] + 1}), and the "
            f"{len(ROLE_LINES['edge'])} edge purlins screwed down to the base edge purlins; bearing stiffeners in C1 and the rail purlins' front ends; {SHEET_T:g} strips between the top purlins, on the cross purlins; noggins; soft wool roll inside each C and rockwool slab "
-           f"{WOOL_T} on the strips, rasped flush with the purlin tops; loose {PAN_T:g} galv floor pans lying on the wool, with threshold covers beside "
-           f"the doors; V rails on base plates and runners bolted to the rail purlins; the apron chequer plate and its corner covers; and base tracks for the oven walls. Every purlin is {SEC}, "
-           f"rolled from the {GIRTH} coil and punched on the roll-former. Every purlin and cleat bolt is M16 with a normal nut; the base plates bolt "
-           f"down with {F5_BOLT} into rivnuts.")
+           f"{WOOL_T} on the strips, rasped flush with the purlin tops; loose {PAN_T:g} mm floor pans lying on the wool, with threshold covers beside "
+           f"the doors; a V rail and a flat rail bolted to the rail purlins, four cross rails for the transfer car with loose fillers in the V rail gaps, and end stops; the apron plates and corner covers; and base tracks for the oven walls. Every purlin is {SEC}, "
+           f"rolled from the {GIRTH} coil and punched on the roll-former. Every purlin and cleat bolt is M16 with a normal nut; the rails bolt "
+           f"down with M10 into rivnuts.")
 
 
 def conn_rows():
@@ -1774,18 +1893,17 @@ def captions():
         "purlins": f"The top purlins sit straight on the cross purlins (dashed), each web against leg B of its cleats. Fixed crossing cleats solid "
                    f"red, sliding cleats open. Bearing stiffeners {mk('bsl')} at the rail purlins' front ends (Section B-B, sheet 09). Dots = {mk('eps')} screws: edge purlins down to the base edge purlins, and {FXS_N} at each fixed crossing. "
                    f"Lines are web outer faces; the setting table gives every line.",
-        "pans": f"Pans are loose and lie on the wool. Pan pieces per run: {len(pieces) - 1} at {sp(pieces[0][1] - pieces[0][0])} and 1 at "
-                f"{sp(pieces[-1][1] - pieces[-1][0])}, lapped {PAN_LAP} with the door-end piece on top. The first piece of each outer run is "
+        "pans": f"Pans are loose and lie on the wool. The two outer runs: {len(pieces) - 1} pieces at {sp(pieces[0][1] - pieces[0][0])} and 1 at "
+                f"{sp(pieces[-1][1] - pieces[-1][0])}, lapped {PAN_LAP} with the door-end piece on top. The three inner runs: {len(PAN_X)} pieces each, stopping at the cross rails. The first piece of each outer run is "
                 f"notched at the front wall ({mk('pann')}). Threshold covers {mk('tcv')} beside the doors, corner covers {mk('cpc')} beside the apron. "
                 f"Sections B-B and C-C: sheet 09.",
-        "section": f"Section A-A is cut at x = {sp(CUT_X)}, through a slotted base-plate bolt, looking toward the door: C{CUT_K + 1} and its crossing "
+        "section": f"Section A-A is cut at x = {sp(CUT_X)}, through a slotted V rail bolt, looking toward the door: C{CUT_K + 1} and its crossing "
                    "cleats are beyond. Cut parts have a heavy outline. The wool fills the bays right up to the pans. Oven wall and outer "
                    "insulation dashed.",
         "rear": f"Detail 4 is cut along the floor in the bay between {ln([i for i in ROLE_LINES['rail'] if LONG[i][1] > 0])}, looking toward the "
                 f"side wall: C{len(CPX)}, the rear closer and the rear flashing cut.",
-        "vrail": f"All {len(VR)} rails are the same: rail purlin webs at y = {seq([sp(v) for v in sorted(VR)])}. The base plate is centred on the purlin web, "
-                 f"sits on a {RUNNER['w']} × {RUNNER['t']} runner right over the web and is bolted on the flange side only. Insulation shown see-through.",
-        "door": f"The rail purlins run through the door line in one length. Only the rails and base plates are cut there: square, with a "
+        "vrail": f"Detail 2 is the V rail on L5 (web at y = {sp(V_LINE - RAIL_IN)}); detail 7 the flat rail on L6 (web at y = {sp(F_LINE - RAIL_IN)}). Both rail lines are {RAIL_IN} in from the web's outer face. Insulation shown see-through.",
+        "door": f"The rail purlins run through the door line in one length. Only the rails are cut there: square, with a "
                 f"{sp(HOT0 - COLD1)} gap. Section C-C is cut at y = {pm(TH_YC)} through a threshold cover screw and the corner cover, looking toward "
                 "the side wall; the other side of the doors is the same, mirrored. Both are marked on sheet 05.",
         "hot": f"Site rule, {ph_name_n(HOT_PH)}. {HOT_RULE}",
@@ -1827,7 +1945,8 @@ def csv_out(path):
 if __name__ == "__main__":
     drawings = {
         "frame": plan_frame(), "sheet": plan_strips(), "nest": strip_nest(), "purlins": plan_purlins(), "pans": plan_pans(),
-        "section": section_aa(), "wall": detail_wall(), "vrail": detail_rail(f"Detail 2 - V rail (all {len(VR)} rails)"),
+        "section": section_aa(), "wall": detail_wall(), "vrail": detail_rail("Detail 2 - V rail"),
+        "flat": detail_flat(), "cross": detail_cross(), "stop": detail_stop(), "fab2": fab2(),
         "door": detail_door(), "fab": fab(), "slide": detail_slide(), "rear": detail_rear(), "thresh": detail_thresh(),
     }
     ph, pr = pack_table()

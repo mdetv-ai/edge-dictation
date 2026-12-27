@@ -12,10 +12,10 @@ sys.path.insert(0, R); sys.path.insert(0, here)
 import plans as P          # noqa: E402
 import make_dxf as M       # noqa: E402
 
-PACK = "Oven floor"
+PACK = f"Oven floor platform rev {P.REV}"
 RHO = 7.85e-6              # kg per mm3
 INH, STK, LAS, FOLD, BUY = ("In-house: do not price", "Stock steel, cut to length", "Laser cut plate", "Laser cut and folded", "Bought item")
-KGM = {"50 x 50 x 6 angle": 4.47, "50 x 50 x 3 angle": 2.33, "180 x 10 flat": 180 * 10 * RHO * 1000, "30 x 8 flat": 30 * 8 * RHO * 1000}
+OFF = "Offcut you have: do not price"
 CHQ = 50.0                 # kg per m2, 6 mm chequer plate
 rows = []
 
@@ -51,21 +51,32 @@ for mark, item, L, q, use, _ in P.CUT:
     elif mark in BR:
         for p in BR[mark]:
             w, kg = blank(p)
-            note = " (3 mm, but outsourced with the other brackets)" if p["t"] <= 3 else ""
+            note = ""
             hand = f"; handed {p['qty'] // 2} + {p['qty'] // 2}" if any("HANDED" in s for s in p["notes"]) else ""
-            add(mark, f"{p['name']}: {p['stock']}, flat blank {w} x {p['L']}", FOLD, p["t"], p["qty"], p["L"], w, kg,
+            add(mark, f"{p['name']}: {p['stock']}, flat blank {w} x {p['L']}", INH, p["t"], p["qty"], p["L"], w, kg,
                 short(use) + hand + note + ". DXF in oven-floor-brackets.zip")
+    elif mark == "A10":
+        add(mark, item + ", four 18 holes, one leg part cut away", OFF, 10, q, L, 225, L * 17.0 / 1000, short(use) + ". DXF in oven-floor-brackets.zip")
+    elif mark == "A22":
+        add(mark, item + ", sawn off finished rail", OFF, 10, q, L, 100, L * (7.85 + 2.18) / 1000, "Loose rail filler. Comes out of the A8 and A9 bars")
+    elif "strip from the coil" in item:
+        add(mark, "60 x 2.5 packer strip off your coil, 20 holes", INH, 2.5, q, L, 60, L * 60 * 2.5 * RHO, short(use))
+    elif "channel" in item:
+        w = round(P.FPK["w"] + 2 * P.FPK["h"] - 2 * M.bend(3)[1], 1)
+        add(mark, f"{item}, flat blank {w}", INH, 3, q, L, w, L * w * 3 * RHO, short(use))
     else:
-        t = int(re.findall(r"\d+", item)[2 if "angle" in item else 1])
-        wd = int(item.split(" x ")[0])
-        holes = " Holes and slots to drill." if mark.startswith("A8") else ""
-        add(mark, item, STK, t, q, L, wd, KGM[item] * L / 1000, short(use) + "." + holes)
+        a, b, c = [int(v) for v in re.findall(r"\d+", item)[:3]] if "angle" in item else [int(v) for v in re.findall(r"\d+", item)[:2]] + [0]
+        kgm = {"30 x 30 x 5 angle": 2.18}[item] if c else a * b * RHO * 1000
+        add(mark, item, STK, c or b, q, L, a, kgm * L / 1000, short(use) + ("" if mark.startswith("A9") else ". Holes and slots drilled in-house: plan sheets 08 and 14"))
 
 for mark, item, size, q, use in P.SHEET:
     q = int(q)
     if mark == "S9":                                             # two sizes on one line in the model
         for (a, b, n) in re.findall(r"(\d+) x (\d+) \((\d+) off\)", size):
-            add(mark, "6 mm chequer plate, 4 holes 6.5", LAS, 6, int(n), int(a), int(b), int(a) * int(b) * CHQ / 1e6, use)
+            add(mark, "3 mm sheet, 4 holes 6.5", INH, 3, int(n), int(a), int(b), int(a) * int(b) * 3 * RHO, use)
+    elif mark == "S9a":
+        a, b = map(int, re.match(r"(\d+) x (\d+)", size).groups())
+        add(mark, "3 mm sheet, 6 holes 6.5, TWO LAYERS each cover", INH, 3, q * 2, a, b, a * b * 3 * RHO, short(use))
     elif "chequer" in item:
         a, b = map(int, re.match(r"(\d+) x (\d+)", size).groups())
         add(mark, "6 mm chequer plate, 6 holes 6.5", LAS, 6, q, a, b, a * b * CHQ / 1e6, short(use))
@@ -80,19 +91,18 @@ for mark, item, size, q, use in P.SHEET:
         t = float(item.split()[0])
         m = re.search(r"blank about (\d+)\) x (\d+)", size)
         W, L = (int(m.group(1)), int(m.group(2))) if m else map(int, re.match(r"(\d+)(?: wide)? x (\d+)", size).groups())
-        d = f"{t:g} mm sheet" + (", folded 80 upstand, notched" if m else "") if t > 2 else f"{t:g} mm strip"
+        d = f"{t:g} mm sheet" + (", folded 80 upstand, notched" if m else ", notched for the end stop" if "notched" in size else "") if t > 2 else f"{t:g} mm strip"
         add(mark, d, INH, t, q, L, W, L * W * t * RHO, short(use))
 
 npk = int(next(r for r in P.FIX if r[0] == "F7")[2])
-for t in (1, 2, 5, 10):
-    add("F7", f"Pack plate 75 x 75 x {t}", INH if t <= 3 else LAS, t, npk, 75, 75, 75 * 75 * t * RHO,
-        f"Packs under the frame at {npk} spots. ALLOWANCE of one per spot: real numbers of each thickness come from the slab survey, plus 15 %")
+for t in P.PACK_PLATES[::-1]:
+    add("F7", f"Pack plate 75 x 75 x {t}", INH, t, npk * 2, 75, 75, 75 * 75 * t * RHO,
+        f"Packs under the frame at {npk} spots. ALLOWANCE of two of each per spot: real numbers of each thickness come from the slab survey, plus 15 %")
 ins = {r[0]: r for r in csv.reader(open(os.path.join(R, "oven-floor-cutting-list.csv"))) if r and r[0] in ("N1", "N1b", "N2", "N3")}
-add("N1", "Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600", BUY, 100, 69, 1200, 600, 1.2 * 0.6 * 0.1 * 140, "Insulation layer 1, between the top purlins")
-add("N1b", "Rockwool slab 120 mm, 140 kg/m3 or denser, 1200 x 600", BUY, 120, 69, 1200, 600, 1.2 * 0.6 * 0.12 * 140, "Insulation layer 2, under the floor pans")
-add("N2", "Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3. Quantity is m2", BUY, 50, 51, "", "", 0.05 * 40, "Fill inside every purlin and noggin")
+add("N1", "Rockwool slab 100 mm, 140 kg/m3 or denser, 1200 x 600", BUY, 100, int(ins["N1"][3].split()[0]), 1200, 600, 1.2 * 0.6 * 0.1 * 140, "Insulation layer 1, between the top purlins")
+add("N1b", "Rockwool slab 120 mm, 140 kg/m3 or denser, 1200 x 600", BUY, 120, int(ins["N1b"][3].split()[0]), 1200, 600, 1.2 * 0.6 * 0.12 * 140, "Insulation layer 2, under the floor pans")
+add("N2", "Soft stone-wool roll, unfaced, 50 mm, about 40 kg/m3. Quantity is m2", BUY, 50, int(ins["N2"][3].split()[0]), "", "", 0.05 * 40, "Fill inside every purlin and noggin")
 add("N3", "Glass-fibre gasket tape 50 x 3, rated 550 C or more. Quantity is metres", BUY, 3, 30, "", 50, "", "Under every wall panel, inside the track")
-assert ins["N1"][3].startswith("69") and ins["N1b"][3].startswith("69") and ins["N2"][3].startswith("51") and ins["N3"][3].startswith("30")
 
 out = os.path.join(R, "oven-floor-parts-GROK.csv")
 with open(out + ".tmp", "w", newline="") as f:
