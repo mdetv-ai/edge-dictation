@@ -845,8 +845,9 @@ body = {
        f'{sp(PANX0 - CHQ_X[1])} short of the pans). Then the corner covers beside the apron. {LEDGE_FIRST}: each ledge ({MK["cpl"]}, {CPL_SIZE}) '
        f'{CPL_AT[0].lower() + CPL_AT[1:]} with {w(CPLS_PER)} screws ({MK["cpls"]}) through it into the closer web. Each corner '
        f'cover ({MK["cpc"]}, {CPC_DESC}) {CPC_ON[0].lower() + CPC_ON[1:]}, {CPC_STEP}: {w(CPCS_PER)} screws ({MK["cpcs"]}), '
-       f'{CPCS_WHERE[0].lower() + CPCS_WHERE[1:]}. The roll test puts the first rack on the rails, so clear {hps(HP_RACK1)} first. Then push an empty '
-       f'rack the full length and back on both lanes: no tight spots, and the V wheels on the apex all the way.',
+       f'{CPCS_WHERE[0].lower() + CPCS_WHERE[1:]}. The roll test puts the first rack on the rails, so clear {hps(HP_RACK1)} first. Then put the transfer car right '
+       f'across, look that its four fillers are down, and push an empty rack the full length and back on the door lane: no tight spots, and the V wheels on '
+       f'the apex all the way. Until the car is there, the rack stops before the first gap, x = {sp(XR_X[0] - V_GAP)}.',
     9: f'Screw the side tracks ({MK["trk"]}) to the wall purlins, x = {sp(WALL["front"][0])} to {sp(TRACK["side_x1"])} in {w(TRK_N)} '
        f'{sp(TRACK["joint"])} lengths a side, and the {TRKF_T:g} front tracks ({MK["trkf"]}) to the x = {sp(NOGX["under front wall"])} noggin, '
        f'{w(TSFA_PER)} wafer-head screws ({MK["tsfa"]}) each. Lay the gasket ({MK["gsk"]}) and stand the panels: side walls loose in their tracks, '
