@@ -314,7 +314,7 @@ def build():
          "(nuts on its open side, outside the platform). Tight: the base frame stays cold.", 1, "bolt")
     db.T("shim", "F7", "Steel pack 75 × 75",
          "Under each cross purlin at every top purlin line inside the edges (6 per cross purlin), centred on the point where the two webs cross: chalk both web lines on the slab and set the pack on the cross, half of it showing past the cross purlin web. Under the base edge purlin at every cross purlin "
-         "(2 more), centred on the cross purlin's web line and flush with the platform edge. Permanent: at most 3 plates of 1, 2, 5 and 10, thickest on top. No grout.", 1, "shim")
+         "(2 more), centred on the cross purlin's web line and flush with the platform edge. Permanent: at most 6 plates of 1.2, 2.5 and 3, thickest on top. No grout.", 1, "shim")
     for we, de in BEP:
         db.add("bep", f"Base edge purlin at y = {th(we)}", boxes=c_section(we, de, X0, X1, 0, PT), length=X1 - X0)
     for k, (xw, d) in enumerate(zip(CPX, CP_DIR)):
@@ -383,7 +383,7 @@ def build():
 
     # ------------------------------------------------------------ phase 3: top purlins straight on the cross purlins, cleat bolts, sleeves, edge purlin screws
     db.T("lp", "A4", "Rail purlin C220 × 70 × 20 × 2.5, 12 000",
-         "Web 12 outside the rail line, punched at every crossing. Sits straight on the cross purlins with its web against leg B of every cleat, no bolts and no clamps until the strips are down (a bolt head would stop a strip going in); then bolted, the bolt pulling the web onto leg B. The rail line sits 12 in from the web's outer face, on the flat of the flange, so the wheel load goes down close beside the web onto the cross purlin.", 3, "purl")
+         "Web 12 toward the middle of the floor from the rail line, punched at every crossing. Sits straight on the cross purlins with its web against leg B of every cleat, no bolts and no clamps until the strips are down (a bolt head would stop a strip going in); then bolted, the bolt pulling the web onto leg B. The rail line sits 12 in from the web's outer face, on the flat of the flange, so the wheel load goes down close beside the web onto the cross purlin.", 3, "purl")
     db.T("wp", "A5", "Wall purlin C220 × 70 × 20 × 2.5, 11 500", "Web under the outside face of the side wall, punched at every crossing. Sits straight on the cross purlins against leg B and is bolted after the strips, like the rail purlins; the wall base track sits on its top flange.", 3, "purl")
     db.T("ep", "A16", "Edge purlin C220 × 70 × 20 × 2.5, 11 500, no holes",
          "Turned with the open side out, flange tips flush with the platform edge, sitting straight on the base edge purlin, web over web. No cleats: screwed down to it every 600. The edge flashing covers the open sides of both.", 3, "purl")
@@ -457,7 +457,7 @@ def build():
     db.T("strip", "S1", "1.2 mm galv strip, cut from 1 250 × 3 000 sheets",
          f"Laid on the cross purlins in the bays between the top purlins, after the purlins: {STRIP_GAP} clear of a purlin's lips and of the crossing cleats on a web side. "
          f"No holes, no notches. From {STRIP_GAP} behind the front closer (x = {th(STRIP_X0)}) to the rear end; end joints on the middle of the {', '.join(f'C{k + 1}' for k in STRIP_JOINT_CPS[:-1])} and C{STRIP_JOINT_CPS[-1] + 1} flanges. "
-         f"The x = {th(NOG_PRESS[0])} and x = {th(NOG_PRESS[1])} noggins push it down {SHEET_T:g} where they cross it; the rear closer sits on it over C{len(CPX)}. "
+         f"The noggins under the front wall, the cross rails and the rear wall push it down {SHEET_T:g} where they cross it; the rear closer sits on it over C{len(CPX)}. "
          f"It carries the insulation and, on C{FIXED_CPS[-1] + 1}, holds C{FIXED_CPS[-1] + 1} back as the floor heats up (strips can only pull): screws 150 apart or closer there.", 4, "sheet", unit="strip")
     db.T("ss", "F3b", "10g-16 × 16 wafer-head self-drilling screw (strip to cross purlin)",
          f"Strips to the cross purlin top flanges, at most 300 apart across each strip (150 on C{FIXED_CPS[-1] + 1}), clear of the noggins. A row 16 each side of every end joint.", 4, "screw")
@@ -1052,14 +1052,14 @@ def conns():
     n_cross = sum(1 for k in CLEATED_CPS for (w, d, xa, xe, r, t) in LONG
                   if r != "edge" and xa <= CPX[k] - 1 and CPX[k] - CP_DIR[k] * (CL_FIX["b"] if k in FIXED_CPS else CL_SLIDE["b"]) <= xe + 1)
     # frame
-    C("cross", "Cross purlin on its packs", ["cp", "shim"], "Steel packs 75 × 75, plates 1, 2, 5 and 10",
+    C("cross", "Cross purlin on its packs", ["cp", "shim"], "Steel packs 75 × 75, plates 1.2, 2.5 and 3",
       [("pack (nominal)", SHIM)],
       f"21 cross purlins, all the same: C220 × 70 × 20 × 2.5, {th(2 * CP_HALF)} long, ends 2 short of the base edge purlins" +
       f". Webs (outer face) at x = {th(CPX[0])}, {th(CPX[1])}, then {th(CPX[2])} to {th(CPX[19])} at 600, and {th(CPX[20])}. C1 to C20 open toward the door; C21 is turned round, flush with the rear end. "
       f"6 packs under each, one at every top purlin line inside the edges, centred on the point where the two webs cross (chalk both web lines on the slab), plus one under each base edge purlin at every cross purlin, on the same web line. "
       f"Survey all 168 pack spots first and pick a datum spot for a {SHIM:g} pack: a spot up to {SHIM - PACK_MIN:g} higher takes a thinner pack (down to {PACK_MIN:g}) and anything higher is ground; "
       f"a spot up to {PACK_MAX - SHIM:g} lower takes a thicker one (up to {PACK_MAX:g}); any lower, stop and ask. "
-      "Level the cross purlin tops to ±2 over 12 m. At most 3 plates per pack (1, 2, 5, 10 make every size from 2 to 17), thickest on top. A 6 gap is too thin to grout, so the packs are the permanent bearing. "
+      "Level the cross purlin tops to ±2 over 12 m. At most 6 plates per pack (1.2, 2.5 and 3 make every size from 2 to 17 within half a mm), thickest on top. A 6 gap is too thin to grout, so the packs are the permanent bearing. "
       "Nothing is welded and nothing is fixed to the slab: a dab of construction adhesive holds each pack while you level, and the bolted frame and the weight of the floor and the oven hold it after that.",
       "Packs go in from the side as each cross purlin is levelled.",
       V("Packs under a cross purlin", 1, (x4, 2040, 30), -25, 30, 1000, "Behind C4, everything further back cut away: the pack centred under the point where the C4 web crosses the wall line, and the edge bracket bolted to the base edge purlin.", cx=x4 + 315, cxf=True))
@@ -1090,7 +1090,7 @@ def conns():
       f"Each stops {STRIP_GAP} clear of a purlin's lips and {STRIP_GAP} clear of the crossing cleats on a web side ({CL['t'] + STRIP_GAP:g} from the web); beside the edge purlins they stop at the cross purlin ends. Nothing needs a hole. "
       f"They start {STRIP_GAP} behind the front closer (x = {th(STRIP_X0)}, on the C2 flange) and run to the rear end. End joints butt on the middle of the C6, C11 and C16 flanges "
       f"(x = {th(jx)}, {th(jx + 3000)}, {th(jx + 6000)}): every strip is 3 000 long except the front ones ({th(jx - STRIP_X0)}). "
-      f"The x = 0 and x = 11 100 noggins hang flush with the purlins and push the strip under them down {SHEET_T:g}: it bends that easily between the cross purlins. The rear closer sits on the strips over C21. "
+      f"The noggins under the front wall, the cross rails and the rear wall hang flush with the purlins and push the strip under them down {SHEET_T:g}: it bends that easily between the cross purlins. The rear closer sits on the strips over C21. "
       f"Screws 3.7 of steel, at most 300 apart across each strip on every cross purlin (150 on C{FIXED_CPS[-1] + 1}, where the strips also hold C{FIXED_CPS[-1] + 1} back as the floor heats up), one row 16 each side of a joint, none under the noggins. "
       "Lay them from the middle bay outward, kneeling on crawl boards that span at least two top purlins: a strip or a single purlin flange will not take a person.",
       "From above, down the bay, before the top purlin bolts go in (their heads overhang the strip edges) and before the noggins: a 150 bit extension reaches the narrow bays.",
@@ -1105,7 +1105,7 @@ def conns():
       under_head=[W16], under_nut=[W16], nut=NUT16, L=BOLT_L)
     C("slide", "Sliding crossing, C3 to C20", ["pb", "pbw", "slv", "cslot", "xcs"], f"M16 × 35 bolt, 50 OD washer, sleeve 26.9 × 3.2 × {SLEEVE_X['L']:g}, 34 OD washer, normal nut",
       [("sleeve (through the cleat's slot)", SLEEVE_X["L"]), ("purlin web", PT)],
-      f"Leg B has a {CL_SLIDE['slot_w']} slot along it, bolt centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel. The sleeve stands on the purlin web through the slot and is {SLEEVE_X['L'] - CL['t']:g} longer than the cleat leg is thick, so the nut goes up tight against the sleeve while the cleat stays free between web and washer, even with paint on both and the angle on the thick side of its tolerance. Clean any coating runs off leg B within 30 of the slot: a 27.5 plug must pass the whole slot. With the nut tight, a 0.3 feeler passes between the cleat and the 50 OD washer at every sliding crossing. "
+      f"Leg B has a {CL_SLIDE['slot_w']} slot along it, bolt centres {CL_SLIDE['c0']} to {CL_SLIDE['c1']} from the heel. The sleeve stands on the purlin web through the slot and is {SLEEVE_X['L'] - CL['t']:g} longer than the cleat leg is thick, so the nut goes up tight against the sleeve while the cleat stays free between web and washer, even with paint on both and the cleat a little thick. Clean any coating runs off leg B within 30 of the slot: a 27.5 plug must pass the whole slot. With the nut tight, a 0.3 feeler passes between the cleat and the 50 OD washer at every sliding crossing. "
       f"At 10 to 25 °C the bolt sits {CL_SLIDE['cold'] - CL_SLIDE['c0']} from the heel end of the slot (the purlin's holes are punched {CL_SLIDE['cold']} past the cross purlin web); it moves away from the heel as the purlin grows, about {GROW_C20:.0f} at C20 at {T_RUN} °C, with {CL_SLIDE['c1'] - CL_SLIDE['cold']} available. "
       "The 50 OD washer spans the slot, so the cleat also holds the purlin sideways and down. Normal nuts: done up tight on the sleeve, they have nothing to work loose against.",
       "After the strips and the fixed crossings. Drop the sleeve into the slot at the hole, then the bolt through it from the bay side, and do the nut up tight on the sleeve.",
@@ -1147,14 +1147,14 @@ def conns():
       "On the apron front (x = −700), the front closer beside the apron (|y| over 1 200) and the rear closer. Mark the cleat position on the outside face, then drive through the web into the cleat. Flat heads outside, points inside: nothing sharp at shin height and the flashing lies flat.",
       "From outside.",
       V("Rear closer from outside", 5, (X1, -1200, Z_S + 110), 20, 12, 480, "The rear face: wafer heads of the cleat screws driven in from outside, two per cleat."))
-    C("stiffener", "Door-post stiffener", ["stf", "ns"], f"50 × 50 × 3 angle, about {STIFF['L']:.0f} long; 3 × 12-24 × 25 hex screws, #5 point",
+    C("stiffener", "Door-post stiffener", ["stf", "ns"], f"50 × 50, 3 mm folded, about {STIFF['L']:.0f} long; 3 × 12-24 × 25 hex screws, #5 point",
       [("stiffener leg", STIFF["t"]), ("noggin web", T_STD)],
       f"Three in each x = 0 noggin beside the doors, at |y| {', '.join(th(y) for y in STIFF['y'][:-1])} and {th(STIFF['y'][-1])}: a door post on the front wall line "
       f"(|y| {th(WALL['front_y'][0])} to {th(WALL['front_y'][1])}) sits over one; the one at {th(STIFF['y'][0])} is for a post further in, which moves the pan notch and the front track (RDM's hold point). Cut to the clear height measured inside the first rolled pieces (about {STIFF['L']:.0f}), heel sniped 8 × 8 both ends; tapped tight. Screws 25 from the heel at 55, 110 and 165 up.",
       "On the bench, before the noggin is cleated in: slide them in from the coped end.",
       V("Door-post stiffeners", 5, (30, 1500, Z_S + 110), 25, 58, 620, "Top flange cut away: three stiffeners standing inside the front-wall noggin beside the door.", cz=Z_P - 30))
     C("bearing", "Bearing stiffeners at the front end", ["bsl", "bsc", "bsls", "bscs"],
-      f"25 × 25 × 3 angle, about {BEAR['L']:.0f} long; 3 × 12-24 × 25 hex screws, #5 point, each",
+      f"25 × 25, 3 mm folded, about {BEAR['L']:.0f} long; 3 × 12-24 × 25 hex screws, #5 point, each",
       [("web", PT), ("stiffener leg", BEAR["t"])],
       "The rail purlins end 75 past C1's web, so a wheel on the apron end loads the purlin web right beside its cut end, where a 2.5 web can fold. "
       "One stiffener stands inside the end of each rail purlin, right over C1's web, and one inside C1, right under each rail purlin web: the wheel load "
@@ -1166,7 +1166,7 @@ def conns():
     C("box-edges", "Front closer and the wall noggins", ["nog"], "Noggins at x = −200 (closer), 0 (front wall), 11 100 (rear wall), 11 300 (closer)",
       [("noggin C220", T_STD)],
       "The insulated box runs x = −200 to 11 300. The front wall track stands on the x = 0 noggin, the rear wall track on the x = 11 100 noggin. "
-      "The apron noggins and the front closer sit straight on C1 and C2 or hang on their cleats; the x = 0 and x = 11 100 noggins hang on their cleats, tops flush with the purlins, and push the strips under them down 1.2. "
+      "The apron noggins and the front closer sit straight on C1 and C2 or hang on their cleats; the noggins under the walls and the cross rails hang on their cleats, tops flush with the purlins, and push the strips under them down 1.2. "
       "The rear closer sits on the strips over C21, 1.2 above the purlin tops: only the flashing and the outer insulation sit on it.",
       "—",
       V("Front of the insulated box", 6, (-100, -1300, Z_S + 80), 212, 34, 1700, "The apron (no insulation), the front closer at x = −200 and the front wall noggin at x = 0."))

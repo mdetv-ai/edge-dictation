@@ -246,7 +246,7 @@ PACK_SET = found(r"set the pack on the cross, half of it showing past the cross 
 PACK_BE = found(r"centred on the cross purlin's web line and flush with the platform edge", NOTE["shim"])   # the base edge purlin packs
 PACK_SPOTS = (f'{sum(1 for e_, _ in _pk if not e_)} under the cross purlins, each {PACK_CROSS.replace(": chalk", " (chalk")}), and '
               f'{sum(1 for e_, _ in _pk if e_)} under the base edge purlins at {joined([f"±{sp(y)}" for y in PK_BE])}, {PACK_BE}')
-PLATES = joined([f"{v:g}" for v in PACK_PLATES])                         # 1, 2, 5 and 10
+PLATES = joined([f"{v:g}" for v in PACK_PLATES])                         # 1.2, 2.5 and 3
 F7 = FIXD["F7"][3]
 PLUS = found(r"plus (\d+ ?%)", F7, 1)                                    # order the plates plus 15 %
 GLUE = found(r"a dab of construction adhesive holds each pack while you level", parts.CONNS[0]["check"])
