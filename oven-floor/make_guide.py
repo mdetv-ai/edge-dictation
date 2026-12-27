@@ -27,7 +27,7 @@ TOOLS = os.path.join(here, "tools", "guide")
 GDIR = os.path.join(here, "guide")
 CACHE = os.environ.get("GUIDE_CACHE", os.path.join(tempfile.gettempdir(), "oven-floor-guide-cache"))
 DATE = "12 Dec 2026"
-REV = "H"
+REV = "L"
 
 args = sys.argv[1:]
 if "--help" in args or "-h" in args:
@@ -621,16 +621,17 @@ def punch_svg(mark, W_=180, H_=60):
 
 
 DRILL_PLATES = [   # (plate type, its screws, which plate to draw, name)
-    ("chq", "cs", lambda b: b[3] < -200, "apron infill"),
-    ("chq", "cs", lambda b: abs(b[2] + b[3]) < 1, "apron infill, middle"),
+    ("chq", "cs", lambda b: round(b[3] - b[2]) == 1030, "B1 side"),
+    ("chq", "cs", lambda b: round(b[3] - b[2]) == 413, "middle"),
+    ("chq", "cs", lambda b: round(b[3] - b[2]) == 932, "B2 side"),
     ("cpc", "cpcs", lambda b: b[3] < 0, "corner cover"),
     ("tcv", "tcs", lambda b: b[3] < 0, "threshold cover")]
 
 
 def drill_svg(W_=176, H_=98):
-    """The chequer plates' drill plan, from the model: each plate seen from above, front edge (door end) at the top,
+    """The plates' and covers' drill plan, from the model: each plate seen from above, front edge (door end) at the top,
     the B1 side on the left; every hole centre in from the B1-side edge (below the plate) and back from the front edge
-    (beside it). Two plates a row, one scale for all."""
+    (beside it). Two or three plates a row, one scale for all."""
     items = []
     for key, sk, pick, name in DRILL_PLATES:
         pl = next(p for p in PARTS_BY[key] if pick(p["b"][0]))
@@ -643,9 +644,9 @@ def drill_svg(W_=176, H_=98):
     fs = 2.5
     note_h = fs * 2.9
     title_h, below, beside = fs * 1.9, fs * 3.4, fs * 4.2
-    rows = [items[:2], items[2:]]
+    rows = [items[:3], items[3:]]
     sc = min((H_ - note_h - 2 * (title_h + below) - 4) / sum(max(it["size"][1] for it in r) for r in rows),
-             min((W_ - 2 * beside - 12) / sum(it["size"][0] for it in r) for r in rows))
+             min((W_ - len(r) * (beside + 8) + 4) / sum(it["size"][0] for it in r) for r in rows))
     b = []
     y = 1
     for r in rows:
@@ -654,7 +655,7 @@ def drill_svg(W_=176, H_=98):
         for it in r:
             a_, l_ = it["size"]
             w, h = a_ * sc, l_ * sc
-            t = f'{it["mk"]} {it["name"]}: {sp(a_)} × {sp(l_)}, {it["n"]} off' + (", B1 side (B2: mirror image)" if it["hand"] else "")
+            t = f'{it["mk"]} {it["name"]}: {sp(a_)} × {sp(l_)}, {it["n"]} off' + (" (B2: mirror)" if it["hand"] else "")
             b.append(T(x, y + fs, t, fs * 1.02, weight=700))
             oy = y + title_h
             b.append(f'<rect x="{x:.2f}" y="{oy:.2f}" width="{w:.2f}" height="{h:.2f}" fill="#eef1f3" stroke="{INK}" stroke-width=".3"/>')
@@ -705,8 +706,8 @@ def nogmap_svg(W_=175, H_=45):
     xl, xr = lab_w, W_ - 1.5
     k = (xr - xl) / (2 * span)
     Y = lambda y: xl + (y + span) * k
-    title_h, hdr_h, leg_h, gap = fs * 1.5, fs * 1.6, fs * 2.9, fs * 1.6
-    rh = (H_ - title_h - hdr_h - leg_h - gap) / len(keys)
+    title_h, hdr_h, leg_h = fs * 1.5, fs * 1.6, fs * 2.9
+    rh = (H_ - title_h - hdr_h - leg_h) / len(keys)
     b = [T(0, fs * 1.05, "Noggin map, from the 3D model: front rows at the top, B1 side on the left. "
            "Each C is a top purlin, open the way it points.", fs * 1.02, weight=700)]
     for i, (y, dirn, x0, x1, role, t) in enumerate(LONG):
@@ -714,10 +715,6 @@ def nogmap_svg(W_=175, H_=45):
     yy = title_h + hdr_h
     for n, key in enumerate(keys):
         x, name = key
-        if n and key[0] > 5000 > keys[n - 1][0]:          # the long gap: the main floor
-            b.append(T((xl + xr) / 2, yy + gap * .68, f"x = {sp(int(keys[n - 1][0]))} to {sp(int(x))}: the main floor, no noggins",
-                       fs * .8, anchor="middle", fill=MUT))
-            yy += gap
         top, bot = yy + rh * .12, yy + rh * .88
         b.append(T(0, yy + rh / 2 + fs * .36, f"x = {sp(int(x))}", fs, weight=700))
         b.append(T(fs * 5.6, yy + rh / 2 + fs * .33, name, fs * .82, fill=MUT))
@@ -744,8 +741,8 @@ def nogmap_svg(W_=175, H_=45):
 
 FAB_CROP = {   # blocks of the plan set's fab drawing (sheet 08), in its own units: x, y, w, h (the drawing only; add + for its notes)
     "A2": (-24, -22, 364, 304), "A3": (344, -22, 380, 304), "A15": (720, -22, 316, 304), "A7": (1030, -22, 276, 304),
-    "A12": (1300, -22, 196, 304), "A18": (1490, -22, 146, 304), "A6": (-24, 470, 440, 310), "A8": (410, 470, 566, 310),
-    "A9": (970, 470, 336, 310), "A10": (1312, 522, 324, 260)}
+    "A12": (1300, -22, 196, 304), "A18": (1490, -22, 146, 304), "A6": (-24, 470, 440, 310), "A8": (400, 520, 580, 210),
+    "A9": (1010, 540, 280, 150), "A10": (1312, 522, 324, 190)}
 _CLIP = [0]
 
 
@@ -825,6 +822,8 @@ def phase_foot(n):
 
 import csv  # noqa: E402
 PART_MARKS = {T["mk"] for T in DB.types if T["mk"]} | {r[0].strip() for r in csv.reader(open(os.path.join(here, "oven-floor-cutting-list.csv"), encoding="utf-8")) if r}
+
+PART_MARKS |= {re.sub(r"-\d$", "", m) for m in PART_MARKS if re.match(r"S\d+a?-\d$", m)}     # S3 for S3-1, S3-2 ...
 
 
 def sec_key(s):
@@ -1176,7 +1175,7 @@ def crew(ss):
 
 
 def phase_parts(ss):
-    """The parts a phase puts in, as its steps' 'You need' lists give them (so a phase's wool is 69 slabs, not the
+    """The parts a phase puts in, as its steps' 'You need' lists give them (so a phase's wool is 68 slabs, not the
     model's cut pieces); a part a step adds but leaves off its list comes from the model."""
     rows = collections.OrderedDict()
     for st in ss:
@@ -1315,7 +1314,7 @@ def overview_page():
 def names_page():
     def inner():
         key = [("C1 to C21", "Cross purlins: the bottom layer, across the floor, on packs. C1 at the front."),
-               ("L1 to L8", "Top purlins: along the floor, straight on the cross purlins. L3 to L6 carry the rails."),
+               ("L1 to L8", "Top purlins: along the floor, straight on the cross purlins. L5 and L6 carry the rack rails, L3 to L6 the cross rails."),
                ("B1, B2", "Base edge purlins: down the two outer edges, under the edge purlins L1 and L8."),
                ("x, y, height", "x along the floor from the door line, y across from the centreline, height up from the underside of the cross purlins.")]
         k = "".join(f'<div class="kb"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in key)
@@ -1330,8 +1329,7 @@ def layers_page():
     X = 2201                                                   # just behind the cut face
     lab = [dict(text="A1 cross purlin", at=[2332, -1560, 110]), dict(text="A14 base edge purlin", at=[X, -2106, 110]),
            dict(text="S1 strip", at=[X, -1575, 220.6]), dict(text="N1 rockwool, 2 layers", at=[X, -1575, 330]),
-           dict(text="A5 wall purlin L2", at=[X, -1949, 330]), dict(text="A4 rail purlin L3", at=[X, -1201, 330]),
-           dict(text="S3 floor pan", at=[3300, -1480, 443]), dict(text="A9 V rail on A8 base plate", at=[2600, -1200, 496])]
+           dict(text="A5 wall purlin L2", at=[X, -1949, 330]), dict(text="A4 rail purlin L3", at=[X, -1201, 330])]
     sec = state_box("layers", final, [], 182, 146,
                     pic=dict(cam=dict(box=[2200, -2300, -10, 2300, -950, 800], az=197, el=10, pad=1.03),
                              cut=dict(cx=2200, cy=-950), hide=["outer", "panel"], fade=0, labels=lab, lab_near=True))
@@ -1352,7 +1350,7 @@ def section_page():
                 f'<figcaption>{para(cap)}</figcaption></figure>')
 
     def inner():
-        return (head_plain("The same layers, drawn", "Cut across the whole floor, then the wall base and a V rail close up. From the plan set.")
+        return (head_plain("The same layers, drawn", "Cut across the whole floor, then the wall base and the edge close up. From the plan set.")
                 + '<div style="display:flex;flex-direction:column;gap:2.5mm;margin-top:2mm">'
                 + dg("section", 277, 60, "Section A-A across the floor at x = 6 062, looking toward the door (plan sheet 06, 1:20 there). "
                      "The heights on the right are the same as on the layers page.")
@@ -1381,7 +1379,7 @@ def before_page():
         tl = "".join(f'<tr><td>{para(a)}</td><td>{para(b)}</td></tr>' for a, b in PLANS["tools"])
         tol = [f"Cross purlin tops level within ±{LEVEL_TOL:g} over the whole floor", f"Rail purlin tops within ±{RAIL_LEVEL_TOL:g}",
                f"Diagonals equal within {SQUARE_TOL:g}", f"Packs {PACK_MIN} to {PACK_MAX} thick, at most {PACK_MAX_PLATES} plates"]
-        rules = "".join(f'<li><b>Phase {n}:</b> {para(t)}</li>' for n, t in PLANS["rules"])
+        rules = "".join(f'<li><b>Phase {n}:</b> {para(t)}</li>' for n, t in PLANS["rules"] if n != 5)          # the phase 5 rule is steps 5.5 and 5.6 in full
         return (head_plain("Before you start", "The hold points, the tools and the numbers to work to")
                 + '<div class="cols3">'
                 + f'<div class="box"><h4>The hold points, in the order you meet them</h4><ul class="sl">{hl}</ul><div class="small">Full text of each: the construction manual, hold points.</div></div>'

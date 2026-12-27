@@ -1618,7 +1618,7 @@ SETTING_HEAD = ["Line", "Web at y (outer face)", "Flanges toward", "Section", "L
 
 
 def setting_table():
-    role = {"edge": "edge purlin, on {b}", "wall": "wall purlin, under the side wall", "rail": "rail purlin, V rail on top"}
+    role = {"edge": "edge purlin, on {b}", "wall": "wall purlin, under the side wall", "rail": "rail purlin"}
     key = {"edge": "ep", "wall": "wp", "rail": "lp"}
     rows = []
     for i, (w, dr, xa, xb, nm, t) in enumerate(LONG):

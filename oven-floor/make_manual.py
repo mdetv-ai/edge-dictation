@@ -457,7 +457,7 @@ CRAWL_PH = next((ph for ph, t in SITE if "crawl board" in t), None)
 
 # ------------------------------------------------------------------ the 3D views (stages_h.json)
 OVER = ((4300, 0, 200), 140, 27, 14500)                       # one camera for every stage overview and the cover
-_x4, _w4 = CPX[3], LONG[ROLE["rail"][1]][0]                   # C4, at the y = −200 rail line
+_x4, _w4 = CPX[3], LONG[ROLE["rail"][1]][0]                   # C4, at rail purlin L4
 _xs4 = xbolt(3)
 _xr = V_BOLTS[1][1]                                           # a slotted V rail bolt
 _xf = XF[6]                                                   # a slotted flat rail bolt
@@ -1304,7 +1304,7 @@ phase(2, ["p2", "p2b", "p2c"],
        f"{n('bsc')} bearing stiffeners tight in {CN(0)} under the rail purlin web lines, {n('bscs')} screws in."]
       + ([f"A {PLUG} plug passes every slot."] if PLUG else []),
       [f"Round holes only at {FIXC}: they are the fixed point. A slotted cleat there, or a round one further back, stops the purlins growing.",
-       "Drill or punch no M16 bolt hole in the purlins on site. Every one is punched."],
+       "Drill or punch no cleat or bracket bolt hole in the purlins on site. Every one is punched. Only the 8 end stop holes are drilled (phase 5)."],
       sheets=shs("fab", "conn"), images2=[("fab", f"Cleats and brackets: sheet {SHEET_OF.get('fab', '')}.")])
 
 # phase 3: the top purlins go down against leg B, not bolted yet; the rivnuts go in at the end, before the strips
@@ -1320,13 +1320,13 @@ phase(3, ["p3", "p3b", "p3d"],
        f"<b>No bolts and no clamps yet.</b> Each web sits against leg B of every cleat, its punched holes lined up with the holes and slots in leg B. A bolt head in a bay would stop a strip going in, and a clamp can't grip round a purlin web. The leg B bolts go in after the strips (phase {TPH['pb']}) and pull the webs onto leg B.",
        f"<b>Edge purlins</b> ({LNAMES['edge']}): turned open side out, flange tips flush with the platform edge, straight on the base edge purlin, web over web, x = {sp(XT)} to {sp(X1)}. Screw the bottom flange down to the base edge purlin's top flange: {MK['eps']} at y = ±{sp(EPS_Y)}, every {EPS_STEP} from x = {sp(parts.EPS_X[0])} to {sp(parts.EPS_X[-1])} ({len(parts.EPS_X)} a side), driven from outside through the open side."]
       + (RIV_STEPS if RIVNUT_PH == 3 else []),
-      [f"Webs on their lines ±2 over {LEN_M}; rail pairs {sp(VR[1] - VR[0])} apart ±2.",
+      [f"Webs on their lines ±2 over {LEN_M}; rail purlins {sp(LONG[5][0] - LONG[4][0])} apart ±2.",
        f"Every top purlin down on every cross purlin; rail purlin tops within ±{RAIL_LEVEL_TOL:g} of the level line at every crossing.",
        "Every rail and wall purlin web against leg B, its holes lined up; no leg B bolt in yet.",
        f"{n('bsl')} bearing stiffeners in the rail purlin ends, right over {CN(0)}'s web, {n('bsls')} screws in.",
        f"All {n('eps')} edge purlin screws in; edge purlin flange tips flush with the platform edge."]
-      + (["Rivnuts marked from the finished plates, clamped level; every rivnut set square and tight."] if RIVNUT_PH == 3 else []),
-      ["Weld nothing to the purlins.", "Weld nothing more onto a base plate once it has marked its rivnuts: welding can sweep the hole line."],
+      + (["Rivnuts marked from the finished rails, clamped level; every rivnut set square and tight."] if RIVNUT_PH == 3 else []),
+      ["Weld nothing to the purlins.", "Weld nothing more onto a rail once it has marked its rivnuts: welding can sweep the hole line."],
       sheets=shs("purlins", "fab", "conn"), images2=["p3c", ("purlins", f"Top purlins and noggins: sheet {SHEET_OF.get('purlins', '')}.")])
 
 # phase 4: strips, then the leg B bolts, sleeves and fixed-crossing screws

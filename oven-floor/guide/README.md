@@ -69,7 +69,7 @@ y = −2 105, B2 at +2 105), **z** up from the underside of the cross purlins (c
   with the front on the left**, like the plan sheets. For a close-up, put the camera where a person would look from.
 - `"conn": "slide"`: the ready-made close-up of that joint from the 3D page, with its cut (`"zoom": 1.3` steps back).
   Joints: cross, base-edge, cleat-cp, strip, rail-cp, slide, wall-cp, edge-top, nog-cope, nog-btb, nog-cp, nog-out,
-  stiffener, bearing, box-edges, insul, runner, baseplate, vrail, splice, door, stop, pans, pan-notch, chq, covers, rear,
+  stiffener, bearing, box-edges, insul, baseplate, vrail, flat, crossrail, filler, door, stop, pans, pan-notch, chq, covers, rear,
   wall, front-wall, rear-wall. `python3 -c "import parts; [print(c['id'], c['view']['note']) for c in parts.conns()]"`
   says what each shows.
 - `fov`: field of view in degrees (32 default; 20 flattens the perspective).
@@ -105,10 +105,10 @@ text (`"t": 0.3` moves a mid text along the line), `"along": true` runs an end t
 | `packs` | The pack thickness rule. Main picture size only. |
 | `setout` | The set-out plan. Only legible full width (it is on the front pages already). |
 | `punch:A1`, `punch:A4`, `punch:A5`, `punch:A14` | A purlin web with its punched hole pairs and their positions; both holes of every pair are punched, the filled one takes the bolt. Best 180 × 55 or bigger. |
-| `drill:chq` | The drill plan of the chequer plates S9, S9a and S9b, from the model. Main picture size. |
-| `nogmap` | Where the 30 noggins go, from the model: one strip per row, each top purlin drawn as a C open the way it points, each noggin with its cutting-list mark (A6a–A6d) and its coped ends darker. Full inset width, about 50 high (`ins_h: 50`). |
+| `drill:chq` | The drill plan of the plates and covers S9, S9a and S9b, from the model. Main picture size. |
+| `nogmap` | Where the 42 noggins go, from the model: one strip per row, each top purlin drawn as a C open the way it points, each noggin with its cutting-list mark (A6a–A6d) and its coped ends darker. Full inset width, about 50 high (`ins_h: 50`). |
 | `fab:A2` `fab:A3` `fab:A15` `fab:A7` `fab:A12` `fab:A18` `fab:A6` `fab:A8` `fab:A9` `fab:A10` | That part's drawing from the fab sheet (08), with its dimensions; add `+` for its notes too (`fab:A3+`). Needs about 80 mm of height to read. |
-| `dwg:KEY` or `dwg:KEY@x,y,w,h` | Any plan-set drawing, or a window of it in its own units: frame, sheet, nest, purlins, pans, section, wall, vrail, door, fab, slide, rear, thresh. |
+| `dwg:KEY` or `dwg:KEY@x,y,w,h` | Any plan-set drawing, or a window of it in its own units: frame, sheet, nest, purlins, pans, section, wall, vrail, flat, cross, stop, door, fab, fab2, slide, rear, thresh. |
 
 ## Hold points
 
@@ -138,7 +138,7 @@ The STOP box shows a one-line summary; the manual has the full text.
 - Say "the B1 side" / "the B2 side" (y < 0 / y > 0) rather than left and right.
 - Shop work (rolling, punching, cutting, drilling, welding, galvanising) is in the make section, not in the phases. The one
   exception is the noggins: they are measured web to web on the bolted frame, so they are cut on site in step 5.1.
-- The welds on the apron plates are labelled "…, apron": phase 7 adds `weld:L\\d$` and `rweld:L\\d$`, phase 8 adds `weld:apron` and `rweld:apron`.
+- The welds on the apron plates are labelled "…, apron": phase 7 adds `weld:rail weld$`, phase 8 adds `weld:apron`.
 
 ## Previewing
 

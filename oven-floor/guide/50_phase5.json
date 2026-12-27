@@ -12,17 +12,17 @@
     [
      "A6a",
      "Noggin, coped one end, about 992",
-     12
+     20
     ],
     [
      "A6b",
-     "Noggin, coped both ends, about 739",
+     "Noggin, coped both ends, about 751",
      8
     ],
     [
      "A6c",
-     "Noggin, square ends, about 394",
-     6
+     "Noggin, square ends, about 370",
+     10
     ],
     [
      "A6d",
@@ -47,7 +47,7 @@
     "Deburr every cut. Mark each noggin with its row and spot."
    ],
    "check": [
-    "30 noggins: 12 coped one end, 8 coped both ends, 6 and 4 with square ends.",
+    "42 noggins: 20 coped one end, 8 coped both ends, 10 and 4 with square ends.",
     "A coped end slides past the purlin's lips: 180 clear between them."
    ],
    "watch": [
@@ -60,7 +60,7 @@
    "insets": [
     {
      "diagram": "nogmap",
-     "caption": "Where the 30 noggins go: six rows, the marks from the cutting list."
+     "caption": "Where the 42 noggins go: ten rows, the marks from the cutting list."
     }
    ],
    "ref": {
@@ -116,7 +116,7 @@
      {
       "text": "A6 apron middle, x = −450",
       "keys": [
-       "nog:apron middle, x = −450, between y = 200"
+       "nog:apron middle, x = −450, between y = 188"
       ]
      }
     ],
@@ -127,7 +127,7 @@
      "cam": {
       "target": [
        -430,
-       -240,
+       -228,
        320
       ],
       "az": 300,
@@ -153,7 +153,7 @@
        "text": "A7 cleat",
        "at": [
         -420,
-        -205.6,
+        -193.6,
         380
        ]
       },
@@ -161,7 +161,7 @@
        "text": "A6 coped end",
        "at": [
         -447.4,
-        -270,
+        -258,
         395
        ]
       }
@@ -172,7 +172,7 @@
      "cam": {
       "target": [
        -415.5,
-       -200,
+       -188,
        330
       ],
       "az": 185,
@@ -223,10 +223,10 @@
    "do": [
     "Mark where each cleat is on the outside face of the x = −700 noggin.",
     "Drive F3a wafer screws from outside, through the web into the cleat: 2 per cleat.",
-    "Then 9 F3a down through its bottom flange into the C1 top flange, at x = −660: from inside the C, through its open side."
+    "Then 7 F3a down through its bottom flange into the C1 top flange, at x = −660: from inside the C, through its open side."
    ],
    "check": [
-    "12 screws from outside, 9 down into C1."
+    "12 screws from outside, 7 down into C1."
    ],
    "watch": [
     "Wafer heads from outside, so no points stick out and the flashing lies flat.",
@@ -272,7 +272,7 @@
       ]
      }
     ],
-    "caption": "The x = −700 noggin from behind, cut away above and behind: the 9 screws along its bottom flange."
+    "caption": "The x = −700 noggin from behind, cut away above and behind: the 7 screws along its bottom flange."
    },
    "insets": [
     {
@@ -294,7 +294,7 @@
      "cam": {
       "target": [
        -700,
-       -300,
+       -288,
        330
       ],
       "az": 200,
@@ -373,7 +373,7 @@
      {
       "text": "A6 front closer, x = −200",
       "keys": [
-       "nog:front closer, x = −200, between y = 200"
+       "nog:front closer, x = −200, between y = 188"
       ]
      }
     ],
@@ -507,7 +507,7 @@
       {
        "text": "L6 to L7",
        "keys": [
-        "nog:under front wall, x = 0, between y = 1 200 and 1 950"
+        "nog:under front wall, x = 0, between y = 1 188 and 1 950"
        ]
       }
      ]
@@ -516,7 +516,7 @@
      "cam": {
       "target": [
        270,
-       -1230,
+       -1218,
        300
       ],
       "az": 270,
@@ -525,7 +525,7 @@
       "fov": 20
      },
      "cut": {
-      "cy": -1300,
+      "cy": -1288,
       "cyf": true
      },
      "fade": 0.2,
@@ -554,12 +554,12 @@
       {
        "a": [
         -41,
-        -1230,
+        -1218,
         330
        ],
        "b": [
         575,
-        -1230,
+        -1218,
         330
        ],
        "text": "−41 to 575",
@@ -584,7 +584,7 @@
    "where": "site",
    "people": "2 people",
    "adds": [
-    "nog:under front wall.*(coped one end|394 long)",
+    "nog:under front wall.*(coped one end|370 long)",
     "ncl:under front wall",
     "ns:under front wall",
     "ns3:under front wall"
@@ -614,7 +614,7 @@
      {
       "text": "A6 under the front wall, x = 0",
       "keys": [
-       "nog:under front wall, x = 0, between y = 200"
+       "nog:under front wall, x = 0, between y = 188"
       ]
      }
     ],
@@ -625,7 +625,7 @@
      "cam": {
       "target": [
        30,
-       -1240,
+       -1228,
        320
       ],
       "az": 300,
@@ -647,7 +647,7 @@
        "text": "A7 cleat",
        "at": [
         30,
-        -1205.6,
+        -1193.6,
         380
        ]
       },
@@ -655,7 +655,7 @@
        "text": "L3 lips",
        "at": [
         150,
-        -1268.75,
+        -1256.75,
         240.1
        ]
       }
@@ -699,6 +699,95 @@
   },
   {
    "id": "5.7",
+   "title": "Fit the four rows under the cross rails",
+   "where": "site",
+   "adds": [
+    "nog:under cross rail",
+    "ncl:under cross rail",
+    "ns:under cross rail",
+    "ns3:under cross rail"
+   ],
+   "do": [
+    "Three noggins a row between the rail purlins, L3 to L6, web backs at x = 2 600, 5 000, 7 400 and 9 800.",
+    "A cleat at each end, <b>tops flush with the purlins</b>: the transfer car's rails lie straight on them.",
+    "Back to back on L4 and L5: 2 F3e from the wider bay.",
+    "Lay a straightedge across each row, L3 to L6, before you go on."
+   ],
+   "check": [
+    "12 noggins in, tops flush ±1, every cleat screwed."
+   ],
+   "watch": [
+    "These rows carry the loaded transfer car. Leave out no cleat and no screw."
+   ],
+   "pic": {
+    "cam": {
+     "box": [
+      -700,
+      -2175,
+      220,
+      11300,
+      2175,
+      446
+     ],
+     "fit": [],
+     "az": 235,
+     "el": 38,
+     "pad": 1.0
+    },
+    "labels": [
+     {
+      "text": "x = 2 600",
+      "keys": [
+       "nog:under cross rail 1"
+      ]
+     },
+     {
+      "text": "x = 5 000",
+      "keys": [
+       "nog:under cross rail 2"
+      ]
+     },
+     {
+      "text": "x = 7 400",
+      "keys": [
+       "nog:under cross rail 3"
+      ]
+     },
+     {
+      "text": "x = 9 800",
+      "keys": [
+       "nog:under cross rail 4"
+      ]
+     }
+    ],
+    "caption": "The four rows (orange), three noggins each."
+   },
+   "insets": [
+    {
+     "cam": {
+      "target": [
+       2635,
+       0,
+       400
+      ],
+      "az": 215,
+      "el": 35,
+      "d": 1500
+     },
+     "caption": "One row, between L4 and L5 and beyond: tops flush."
+    }
+   ],
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "04",
+     "08"
+    ]
+   },
+   "people": "2 people"
+  },
+  {
+   "id": "5.8",
    "title": "Fit the rear wall row, x = 11 100",
    "where": "site",
    "people": "2 people",
@@ -729,7 +818,7 @@
      {
       "text": "A6 under the rear wall",
       "keys": [
-       "nog:under rear wall, x = 11 100, between y = 200"
+       "nog:under rear wall, x = 11 100, between y = 188"
       ]
      }
     ],
@@ -748,7 +837,7 @@
    ]
   },
   {
-   "id": "5.8",
+   "id": "5.9",
    "title": "Fit the rear closer, free to move",
    "where": "site",
    "people": "2 people",
@@ -766,8 +855,8 @@
     "Keep 35 clear behind it."
    ],
    "check": [
-    "All 30 noggins in, tops flush ±1 (the rear closer 1.2 higher).",
-    "Every cleat screwed, 211 screws in all; back-to-back screws from one side only.",
+    "All 42 noggins in, tops flush ±1 (the rear closer 1.2 higher).",
+    "Every cleat screwed, 289 screws in all; back-to-back screws from one side only.",
     "Rear closer free: no screw into C21 or the strips, no cleat at the edge purlins, 35 clear behind it."
    ],
    "watch": [
@@ -879,6 +968,113 @@
      "10"
     ]
    }
+  },
+  {
+   "id": "5.10",
+   "title": "Bolt the end stops up, before the wool",
+   "where": "site",
+   "adds": [
+    "stop",
+    "stb"
+   ],
+   "need": [
+    [
+     "A10",
+     "End stop, 150 × 75 × 10 angle, 246 long",
+     2
+    ],
+    [
+     "F1",
+     "M16 × 35 bolt, normal nut",
+     8
+    ],
+    [
+     "F1a",
+     "Washer 34 OD × 3: 2 on each bolt",
+     16
+    ]
+   ],
+   "do": [
+    "Stand one on end behind each rail: on L5 and on L6.",
+    "Its 150 leg goes flat on the purlin web's outer face, front face at x = 10 800, top at 558 (118 above the purlin).",
+    "The 75 leg points <b>over the purlin</b>, square across the wheel path.",
+    "Mark the four holes from the end stop and drill them 18 in the web.",
+    "Four M16 × 35 each, a 34 OD washer under head and nut, nuts inside the C. Do them up tight."
+   ],
+   "check": [
+    "Both faces at x = 10 800, tops at 558, 8 bolts tight."
+   ],
+   "watch": [
+    "No weld. Once the wool is in you can't reach the nuts."
+   ],
+   "pic": {
+    "cam": {
+     "target": [
+      10860,
+      1150,
+      440
+     ],
+     "az": 215,
+     "el": 24,
+     "d": 900
+    },
+    "labels": [
+     {
+      "text": "A10 end stop on L6",
+      "keys": [
+       "stop:L6"
+      ]
+     },
+     {
+      "text": "F1 bolts, nuts inside the C",
+      "keys": [
+       "stb"
+      ]
+     }
+    ],
+    "caption": "The end stop on L6, from the web side."
+   },
+   "insets": [
+    {
+     "diagram": "dwg:stop",
+     "caption": "Detail 6 (sheet 14)."
+    },
+    {
+     "cam": {
+      "target": [
+       10860,
+       690,
+       440
+      ],
+      "az": 205,
+      "el": 30,
+      "d": 2000
+     },
+     "labels": [
+      {
+       "text": "L5, V rail line",
+       "keys": [
+        "stop:L5"
+       ]
+      },
+      {
+       "text": "L6, flat rail line",
+       "keys": [
+        "stop:L6"
+       ]
+      }
+     ],
+     "caption": "One on each lane rail purlin."
+    }
+   ],
+   "ins_h": 44,
+   "ref": {
+    "manual": "phase 5",
+    "sheets": [
+     "14"
+    ]
+   },
+   "people": "2 people"
   }
  ]
 }

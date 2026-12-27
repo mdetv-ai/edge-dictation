@@ -140,10 +140,10 @@ F8,"High-temp silicone, 260 C+",,4 tubes,"Only where nothing moves, and only out
 Line,Web at y (outer face),Flanges toward,Section,Length,x range,Role,Mark
 L1,−2 105,−y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"edge purlin, on B1",A16
 L2,−1 950,+y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"wall purlin, under the side wall",A5
-L3,−1 188,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
-L4,−188,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
-L5,188,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
-L6,1 188,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"rail purlin, V rail on top",A4
+L3,−1 188,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,rail purlin,A4
+L4,−188,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,rail purlin,A4
+L5,188,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,rail purlin,A4
+L6,1 188,+y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,rail purlin,A4
 L7,1 950,−y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"wall purlin, under the side wall",A5
 L8,2 105,+y,C220 × 70 × 20 × 2.5,11 500,−200 to 11 300,"edge purlin, on B2",A16
 B1,−2 105,−y,C220 × 70 × 20 × 2.5,12 000,−700 to 11 300,"base edge purlin, z 0 to 220, under L1",A14

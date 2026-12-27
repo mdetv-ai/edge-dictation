@@ -29,12 +29,12 @@
    "do": [
     "Grind the spots marked at step 0.2 (check with the level): pack spots down to 4 above the datum, flashing-line spots to 2 above it.",
     "Chalk again any line worn off since phase 0.",
-    "Build each pack on its spot, the size on your survey table (step 0.2): at most 3 plates, <b>thickest on top</b>, a dab of adhesive under it.",
+    "Build each pack on its spot, the size on your survey table (step 0.2): at most 6 plates, <b>thickest on top</b>, a dab of adhesive under it.",
     "Under a cross purlin: centred where the two web lines cross, half of it past the cross purlin web.",
     "Under a base edge purlin: centred on the cross purlin's web line, flush with the platform edge."
    ],
    "check": [
-    "All 168 packs on their spots, each the size on the survey table: 3 plates or fewer, thickest on top, glued."
+    "All 168 packs on their spots, each the size on the survey table: 6 plates or fewer, thickest on top, glued."
    ],
    "watch": [
     "No grout, nothing drilled into the slab: the packs are the permanent bearing."
@@ -124,12 +124,12 @@
       {
        "a": [
         -700,
-        -1200,
+        -1188,
         0
        ],
        "b": [
         2500,
-        -1200,
+        -1188,
         0
        ],
        "style": "chalk"
@@ -137,12 +137,12 @@
       {
        "a": [
         -700,
-        -200,
+        -188,
         0
        ],
        "b": [
         2500,
-        -200,
+        -188,
         0
        ],
        "style": "chalk"
@@ -150,12 +150,12 @@
       {
        "a": [
         -700,
-        200,
+        188,
         0
        ],
        "b": [
         2500,
-        200,
+        188,
         0
        ],
        "style": "chalk"
@@ -163,12 +163,12 @@
       {
        "a": [
         -700,
-        1200,
+        1188,
         0
        ],
        "b": [
         2500,
-        1200,
+        1188,
         0
        ],
        "style": "chalk"
@@ -204,7 +204,7 @@
       {
        "text": "F7 where two web lines cross",
        "keys": [
-        "shim:^Pack under C2 at y = −1 201"
+        "shim:^Pack under C2 at y = −1 189"
        ]
       },
       {
@@ -220,7 +220,7 @@
      "cam": {
       "target": [
        535,
-       -1200,
+       -1188,
        0
       ],
       "az": 215,
@@ -247,12 +247,12 @@
       {
        "a": [
         330,
-        -1200,
+        -1188,
         0
        ],
        "b": [
         760,
-        -1200,
+        -1188,
         0
        ],
        "text": "L3 web",
@@ -719,7 +719,7 @@
    "need": [
     [
      "A15",
-     "Edge bracket, 75 × 75 × 6 angle, 210 long",
+     "Edge bracket, 75 × 75, 3 folded, 210 long",
      42
     ],
     [

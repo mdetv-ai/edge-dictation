@@ -1078,7 +1078,7 @@ def conns():
       f"One cleat at every crossing of a rail or wall purlin over C1 to C20: {n_cross} (the edge purlins have none). Bolted through the cross purlin's upper punched hole (43 down from its top), {CL['g']} out from the top purlin's web line. "
       "Leg A goes flat on the outer face of the cross purlin web, leg B square to it, with its outer face on the top purlin's web line: run a string line along each purlin line and set every leg B to it before you tighten. Leg A is cut away above 73, so it stops 2 below the cross purlin top and the bay strip passes over it. Tight.",
       "From above, before the top purlins: head on the cleat, nut and washer inside the C from the bay in front of the cross purlin.",
-      V("Crossing cleat on the cross purlin", 2, (x4 + 30, w4 + 50, Z_C - 30), 38, 28, 460, "C4 at the y = −200 rail line, before the top purlins: the sliding cleat bolted through the cross purlin's upper punched hole, leg B standing up for the top purlin."),
+      V("Crossing cleat on the cross purlin", 2, (x4 + 30, w4 + 50, Z_C - 30), 38, 28, 460, "C4 at rail purlin L4, before the top purlins: the sliding cleat bolted through the cross purlin's upper punched hole, leg B standing up for the top purlin."),
       under_head=[W16], under_nut=[W16], nut=NUT16, L=BOLT_L, qty="{xcf} A2 fixed + {xcs} A3 sliding + {cb} F1")
     # strips
     rows_ = strip_rows()
@@ -1101,7 +1101,7 @@ def conns():
       [("cleat leg B", CL["t"]), ("purlin web", PT)],
       f"The purlin's bottom flange sits straight on the cross purlin's top flange: that carries the wheel load. The cleat keeps the purlin in line and holds it down. At C1 and C2 (the fixed point, both cold, in front of the door line) leg B has a round 18 hole, {CL['g']} from the heel, through the purlin's lower punched hole (43 up): bolt done up tight. Two 12-24 × 25 hex screws also go down through the purlin's bottom flange into the cross purlin's top flange, 15 from its web, 25 and 50 from the purlin web: they carry the fixed point's push along the floor flange to flange. The purlins grow toward the rear from here.",
       "After the strips are down. Head on the cleat from the bay; washer and nut inside the C through its open side, ring spanner between the lips. The two flange screws with a right-angle drill from the open side.",
-      V("Fixed crossing at C2", 4, (x2 + 30, w4 + 40, Z_S + 30), 40, 26, 460, "C2 at the y = −200 rail line: the rail purlin straight on the cross purlin, bolted tight to the fixed cleat."),
+      V("Fixed crossing at C2", 4, (x2 + 30, w4 + 40, Z_S + 30), 40, 26, 460, "C2 at rail purlin L4: the rail purlin straight on the cross purlin, bolted tight to the fixed cleat."),
       under_head=[W16], under_nut=[W16], nut=NUT16, L=BOLT_L)
     C("slide", "Sliding crossing, C3 to C20", ["pb", "pbw", "slv", "cslot", "xcs"], f"M16 × 35 bolt, 50 OD washer, sleeve 26.9 × 3.2 × {SLEEVE_X['L']:g}, 34 OD washer, normal nut",
       [("sleeve (through the cleat's slot)", SLEEVE_X["L"]), ("purlin web", PT)],
