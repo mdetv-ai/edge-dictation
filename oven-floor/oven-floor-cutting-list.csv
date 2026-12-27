@@ -13,26 +13,27 @@ A6c,C220 x 70 x 20 x 2.5 (no holes),370,10,"Noggin, square ends. Measure web to 
 A6d,C220 x 70 x 20 x 2.5 (no holes),149,4,"Noggin, square ends. Measure web to web on site and cut 6 short",
 A7,"50 x 50, 3 mm strip folded",150,82,"Noggin cleats, one each end (none at the edge purlins on the rear closer); 4.5 pilot holes 32 from the heel, two per leg","in-house, your 3 mm"
 A17,"50 x 50, 3 mm strip folded",810,2,"Corner cover ledges on the front closer, one each side of the apron","in-house, your 3 mm"
-A8a,100 x 10 flat,2588,1,"Hot V rail base bar. Middle hole round 13, the rest 17 x 30 slots, 62 in from the web-side edge","2 x 6 m, with A8c and the fillers' bases"
+A8a,100 x 10 flat,2588,1,"Hot V rail base bar. Middle hole round 13, the rest 17 x 30 slots, 62 in from the web-side edge","2 x 6 m, with A8c"
 A8b,100 x 10 flat,2330,3,"Hot V rail base bar. Middle hole round 13, the rest 17 x 30 slots, 62 in from the web-side edge",
 A8d,100 x 10 flat,920,1,"Hot V rail base bar. Middle hole round 13, the rest 17 x 30 slots, 62 in from the web-side edge",
 A8c,100 x 10 flat,697,1,Apron V rail base bar. Round 13 holes,
-A9a,30 x 30 x 5 angle,2588,1,"Hot V lane rail, square ends, stitch welded to its base bar","2 x 6 m, with A9c and the fillers"
+A9a,30 x 30 x 5 angle,2588,1,"Hot V lane rail, square ends, stitch welded to its base bar","2 x 6 m, with A9c"
 A9b,30 x 30 x 5 angle,2330,3,"Hot V lane rail, square ends, stitch welded to its base bar",
 A9d,30 x 30 x 5 angle,920,1,"Hot V lane rail, square ends, stitch welded to its base bar",
 A9c,30 x 30 x 5 angle,697,1,Apron V lane rail,
-A22,100 x 10 flat + 30 x 30 x 5 angle,62,4,"Loose fillers: saw them off a spare end of a finished, welded A8 + A9 rail. Drill and tap M10, 62 in from the web-side edge, middle of the length",offcuts
 A13a,60 x 2.5 strip from the coil,2588,2,"V rail packers, two strips a bar, 20 holes at the bolt centres","in-house, your 2.5 coil"
 A13b,60 x 2.5 strip from the coil,2330,6,"V rail packers, two strips a bar, 20 holes at the bolt centres",
 A13d,60 x 2.5 strip from the coil,920,2,"V rail packers, two strips a bar, 20 holes at the bolt centres",
 A13c,60 x 2.5 strip from the coil,697,2,"Apron V rail packers, two strips, 20 holes",
 A19a,50 x 10 flat,2777,2,"Flat lane rail: five holes 625 apart, 35 in from the web-side edge; middle 11 round, the rest 11 x 19 slots, all countersunk 20","2 x 6 m, with A19c"
-A19b,50 x 10 flat,2600,2,"Flat lane rail: five holes 625 apart, 35 in from the web-side edge; middle 11 round, the rest 11 x 19 slots, all countersunk 20",
+A19b,50 x 10 flat,2620,1,"Flat lane rail: five holes 625 apart, 35 in from the web-side edge; middle 11 round, the rest 11 x 19 slots, all countersunk 20",
+A19d,50 x 10 flat,2580,1,"Flat lane rail: five holes 625 apart, 35 in from the web-side edge; middle 11 round, the rest 11 x 19 slots, all countersunk 20",
 A19c,50 x 10 flat,697,1,"Apron flat lane rail: three 11 holes 230 apart, countersunk 20",
 A21a,"28 x 18 channel, 3 mm strip folded",2777,2,"Flat rail channel, holes as its rail, 14 in from the web-side edge, not countersunk","in-house, your 3 mm"
-A21b,"28 x 18 channel, 3 mm strip folded",2600,2,"Flat rail channel, holes as its rail, 14 in from the web-side edge, not countersunk",
+A21b,"28 x 18 channel, 3 mm strip folded",2620,1,"Flat rail channel, holes as its rail, 14 in from the web-side edge, not countersunk",
+A21d,"28 x 18 channel, 3 mm strip folded",2580,1,"Flat rail channel, holes as its rail, 14 in from the web-side edge, not countersunk",
 A21c,"28 x 18 channel, 3 mm strip folded",697,1,"Apron flat rail channel, three 11 holes","in-house, your 3 mm"
-A20,60 x 5 flat,2260,4,"Transfer car cross rails: eleven M6 countersunk holes, 18 either side of the centre line in turn; the middle one round 6.6, ten slotted 6.6 x 12; one 12 hole for the filler's peg",2 x 6 m
+A20,60 x 5 flat,2260,4,"Transfer car cross rails: eleven M6 countersunk holes, 18 either side of the centre line in turn; the middle one round 6.6, ten slotted 6.6 x 12",2 x 6 m
 A10,150 x 75 x 10 angle,246,2,End stop posts: four 18 holes in the 150 leg; the 75 leg cut away for the bottom 134. Both the same hand,from the booth's spare 150 x 75 x 10 bar
 A12,"50 x 50, 3 mm strip folded",214,6,"Door-post stiffeners inside the x = 0 noggins; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed","in-house, your 3 mm"
 A18,"25 x 25, 3 mm strip folded",214,8,"Bearing stiffeners at the front end: 4 inside the rail purlins over C1's web, 4 inside C1 under the rail purlin webs; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed, two hole patterns (C1 and RP)","in-house, your 3 mm"
@@ -84,7 +85,6 @@ F5,"M10 x 40 bolt 8.8 + 30 OD x 3 washer + M10 steel rivnut (knurled, open end)"
 F5s,"Sleeve 16 OD x 11 ID x 14.5 long (steel tube), ends square",,22,"In the 17 x 30 slots of the hot base bars, standing on the rivnut head",
 F9,M6 x 16 countersunk socket screw + countersunk-head M6 steel rivnut,,44,"Transfer car cross rails to their noggins, eleven a rail, heads flush",
 F10,"M10 x 50 countersunk socket screw + M10 steel rivnut (knurled, open end)",,23,"Flat lane rail and its channel to the purlin, heads flush; high-temperature threadlocker",
-F11,M10 x 16 bolt + 1 washer 2 thick,,4,Peg and grip of each loose rail filler,
 F7,"Steel pack 75 x 75 (plates 1.2, 2.5 and 3 mm)",,168,"Under each cross purlin at every top purlin line inside the edges, and under the base edge purlins at every cross purlin. At most six plates per pack. Plate quantities from the slab survey, plus 15 %",
 F8,"High-temp silicone, 260 C+",,4 tubes,"Only where nothing moves, and only outside: the front tracks' outer legs to the front panels, the side flashing laps. Never inside the oven or between the pans and the walls: silicone craters powder coat",
 
@@ -94,12 +94,12 @@ F8,"High-temp silicone, 260 C+",,4 tubes,"Only where nothing moves, and only out
 ,"Brackets A2, A3, A7, A12, A15, A17 and A18: folded in-house from your 3 mm strip, to the files in brackets-dxf",,258,,
 ,"End stops A10: from the booth's spare 150 x 75 x 10 angle, mm in all (check there is enough)",,502,,
 ,"26.9 x 3.2 CHS (DN20), one 1.5 m length (sleeves, 108 x 4.5 plus cuts)",,1,,
-,100 x 10 flat x 6 m (V rail base bars and fillers),,2,,
-,30 x 30 x 5 angle x 6 m (V rail and fillers),,2,,
+,100 x 10 flat x 6 m (V rail base bars),,2,,
+,30 x 30 x 5 angle x 6 m (V rail),,2,,
 ,50 x 10 flat x 6 m (flat rail),,2,,
 ,60 x 5 flat x 6 m (cross rails),,2,,
 ,"Pack plates 75 x 75, 1.2, 2.5 and 3 mm, sheared from your offcuts",,from the slab survey,,
-,"Finish: nothing is hot-dip galvanised. After cutting, holing and welding, you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more: A2, A3, A7, A8, A9, A10, A12, A13, A15, A17, A18, A19, A20, A21, A22, the covers, pans and the pack plates",,all,,
+,"Finish: nothing is hot-dip galvanised. After cutting, holing and welding, you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more: A2, A3, A7, A8, A9, A10, A12, A13, A15, A17, A18, A19, A20, A21, the covers, pans and the pack plates",,all,,
 ,1.2 galv sheet 1250 x 3000 (strips),,14,,
 ,"3 mm sheet 1250 x 3000 (pans), yours",,18,,
 ,"or 3 mm sheet 1500 x 3000 (pans), yours",,14,,

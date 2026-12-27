@@ -23,7 +23,7 @@
     ]
    ],
    "do": [
-    "Lay each rail (A20) flat on its row of three noggins, centred on x = 2 635, 5 035, 7 435 and 9 835, from y = −1 160 to 1 100. The 12 peg hole goes beside the V rail, 40 off its line.",
+    "Lay each rail (A20) flat on its row of three noggins, centred on x = 2 635, 5 035, 7 435 and 9 835, from y = −1 160 to 1 100.",
     "Mark the eleven holes, drill, and set the M6 countersunk rivnuts in the noggin flanges.",
     "Screw down with threadlocker, heads flush.",
     "The screw at y = 0 goes tight.",
@@ -34,7 +34,7 @@
     "Rails at 2 400 centres, square to the lane."
    ],
    "watch": [
-    "Heads stand proud? Countersink deeper. The transfer car's wheels run over them."
+    "Heads stand proud? Countersink deeper. The transfer car's wheels run over them and its fillers slide over them."
    ],
    "pic": {
     "cam": {
@@ -96,14 +96,6 @@
        "text": "y = 0: tight",
        "keys": [
         "xrs:rail 1 screw at y = 0"
-       ]
-      },
-      {
-       "text": "12 peg hole",
-       "at": [
-        2635,
-        240,
-        445
        ]
       },
       {
@@ -643,12 +635,12 @@
    "need": [
     [
      "A21",
-     "Channel: 2 600 (2), 2 777 (2)",
+     "Channel: 2 620, 2 580, 2 777 (2)",
      4
     ],
     [
      "A19",
-     "Flat rail: 2 600 (2), 2 777 (2)",
+     "Flat rail: 2 620, 2 580, 2 777 (2)",
      4
     ],
     [
@@ -663,7 +655,7 @@
     ]
    ],
    "do": [
-    "Channel first, <b>legs down</b>, over the rivnut heads. Then the flat bar, each on the line written on it: x = 12, 2 620, 5 228, 8 013.",
+    "Channel first, <b>legs down</b>, over the rivnut heads. Then the flat bar, each on the line written on it: x = 12, 2 640, 5 228, 8 013.",
     "Fit the screws with threadlocker, heads flush.",
     "Middle one tight.",
     "Nip up the other four, then back them off a quarter turn.",
@@ -674,7 +666,7 @@
     "8 gaps, top 468."
    ],
    "watch": [
-    "The flat rail runs straight over the cross rails: no gap and no filler here."
+    "The flat rail runs straight past the cross rails: no gap there."
    ],
    "pic": {
     "cam": {
@@ -764,52 +756,41 @@
   },
   {
    "id": "7.6",
-   "title": "Try the four fillers in their gaps",
-   "adds": [
-    "fil",
-    "filp"
-   ],
+   "title": "Check the four gaps in the V rail",
+   "adds": [],
    "need": [
     [
-     "A22",
-     "Loose filler, numbered 1 to 4, peg fitted",
-     4
-    ],
-    [
      "—",
-     "Hooks by the doors, numbered 1 to 4",
-     4
+     "Steel rule, straightedge, file",
+     ""
     ]
    ],
    "do": [
-    "Drop each filler in its gap in the V rail. It stands flat on the cross rail, its peg in the 12 hole.",
-    "Check 4 clear each end, top level with the rail within 0.5.",
+    "Measure each gap in the V rail: 70, 35 either side of the middle of the cross rail.",
+    "Wipe the cross rail clean in each gap. Every screw head flush or just below.",
     "Break the rail-head edges at every gap 2 × 45°.",
-    "Put four numbered hooks up by the doors."
+    "Leave the gaps open. The transfer car's own fillers drop in here (its pack, rev D)."
    ],
    "check": [
-    "All four go in and come out by hand."
+    "Four gaps, 70 ±1, nothing standing proud in them."
    ],
    "watch": [
-    "<b>A filler left out:</b> a rack wheel drops up to 11 into the gap.",
-    "<b>A filler left in:</b> it stops the transfer car.",
-    "Count the hooks: none on the hooks, a rack may roll. Four on the hooks, the car may move."
+    "<b>A rack wheel drops up to 11 into an empty gap.</b> No rack goes past the first gap until the car is right across with its fillers down."
    ],
    "pic": {
     "cam": {
-     "conn": "filler"
+     "conn": "gap"
     },
+    "new": [
+     "xr:rail 2"
+    ],
     "labels": [
      {
-      "text": "A22 filler",
-      "keys": [
-       "fil:filler 2"
-      ]
-     },
-     {
-      "text": "F11 peg",
-      "keys": [
-       "filp:filler 2"
+      "text": "70 gap",
+      "at": [
+       5035,
+       200,
+       470
       ]
      },
      {
@@ -819,13 +800,21 @@
        60,
        445
       ]
+     },
+     {
+      "text": "A9 V rail",
+      "at": [
+       5110,
+       200,
+       479
+      ]
      }
     ]
    },
    "insets": [
     {
      "diagram": "dwg:cross",
-     "caption": "Detail 5 (sheet 14)."
+     "caption": "Detail 5 (sheet 14). Dashed: the car's filler."
     },
     {
      "cam": {
@@ -844,31 +833,39 @@
      },
      "labels": [
       {
-       "text": "Filler 1",
-       "keys": [
-        "fil:filler 1"
+       "text": "Gap 1",
+       "at": [
+        2635,
+        200,
+        460
        ]
       },
       {
-       "text": "Filler 2",
-       "keys": [
-        "fil:filler 2"
+       "text": "Gap 2",
+       "at": [
+        5035,
+        200,
+        460
        ]
       },
       {
-       "text": "Filler 3",
-       "keys": [
-        "fil:filler 3"
+       "text": "Gap 3",
+       "at": [
+        7435,
+        200,
+        460
        ]
       },
       {
-       "text": "Filler 4",
-       "keys": [
-        "fil:filler 4"
+       "text": "Gap 4",
+       "at": [
+        9835,
+        200,
+        460
        ]
       }
      ],
-     "caption": "One in each gap of the V rail."
+     "caption": "One gap at each cross rail."
     }
    ],
    "ins_h": 44,

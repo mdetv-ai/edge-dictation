@@ -62,6 +62,20 @@ class DB:
         return len(self.parts) - 1
 
 
+# the transfer car's rules (its pack, rev D, is the master copy)
+GAP_RULE = "No rack rolls in the door lane until the car is right across, its fillers are down and the V rail is one straight line."
+CAR_ORDER = ["Car in the door lane against its lugs, ramp flaps down, booth's lifting rails down, the two racks joined by the rack bar.",
+             "Rope on, with the racks still back in the booth.",
+             "First load in: wind it up the ramp on to the car, then push it to the car's end stops with the bar.",
+             "Rope off and out of the way.",
+             "Ramp flaps up and latched. Push the car 1 400 across, slowly, and stop it by hand just before its stops. The fillers drop in.",
+             "Look along the V rail from the door with a torch: one straight line.",
+             "Second load in, on the oven's own rails, at a slow walk.",
+             "Rope and bar out, doors shut, cure.",
+             "Second load out.",
+             "Car back to the door lane, slowly. The fillers come with it. Ramp flaps down.",
+             "First load out: rope on, slack taken up, then let it down on the winch."]
+
 def th(v):
     """A number in the documents' style: a space as the thousands separator and a real minus sign."""
     return f"{v:,.6g}".replace(",", " ").replace("-", "\u2212") if abs(v) < 1000 else f"{v:,.0f}".replace(",", " ").replace("-", "\u2212")
@@ -637,11 +651,8 @@ def build():
     db.T("frb", "F10", "M10 × 50 countersunk socket screw, steel rivnut (flat rail)",
          "Through the flat rail and its channel into a rivnut. Middle one of each hot piece tight; slotted ones nipped up and backed off a quarter turn. High-temperature threadlocker on all.", 7, "bolt")
     db.T("xr", "A20", f"Cross rail for the transfer car, {XR['w']} × {XR['t']} flat bar, {th(XR['y1'] - XR['y0'])} long",
-         "Flat on its row of three noggins, through the gap in the V rail. Eleven M6 countersunk screws: the middle one round, ten in countersunk slots along the rail. One 12 hole for the filler's peg.", 7, "rail")
-    db.T("xrs", "F9", "M6 × 16 countersunk socket screw, countersunk-head steel rivnut (cross rail)", "Eleven a rail, alternately 18 either side of its centre line. Heads flush.", 7, "bolt")
-    db.T("fil", "A22", f"Loose rail filler, {FIL['L']} long",
-         f"A {FIL['L']} slice of the same welded V rail and base bar. It drops into the {2 * V_GAP} gap and stands on the cross rail, {V_GAP - FIL['L'] // 2} clear each end. In: before a rack rolls over the gap. Out: before the transfer car moves. Paint it a bright colour.", 7, "filler")
-    db.T("filp", "F11", "M10 × 16 bolt and washer (filler peg)", f"Screwed down into a tapped hole in the filler; its end stands 4 out below and drops in the 12 hole in the cross rail. The head is the grip.", 7, "bolt")
+         "Flat on its row of three noggins, through the gap in the V rail. Eleven M6 countersunk screws: the middle one round, ten in countersunk slots along the rail.", 7, "rail")
+    db.T("xrs", "F9", "M6 × 16 countersunk socket screw, countersunk-head steel rivnut (cross rail)", "Eleven a rail, alternately 18 either side of its centre line. Heads flush or just below: the car's fillers slide over them.", 7, "bolt")
     db.T("stop", "A10", f"End stop post, {st['a']} × {st['b']} × {st['t']} angle, {st['z1'] - st['z0']} long",
          f"Stands on end behind each rail, its {st['a']} leg bolted flat to the purlin web's outer face, its {st['b']} leg across the wheel path. Below the pans the {st['b']} leg is cut away. Top {st['z1']}, at least 10 above the wheel axle. No weld.", 5, "plate")
     db.T("stb", "F1", "M16 × 35 bolt, 2 washers, nut (end stop)", "Four a stop, through the angle and the purlin web, nuts inside the C. Fit the posts before the wool.", 5, "bolt")
@@ -753,11 +764,6 @@ def build():
             x = xc + (-1 if k % 2 == 0 else 1) * XR["sx"]
             db.add("xrs", f"Cross rail {i + 1} screw at y = {th(y)} ({'fixed' if y == XR['fixed'] else 'slotted'})",
                    cyls=[("z", x, y, Z_P - 7, 4.5, 14, 12, "rivnut", 0), ("z", x, y, Z_P + 3.35, 6, 3.3, 12, "bolt", 0), ("z", x, y, Z_P + 5 - 8, 3, 16, 12, "bolt", 0)], through=["xr", "nog"])
-        x0, x1, zb = xc - FIL["L"] / 2, xc + FIL["L"] / 2, Z_P + XR["t"]
-        db.add("fil", f"Loose rail filler {i + 1}, x = {th(xc)}", boxes=[bx(x0, x1, V_LINE + BASE_Y0, V_LINE + BASE_Y0 + BASE_W, zb, zb + BASE_T)], prisms=[dict(x0=x0, x1=x1, poly=vpoly(V_LINE))], length=FIL["L"])
-        yp = V_LINE + FIL["peg_y"]
-        zt = zb + BASE_T
-        db.add("filp", f"Peg of filler {i + 1}", cyls=[("z", xc, yp, zt + 1, 10, 2, 18, "wash", 0), ("z", xc, yp, zt + 2 + 3.2, 9.24, 6.4, 6, "bolt", 0), ("z", xc, yp, zt + 2 - 8, 5, 16, 18, "bolt", 0)], through=["fil", "xr"])
     for li, w, d in ((5, WEBS[4], LONG[4][1]), (6, WEBS[5], LONG[5][1])):
         x0 = st["x"]
         db.add("stop", f"End stop post on L{li}", boxes=[bx(x0, x0 + st["a"], w - st["t"], w, st["z0"], st["z1"]), bx(x0, x0 + st["t"], w, w - st["t"] + st["b"], st["cut"], st["z1"])], length=st["z1"] - st["z0"])
@@ -907,11 +913,11 @@ def build():
 
 
 # ---------------------------------------------------------------- clash check
-FASTENER_TYPES = {"frb", "frbc", "xrs", "filp", "stb", "cpcs", "cpls", "tcs", "bsls", "bscs", "fxs", "eps", "ecb", "cb", "pb", "pbw", "slv", "cslot", "ss", "ns", "ns3", "nso", "nps", "rn", "rns", "rnc", "cs", "pslot",
+FASTENER_TYPES = {"frb", "frbc", "xrs", "stb", "cpcs", "cpls", "tcs", "bsls", "bscs", "fxs", "eps", "ecb", "cb", "pb", "pbw", "slv", "cslot", "ss", "ns", "ns3", "nso", "nps", "rn", "rns", "rnc", "cs", "pslot",
                   "weld", "rweld", "tsf", "tsfa", "tsl"}
 SOFT_TYPES = {"soft", "wool1", "wool2", "outer", "panel", "slab", "gsk"}
 LAPS = [{"strip"}, {"pan", "pann"}, {"fls"}]
-HARD_VS_OVEN = {"fr", "frc", "fch", "fchc", "xr", "fil", "cpc", "tcv", "pan", "pann", "bp", "bpc", "run", "runc", "chq", "stop", "vr", "vrc", "trk", "trkf", "fls", "fla", "flr", "weld", "rweld"}
+HARD_VS_OVEN = {"fr", "frc", "fch", "fchc", "xr", "cpc", "tcv", "pan", "pann", "bp", "bpc", "run", "runc", "chq", "stop", "vr", "vrc", "trk", "trkf", "fls", "fla", "flr", "weld", "rweld"}
 SCREW_TYPES = {"bsls", "bscs", "cpcs", "cpls", "tcs", "fxs", "eps", "ss", "ns", "ns3", "nso", "nps", "cs", "tsf", "tsfa", "tsl"}
 
 
@@ -1206,13 +1212,12 @@ def conns():
       "From above, after the noggins.",
       V("Cross rail", 7, (XR_X[0], 420, Z_P + 5), 215, 32, 900, "The cross rail on its noggins, passing through the gap in the V rail."),
       qty="{xr} A20 with {xrs} F9")
-    C("filler", "Loose rail filler", ["fil", "filp"], "Drops in by hand; an M10 bolt is the peg and the grip",
-      [("filler base", BASE_T), ("cross rail", XR["t"])],
-      f"The V rail has a {2 * V_GAP} gap at each cross rail for the transfer car's wheels. A {FIL['L']} long filler, a slice of the same welded rail and bar, stands on the cross rail in the gap, {V_GAP - FIL['L'] // 2} clear each end, its peg in a {FIL['hole']} hole. "
-      "Order of work: first load on to the car and across; all four fillers IN; second load in; cure; second load out; all four fillers OUT; car back. A filler left out drops a rack wheel up to 11; one left in stops the car. Paint them a bright colour and hang them on four numbered hooks by the doors: four on the hooks before the car moves.",
-      "By hand, with gloves if the oven is warm.",
-      V("Filler in its gap", 7, (XR_X[1], V_LINE + 10, Z_P + 20), 235, 34, 420, "A filler standing on the cross rail in the V rail gap, its peg bolt beside the rail."),
-      qty="{fil} A22, one a gap")
+    C("gap", "V rail gap at a cross rail", ["xr", "vr", "bp"], "Nothing fixed here: the transfer car's own filler stands in the gap",
+      [("cross rail", XR["t"])],
+      f"The V rail, its base bar and packer stop {V_GAP} either side of each cross rail's middle: a {2 * V_GAP} gap for the car's wheels. The car (its pack, rev D) carries four hinged fillers, {CARFIL['L']} long, that drop into the gaps by themselves "
+      f"when it is right across: {V_GAP - CARFIL['L'] // 2} clear each end, standing on the cross rail on two {CARFIL['t']} edges 47 apart. So keep the cross rail clean and every screw head flush. {GAP_RULE}",
+      "From above.",
+      V("V rail gap", 7, (XR_X[1], V_LINE + 10, Z_P + 20), 235, 34, 420, "The gap in the V rail at a cross rail. The transfer car's own filler, not shown, drops in here."))
     C("door", "Door line rail joint", ["vrc", "bpc"], "15 gap, square cut",
       [("base bar", BASE_T)],
       "Both lane rails: the oven's start at x = 12; the apron rails end at x = −3. Ends square, lined up and level, rail-head edges broken 2 × 45°.",
@@ -1290,7 +1295,7 @@ OVERALL = [
     dict(name="Strips", stage=4, p=[-4.2, 4.6, -7.6], t=[4.2, 0, 0], note="Phase 4: the 1.2 strips in the bays between the top purlins, screwed to the cross purlins; then the top purlins bolted down: leg B bolts, sleeves and the fixed-crossing screws."),
     dict(name="Noggins", stage=5, p=[-4.2, 4.6, -7.6], t=[4.2, 0, 0], note="Phase 5: the noggins, their cleats and the door-post stiffeners."),
     dict(name="Insulated", stage=6, p=[-4.2, 4.6, -7.6], t=[4.2, 0, 0], note="Phase 6: soft roll in every C and two layers of rockwool slab."),
-    dict(name="Rails and pans", stage=7, p=[-4.2, 4.6, -7.6], t=[4.2, 0, 0], note="Phase 7: floor pans, the V rail and the flat rail, the four cross rails with the loose fillers, end stops and the threshold covers."),
+    dict(name="Rails and pans", stage=7, p=[-4.2, 4.6, -7.6], t=[4.2, 0, 0], note="Phase 7: floor pans, the V rail and the flat rail, the four cross rails, end stops and the threshold covers."),
     dict(name="With the oven", stage=9, p=[-6.6, 5.4, -10.9], t=[5.2, 1.0, 0], note="Wall tracks, flashing and the oven walls and outer insulation, see-through, standing on the floor."),
 ]
 CONNS = conns()
@@ -1438,8 +1443,8 @@ def schedules(db):
         return b
     nog_pieces_ = [L for (L, c), q in nogs.items() for _ in range(q)]
     a7_pieces = [NOG_CLEAT["L"]] * n("ncl") + [stf_L] * n("stf") + [CORNER["ledge"]["y1"] - CORNER["ledge"]["y0"]] * n("cpl")
-    a8_pieces = [L for L, q in list(hot.items()) + list(cold_bp.items()) for _ in range(q)] + [FIL["L"]] * n("fil")
-    a9_pieces = [L for L, q in list(vr.items()) + list(cold_vr.items()) for _ in range(q)] + [FIL["L"]] * n("fil")
+    a8_pieces = [L for L, q in list(hot.items()) + list(cold_bp.items()) for _ in range(q)]
+    a9_pieces = [L for L, q in list(vr.items()) + list(cold_vr.items()) for _ in range(q)]
     nb = dict(A2=bars([CL["H"]] * n("xcf") + [EDGE_CL["L"]] * n("ecl")), A3=bars([CL["H"]] * n("xcs")), A7=bars(a7_pieces), A8=bars(a8_pieces),
               A9=bars(a9_pieces), A19=bars([L for k in ("fr", "frc") for L, q in box_len(k).items() for _ in range(q)]), A20=bars([L for L, q in box_len("xr").items() for _ in range(q)]))
     coil_m = (n("cp") * 2 * CP_HALF + (n("lp") + n("bep")) * (X1 - X0) + (n("wp") + n("ep")) * (X1 - XT) + sum(nog_pieces_) + 6000) / 1000
@@ -1463,18 +1468,17 @@ def schedules(db):
     def rows_(mk, sec, d, use, first=""):
         for i, (L, q) in enumerate(sorted(d.items(), reverse=True)):
             CUT.append((f"{mk}{"abdefgh"[i] if mk[-1].isdigit() and len(d) > 1 else ''}", sec, L, q, use, first if i == 0 else ""))
-    rows_("A8", f"{BASE_W} x {BASE_T} flat", hot, f"Hot V rail base bar. Middle hole round {FIX_HOLE}, the rest {HOT_SLOT[1]} x {HOT_SLOT[0]} slots, {BASE_BOLT_Y - BASE_Y0} in from the web-side edge", f"{nb['A8']} x 6 m, with A8c and the fillers' bases")
+    rows_("A8", f"{BASE_W} x {BASE_T} flat", hot, f"Hot V rail base bar. Middle hole round {FIX_HOLE}, the rest {HOT_SLOT[1]} x {HOT_SLOT[0]} slots, {BASE_BOLT_Y - BASE_Y0} in from the web-side edge", f"{nb['A8']} x 6 m, with A8c")
     rows_("A8c", f"{BASE_W} x {BASE_T} flat", cold_bp, f"Apron V rail base bar. Round {FIX_HOLE} holes")
-    rows_("A9", f"{VLEG} x {VLEG} x {VT} angle", vr, "Hot V lane rail, square ends, stitch welded to its base bar", f"{nb['A9']} x 6 m, with A9c and the fillers")
+    rows_("A9", f"{VLEG} x {VLEG} x {VT} angle", vr, "Hot V lane rail, square ends, stitch welded to its base bar", f"{nb['A9']} x 6 m, with A9c")
     rows_("A9c", f"{VLEG} x {VLEG} x {VT} angle", cold_vr, "Apron V lane rail")
-    CUT.append(("A22", f"{BASE_W} x {BASE_T} flat + {VLEG} x {VLEG} x {VT} angle", FIL["L"], n("fil"), f"Loose fillers: saw them off a spare end of a finished, welded A8 + A9 rail. Drill and tap M10, {BASE_BOLT_Y - BASE_Y0} in from the web-side edge, middle of the length", "offcuts"))
     rows_("A13", f"{RUNNER['w']} x 2.5 strip from the coil", {L: 2 * q for L, q in runs.items()}, f"V rail packers, two strips a bar, {RIV_CLR} holes at the bolt centres", "in-house, your 2.5 coil")
     rows_("A13c", f"{RUNNER['w']} x 2.5 strip from the coil", {L: 2 * q for L, q in cold_run.items()}, f"Apron V rail packers, two strips, {RIV_CLR} holes")
     rows_("A19", f"{FRW} x {FRT} flat", box_len("fr"), f"Flat lane rail: five holes {F_BOLT_DX} apart, {FRW / 2 + F_BOLT_Y:g} in from the web-side edge; middle 11 round, the rest {F_SLOT[1]} x {F_SLOT[0]} slots, all countersunk 20", f"{nb['A19']} x 6 m, with A19c")
     rows_("A19c", f"{FRW} x {FRT} flat", box_len("frc"), "Apron flat lane rail: three 11 holes 230 apart, countersunk 20")
     rows_("A21", f"{FPK['w']} x {FPK['h']} channel, 3 mm strip folded", box_len("fch"), f"Flat rail channel, holes as its rail, {F_BOLT_Y - FPK['y0']} in from the web-side edge, not countersunk", "in-house, your 3 mm")
     rows_("A21c", f"{FPK['w']} x {FPK['h']} channel, 3 mm strip folded", box_len("fchc"), "Apron flat rail channel, three 11 holes", "in-house, your 3 mm")
-    rows_("A20", f"{XR['w']} x {XR['t']} flat", box_len("xr"), f"Transfer car cross rails: eleven M6 countersunk holes, {XR['sx']} either side of the centre line in turn; the middle one round 6.6, ten slotted 6.6 x 12; one {FIL['hole']} hole for the filler's peg", f"{nb['A20']} x 6 m")
+    rows_("A20", f"{XR['w']} x {XR['t']} flat", box_len("xr"), f"Transfer car cross rails: eleven M6 countersunk holes, {XR['sx']} either side of the centre line in turn; the middle one round 6.6, ten slotted 6.6 x 12", f"{nb['A20']} x 6 m")
     CUT.append(("A10", f"{STOP['a']} x {STOP['b']} x {STOP['t']} angle", STOP["z1"] - STOP["z0"], n("stop"), f"End stop posts: four 18 holes in the {STOP['a']} leg; the {STOP['b']} leg cut away for the bottom {STOP['cut'] - STOP['z0']}. Both the same hand", "from the booth's spare 150 x 75 x 10 bar"))
     CUT.append(("A12", "50 x 50, 3 mm strip folded", stf_L, n("stf"), "Door-post stiffeners inside the x = 0 noggins; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed", "in-house, your 3 mm"))
     CUT.append(("A18", "25 x 25, 3 mm strip folded", round(BEAR["L"]), n("bsc") + n("bsl"), f"Bearing stiffeners at the front end: {n('bsl')} inside the rail purlins over C1's web, {n('bsc')} inside C1 under the rail purlin webs; cut to the clear height measured in the first rolled pieces, heel sniped 8 x 8; three 4.5 pilot holes in one leg; handed, two hole patterns (C1 and RP)", "in-house, your 3 mm"))
@@ -1573,7 +1577,6 @@ def schedules(db):
            ("F5s", f"Sleeve 16 OD x 11 ID x {SLEEVE['L']:g} long (steel tube), ends square", n("rns"), "In the 17 x 30 slots of the hot base bars, standing on the rivnut head"),
            ("F9", "M6 x 16 countersunk socket screw + countersunk-head M6 steel rivnut", n("xrs"), "Transfer car cross rails to their noggins, eleven a rail, heads flush"),
            ("F10", "M10 x 50 countersunk socket screw + M10 steel rivnut (knurled, open end)", n("frb") + n("frbc"), "Flat lane rail and its channel to the purlin, heads flush; high-temperature threadlocker"),
-           ("F11", "M10 x 16 bolt + 1 washer 2 thick", n("filp"), "Peg and grip of each loose rail filler"),
            ("F7", f"Steel pack 75 x 75 (plates {_plates()} mm)", n("shim"), "Under each cross purlin at every top purlin line inside the edges, and under the base edge purlins at every cross purlin. At most six plates per pack. Plate quantities from the slab survey, plus 15 %"),
            ("F8", "High-temp silicone, 260 C+", "4 tubes", "Only where nothing moves, and only outside: the front tracks' outer legs to the front panels, the side flashing laps. Never inside the oven or between the pans and the walls: silicone craters powder coat")]
     n_outer = sum(q for (w, L, up, notch), q in pans.items() if up)
@@ -1584,7 +1587,7 @@ def schedules(db):
              ("Brackets A2, A3, A7, A12, A15, A17 and A18: folded in-house from your 3 mm strip, to the files in brackets-dxf", n("xcf") + n("xcs") + n("ncl") + n("stf") + n("ecl") + n("bsc") + n("bsl") + n("cpl")),
              (f"End stops A10: from the booth's spare 150 x 75 x 10 angle, mm in all (check there is enough)", 2 * (STOP["z1"] - STOP["z0"]) + 10),
              (f"26.9 x 3.2 CHS (DN20), one 1.5 m length (sleeves, {n('slv')} x {SLEEVE_X['L']:g} plus cuts)", 1),
-             (f"{BASE_W} x {BASE_T} flat x 6 m (V rail base bars and fillers)", nb["A8"]), (f"{VLEG} x {VLEG} x {VT} angle x 6 m (V rail and fillers)", nb["A9"]),
+             (f"{BASE_W} x {BASE_T} flat x 6 m (V rail base bars)", nb["A8"]), (f"{VLEG} x {VLEG} x {VT} angle x 6 m (V rail)", nb["A9"]),
              (f"{FRW} x {FRT} flat x 6 m (flat rail)", nb["A19"]), (f"{XR['w']} x {XR['t']} flat x 6 m (cross rails)", nb["A20"]),
              (f"Pack plates 75 x 75, {_plates()} mm, sheared from your offcuts", "from the slab survey"),
              ("Finish: nothing is hot-dip galvanised. After cutting, holing and welding, you coat the bare steel parts yourselves (spray or similar); a coating on parts inside the hot box must be rated 200 °C or more: " + ", ".join(sorted({T["mk"].rstrip("abcdefghijklmnopqrstuvwxyz") for T in db.types
@@ -1618,7 +1621,7 @@ def schedules(db):
              ("Crawl boards: 19 ply 2 400 x 600, or 2.4 m planks", "4: from phase 4 on, kneel only on boards spanning at least two top purlins")]
     LISTQ = {k: n(k) for k in ("cp", "bep", "ecl", "ecb", "xcf", "xcs", "lp", "wp", "ep", "eps", "nog", "ncl", "stf", "bsc", "bsl", "bpc", "vrc", "stop", "strip", "pan", "pann",
                                "chq", "cpc", "cpl", "cpcs", "cpls", "tcv", "tcs", "cb", "pb", "pbw", "fxs", "bscs", "bsls", "slv", "ss", "cs", "ns", "ns3", "nso", "nps", "rn", "rns", "rnc", "shim",
-                               "run", "runc", "fr", "frc", "fch", "fchc", "frb", "frbc", "xr", "xrs", "fil", "filp", "stb", "trk", "trkf", "tsf", "tsfa", "tsl", "fls", "fla", "flr")}
+                               "run", "runc", "fr", "frc", "fch", "fchc", "frb", "frbc", "xr", "xrs", "stb", "trk", "trkf", "tsf", "tsfa", "tsl", "fls", "fla", "flr")}
     LISTQ.update(bp=sum(hot.values()), vr=sum(vr.values()))
     ORDERD = dict(ORDER)
     return dict(CUT=CUT, SHEET=SHEET, INSUL=INSUL, FIX=FIX, ORDER=ORDER, ORDERD=ORDERD, TOOLS=TOOLS, LISTQ=LISTQ, slabs=slabs, slabs1=slabs1, slabs2=slabs2, area=area, pan_nest=pan_nest, bars=nb,
@@ -1638,8 +1641,7 @@ def site_rules():
             "back-to-back screws, driven from the wider bay once the middle noggins are in. The door-post stiffeners can go in first."),
         (len(PHASES), "HOT SURFACE at the door threshold: while the oven runs, and for about an hour after, the apron rails and plates run at about 60 to 150 °C and the pan edges "
             "inside the door at about 50 to 140 °C. Put the HOT labels on the front closer and on each apron rail, and wear gloves there."),
-        (len(PHASES), "Loose rail fillers: all four IN before a rack rolls along the V rail, all four OUT before the transfer car moves. Four hooks by the doors, numbered: "
-            "four on the hooks means the car may move; none on the hooks means a rack may roll. A filler left out drops a wheel up to 11; one left in stops the car."),
+        (len(PHASES), "V rail gaps: " + GAP_RULE + " A rack wheel drops up to 11 into an empty gap. If the car is out of the oven, no rack goes past the first gap. Order of work: the car's pack, rev D."),
         (len(PHASES), "Running rule: preheat the oven empty and roll the racks out before you switch off, so no racks sit on the rails while the floor "
             "heats up or cools down. The engineer's hold point explains why."),
     ]
@@ -1762,7 +1764,7 @@ def holds(db=None):
          f"much hotter the top flange runs (more at the first heat-up). Check the rail level (±{RAIL_LEVEL_TOL:g}) when hot, and that the packs there don't walk. "
          f"(7) C{len(CPX)}, which has no cleats, takes the biggest press from that bow and the full slide: check the drag and the roll on it both ways "
          f"(its edge brackets hold it, and the strips only while the floor heats). (8) The wall purlins sit under the wall base, not the pans, so they run "
-         f"cooler and grow less than the rail purlins: check the x = {_sp(next(r[0] for r in NOG if r[4] == 'under rear wall'))} noggin and the rear closer's cleats for the difference at the rear (a few mm). (9) Rev L's rails: the four cross rails on their noggin flanges under the loaded transfer car, the V and flat rails' bolts, the fillers, and the 3 mm folded cleats in place of 6."),
+         f"cooler and grow less than the rail purlins: check the x = {_sp(next(r[0] for r in NOG if r[4] == 'under rear wall'))} noggin and the rear closer's cleats for the difference at the rear (a few mm). (9) The rails: the four cross rails on their noggin flanges under the loaded transfer car, the V and flat rails' bolts, the car's fillers standing on the cross rails on two 3 mm edges, and the 3 mm folded cleats in place of 6."),
     ]
 
 

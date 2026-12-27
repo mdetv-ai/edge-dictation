@@ -57,8 +57,6 @@ for mark, item, L, q, use, _ in P.CUT:
                 short(use) + hand + note + ". DXF in oven-floor-brackets.zip")
     elif mark == "A10":
         add(mark, item + ", four 18 holes, one leg part cut away", OFF, 10, q, L, 225, L * 17.0 / 1000, short(use) + ". DXF in oven-floor-brackets.zip")
-    elif mark == "A22":
-        add(mark, item + ", sawn off finished rail", OFF, 10, q, L, 100, L * (7.85 + 2.18) / 1000, "Loose rail filler. Comes out of the A8 and A9 bars")
     elif "strip from the coil" in item:
         add(mark, "60 x 2.5 packer strip off your coil, 20 holes", INH, 2.5, q, L, 60, L * 60 * 2.5 * RHO, short(use))
     elif "channel" in item:

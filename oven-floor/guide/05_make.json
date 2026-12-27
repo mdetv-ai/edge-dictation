@@ -149,12 +149,12 @@
     ],
     [
      "—",
-     "100 × 10 flat × 6 m: A8, fillers",
+     "100 × 10 flat × 6 m: A8",
      2
     ],
     [
      "—",
-     "30 × 30 × 5 angle × 6 m: A9, fillers",
+     "30 × 30 × 5 angle × 6 m: A9",
      2
     ],
     [
@@ -198,7 +198,7 @@
    ],
    "check": [
     "242 m of coil (about 1 903 kg) covers every purlin and noggin, plus a 6 m spare.",
-    "Bare parts to coat: A2, A3, A7 to A10, A12, A13, A15, A17 to A22, the covers, the pans and the pack plates. In the hot box the coating must be rated 200 °C or more."
+    "Bare parts to coat: A2, A3, A7 to A10, A12, A13, A15, A17 to A21, the covers, the pans and the pack plates. In the hot box the coating must be rated 200 °C or more."
    ],
    "watch": [
     "The purlins and noggins (A1, A4, A5, A6, A14, A16) come off your coil and need nothing."
@@ -569,11 +569,6 @@
      "F9",
      "M6 × 16 csk screw with csk rivnut",
      44
-    ],
-    [
-     "F11",
-     "M10 × 16 bolt, washer 2 thick",
-     4
     ],
     [
      "F8",
@@ -1238,7 +1233,7 @@
     ],
     [
      "A19",
-     "Flat rail: 2 777 (2), 2 600 (2), apron 697 (1)",
+     "Flat rail: 2 777 (2), 2 620, 2 580, apron 697 (1)",
      5
     ],
     [
@@ -1262,15 +1257,15 @@
    ],
    "pic": {
     "iso": [
-     "fr:x 2620",
-     "fch:x 2620",
+     "fr:x 2640",
+     "fch:x 2640",
      "frb:x = (26|32)"
     ],
     "new": [
-     "fr:x 2620"
+     "fr:x 2640"
     ],
     "new2": [
-     "fch:x 2620"
+     "fch:x 2640"
     ],
     "cam": {
      "target": [
@@ -1322,7 +1317,7 @@
     {
      "diagram": "dwg:fab2@-30,320,780,110",
      "w": 2,
-     "caption": "A19: 50 in, then every 625 (sheet 14)."
+     "caption": "A19: holes 625 apart, set out from the middle (sheet 14)."
     }
    ],
    "ins_h": 44,
@@ -1336,17 +1331,12 @@
   },
   {
    "id": "M11",
-   "title": "Make the cross rails, fillers and end stops",
+   "title": "Make the cross rails and end stops",
    "where": "shop",
    "need": [
     [
      "A20",
      "Cross rail, 60 × 5 flat, 2 260 long",
-     4
-    ],
-    [
-     "A22",
-     "Loose filler, 62 long, with F11 peg bolt",
      4
     ],
     [
@@ -1356,14 +1346,13 @@
     ]
    ],
    "do": [
-    "Cross rails: eleven countersunk M6 holes, 18 either side of the middle in turn, 110, 260, 410, 560, 710, 1 160, 1 610, 1 760, 1 910, 2 060 and 2 210 from the y = −1 160 end. The sixth round 6.6, the rest 6.6 × 12 slots. One plain 12 hole at 1 400.",
-    "Fillers: saw four slices, 62 long, off a spare end of <b>finished, welded</b> V rail, so the top matches.",
-    "Drill and tap each M10, 62 in from the web-side edge. Screw the peg bolt in from above with one washer: its end stands 4 out below.",
-    "Take the sharp edges off, paint bright, number 1 to 4.",
+    "Cross rails: eleven countersunk M6 holes, 18 either side of the middle in turn, 110, 260, 410, 560, 710, 1 160, 1 610, 1 760, 1 910, 2 060 and 2 210 from the y = −1 160 end. The sixth round 6.6, the rest 6.6 × 12 slots. Countersink so the heads sit flush or just below.",
+    "Take the sharp edges off both long sides and the ends.",
+    "Keep the V rail angle offcut: the transfer car's pack cuts its four filler tops, 62 long, from it.",
     "End stops: cut two 246 long. Four 18 holes in the 150 leg, 35 and 115 from the heel, 33 and 93 up. Cut the 75 leg away for the bottom 134."
    ],
    "check": [
-    "Four fillers, 62 long, pegs 4 out below."
+    "Heads flush or just below in every hole: the transfer car's fillers slide along the bar."
    ],
    "watch": [
     "Buffers for the stops: the engineer sizes them (hold point 10). A steel spring, or a 200 °C rubber that is not silicone, such as FKM."
@@ -1371,65 +1360,48 @@
    "pic": {
     "iso": [
      "xr:rail 2",
-     "fil:filler 2",
-     "filp:filler 2"
+     "xrs:rail 2"
     ],
     "new": [
-     "fil:filler 2",
-     "filp:filler 2"
+     "xr:rail 2"
     ],
     "new2": [
-     "xr:rail 2"
+     "xrs:rail 2"
     ],
     "cam": {
      "target": [
       5035,
-      215,
-      455
+      -30,
+      445
      ],
      "az": 215,
-     "el": 32,
-     "d": 460
-    },
-    "cut": {
-     "cy": 420
+     "el": 34,
+     "d": 2300
     },
     "labels": [
      {
-      "text": "A22 filler: a slice of V rail",
-      "at": [
-       5035,
-       200,
-       480
-      ]
-     },
-     {
-      "text": "F11 peg bolt",
-      "at": [
-       5035,
-       236,
-       466
-      ]
-     },
-     {
       "text": "A20 cross rail",
       "at": [
-       5010,
-       60,
+       5035,
+       -600,
+       445
+      ]
+     },
+     {
+      "text": "F9 screws: 18 either side, in turn",
+      "at": [
+       5053,
+       450,
        445
       ]
      }
     ],
-    "caption": "A filler standing on its cross rail (blue)."
+    "caption": "One cross rail with its eleven screws."
    },
    "insets": [
     {
      "diagram": "dwg:fab@1322,556,310,160",
      "caption": "A10 end stop (sheet 08)."
-    },
-    {
-     "diagram": "dwg:fab2@-120,575,440,450",
-     "caption": "A22 filler (sheet 14)."
     },
     {
      "diagram": "dwg:fab2@-30,40,1500,190",
@@ -1961,7 +1933,7 @@
    ],
    "do": [
     "Deburr everything before you coat it.",
-    "Nothing is galvanised. Coat the bare parts yourselves: A2, A3, A7 to A10, A12, A13, A15, A17 to A22, the covers, the pans and the pack plates.",
+    "Nothing is galvanised. Coat the bare parts yourselves: A2, A3, A7 to A10, A12, A13, A15, A17 to A21, the covers, the pans and the pack plates.",
     "Coat the V rails after welding. Keep paint out of the slots and countersinks.",
     "After you coat the cleats, clean any runs off leg B within 30 of the slot."
    ],

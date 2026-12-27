@@ -26,8 +26,8 @@ from geom import *  # noqa: E402,F401,F403
 TOOLS = os.path.join(here, "tools", "guide")
 GDIR = os.path.join(here, "guide")
 CACHE = os.environ.get("GUIDE_CACHE", os.path.join(tempfile.gettempdir(), "oven-floor-guide-cache"))
-DATE = "12 Dec 2026"
-REV = "L"
+DATE = "27 Dec 2026"
+REV = "M"
 
 args = sys.argv[1:]
 if "--help" in args or "-h" in args:

@@ -507,11 +507,11 @@ cards = [
          f'higher than the pans, so the wheel flanges pass. Both bolt into {RIVNUT}s in the purlin\'s top flange, with slots so they can grow. Four cross '
          f'rails ({MK["xr"]}, {XR["w"]} × {XR["t"]}) at x = {XR_XS} carry the transfer car. End stops ({MK["stop"]}) at x = {sp(STOP["x"])} are bolted to the '
          f'purlin webs ({hps(HP_OWNER)}), with {BUFFER} ({hps(HP_ENG)}). The V rail stitches are the only welds in the floor.'),
-    card("Fillers", "Four loose fillers for the transfer car",
-         f'The V rail has a {2 * V_GAP} gap at each cross rail so the car\'s wheels can pass. A loose filler ({MK["fil"]}, {FIL["L"]} long, a slice of the same '
-         f'rail) drops into each gap, with a peg bolt in a hole in the cross rail. Order of work: first load on to the car and across; all four fillers IN; '
-         f'second load in; cure; second load out; all four fillers OUT; car back. A filler left out drops a rack wheel up to 11; one left in stops the car. '
-         f'Hang them on four numbered hooks by the doors and count the hooks.'),
+    card("Transfer car", "The gaps in the V rail, and the order of work",
+         f'The V rail has a {2 * V_GAP} gap at each cross rail so the car\'s wheels can pass. The car carries its own hinged fillers (car pack, rev D): they drop into the '
+         f'gaps by themselves when it is right across, and stand on the cross rails on two 3 mm edges 47 apart. A rack wheel drops up to 11 into an empty gap. '
+         f'<b>{parts.GAP_RULE}</b> If the car is out of the oven, no rack goes past the first gap.</p><ol class="plain">'
+         + "".join(f"<li>{t}</li>" for t in parts.CAR_ORDER) + '</ol><p>This is the order in the car\'s pack, which is the master copy.'),
     card("Apron", "Plates in front of the doors, covers beside them",
          f'The rail purlins run on {sp(APRON_RUN)} in front of the door line: that is the apron. Its rails ({MK["vrc"]} on {MK["bpc"]}, and {MK["frc"]}) are bolted tight '
          f'through round holes, because {APRON_GROWS}. {DOOR_RAILS} Between and beside them, {CHQ_T} ({MK["chq"]}) lies on the apron noggins. '
@@ -559,7 +559,8 @@ cards = [
 changed = [
     f'<b>One V rail and one flat rail</b> ({MK["vr"]} at y = {sp(V_LINE)}, {MK["fr"]} at y = {sp(F_LINE)}), in line with the booth floor\'s oven lane, and '
     f'<b>four cross rails</b> ({MK["xr"]}) so the transfer car can carry a rack across inside the oven.',
-    f'<b>Four loose fillers</b> ({MK["fil"]}) close the {2 * V_GAP} gaps in the V rail where the cross rails pass: IN before a rack rolls, OUT before the car moves.',
+    f'<b>No loose fillers.</b> The transfer car (its pack, rev D) carries hinged fillers that drop into the four {2 * V_GAP} gaps in the V rail by themselves. The loose fillers A22, pegs F11, peg holes and hooks of rev L are gone.',
+    f'<b>The first flat rail joint</b> is at x = {sp(F_SEGS[0][1])} to {sp(F_SEGS[1][0])}, 20 further in than rev L, so the car\'s filler slides over solid bar and not along the gap.',
     f'<b>End stops bolted, not welded</b> ({MK["stop"]}): {STOP["a"]} × {STOP["b"]} × {STOP["t"]} angle standing on end behind each rail, '
     f'{w(n("stb") // n("stop"))} {BOLT}s each into the purlin web.',
     '<b>Made in-house:</b> every cleat, bracket and stiffener is folded from 3 mm strip, and the pans, apron plates and corner covers are 3 mm sheet.',
@@ -599,7 +600,7 @@ review = f'''<section aria-labelledby="h-review">
   <div class="findings">
 {chr(10).join(cards)}
   </div>
-  <h3>Changed in rev {REV}</h3>
+  <h3>Changed in rev L and rev {REV}</h3>
   <ol class="steps">
     {"".join(f"<li><span>{c}</span></li>" for c in changed)}
   </ol>
@@ -729,7 +730,7 @@ draw = f'''<section aria-labelledby="h-set">
     {fig("rear", nb(f"The rear end: C{CN} turned round under the rear closer, which rides on the strips, and the rear flashing ({MK['flr']}) screwed to the closer only. It moves with the hot purlins, so it stops {FL_REAR:g} above the bottom of the frame, {FL_REAR_SLAB}. Keep {REAR_FREE} clear behind x = {sp(X1)}."), 420, wmax=620)}
     {fig("vrail", "The V rail: the angle on its bar, the two packer strips and the rail purlin, cut at a slotted bolt.", 620)}
     {fig("flat", "The flat rail: the bar on its folded channel, cut at a bolt, head flush.", 520)}
-    {fig("cross", "A cross rail passing through the gap in the V rail, with its loose filler.", 620)}
+    {fig("cross", "A cross rail passing through the gap in the V rail. Dashed: the transfer car's own filler.", 620)}
     {fig("stop", "End stop bolted to the purlin web.", 520)}
     {fig("slide", nb(f"Every sliding crossing, {SLIDE0} to {LAST_CL}: the sleeve through the slot, the {HW} OD washer under the head and the nut tight on the sleeve, {an(float(FEELER))} {FEELER} feeler passing between the cleat and the washer."), 300, wmax=440)}
     {fig("fab", nb("Shop details, with every hole and cut: the " + joined(FAB) + "." if FAB else "Shop details, with every hole and cut."), 1000, True)}
@@ -783,7 +784,7 @@ shop = ('Before you start: hold points, then the shop work.',
         f'every hole. Cut the {N_ECL} edge brackets ({MK["ecl"]}, {ECL_SIZE}, {EDGE_CL["L"]} long), the {n("xcf")} fixed cleats ({MK["xcf"]}, {CL_FIX_SIZE}) '
         f'and {n("xcs")} sliding cleats ({MK["xcs"]}, {CL_SLIDE_SIZE}, slotted), each {CL["H"]} long with leg A cut away above {CL_CUT:g}, and the '
         f'{n("slv")} sleeves ({MK["slv"]}), {SLEEVE_X["L"]:g} long with square ends. Finish the rails now, before phase {PH_RIVNUT}: drill the bars, '
-        f'stitch-weld the V rails to them, drill and countersink the flat rails and cross rails, and saw the four fillers off a finished V rail. Make the centring slugs for the slotted rivnuts. Every cut, holed or '
+        f'stitch-weld the V rails to them, and drill and countersink the flat rails and cross rails. Make the centring slugs for the slotted rivnuts. Every cut, holed or '
         f'welded steel part is {GALV_HP}: {GALV_PARTS}. After you coat the cleats: {PLUG[0].lower() + PLUG[1:]}.')
 body = {
     1: f'Door line and centreline on the slab. Chalk the base edge purlin web lines at ±{BEP_Y}, x = {sp(X0)} to {sp(X1)}, with the diagonals between '
@@ -838,7 +839,7 @@ body = {
        f'flanges, {TC_CLEAR}. {w(TCS_PER).capitalize()} screws ({MK["tcs"]}) each, {w(TCS_CLOSER)} into the closer and {w(TCS_WALL)} into the wall '
        f'purlin. Bolt the V rail down: packers over the '
        f'rivnut heads, a sleeve in every slot, {SLOT_CENTRE} at {COLD_T}; middle bolt tight; {THREADLOCK}. Then the flat rail on its channel, heads flush. '
-       f'Try the four fillers in their gaps: in and out by hand. V rail top about {Z_V:.0f}, flat rail {Z_F:g}: measure the first of each.',
+       f'Check the four gaps in the V rail: {2 * V_GAP} wide, the cross rail clean in each. V rail top about {Z_V:.0f}, flat rail {Z_F:g}: measure the first of each.',
     8: f'Apron rails ({MK["vrc"]} on {MK["bpc"]}), bolted tight through round holes: {APRON_GROWS}. {DOOR_RAILS[:-1]}: a square-cut {DOOR_GAP} gap '
        f'at the door line, the rails lined up and level across it. Apron plates ({MK["chq"]}) between and beside them (x = {sp(CHQ_X[0])} to {sp(CHQ_X[1])}, '
        f'{sp(PANX0 - CHQ_X[1])} short of the pans). Then the corner covers beside the apron. {LEDGE_FIRST}: each ledge ({MK["cpl"]}, {CPL_SIZE}) '

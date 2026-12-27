@@ -360,7 +360,7 @@ STY = dict(slab="slab", cp="pur", bep="pur", ecl="rail", shim="pk", xcf="rail", 
            chq="pur", tcv="pur", cpc="pur", cpl="rail", trk="galv", trkf="galv", gsk="blk", fls="galv", fla="galv", flr="galv",
            panel="gh", outer="gh")
 BOLTS = {"ecb", "cb", "pb", "pbw", "fxs", "slv", "eps", "bscs", "bsls", "ss", "ns", "ns3", "nso", "nps", "rn", "rns", "rnc", "cs",
-         "tcs", "cpcs", "cpls", "tsf", "tsfa", "tsl", "frb", "frbc", "xrs", "filp", "stb"}
+         "tcs", "cpcs", "cpls", "tsf", "tsfa", "tsl", "frb", "frbc", "xrs", "stb"}
 SKIP = {"cslot", "pslot", "weld"}
 PRIO = dict(slab=0, panel=9, outer=9)
 NOHEAVY = {"gh", "wool", "soft", "slab", "bolt", "pk", "blk"}
@@ -787,9 +787,6 @@ def plan_pans():
         d.rect(min(v[0] for v in b), -min(v[2] for v in b), max(v[1] for v in b), -max(v[3] for v in b), "rail" if _KEY[p["t"]] in ("fr", "frc") else "steel")
     for a, b in V_SEGS + [(COLD0, COLD1)]:
         d.rect(a, -(V_LINE - V_TOE_OUT), b, -(V_LINE + V_TOE_OUT), "rail"); d.line(a, -V_LINE, b, -V_LINE, "o n")
-    for p in of("fil"):
-        b = p["b"][0]
-        d.rect(b[0], -b[2], b[1], -b[3], "accent k")
     for p in of("stop"):
         for b in p["b"]:
             d.rect(b[0], -b[2], b[1], -b[3], "o k")
@@ -823,7 +820,7 @@ def plan_pans():
     d.lead(700, -200, 1500, 470, f"V rail, y = {pm(V_LINE)[1:] if pm(V_LINE)[0] == '±' else sp(V_LINE)}: {VR_ANG} angle on a {BASE_W} × {BASE_T} base bar, {len(V_SEGS)} pieces and the apron piece,|"
            f"stopping {V_GAP} either side of each cross rail's centre line", 2.1)
     d.lead(5700, -F_LINE, 6050, -1640, f"Flat rail, y = {sp(F_LINE)}: {FRW} × {FRT} flat on a folded channel, {len(F_SEGS)} pieces ({' / '.join(sp(b - a) for a, b in F_SEGS)}), 8 gaps", 2.1)
-    d.lead(XR_X[1], -V_LINE, XR_X[1] + 260, -480, f"Loose filler {mk('fil')} (pink): {n('fil')} off, one in each {2 * V_GAP} gap.|IN before a rack rolls. OUT before the car moves", 2.1)
+    d.lead(XR_X[1], -V_LINE, XR_X[1] + 260, -480, f"{2 * V_GAP} gap in the V rail at each cross rail.|The transfer car's own fillers drop in here", 2.1)
     d.lead(XR_X[2], 900, XR_X[2] + 260, 960, f"Cross rail {mk('xr')} for the transfer car: {XR['w']} × {XR['t']} flat, y = {sp(XR['y0'])} to {sp(XR['y1'])},|{n('xrs') // n('xr')} {mk('xrs')} each, on its own row of noggins", 2.1)
     d.lead(COLD1, -V_LINE, 300, -480, f"{sp(HOT0 - COLD1)} gap at the door line, both rails", 2.1)
     d.lead(STOP["x"] + 50, -(V_LINE - 15), HOT1 - 300, 480, f"End stop {mk('stop')} behind each rail,|bolted to the purlin web, face at x = {sp(STOP['x'])}", 2.1, "end")
@@ -1004,22 +1001,25 @@ def detail_flat():
 
 
 def detail_cross():
-    """Two cuts at the first cross rail: along the V rail through the filler, and across it."""
+    """Cut at the first cross rail along the V rail, with the transfer car's filler dashed in the gap."""
     d = D(2)
     X = XR_X[0]
     win = (X - 130, X + 130, 385, 482)
     proj(d, "xz", V_LINE - 1, 60, win, over={"wool1": "soft", "wool2": "soft"})
     z0 = 2 + Z_P
-    d.rect(X - 5, Zs(Z_P + XR["t"] + 10), X + 5, Zs(Z_P + 1), "hid k")                           # the peg, behind the cut
+    c = CARFIL                                                   # the car's filler, dashed: angle on two side plates
+    d.rect(X - c["L"] / 2, Zs(Z_V), X + c["L"] / 2, Zs(Z_V - V_TOE_OUT), "gh")
+    for s in (-1, 1):
+        d.rect(X + s * c["dx"] - c["t"] / 2, Zs(Z_V - V_TOE_OUT), X + s * c["dx"] + c["t"] / 2, Zs(Z_P + XR["t"]), "gh")
     d.hdim(X - V_GAP, X + V_GAP, Zs(Z_V + 6), f"{2 * V_GAP} GAP", 2.0, ext=Zs(Z_V))
-    d.hdim(X - FIL["L"] / 2, X + FIL["L"] / 2, Zs(Z_V + 17), f"{FIL['L']} FILLER, 4 CLEAR EACH END", 2.0, ext=Zs(Z_V))
+    d.hdim(X - CARFIL["L"] / 2, X + CARFIL["L"] / 2, Zs(Z_V + 17), f"{CARFIL['L']} CAR'S FILLER, 4 CLEAR EACH END", 2.0, ext=Zs(Z_V))
     d.hdim(X - XR["w"] / 2, X + XR["w"] / 2, Zs(376), f"{XR['w']} CROSS RAIL", 2.0, ext=Zs(Z_P))
-    stack(d, [(X + 15, Zs(Z_V - 8), f"Loose filler {mk('fil')}: the same rail and base bar, standing on the cross rail, top level with the V rail"),
-              (X + 3, Zs(Z_P + 3), f"Peg: M10 × 16 bolt from above, sticks 4 out below into the {FIL['hole']} hole in the cross rail (dashed, 40 off the rail line)"),
+    stack(d, [(X + 15, Zs(Z_V - 8), "Dashed: the transfer car's own hinged filler (car pack, rev D), top level with the V rail. Not a floor part"),
+              (X + CARFIL["dx"], Zs(Z_P + 8), "It stands on two 3 mm edges, 47 apart, on the cross rail"),
               (X + 27, Zs(Z_P + 2.5), f"Cross rail {mk('xr')}, {XR['w']} × {XR['t']}, on a row of noggins; screw heads flush"),
               (X + 90, Zs(Z_PLT - 5), "V rail, base bar and packer stop here"),
               (X + 100, Zs(430), "Rail purlin L5, seen from its open side")], X + 138, 2.0, top=Zs(490), bottom=Zs(380), chars=34)
-    return d.svg((X - 140, Zs(507), 406, 140), f"Detail 5 - loose filler in the V rail gap at a cross rail (cut along the V rail)")
+    return d.svg((X - 140, Zs(507), 406, 140), f"Detail 5 - the V rail gap at a cross rail (cut along the V rail)")
 
 
 def detail_stop():
@@ -1040,13 +1040,13 @@ def detail_stop():
     stack(d, [(x0 + 60, Zs(STOP["z1"] - 10), f"End stop {mk('stop')}, {n('stop')} off: {STOP['a']} × {STOP['b']} × {STOP['t']} angle, {STOP['z1'] - STOP['z0']} long, standing on end. "
                                               f"The {STOP['a']} leg is flat on the purlin web's outer face; the {STOP['b']} leg points over the purlin, square across the wheel path, cut away for the bottom {STOP['cut'] - STOP['z0']}"),
               (x0 + STOP["bx"][1], Zs(STOP["bz"][1]), "Four M16 × 35 in 18 holes, nuts inside the C, done up before the wool goes in. No weld"),
-              (x0 + 200, Zs(300), "Rail purlin web, L5 or L6 (rail line 12 in from it)")], X1 + d.f(4), 2.0, top=Zs(600), bottom=Zs(210), chars=38)
+              (x0 + 200, Zs(300), "Rail purlin web, L5 or L6 (rail line 12 in from it)")], X1 + d.f(4), 2.0, top=Zs(600), bottom=Zs(210), chars=33)
     d.text(x0 - 62.5, Zs(ax + 72), "WHEEL", 1.8, "t", "middle")
     return d.svg((x0 - 200, Zs(630), 965, 440), "Detail 6 - end stop, seen from the web side")
 
 
 def fab2():
-    """Rail parts as flat patterns: A19, A20, A22."""
+    """Rail parts as flat patterns: A19, A20."""
     d = D(10)
     def bar(y, L, w, holes, label, body, brk=None):
         """holes: (x, offset from the near edge, kind)"""
@@ -1061,12 +1061,10 @@ def fab2():
     # cross rail, true scale
     y = 60
     xs = XR["ys"]
-    bar(y, XR["y1"] - XR["y0"], XR["w"], [(v - XR["y0"], XR["w"] / 2 + (XR["sx"] if i % 2 else -XR["sx"]), 6 if i == XR["ys"].index(0) else 6, None) for i, v in enumerate(xs)] +
-        [(V_LINE + FIL["peg_y"] - XR["y0"], XR["w"] / 2, FIL["hole"] / 2, None)], f"A20 CROSS RAIL · {n('xr')} off",
+    bar(y, XR["y1"] - XR["y0"], XR["w"], [(v - XR["y0"], XR["w"] / 2 + (XR["sx"] if i % 2 else -XR["sx"]), 6 if i == XR["ys"].index(0) else 6, None) for i, v in enumerate(xs)], f"A20 CROSS RAIL · {n('xr')} off",
         f"{XR['w']} × {XR['t']} flat, {sp(XR['y1'] - XR['y0'])} long. Eleven M6 countersunk holes, alternately {XR['sx']} either side of the middle: the sixth round 6.6, "
-        f"the rest 6.6 × 12 slots along the bar. One plain {FIL['hole']} hole on the middle line for the filler's peg.")
+        f"the rest 6.6 × 12 slots along the bar. Heads flush or just below: the car's fillers slide along the bar.")
     d.chain_h([0] + [v - XR["y0"] for v in xs] + [XR["y1"] - XR["y0"]], y + XR["w"] + d.f(4), 1.8, ext=y + XR["w"], merge=False)
-    d.hdim(0, V_LINE + FIL["peg_y"] - XR["y0"], y + XR["w"] + d.f(10), f"{sp(V_LINE + FIL['peg_y'] - XR['y0'])} PEG HOLE", 1.8, ext=y + XR["w"])
     # flat rail
     y = 330
     L = F_SEGS[0][1] - F_SEGS[0][0]
@@ -1076,20 +1074,7 @@ def fab2():
         f"{FRW} × {FRT} flat. Five holes {F_BOLT_DX} apart from the middle, {FRW / 2 + F_BOLT_Y:g} from the web-side edge, countersunk 20: middle round 11, the rest {F_SLOT[0]} × {F_SLOT[1]} slots. "
         f"Channel A21 has the same holes, not countersunk.")
     d.chain_h([0] + hs + [L], y + FRW + d.f(4), 1.8, ext=y + FRW, merge=False)
-    # filler, twice size
-    y = 600
-    d.text(0, y - d.f(7.5), f"A22 LOOSE FILLER · {n('fil')} off (drawn four times as big)", 2.3, "tb")
-    k = 4
-    d.rect(0, y, FIL["L"] * k, y + BASE_W * k, "accent k"); r0 = -BASE_Y0
-    d.rect(0, y + (r0 - V_TOE_OUT) * k, FIL["L"] * k, y + (r0 + V_TOE_OUT) * k, "rail"); d.line(0, y + r0 * k, FIL["L"] * k, y + r0 * k, "o n")
-    d.circ(FIL["L"] * k / 2, y + (r0 + FIL["peg_y"]) * k, 5 * k, "bg k")
-    d.hdim(0, FIL["L"] * k, y - d.f(2.4), str(FIL["L"]), 1.8, ext=y)
-    d.vdim(-d.f(2.4), y, y + r0 * k, sp(r0), 1.8, ext=0); d.vdim(-d.f(6), y, y + (r0 + FIL["peg_y"]) * k, sp(r0 + FIL["peg_y"]), 1.8, ext=0)
-    d.vdim(FIL["L"] * k + d.f(4), y, y + BASE_W * k, sp(BASE_W), 1.8, ext=FIL["L"] * k, out=1)
-    d.para(FIL["L"] * k + d.f(14), y + d.f(2),
-           f"Saw four slices off a spare end of finished, welded V rail (same {BASE_W} × {BASE_T} bar and {VR_ANG} angle), so the top matches the rail. Drill and tap M10 and screw in an "
-           f"M10 × 16 bolt with one washer: its end must stand 4 out below. Take the sharp edges off, paint them a bright colour, number them 1 to 4 and hang them on four numbered hooks by the doors.", 95, 1.9)
-    return d.svg((-80, -50, 3780, 1120), "Rail parts")
+    return d.svg((-80, -50, 3780, 560), "Rail parts")
 
 
 DOOR_LI = [i for i in ROLE_LINES["rail"] if LONG[i][1] > 0][0]         # Section B-B: on this rail purlin,
@@ -1701,7 +1686,7 @@ LEVELS += [("Floor (top of the pans, lying on the wool)", sp(Z_PAN)),
            (f"Base of the front wall panels beside the doors (track {TRKF_T:g} + gasket {GASKET:g})", sp(Z_WALL_F)),
            ("Top of the transfer car cross rails", sp(Z_P + XR["t"])),
            ("Underside / top of the V rail base bars", f"{sp(Z_PLB)} / {sp(Z_PLT)}"), ("Top of the flat rail", sp(Z_F)),
-           ("Top of the V rail and its loose fillers (measure the first one)", f"about {Z_V:.0f}")]
+           ("Top of the V rail (measure the first one)", f"about {Z_V:.0f}")]
 LEVELS.sort(key=lambda r: float(re.search(r"-?\d+(?:\.\d+)?", re.sub(r"\s", "", r[1].replace("−", "-"))).group()))  # bottom to top
 
 NOG_X = sorted({r[0] for r in NOG})
@@ -1801,9 +1786,8 @@ NOTES = HOLDS + RULES + [
     f"the bolt is tight and the bar slides; every sleeve within {SLEEVE_TOL} of its slot centre, about {F5_NM} Nm. Flat rail, M10 × 50 countersunk ({mk('frb')}), {F_BOLT_Y} off the line, heads flush: middle one tight, "
     f"slotted ones nipped up and backed off a quarter turn. Cross rails, M6 countersunk ({mk('xrs')}), heads flush: the one at y = 0 tight, the slotted ones the same quarter turn back. High-temperature threadlocker on all "
     f"(hold point {hp('ordering')}). Mark the rivnuts from the finished rails, clamped on the bare purlins on their line; set them at the end of phase {PH['lp']}, before the strips and the soft roll.",
-    f"Transfer car and loose fillers (sheet 14): the car runs on the four cross rails {mk('xr')}, through the gaps in the V rail. The V wheels cannot cross a {2 * V_GAP} gap, so a loose filler "
-    f"{mk('fil')} goes in each. Order of work: first load in and across on the car, car clear; all four fillers IN; second load in; cure; second load out; all four fillers OUT; car back. "
-    f"Four numbered hooks by the doors: four on the hooks, the car may move; none on the hooks, a rack may roll.",
+    f"Transfer car and the V rail gaps (sheet 14): the car runs on the four cross rails {mk('xr')}, through the {2 * V_GAP} gaps in the V rail. It carries its own hinged fillers, which drop into the gaps when it is "
+    f"right across and stand on the cross rails on two 3 mm edges 47 apart. {_parts.GAP_RULE} If the car is out of the oven, no rack goes past the first gap. Order of work: the car's pack, rev D.",
     f"Floor pans ({PAN_T:g} sheet) lie loose on the wool: never screw or seal them down. Their long edges lie on the rail purlin flanges: under the base bar both sides of the V rail, 4 clear of the flat "
     f"rail's channel, and butted with a {PAN_BUTT} gap over {ln(ROLE_LINES['rail'][:2])}. They start at x = {sp(PANX0)}: lay each run's front "
     f"piece to a line. Runs 2 to 4 stop {33 - XR['w'] // 2} clear of each cross rail. The two outer runs lap {PAN_LAP}, door-end piece on top; the first piece is notched at the front wall ({mk('pann')}) and each upper "
@@ -1846,7 +1830,7 @@ NOTE_AT = [("Top purlins sit straight", "purlins", "Top purlins"), ("Bearing sti
            ("Bolting the top purlins down", "purlins", "Bolting the top purlins down"), ("Noggins", "purlins", "Noggins"),
            ("Setting a sliding bolt", "slide", "Setting a sliding bolt"), ("Floor pans", "pans", "Floor pans"),
            ("Apron:", "pans", "Apron"), ("Rails:", "vrail", "Rails"), ("Rail bolts", "vrail", "Rail bolts"),
-           ("Transfer car", "cross", "Transfer car and loose fillers")]
+           ("Transfer car", "cross", "Transfer car and the V rail gaps")]
 NOTE_AT = [[note_no(s) - 1, k, t] for s, k, t in NOTE_AT]
 
 GIRTH = PD + 2 * PB + 2 * PL
@@ -1860,7 +1844,7 @@ BUILDUP = (f"steel packs on the slab ({n('shim')}); the base frame: {n('cp')} cr
            f"once the strips are in (fixed at {FIXED}, with {FXS_N} flange screws at each fixed crossing; sliding on sleeves from C{SLIDE_K[0] + 1}), and the "
            f"{len(ROLE_LINES['edge'])} edge purlins screwed down to the base edge purlins; bearing stiffeners in C1 and the rail purlins' front ends; {SHEET_T:g} strips between the top purlins, on the cross purlins; noggins; soft wool roll inside each C and rockwool slab "
            f"{WOOL_T} on the strips, rasped flush with the purlin tops; loose {PAN_T:g} mm floor pans lying on the wool, with threshold covers beside "
-           f"the doors; a V rail and a flat rail bolted to the rail purlins, four cross rails for the transfer car with loose fillers in the V rail gaps, and end stops; the apron plates and corner covers; and base tracks for the oven walls. Every purlin is {SEC}, "
+           f"the doors; a V rail and a flat rail bolted to the rail purlins, four cross rails for the transfer car, and end stops; the apron plates and corner covers; and base tracks for the oven walls. Every purlin is {SEC}, "
            f"rolled from the {GIRTH} coil and punched on the roll-former. Every purlin and cleat bolt is M16 with a normal nut; the rails bolt "
            f"down with M10 into rivnuts.")
 

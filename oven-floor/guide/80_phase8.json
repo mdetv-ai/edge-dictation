@@ -803,20 +803,21 @@
   },
   {
    "id": "8.7",
-   "title": "Roll an empty rack, then the transfer car",
+   "title": "Roll the transfer car across, then an empty rack",
    "where": "site",
    "stop": [
     9
    ],
    "do": [
-    "<b>All four fillers in.</b> Push an empty rack the full length and back.",
-    "Look for tight spots. Check the V wheels sit on the apex all the way and the flat wheels' flanges touch nothing.",
-    "<b>All four fillers out</b>, on their hooks. Roll the empty transfer car across and back on the cross rails.",
-    "Then try the daily order once, below."
+    "<b>Car right across</b>, slowly. Its four fillers drop into the gaps.",
+    "<b>Look along the V rail</b> with a torch: one straight line.",
+    "Push an empty rack the full length and back. V wheels on the apex all the way; flat wheels' flanges touch nothing.",
+    "Rack out, car back. <b>Every day</b> after this: follow the order of work in the car's pack, rev D.",
+    "<b>No car yet?</b> Roll the rack only up to the first gap, x = 2 600."
    ],
    "check": [
     "Rack rolls the full length without binding.",
-    "Car rolls the full width without touching a rail end."
+    "Car goes across and back, and all four fillers drop."
    ],
    "watch": [
     "Until your booth rails are joined, bar off the apron front: no rack on the rails (hold point 9)."
@@ -917,9 +918,11 @@
       ]
      },
      {
-      "text": "Fillers in for a rack",
-      "keys": [
-       "fil:filler 3"
+      "text": "Car's fillers close these gaps",
+      "at": [
+       7435,
+       200,
+       470
       ]
      }
     ]
@@ -978,12 +981,12 @@
     },
     {
      "cam": {
-      "conn": "filler"
+      "conn": "gap"
      },
      "new": [
-      "fil:filler 2"
+      "xr:rail 2"
      ],
-     "caption": "Filler in: a rack may roll. Out: the car may move."
+     "caption": "An empty gap: no rack goes over this."
     }
    ],
    "ref": {
@@ -994,17 +997,16 @@
    },
    "need": [
     [
-     "A22",
-     "The four fillers, in their gaps",
-     4
+     "—",
+     "The transfer car, empty (its pack, rev D)",
+     1
     ],
     [
      "—",
-     "An empty rack; the transfer car, empty",
+     "An empty rack; a torch",
      ""
     ]
-   ],
-   "tip": "<b>Every day:</b> first load in, on to the car and across. Car clear, fillers IN. Second load in, cure, second load out. Fillers OUT. Car back with the first load."
+   ]
   }
  ]
 }

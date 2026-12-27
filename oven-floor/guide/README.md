@@ -69,7 +69,7 @@ y = −2 105, B2 at +2 105), **z** up from the underside of the cross purlins (c
   with the front on the left**, like the plan sheets. For a close-up, put the camera where a person would look from.
 - `"conn": "slide"`: the ready-made close-up of that joint from the 3D page, with its cut (`"zoom": 1.3` steps back).
   Joints: cross, base-edge, cleat-cp, strip, rail-cp, slide, wall-cp, edge-top, nog-cope, nog-btb, nog-cp, nog-out,
-  stiffener, bearing, box-edges, insul, baseplate, vrail, flat, crossrail, filler, door, stop, pans, pan-notch, chq, covers, rear,
+  stiffener, bearing, box-edges, insul, baseplate, vrail, flat, crossrail, gap, door, stop, pans, pan-notch, chq, covers, rear,
   wall, front-wall, rear-wall. `python3 -c "import parts; [print(c['id'], c['view']['note']) for c in parts.conns()]"`
   says what each shows.
 - `fov`: field of view in degrees (32 default; 20 flattens the perspective).

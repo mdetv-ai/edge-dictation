@@ -1186,9 +1186,9 @@
    ],
    "check": [
     "Door gap about 15; the 8 gaps in the flat rail open.",
-    "All four fillers still lift out by hand.",
+    "The car still goes across and back, and its fillers still drop in.",
     "Sliding bolts moved away from the heel end of their slots; rear closer free.",
-    "A rack rolls while hot; the car crosses with the fillers out."
+    "A rack rolls while hot, with the car right across."
    ],
    "watch": [
     "Running rule: preheat the oven empty and roll the racks out before you switch off, so no racks sit on the rails while the floor heats up or cools down. The engineer's hold point explains why."
@@ -1222,9 +1222,11 @@
       ]
      },
      {
-      "text": "Fillers still lift out",
-      "keys": [
-       "fil:filler 3"
+      "text": "Car's fillers still drop in",
+      "at": [
+       7435,
+       200,
+       470
       ]
      }
     ]

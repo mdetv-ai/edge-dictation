@@ -3,7 +3,7 @@ x = along the oven from the door line (outside face of the front wall panel), po
 y = across from the oven centreline.  z = up from the underside of the cross purlins (on their packs).
 Every other script (drawings, parts database, model, cutting list, manual) reads from here.
 """
-REV = "L"
+REV = "M"
 
 # ---------------------------------------------------------------- the one section: C220 x 70 x 20 x 2.5 off the 400 x 2.5 coil
 PD, PB, PL, PT = 220, 70, 20, 2.5     # depth, flange, lip, thickness (girth 220 + 2 x 70 + 2 x 20 = 400)
@@ -130,12 +130,13 @@ F_BOLT_Y = 10                        # countersunk bolts off the flat rail line
 F_BOLT_DX = 625                      # five a piece: middle fixed, the others at 625 and 1 250 each way in slots
 F_SLOT = (19, 11)                    # countersunk slot: 4 travel each way
 Z_F = Z_P + FPK["h"] + FRT           # top of the flat rail (468)
-FIL = dict(L=62, peg_y=40, hole=12)  # loose filler: a 62 slice of the V rail on its base bar, standing on the cross rail
+CARFIL = dict(L=62, dx=23.5, t=3, foot=56)  # the transfer car's own filler (car pack rev D), not a floor part: 62 long, on two 3 mm edges at 23.5 either side of the
+                                     # cross rail's middle, 56 long across the oven, standing on the cross rail at the V rail line. It slides over the flat rail on the way
 HOT0, HOT_RAIL1 = 12, 10790          # hot rails
 HOT1 = HOT_RAIL1
 COLD0, COLD1 = X0, -3                # cold rails on the apron
 V_SEGS = [(HOT0 if i == 0 else XR_X[i - 1] + V_GAP, XR_X[i] - V_GAP if i < len(XR_X) else HOT_RAIL1) for i in range(len(XR_X) + 1)]
-F_SEGS = [(12, 2612), (2620, 5220), (5228, 8005), (8013, 10790)]
+F_SEGS = [(12, 2632), (2640, 5220), (5228, 8005), (8013, 10790)]   # joint 1 sits midway between the two edges of the car's filler at cross rail 1
 STOP = dict(a=150, b=75, t=10, x=10800, z0=312, z1=558, bx=(35, 115), bz=(345, 405), cut=Z_P + 6)   # end stop post: 150 x 75 x 10 angle on end, the
                                      # 150 leg bolted flat to the purlin web's outer face, the 75 leg across the wheel path (cut away below the pans)
 PAN_T = 3

@@ -641,7 +641,7 @@
    ],
    "do": [
     "Do it <b>now</b>, before the strips, with the rails <b>finished</b>: welded, drilled, countersunk.",
-    "<b>L5, V rail, y = 200:</b> on its packers at x = 12, 2 670, 5 070, 7 470, 9 870. <b>L6, flat rail, y = 1 200:</b> on its channel at x = 12, 2 620, 5 228, 8 013. Both apron pieces from −700.",
+    "<b>L5, V rail, y = 200:</b> on its packers at x = 12, 2 670, 5 070, 7 470, 9 870. <b>L6, flat rail, y = 1 200:</b> on its channel at x = 12, 2 640, 5 228, 8 013. Both apron pieces from −700.",
     "Rail lines are 12 in from the web's outer face. Clamp each piece.",
     "Mark round holes with a transfer punch, slots through a centring slug. Write the line and end on the rail, then lift it off.",
     "Pilot, drill 13 and set the rivnuts in the top flange: 30 on L5, 23 on L6."
@@ -880,7 +880,7 @@
        441
       ],
       "b": [
-       2612,
+       2632,
        1175,
        441
       ],
@@ -888,12 +888,12 @@
      },
      {
       "a": [
-       2612,
+       2632,
        1175,
        441
       ],
       "b": [
-       2612,
+       2632,
        1225,
        441
       ],
@@ -901,7 +901,7 @@
      },
      {
       "a": [
-       2612,
+       2632,
        1225,
        441
       ],
@@ -927,7 +927,7 @@
      },
      {
       "a": [
-       2620,
+       2640,
        1175,
        441
       ],
@@ -958,7 +958,7 @@
        441
       ],
       "b": [
-       2620,
+       2640,
        1225,
        441
       ],
@@ -966,12 +966,12 @@
      },
      {
       "a": [
-       2620,
+       2640,
        1225,
        441
       ],
       "b": [
-       2620,
+       2640,
        1175,
        441
       ],
@@ -1403,7 +1403,7 @@
         441
        ],
        "b": [
-        2612,
+        2632,
         1175,
         441
        ],
@@ -1411,12 +1411,12 @@
       },
       {
        "a": [
-        2612,
+        2632,
         1175,
         441
        ],
        "b": [
-        2612,
+        2632,
         1225,
         441
        ],
@@ -1424,7 +1424,7 @@
       },
       {
        "a": [
-        2612,
+        2632,
         1225,
         441
        ],
@@ -1450,7 +1450,7 @@
       },
       {
        "a": [
-        2620,
+        2640,
         1175,
         441
        ],
@@ -1481,7 +1481,7 @@
         441
        ],
        "b": [
-        2620,
+        2640,
         1225,
         441
        ],
@@ -1489,12 +1489,12 @@
       },
       {
        "a": [
-        2620,
+        2640,
         1225,
         441
        ],
        "b": [
-        2620,
+        2640,
         1175,
         441
        ],

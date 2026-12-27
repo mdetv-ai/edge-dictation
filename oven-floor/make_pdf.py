@@ -12,7 +12,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(here, "plans.json")))
 D = P["drawings"]
 C = P["captions"]
-DATE = "12 Dec 2026"
+DATE = "27 Dec 2026"
 
 def dwg(key, label=None):
     d = D[key]
@@ -91,7 +91,7 @@ sheets = [
     ("Sheet, insulation, fixings and stock order", "-", '<div class="fit cols3" style="font-size:7.4pt"><div>' + table(["Mark", "Sheet", "Size", "Qty", "Use"], sheet_rows, "small") +
         '</div><div>' + table(["Mark", "Fixing", "Qty", "Where"], P["fix"], "small") + '<div style="height:3mm"></div>' + tools +
         '</div><div>' + table(["Mark", "Insulation", "Qty", "Notes"], P["insul"], "small") + '<div style="height:3mm"></div>' + order + '</div></div>'),
-    ("Cross rails, loose fillers and end stops", "1:10, 1:2, 1:5", dwg("fab2") + '<div class="row">' + dwg("cross") + dwg("stop") + '</div>' + snotes("cross")),
+    ("Cross rails, V rail gaps and end stops", "1:10, 1:2, 1:5", dwg("fab2") + '<div class="row">' + dwg("cross") + dwg("stop") + '</div>' + snotes("cross")),
 ]
 N = len(sheets)
 _ix = [(f"{i + 1:02d}", t) for i, (t, s, b) in enumerate(sheets)]
